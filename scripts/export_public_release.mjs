@@ -49,6 +49,8 @@ export const PUBLIC = Object.freeze([
 ]);
 
 export const PRIVATE = Object.freeze([
+  // HS equipment tests read the equipment and reference evidence, which stays private with them.
+  'test-node/dc_bench_capture.test.mjs', 'test-node/engineering_investigation.test.mjs',
   'IE-JDE/', 'thesis_package/', 'scripts/exploration/', 'docs/thesis/', 'docs/grants/', 'docs/opportunities/', 'docs/archive/',
   'docs/superpowers/', 'docs/ops/', 'docs/foundation/', 'docs/exploration/',
   'docs/OUTREACH_DRAFT.md', 'docs/HS_POLICY_LAB_HANDOFF.md',
@@ -66,10 +68,19 @@ export const PRIVATE = Object.freeze([
   '.github/workflows/nasa_keeper.yml', '.github/workflows/publish.yml',
 ]);
 
+// Workflows that belong in the public repository: one verify job (every suite), the secrets scan, Slither,
+// the four the current-surface check pins as executable truth, and the two release provenance inventories. The others run private material
+// (thesis assets, submission capsules, historical SPK backends, research pilots), so in public they could only fail.
+export const PUBLIC_WORKFLOWS = Object.freeze(['verify.yml', 'security-secrets.yml', 'solidity-security.yml',
+  'current-surface.yml', 'deploy.yml', 'external-case-001p-ausgrid.yml', 'policy-lab-live-smoke.yml',
+  // Inventoried by scripts/build_policy_lab_release_provenance.mjs; their contract steps skip without contracts.
+  'case_workbench_v2.yml', 'constraint_protocol_alpha.yml']);
+
 const inList = (file, list) => list.some((entry) => (entry.endsWith('/') ? file.startsWith(entry) : file === entry));
 
 export function selectPublic(files) {
-  return files.filter((file) => inList(file, PUBLIC) && !inList(file, PRIVATE));
+  return files.filter((file) => inList(file, PUBLIC) && !inList(file, PRIVATE)
+    && (!file.startsWith('.github/workflows/') || PUBLIC_WORKFLOWS.includes(file.slice('.github/workflows/'.length))));
 }
 
 const LINK = /\[([^\]]*)\]\(([^)\s]+)\)/g;
@@ -80,14 +91,18 @@ const LINK = /\[([^\]]*)\]\(([^)\s]+)\)/g;
  * @param {string} markdown the document
  * @param {string} docPath its path in the repository
  * @param {Set<string>} exported the exported file paths
+ * @param {Set<string>} [tracked] every file tracked in the private repository; when given, only links to
+ *   tracked files or folders that the export leaves out are unlinked, so links to build outputs (dist/) stay
  */
-export function unlinkPrivate(markdown, docPath, exported) {
-  const dirs = new Set();
-  for (const file of exported) for (let d = path.posix.dirname(file); d !== '.'; d = path.posix.dirname(d)) dirs.add(d);
+export function unlinkPrivate(markdown, docPath, exported, tracked = null) {
+  const dirsOf = (files) => { const dirs = new Set(); for (const file of files) for (let d = path.posix.dirname(file); d !== '.'; d = path.posix.dirname(d)) dirs.add(d); return dirs; };
+  const dirs = dirsOf(exported);
+  const trackedDirs = tracked ? dirsOf(tracked) : null;
   return markdown.replace(LINK, (whole, text, href) => {
     if (/^[a-z][a-z0-9+.-]*:/i.test(href) || href.startsWith('#') || href.startsWith('/')) return whole;
     const target = path.posix.normalize(path.posix.join(path.posix.dirname(docPath), href.split('#')[0])).replace(/\/$/, '');
     if (target === '.' || exported.has(target) || dirs.has(target)) return whole;
+    if (tracked && !tracked.has(target) && !trackedDirs.has(target)) return whole;
     return text;
   });
 }
@@ -102,13 +117,14 @@ async function main() {
   if (git('status', '--porcelain', '--untracked-files=no')) throw new Error('commit or stash tracked changes first');
   const files = selectPublic(git('ls-files', '-z').split('\0').filter(Boolean));
   const exported = new Set(files);
+  const tracked = new Set(git('ls-files', '-z').split('\0').filter(Boolean));
   let unlinked = 0;
   for (const file of files) {
     const destination = path.join(target, file);
     await mkdir(path.dirname(destination), { recursive: true });
     if (file.endsWith('.md')) {
       const text = await readFile(path.join(root, file), 'utf8');
-      const cleaned = unlinkPrivate(text, file, exported);
+      const cleaned = unlinkPrivate(text, file, exported, tracked);
       if (cleaned !== text) unlinked += 1;
       await writeFile(destination, cleaned);
     } else {

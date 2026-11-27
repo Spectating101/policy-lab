@@ -26,6 +26,8 @@ jobs:
         run: npm ci
 
       - name: Run Slither
+        # The public release has no contracts to analyse; the private repository always does.
+        if: hashFiles('hardhat.config.js') != ''
         uses: crytic/slither-action@v0.3.0
         with:
           target: "."

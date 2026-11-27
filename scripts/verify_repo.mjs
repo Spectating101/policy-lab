@@ -30,7 +30,8 @@ function pythonEnv() {
 }
 
 // Node 22's test runner does not accept folders, so list the test files.
-const testFiles = (dir, pattern = /\.test\.m?js$/) => readdirSync(path.join(root, dir)).filter((f) => pattern.test(f)).sort().map((f) => `${dir}/${f}`);
+// A folder that is not in this checkout (the public export leaves some out) contributes no files.
+const testFiles = (dir, pattern = /\.test\.m?js$/) => (existsSync(path.join(root, dir)) ? readdirSync(path.join(root, dir)).filter((f) => pattern.test(f)).sort().map((f) => `${dir}/${f}`) : []);
 
 const node = process.execPath;
 const SUITES = [
@@ -46,7 +47,7 @@ const SUITES = [
   ['release preflight', 'fast', node, ['scripts/policy_lab_preflight.mjs']],
   ['public governance', 'fast', node, ['scripts/check_public_governance.mjs']],
   // full
-  ['contracts (Hardhat)', 'full', 'npx', ['hardhat', 'test']],
+  ...(existsSync(path.join(root, 'hardhat.config.js')) ? [['contracts (Hardhat)', 'full', 'npx', ['hardhat', 'test']]] : []),
   ['constraint core', 'full', node, ['--test', ...testFiles('packages/constraint-core/test')]],
   ['Policy Lab toolkit', 'full', 'npm', ['--prefix', 'packages/policy-lab', 'test', '--silent']],
   // Its stdio test starts src/stdio.mjs relative to the package, so it runs through the package's own script.
@@ -55,8 +56,8 @@ const SUITES = [
   ['scripts and studies (test-node)', 'full', node, ['--test', ...testFiles('test-node')]],
   ['frontend tests', 'full', 'npx', ['--prefix', 'frontend', 'vitest', 'run', '--root', 'frontend']],
   ['frontend build', 'full', 'npm', ['--prefix', 'frontend', 'run', 'build', '--silent']],
-  ['Python (energy_derivatives, pilots, freeze)', 'full', 'python3', ['-m', 'pytest', '-q', 'energy_derivatives/tests/', 'research/pilots/gb-market-capture/',
-    'docs/research/freezes/hs-pl-physical-economy-2026-11-20/']],
+  ['Python (energy_derivatives, pilots, freeze)', 'full', 'python3', ['-m', 'pytest', '-q',
+    ...['energy_derivatives/tests/', 'research/pilots/gb-market-capture/', 'docs/research/freezes/hs-pl-physical-economy-2026-11-20/'].filter((p) => existsSync(path.join(root, p)))]],
 ];
 
 // The MCP server pins its own SDK; install it from the lockfile on a fresh clone.
@@ -65,17 +66,26 @@ if (tier === 'full' && !existsSync(path.join(root, 'packages/policy-lab-mcp/node
 }
 
 // Slither with CI's settings (solidity-security.yml), when it is installed.
-const slither = [path.join(os.userInfo().homedir, '.local/bin/slither'), '/usr/local/bin/slither', '/usr/bin/slither'].find(existsSync);
+const slither = existsSync(path.join(root, 'hardhat.config.js'))
+  ? [path.join(os.userInfo().homedir, '.local/bin/slither'), '/usr/local/bin/slither', '/usr/bin/slither'].find(existsSync) : null;
+if (!existsSync(path.join(root, 'hardhat.config.js'))) console.log('skip  contracts and Slither: not in this checkout (the public release leaves the SPK contracts out)');
 if (slither) {
   SUITES.push(['Slither (contracts, medium and above)', 'full', slither, ['.', '--filter-paths', 'node_modules', '--compile-force-framework', 'hardhat',
     '--exclude-low', '--exclude-informational', '--exclude-optimization', '--fail-medium']]);
-} else if (tier === 'full') {
+} else if (tier === 'full' && existsSync(path.join(root, 'hardhat.config.js'))) {
   console.log('skip  Slither: not installed (pip install slither-analyzer); CI runs it in solidity-security.yml');
 }
 
 const results = [];
 for (const [name, suiteTier, cmd, cmdArgs] of SUITES) {
   if (tier === 'fast' && suiteTier !== 'fast') continue;
+  // A node --test suite with no test files here, or a Python suite whose folders are absent, is skipped and said so.
+  const paths = cmdArgs.filter((a) => !a.startsWith('-') && /\.(m?js|py)$|\/$/.test(a));
+  if ((cmd === node && cmdArgs[0] === '--test' && !cmdArgs.some((a) => /\.test\.m?js$/.test(a)))
+    || (cmd === 'python3' && paths.length && !paths.some((p) => existsSync(path.join(root, p))))) {
+    console.log(`skip  ${name.padEnd(44)}       not in this checkout`);
+    continue;
+  }
   const started = Date.now();
   const env = cmd === 'python3' || String(cmd).endsWith('slither') ? pythonEnv() : process.env;
   const run = spawnSync(cmd, cmdArgs, { cwd: root, env, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
