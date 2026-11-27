@@ -1,0 +1,36 @@
+[
+  {
+    "case_id": "fielddeck-7",
+    "project_id": "digital-728227cbd60046c5a4ab8ade7986d413",
+    "revision": 1,
+    "evidence": "/workspace/scratch/bf5133d16b4b/fielddeck-policy-pilot/evidence/fielddeck-7-revision1.json",
+    "sha256": "87ae6e217e8401348d81eddd5af1505e2a18fc5ed8e01e2cc02842e69dd8208c",
+    "metrics": {
+      "case_depth_mm": 285.0,
+      "case_height_mm": 64.0,
+      "case_width_mm": 310.0,
+      "minimum_supply_current_margin_a": 0.48,
+      "planning_cost_usd": 336.73,
+      "solid_petg_mass_g": 841.025,
+      "stress_current_margin_a": 0.48,
+      "work_runtime_lower_h": 2.781818,
+      "work_runtime_upper_h": 3.927273
+    },
+    "requirements_met": true
+  },
+  {
+    "case_id": "fielddeck-5",
+    "project_id": "digital-f3ede6f10821490eb4e00e8178447f08",
+    "revision": 1,
+    "evidence": "/workspace/scratch/bf5133d16b4b/fielddeck-policy-pilot/evidence/fielddeck-5-revision1.json",
+    "sha256": "4c5f3a8b3dc126be2adbd2ea06859bd277b88cbffba4ebe9750529d0f2df925c",
+    "metrics": {
+      "high_keyboard_source_margin_a": 0.08,
+      "ordinary_source_margin_a": 0.48,
+      "work_runtime_lower_h": 3.166,
+      "work_runtime_upper_h": 4.469,
+      "work_system_power_w": 7.25
+    },
+    "requirements_met": true
+  }
+]

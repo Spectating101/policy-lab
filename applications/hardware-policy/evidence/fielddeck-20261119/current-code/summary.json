@@ -1,0 +1,66 @@
+{
+  "schema": "policylab.hardware_policy_compatibility_review.v1",
+  "adapter_version": "1.0.1",
+  "source_commit": "2f852e52bd83b41758f20df14cc6202fa4096bff",
+  "native_calculations_rerun": false,
+  "original_execution_records_unchanged": true,
+  "physical_authority_granted": false,
+  "outcomes": [
+    {
+      "label": "pilot-f7-runtime3",
+      "original_review_sha256": "b99fb7b3fe72f9b524547ab859a2e8a0d26c2b1f0d0f12f868c68513a9ec2a79",
+      "source_sha256": "87ae6e217e8401348d81eddd5af1505e2a18fc5ed8e01e2cc02842e69dd8208c",
+      "decision": "BLOCKED",
+      "decision_unchanged": true,
+      "replayed": true
+    },
+    {
+      "label": "pilot-f5-runtime3",
+      "original_review_sha256": "9c21216ecaea2d9321e7b8bdc0c17b6a3010d07a49fec3588b7d439962ec4f9b",
+      "source_sha256": "4c5f3a8b3dc126be2adbd2ea06859bd277b88cbffba4ebe9750529d0f2df925c",
+      "decision": "ADMIT_WITH_LIMIT",
+      "decision_unchanged": true,
+      "replayed": true
+    },
+    {
+      "label": "pilot-f5-runtime4",
+      "original_review_sha256": "f3a8a2961e1a551ff4cc79b68c741cbb91f6e8ccff71f3d1fa5397771bff7eaf",
+      "source_sha256": "4c5f3a8b3dc126be2adbd2ea06859bd277b88cbffba4ebe9750529d0f2df925c",
+      "decision": "BLOCKED",
+      "decision_unchanged": true,
+      "replayed": true
+    },
+    {
+      "label": "pilot-f5-physical",
+      "original_review_sha256": "44e29d668cff51e498bb366dd1895fec99a29e4afa4541f6936b7468796d9d7c",
+      "source_sha256": "4c5f3a8b3dc126be2adbd2ea06859bd277b88cbffba4ebe9750529d0f2df925c",
+      "decision": "BLOCKED",
+      "decision_unchanged": true,
+      "replayed": true
+    },
+    {
+      "label": "pilot-f5-missing",
+      "original_review_sha256": "7c7543b87021a39947346516321772c7162c091cf9280c225114e067011c382a",
+      "source_sha256": "4c5f3a8b3dc126be2adbd2ea06859bd277b88cbffba4ebe9750529d0f2df925c",
+      "decision": "BLOCKED",
+      "decision_unchanged": true,
+      "replayed": true
+    },
+    {
+      "label": "pilot-f5-load-r1",
+      "original_review_sha256": "2676638ca279dfb217614cf5e123e5a0bce4665455463cc4d5ec91d1fad53d89",
+      "source_sha256": "4c5f3a8b3dc126be2adbd2ea06859bd277b88cbffba4ebe9750529d0f2df925c",
+      "decision": "ADMIT_WITH_LIMIT",
+      "decision_unchanged": true,
+      "replayed": true
+    },
+    {
+      "label": "pilot-f5-load-r2",
+      "original_review_sha256": "0ef7b91680680e9e8edf68824e6cb4fbbc8d921afd4f8b103c01e886dde81d3b",
+      "source_sha256": "cc90d6517fb056b6460ecda98f02f2445ef7e8761afd2ccb0803f353c679cd88",
+      "decision": "BLOCKED",
+      "decision_unchanged": true,
+      "replayed": true
+    }
+  ]
+}

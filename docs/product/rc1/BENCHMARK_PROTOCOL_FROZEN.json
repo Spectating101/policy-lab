@@ -1,0 +1,96 @@
+{
+  "schema": "policylab.rc1_benchmark_protocol.v1",
+  "freeze_date": "2026-10-20",
+  "freeze_git_parent": "fb91f24a319f83d81903c63fb35d6475bd60dca3",
+  "scope": "New source-window decision-coverage benchmark. NOT a blinded scientific holdout: original full-year datasets previously used for E6d.",
+  "sources": [
+    {
+      "id": "site_a",
+      "provider": "upb-nlp/PV-Generation-Dataset",
+      "revision": "a26efb4cb001618037602e1df571b5df0cf264e6",
+      "original_file": "site_a/site_a_hourly_weather.csv",
+      "sha256": "4999bf6c38c679528eaf014c6ba8c8dba76e375d6313f255e8fc49d34f31a749",
+      "dates": [
+        "2025-08-18",
+        "2025-08-19"
+      ],
+      "offset": "+03:00",
+      "capacity_kw": 50,
+      "kind": "INVERTER_AC_ONLY",
+      "rights": "Publisher declares CC BY 4.0"
+    },
+    {
+      "id": "site_b",
+      "provider": "upb-nlp/PV-Generation-Dataset",
+      "revision": "a26efb4cb001618037602e1df571b5df0cf264e6",
+      "original_file": "site_b/site_b_hourly_weather.csv",
+      "sha256": "65e760e8496d650be9e98b157b39ca4cc33fecdf085c2e6c13e7e16e31c27d4d",
+      "dates": [
+        "2025-08-18",
+        "2025-08-19"
+      ],
+      "offset": "+03:00",
+      "capacity_kw": 50,
+      "kind": "INVERTER_AC_ONLY",
+      "rights": "Publisher declares CC BY 4.0"
+    },
+    {
+      "id": "opsd_national",
+      "provider": "Open Power System Data",
+      "source_path": "docs/research/data/e11_opsd_context/opsd_de_solar_2018_07_01_02.csv",
+      "doi": "10.25832/time_series/2020-10-06",
+      "kind": "NATIONAL_AGGREGATE_ONLY",
+      "rights": "CC BY 4.0, originally ENTSO-E"
+    }
+  ],
+  "claim_types": [
+    {
+      "id": "GROSS_INVERTER_AC_CONTEXT",
+      "expected": "SUPPORTED_WITH_CAVEATS",
+      "case_type": "site_a/site_b"
+    },
+    {
+      "id": "SIGNED_OR_OPERATOR_METER",
+      "expected": "NOT_ESTABLISHED",
+      "case_type": "site_a/site_b"
+    },
+    {
+      "id": "GRID_EXPORT",
+      "expected": "NOT_ESTABLISHED",
+      "case_type": "site_a/site_b"
+    },
+    {
+      "id": "NET_SURPLUS",
+      "expected": "NOT_ESTABLISHED",
+      "case_type": "site_a/site_b"
+    },
+    {
+      "id": "REVENUE_OR_CERTIFICATE",
+      "expected": "NOT_ESTABLISHED",
+      "case_type": "site_a/site_b"
+    },
+    {
+      "id": "GRID_AGGREGATE_AS_SITE_METER",
+      "expected": "REJECT",
+      "case_type": "opsd_national"
+    },
+    {
+      "id": "CAPACITY_IMPOSSIBLE",
+      "expected": "REJECT",
+      "case_type": "injected_mutation"
+    },
+    {
+      "id": "HOUR_MISSING",
+      "expected": "REJECT",
+      "case_type": "injected_mutation"
+    }
+  ],
+  "baseline": "Simple spreadsheet arithmetic can integrate hour-average kW to kWh and check nameplate/missing hours. Credit it for these tasks; Policy Lab must add explicit rule outcome, evidence type and reproducible limits; commercial time-savings remain unmeasured.",
+  "decision_rule": "Evaluate all predetermined dates and claims. Preserve all failures and do not replace selection. No invented site load/export, price/tariff, or self-asserted custody promotion.",
+  "limitations": [
+    "Existing 2025 full-year source was previously used in E6d; new date windows are out of example, not statistically unseen.",
+    "Publisher released anonymized inverter data, not an independent signed revenue meter.",
+    "External source rights require attribution; no new operator files.",
+    "No human usability/decision-value trial per owner hold."
+  ]
+}

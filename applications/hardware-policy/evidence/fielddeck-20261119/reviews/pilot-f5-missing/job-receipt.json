@@ -1,0 +1,9 @@
+{
+  "status": "completed",
+  "job_id": "pilot-f5-missing",
+  "action": "hardware-policy-review",
+  "parent_job_id": null,
+  "input_sha256": "5745038d67895f05b7f13e5926636b55a719192bdff6f0ef1a3b1f846c3c4b1a",
+  "result_sha256": "7c7543b87021a39947346516321772c7162c091cf9280c225114e067011c382a",
+  "completed_at": "2026-11-19T07:50:43.720Z"
+}

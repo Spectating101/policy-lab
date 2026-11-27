@@ -1,0 +1,58 @@
+[
+  {
+    "system_id": 14200,
+    "month": "2022-10",
+    "channel": "ac_power_meter_3105",
+    "context": {
+      "lat": 35.813315,
+      "lon": -78.748991,
+      "capacity_kw": 1000.0,
+      "utc_offset_hours": -4
+    },
+    "minutes": 5,
+    "alignment": "R",
+    "source_urls": [
+      "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14200/year=2022/14200_all_channels_20220101_20221231.csv"
+    ],
+    "time_column": "utc_measured_on",
+    "mapped_path": "downloads/real-pass-check/prepared/2022-10/14200.csv",
+    "mapped_sha256": "a6ed53f0d9182b9192d14c5c951dfcf32fea0c82e29fb62b244e0b11ed2ffa35",
+    "lineage_path": "downloads/real-pass-check/prepared/2022-10/14200.lineage.json",
+    "lineage_sha256": "e9791d3cedcda7837901847e8d6593b79ee778257a33416cd26fde70f9b4bb82",
+    "rows": 8920,
+    "expected": 8928,
+    "present_measurements": 8920,
+    "negatives": 5025,
+    "bad_cells": 0,
+    "share": 0.9991039426523297,
+    "eligible": true
+  },
+  {
+    "system_id": 14201,
+    "month": "2022-10",
+    "channel": "ac_power_meter_3106",
+    "context": {
+      "lat": 35.812367,
+      "lon": -78.749346,
+      "capacity_kw": 1340.0,
+      "utc_offset_hours": -4
+    },
+    "minutes": 5,
+    "alignment": "R",
+    "source_urls": [
+      "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14201/year=2022/14201_all_channels_20220101_20221231.csv"
+    ],
+    "time_column": "utc_measured_on",
+    "mapped_path": "downloads/real-pass-check/prepared/2022-10/14201.csv",
+    "mapped_sha256": "cb174dc971fa90e1d63a11f42ac56d51a1a7b8fe91d1bcc4c77bbe1107ad48fd",
+    "lineage_path": "downloads/real-pass-check/prepared/2022-10/14201.lineage.json",
+    "lineage_sha256": "5afd9e6865b835bba8f2edafb8dc214027bfed6e88e3c82014020d63739ba42f",
+    "rows": 8920,
+    "expected": 8928,
+    "present_measurements": 8920,
+    "negatives": 4917,
+    "bad_cells": 0,
+    "share": 0.9991039426523297,
+    "eligible": true
+  }
+]

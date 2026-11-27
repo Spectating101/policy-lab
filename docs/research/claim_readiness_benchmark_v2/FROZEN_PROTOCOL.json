@@ -1,0 +1,71 @@
+{
+  "schema": "policylab.claim_readiness_benchmark_protocol.v2",
+  "freeze_date": "2026-11-07",
+  "status": "PRE_EVALUATION_LOCK",
+  "question": "For a scheme that pays or mints against household solar claims, what does each verification step buy, in planted faults stopped and honest claims held: (F0) the v1 file checks, (F1) adding free automatic checks that use only public data (sun position, weather, the file's own repeated days, neighbouring homes), (P) adding a shared registry in which other claims of the same month can be compared, and (R) one independent record?",
+  "relation_to_v1": "v1 (docs/research/claim_readiness_benchmark_v1, protocol SHA-256 5a7e1ff032a1d56bfaf9022181d8af1b57cd0d833cd739dbece92fb1299140dc) is not changed. v2 reuses its source pins, case construction, v1 faults, honest site declarations and simulated record exactly, and adds checks, faults and tiers. Prior knowledge: the v1 results and the public-data techniques of SunProof (repeated-day and night checks), SolarChain (physics bound from weather) and the Australian Clean Energy Regulator (comparing many claims together) motivated the added checks; no v2 check threshold was chosen by looking at v2 test-year data.",
+  "source": "identical to v1 (Ausgrid solar home dataset, annual files pinned by SHA-256 in the v1 protocol)",
+  "context_data": {
+    "builder": "scripts/claim_readiness_benchmark_v2_context.py",
+    "context_json_sha256": "aa23d05b382a26d4e050b6702239d19d4cedf3855646a551f569abd84a88cd6f",
+    "postcode_coordinates": "GeoNames AU postal codes (CC BY 4.0). A home's location is the mean of the NSW localities listed for its postcode; exact addresses are not in the dataset",
+    "irradiance": "NASA POWER daily ALLSKY_SFC_SW_DWN (kWh/m2/day), SYN1deg 1-degree cells, queried at each cell centre. The 300 homes fall in five cells. This is coarse: one value per roughly 100 x 100 km per day"
+  },
+  "time": "as v1: readings are read on a fixed +10:00 clock. The source clock follows daylight saving in summer, so checks that depend on the time of day (the night check) must hold under both +10:00 and +11:00 readings",
+  "split": {
+    "calibration": "2010-07 to 2011-06 (first annual file). Only CLEAN cases from this year are used to set thresholds",
+    "test": "2011-07 to 2013-06. Every rate in the primary results is computed on test-year cases only; calibration-year rates are reported separately and are not used for predictions"
+  },
+  "added_checks": {
+    "X1_REPEATED_DAYS": "Flag if two days in the claim period, each with total generation of at least 0.1 kWh per kW of declared capacity, have all 48 half-hour readings within 0.0005 kWh of each other. Fixed rule, not calibrated",
+    "X2_NIGHT_OUTPUT": "A half-hour interval is night if the sun's elevation (NOAA solar position at the postcode centroid) is below -6 degrees at its start, midpoint and end, under both the +10:00 reading and the reading one hour earlier. Metric: generation in night intervals over the claim period, in kWh per kW of declared capacity. Flag if it exceeds the calibration threshold",
+    "X3_WEATHER_YIELD": "Metric: claimed-file generation over the month divided by (declared capacity in kW x the month's summed daily irradiance in kWh/m2 for the home's cell). Thresholds are set separately for each season (Dec-Feb, Mar-May, Jun-Aug, Sep-Nov). Flag if the metric exceeds its season's calibration threshold",
+    "X4_PEER_YIELD": "Metric: the home's specific yield (file generation in kWh per kW declared) divided by the median specific yield of the other included homes in the same weather cell and month, using their honest files. Applied only when at least 10 peers exist; otherwise NOT_APPLICABLE and counted. Flag if the metric exceeds the calibration threshold",
+    "X5_COPIED_SERIES": "Shared-registry check. Compare the claimed file with the honest files of every other included home for the same month. Two series match if at least 48 intervals have generation above zero in either, and at least 90% of those intervals agree within 0.0005 kWh. Flag on any match. Used only in tiers containing P",
+    "calibration_rule": "For X2, X3 (per season) and X4: threshold = the 99.5th percentile (nearest-rank) of the metric over CLEAN calibration-year cases, so each check is designed to hold about 0.5% of honest calibration months. X2 threshold is floored at 0.01 kWh per kW. Thresholds are written into RESULTS.json",
+    "flag_semantics": "A flag means HOLD: the claim is not paid or minted until a person reviews it. For detection, a flag counts the same as a v1 BLOCK"
+  },
+  "tiers": {
+    "F0": "v1 checks only, no independent record (v1 condition R0)",
+    "F1": "F0 plus X1 to X4",
+    "F1P": "F1 plus X5 (shared registry)",
+    "R": "v1 checks with the simulated independent record (v1 condition R1)",
+    "F1PR": "every check plus the record",
+    "detected_means": "for F0 and R: v1 overall status BLOCK; for the other tiers: v1 BLOCK in the matching record condition, or any added check in the tier flags"
+  },
+  "scenarios": {
+    "kept_from_v1": "every v1 control and fault, built exactly as in the v1 runner",
+    "REPLAY_JITTERED": "added. As REPLAY_BEST_DAY, but every replayed reading is multiplied by (1 + u), u ~ Uniform(-0.03, +0.03) from mulberry32 seeded with FNV-1a of '<customer>|<month>|jitter', rounded to 3 decimals; claim = new total. Models an attacker who knows exact repeats are checked",
+    "CROSS_SITE_SPLICE_note": "the v1 splice partner is another included home in the same month, so it is in the shared registry under P. F1 (without P) is the case of a copy taken from outside the registry"
+  },
+  "value_measures": {
+    "honest_hold_rate": "share of CLEAN test cases detected, per tier: the friction honest owners face",
+    "undetected_inflation_margin": "per tier, the largest scale factor in {1.05, 1.10, 1.25, 1.50, 2.00} whose detection rate is below 50%, or 1.00 if all are at least 50%: how much a uniform inflation of the whole file usually passes",
+    "excess_issuance": "per tier, for an attacker who scales every reading by that margin: expected excess kWh issued per 100 honest kWh = (margin - 1) x 100 x (1 - detection at that margin)",
+    "cost_note": "F0 and F1 need only the claimant's file, the declared capacity and postcode, and public data. P needs schemes to share claimed files or their fingerprints. R needs the claimant to supply a bill or second meter reading. Signed meters and audits are not testable on this dataset and are discussed, not measured"
+  },
+  "predictions": {
+    "V1": "X1 flags at most 0.1% of CLEAN test cases",
+    "V2": "X2 flags at most 1% of CLEAN test cases",
+    "V3": "Tier F1 detects (holds) at most 3.0% of CLEAN test cases",
+    "V4": "REPLAY_BEST_DAY: tier F1 detection at least 98% (v1 R0 was 1.2%)",
+    "V5": "NIGHT_INJECTION: tier F1 detection at least 98% (v1 R0 was 1.3%)",
+    "V6": "SCALE_1_10: tier F1 detection below 25%. Free public data cannot see a 10% uniform inflation",
+    "V7": "SCALE_1_50: tier F1 detection at least 90%",
+    "V8": "REPLAY_JITTERED: tier F1 detection at least 50%",
+    "V9": "CROSS_SITE_SPLICE: tier F1P detection at least 98%, and tier F1 detection below 60%",
+    "V10": "SCALE_1_25: X4 alone detects a larger share of test cases than X3 alone",
+    "V11": "Undetected inflation margin: F0 = 1.25, F1 = 1.10, R = 1.05"
+  },
+  "reporting": {
+    "committed": "aggregate counts and rates per scenario x tier on test years, the same for calibration year separately, per-check flag counts, thresholds, X4 applicability, exclusions, the value measures, and per-case SHA-256 as in v1. No raw rows",
+    "falsified_predictions": "reported as falsified; any later change is a new protocol version"
+  },
+  "limits": [
+    "All v1 limits apply: synthetic faults on real data, a simulated record, declarations taken from dataset metadata, one network and period, no export claims",
+    "Locations are postcode centroids and weather is 1-degree daily data, so the weather and night checks are coarser than a scheme with exact coordinates and local irradiance would run",
+    "Thresholds are calibrated on one year of the same population; a different fleet would need its own calibration",
+    "The shared-registry check only finds copies of files that are in the registry; v2 does not model copies of data from outside it beyond tier F1",
+    "Forged installation dates for sites that existed earlier (the fraud reported by Glow in 2024) and installers who were never on site (the Australian Clean Energy Regulator cases) cannot be planted in this dataset. Catching them needs imagery, registry history or audits, which v2 does not measure"
+  ]
+}

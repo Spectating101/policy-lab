@@ -1,0 +1,194 @@
+{
+  "schema": "policylab.europe_2025_actual_support_settlements_e5c.v0.1",
+  "frozen_as_of": "2026-10-19",
+  "sources": {
+    "de_tso_annual_pdf": {
+      "uri": "https://www.netztransparenz.de/cdn/files/9abb3231-4e50-4b9f-29c9-08defc51206b/eeg-jahresabrechnung%202025.pdf",
+      "sha256": "a582ff7d91fce66acdf135418e760557a7765ba5a54f51c02c3c8e9ab42ae0e9",
+      "source_bytes": 366130,
+      "published": "2026-09-04"
+    },
+    "es_omie_annual_pdf": {
+      "uri": "https://www.omie.es/sites/default/files/2026-03/informe-anual-2025_2.pdf",
+      "sha256": "d756df7a71dd3026638426a51058d5252ceb9eacaace967b6708038863c89465",
+      "source_bytes": 5540056,
+      "published": "2026-03"
+    },
+    "de_tso_annual_xlsx_cross_reference": {
+      "uri": "https://www.netztransparenz.de/cdn/files/d55eae5e-0666-4d99-3224-08df0cdbcfe1/eeg-jahresabrechnung%202025.xlsx",
+      "sha256": "3a2375c45c25544ec627f2d3df72316bf7ff09f42f1d7a60a2847eb47c7746ac",
+      "source_bytes": 328372,
+      "extraction_role": "source fingerprint cross-reference only; figures extracted from PDF, not XLSX"
+    }
+  },
+  "germany_eeg_annual_accounts_2025": {
+    "period": "2025",
+    "currency": "EUR",
+    "feed_in": {
+      "solar_electricity_kwh": 39078150815,
+      "solar_feed_in_remuneration_eur": 8928349025.53,
+      "all_renewables_feed_in_remuneration_eur": 9459423967.75,
+      "table": "EEG-Jahresabrechnung 2025, Anlage 1.1, PDF p1"
+    },
+    "market_premium": {
+      "solar_electricity_kwh": 23942099936,
+      "solar_market_premium_eur": 1776316928.14,
+      "all_renewables_market_premium_eur": 8132317940.45,
+      "table": "EEG-Jahresabrechnung 2025, Anlage 1.1, PDF p2"
+    },
+    "source_classification": "OFFICIAL_FOUR_TSO_2025_EEG_REMUNERATION_AND_ELIGIBLE_QUANTITIES",
+    "accounting_boundary": "Feed-in payments and floating premiums are gross support category values, NOT total EEG federal-budget outlay or guaranteed private revenues"
+  },
+  "spain_reer_annual_settlement_2025": {
+    "source_classification": "REPORTED_OBSERVED_2025_OMIE_REER_OPERATOR_SETTLEMENT_WITH_ROUNDED_MONTHLY_VALUES",
+    "months": [
+      {
+        "month": "2025-03",
+        "producer_income_eur": 35922,
+        "auction_energy_mwh": 715,
+        "market_exempt_energy_mwh": 308,
+        "total_settled_energy_mwh": 1024,
+        "market_exemption_periods": 72,
+        "acquisition_unit_allocation_eur": -23343,
+        "acquisition_demand_mwh": 11188908,
+        "reported_unit_cost_eur_mwh": 0.002086
+      },
+      {
+        "month": "2025-04",
+        "producer_income_eur": 62521,
+        "auction_energy_mwh": 1239,
+        "market_exempt_energy_mwh": 568,
+        "total_settled_energy_mwh": 1806,
+        "market_exemption_periods": 170,
+        "acquisition_unit_allocation_eur": -42072,
+        "acquisition_demand_mwh": 17158517,
+        "reported_unit_cost_eur_mwh": 0.002452
+      },
+      {
+        "month": "2025-05",
+        "producer_income_eur": 44663,
+        "auction_energy_mwh": 941,
+        "market_exempt_energy_mwh": 991,
+        "total_settled_energy_mwh": 1932,
+        "market_exemption_periods": 269,
+        "acquisition_unit_allocation_eur": -34224,
+        "acquisition_demand_mwh": 18365853,
+        "reported_unit_cost_eur_mwh": 0.001863
+      },
+      {
+        "month": "2025-06",
+        "producer_income_eur": 231758,
+        "auction_energy_mwh": 4409,
+        "market_exempt_energy_mwh": 575,
+        "total_settled_energy_mwh": 4984,
+        "market_exemption_periods": 86,
+        "acquisition_unit_allocation_eur": -13922,
+        "acquisition_demand_mwh": 20133074,
+        "reported_unit_cost_eur_mwh": 0.000692
+      },
+      {
+        "month": "2025-07",
+        "producer_income_eur": 288216,
+        "auction_energy_mwh": 5223,
+        "market_exempt_energy_mwh": 298,
+        "total_settled_energy_mwh": 5522,
+        "market_exemption_periods": 30,
+        "acquisition_unit_allocation_eur": -43468,
+        "acquisition_demand_mwh": 22279709,
+        "reported_unit_cost_eur_mwh": 0.001951
+      },
+      {
+        "month": "2025-08",
+        "producer_income_eur": 230576,
+        "auction_energy_mwh": 4441,
+        "market_exempt_energy_mwh": 461,
+        "total_settled_energy_mwh": 4902,
+        "market_exemption_periods": 57,
+        "acquisition_unit_allocation_eur": -62554,
+        "acquisition_demand_mwh": 20818276,
+        "reported_unit_cost_eur_mwh": 0.003005
+      },
+      {
+        "month": "2025-09",
+        "producer_income_eur": 162012,
+        "auction_energy_mwh": 3116,
+        "market_exempt_energy_mwh": 425,
+        "total_settled_energy_mwh": 3541,
+        "market_exemption_periods": 66,
+        "acquisition_unit_allocation_eur": -71315,
+        "acquisition_demand_mwh": 19474713,
+        "reported_unit_cost_eur_mwh": 0.003662
+      },
+      {
+        "month": "2025-10",
+        "producer_income_eur": 159298,
+        "auction_energy_mwh": 3023,
+        "market_exempt_energy_mwh": 155,
+        "total_settled_energy_mwh": 3178,
+        "market_exemption_periods": 107,
+        "acquisition_unit_allocation_eur": -20656,
+        "acquisition_demand_mwh": 19166190,
+        "reported_unit_cost_eur_mwh": 0.001078
+      },
+      {
+        "month": "2025-11",
+        "producer_income_eur": 93018,
+        "auction_energy_mwh": 1761,
+        "market_exempt_energy_mwh": 124,
+        "total_settled_energy_mwh": 1886,
+        "market_exemption_periods": 72,
+        "acquisition_unit_allocation_eur": -37409,
+        "acquisition_demand_mwh": 19577240,
+        "reported_unit_cost_eur_mwh": 0.001911
+      },
+      {
+        "month": "2025-12",
+        "producer_income_eur": 83898,
+        "auction_energy_mwh": 1565,
+        "market_exempt_energy_mwh": 12,
+        "total_settled_energy_mwh": 1576,
+        "market_exemption_periods": 0,
+        "acquisition_unit_allocation_eur": 13473,
+        "acquisition_demand_mwh": 21280994,
+        "reported_unit_cost_eur_mwh": -0.000633
+      }
+    ],
+    "annual_reported": {
+      "producer_receipts_eur": 1391881,
+      "auction_energy_mwh": 26433,
+      "price_exempt_energy_mwh": 3917,
+      "total_settled_energy_mwh": 30350,
+      "price_exempt_market_periods": 929,
+      "domestic_acquisition_allocation_eur": -335490,
+      "domestic_acquisition_eligible_demand_mwh": 189443474,
+      "reported_unit_burden_eur_mwh": 0.001771
+    },
+    "sum_of_rounded_monthly_values": {
+      "producer_receipts_eur": 1391882,
+      "auction_energy_mwh": 26433,
+      "price_exempt_energy_mwh": 3917,
+      "total_settled_energy_mwh": 30351,
+      "price_exempt_market_periods": 929,
+      "domestic_acquisition_allocation_eur": -335490,
+      "domestic_acquisition_eligible_demand_mwh": 189443474
+    },
+    "rounding_caveat": "2025 month-level producer incomes sum EUR1 above annual, monthly total MWh sum 1 above annual; recorded table round-off, NOT corrected or allocated",
+    "table": "OMIE Informe anual 2025 §4.5, PDF p37 (printed p35)",
+    "recipient_scope": "Registered REER plants in operation and Spanish domestic market acquisition units, NOT final households or all renewable generators"
+  },
+  "germany_federal_budget_2025": {
+    "published_rounded_all_renewables_eeg_subsidy_billion_eur": 16.5,
+    "source_url": "https://www.bundesfinanzministerium.de/Monatsberichte/Ausgabe/2026/01/Inhalte/Kapitel-2-Analysen/2-1-abschluss-bundeshaushalt-ktf-svik-2025.html",
+    "source_classification": "OFFICIAL_BMF_PRELIMINARY_2025_BUDGET_REPORT_ROUNDED_NOT_PDF_EXTRACTED_HERE",
+    "financing": "2025 federal core budget funds EEG; historical consumer EEG levy abolished starting 2023",
+    "no_arithmetic_bridge_to_tso": "Do not subtract 2025 solar gross support categories from federal funding to infer other technologies' shares or calculate double-entry balance"
+  },
+  "classification_constraints": [
+    "Same calendar year 2025, but Germany EEG encompasses a mature multi-cohort support stock, while Spain REER reports a newly active, narrow operating cohort from March 2025",
+    "Germany 2025 solar feed-in tariff/payment includes legacy/self-consumption payments; market-premium volumes and remuneration are distinct; combining supported-category totals is not equal to total German solar industry revenue",
+    "Spain REER auction eligible energy and exempt energy have different settlement eligibility; annual rounded values may not sum exactly from 10 monthly rounded rows",
+    "Germany EEG federal budget funding is distinct from gross payment categories; Spain REER deficit charged to domestic acquisition units is not automatically Spain tax-funded expenditure or household bill burden",
+    "Ratio EUR/MWh can be computed only within each accounting category with its own eligible volume; never compare PV 2025 Germany cohort to Spain 2025 REER operating projects as matched technologies",
+    "No final-consumer tax or retail pass-through, levelized cost, investment ROI, causality or policy welfare evidenced"
+  ]
+}

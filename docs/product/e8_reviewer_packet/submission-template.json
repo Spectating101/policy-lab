@@ -1,0 +1,30 @@
+{
+  "schema": "policylab.e8_independent_review.v1",
+  "protocol_sha256": "3ab1d7ce474b17a998e65817e5b6de8d18af51ee29e710b1fc246cc071850eca",
+  "session_id": "",
+  "session_kind": "internal_trial",
+  "answers": {
+    "T1": null,
+    "T2": null,
+    "T3": null,
+    "T4": null,
+    "T5": null,
+    "T6": null,
+    "T7": null,
+    "T8": null
+  },
+  "artifact_refs": {
+    "e6f_strict_decision_id": null,
+    "csv_open_decision_id": null
+  },
+  "self_report": {
+    "used_browser_interface": null,
+    "completed_without_author_guidance": null,
+    "elapsed_minutes": null,
+    "real_decision_improved": null,
+    "would_reuse": null,
+    "willing_to_consider_paid_use": null,
+    "decision_context": "",
+    "obstacles": ""
+  }
+}

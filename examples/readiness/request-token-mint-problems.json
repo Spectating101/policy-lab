@@ -1,0 +1,14 @@
+{
+  "_note": "Fictional. Someone wants to mint tokens against the exported surplus, but that surplus is already sold to the utility, the bill was not supplied and the permit is missing.",
+  "claim": { "basis": "export", "kwh": 14.9, "purpose": "token mint" },
+  "site": {
+    "capacity_kw": 5,
+    "commissioning_date": "2025-09-01T00:00:00+08:00",
+    "grid_connection_date": "2025-09-10T00:00:00+08:00"
+  },
+  "other_claims": [
+    { "scheme": "surplus sale to the utility", "covers": "export", "kwh": 14.9,
+      "period_start": "2026-03-01T00:00:00+08:00", "period_end": "2026-03-02T00:00:00+08:00" }
+  ],
+  "independent_records": []
+}

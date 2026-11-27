@@ -1,0 +1,141 @@
+{
+  "schema": "policylab.de_2025_eeg_account_financing_summary_e5e.v0.1",
+  "period": "2025",
+  "primary_source_sha256": "2430842aab15715fb3378ea0b1cf55fac2df10e6c9a404c009ec007e06662016",
+  "all_technology_eeg_2025": {
+    "federal_cash_in_eur_cents": 1648783945695,
+    "eeg_electricity_market_sales_eur_cents": 225089155160,
+    "other_recorded_income_eur_cents": 165355183225,
+    "cash_receipts_eur_cents": 2039228284080,
+    "principal_support_cash_expenses_eur_cents": 1851261395602,
+    "other_recorded_expense_eur_cents": 105183871990,
+    "cash_expenses_eur_cents": 1956445267592,
+    "net_account_movement_eur_cents": 82783016488,
+    "opening_balance_before_audit_adjustments_eur_cents": 71149187906,
+    "closing_balance_before_audit_adjustments_eur_cents": 153932204394,
+    "prior_year_adjustments_eur_cents": 68094778,
+    "closing_balance_after_audit_adjustments_eur_cents": 154000299172
+  },
+  "monthly": [
+    {
+      "month": "2025-01",
+      "federal_receipts_eur_cents": 153399245139,
+      "electricity_market_sales_eur_cents": 17622754770,
+      "total_eeg_cash_income_eur_cents": 174394477143,
+      "direct_eeg_support_outflow_eur_cents": 82654309996,
+      "total_eeg_cash_expense_eur_cents": 86881481781,
+      "net_cashflow_eur_cents": 87512995362
+    },
+    {
+      "month": "2025-02",
+      "federal_receipts_eur_cents": 62318443338,
+      "electricity_market_sales_eur_cents": 24341758544,
+      "total_eeg_cash_income_eur_cents": 89677171127,
+      "direct_eeg_support_outflow_eur_cents": 75367749420,
+      "total_eeg_cash_expense_eur_cents": 79511818208,
+      "net_cashflow_eur_cents": 10165352919
+    },
+    {
+      "month": "2025-03",
+      "federal_receipts_eur_cents": 0,
+      "electricity_market_sales_eur_cents": 22008792771,
+      "total_eeg_cash_income_eur_cents": 25449542556,
+      "direct_eeg_support_outflow_eur_cents": 80965098679,
+      "total_eeg_cash_expense_eur_cents": 84258556073,
+      "net_cashflow_eur_cents": -58809013517
+    },
+    {
+      "month": "2025-04",
+      "federal_receipts_eur_cents": 123645081111,
+      "electricity_market_sales_eur_cents": 17883695409,
+      "total_eeg_cash_income_eur_cents": 145469350611,
+      "direct_eeg_support_outflow_eur_cents": 159020198794,
+      "total_eeg_cash_expense_eur_cents": 162733253886,
+      "net_cashflow_eur_cents": -17263903275
+    },
+    {
+      "month": "2025-05",
+      "federal_receipts_eur_cents": 162706639657,
+      "electricity_market_sales_eur_cents": 12584389351,
+      "total_eeg_cash_income_eur_cents": 177577621463,
+      "direct_eeg_support_outflow_eur_cents": 186959866965,
+      "total_eeg_cash_expense_eur_cents": 190848054629,
+      "net_cashflow_eur_cents": -13270433166
+    },
+    {
+      "month": "2025-06",
+      "federal_receipts_eur_cents": 240993883588,
+      "electricity_market_sales_eur_cents": 12494757081,
+      "total_eeg_cash_income_eur_cents": 256555906074,
+      "direct_eeg_support_outflow_eur_cents": 243206083363,
+      "total_eeg_cash_expense_eur_cents": 247959970836,
+      "net_cashflow_eur_cents": 8595935238
+    },
+    {
+      "month": "2025-07",
+      "federal_receipts_eur_cents": 202658916531,
+      "electricity_market_sales_eur_cents": 37412560278,
+      "total_eeg_cash_income_eur_cents": 242908109548,
+      "direct_eeg_support_outflow_eur_cents": 257272239737,
+      "total_eeg_cash_expense_eur_cents": 263549688179,
+      "net_cashflow_eur_cents": -20641578631
+    },
+    {
+      "month": "2025-08",
+      "federal_receipts_eur_cents": 235009374707,
+      "electricity_market_sales_eur_cents": 24682930941,
+      "total_eeg_cash_income_eur_cents": 264092038048,
+      "direct_eeg_support_outflow_eur_cents": 170263150697,
+      "total_eeg_cash_expense_eur_cents": 172593690729,
+      "net_cashflow_eur_cents": 91498347319
+    },
+    {
+      "month": "2025-09",
+      "federal_receipts_eur_cents": 183814612710,
+      "electricity_market_sales_eur_cents": 9307609131,
+      "total_eeg_cash_income_eur_cents": 322254725727,
+      "direct_eeg_support_outflow_eur_cents": 199558871703,
+      "total_eeg_cash_expense_eur_cents": 259001731851,
+      "net_cashflow_eur_cents": 63252993876
+    },
+    {
+      "month": "2025-10",
+      "federal_receipts_eur_cents": 134640424721,
+      "electricity_market_sales_eur_cents": 20000904731,
+      "total_eeg_cash_income_eur_cents": 158161011192,
+      "direct_eeg_support_outflow_eur_cents": 168619096338,
+      "total_eeg_cash_expense_eur_cents": 173808509763,
+      "net_cashflow_eur_cents": -15647498571
+    },
+    {
+      "month": "2025-11",
+      "federal_receipts_eur_cents": 106453786497,
+      "electricity_market_sales_eur_cents": 15832132248,
+      "total_eeg_cash_income_eur_cents": 124894297981,
+      "direct_eeg_support_outflow_eur_cents": 138080554493,
+      "total_eeg_cash_expense_eur_cents": 141772456847,
+      "net_cashflow_eur_cents": -16878158866
+    },
+    {
+      "month": "2025-12",
+      "federal_receipts_eur_cents": 43143537696,
+      "electricity_market_sales_eur_cents": 10916869905,
+      "total_eeg_cash_income_eur_cents": 57794032610,
+      "direct_eeg_support_outflow_eur_cents": 89294175417,
+      "total_eeg_cash_expense_eur_cents": 93526054810,
+      "net_cashflow_eur_cents": -35732022200
+    }
+  ],
+  "cross_report_scope_gap": {
+    "later_four_TSO_2025_all_technology_feed_in_plus_market_premium_eur_cents": 1759174190820,
+    "early_2025_EEG_account_principal_support_outlays_eur_cents": 1851261395602,
+    "early_cash_outlays_minus_later_category_reports_eur_cents": 92087204782,
+    "status": "UNALLOCATED_DIFFERENT_REPORT_VINTAGE_BASIS_AND_CATEGORY_SCOPE_NOT_IDENTIFIED_BENEFICIARY",
+    "reconciliation_is_complete": false
+  },
+  "source_classification": "OFFICIAL_2025_EEG_ACCOUNT_CASHFLOW_PRIMARY_SOURCE_INDEPENDENT_OF_LATER_TECH_RECIPIENT_REPORT",
+  "bmf_rounded_cross_source_agreement": "2025 16.488bn TSO federal cash receipts round to official 16.5bn federal budget EEG expenditure",
+  "final_tax_incidence_measured": false,
+  "retail_tariff_pass_through_measured": false,
+  "causal_welfare_impacts_measured": false
+}

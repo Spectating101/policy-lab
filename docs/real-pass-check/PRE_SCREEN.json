@@ -1,0 +1,491 @@
+{
+  "selection_commit": "2244dcb",
+  "baseline_commit": "592ff5340c83d265eb709dd958d267db94a24d9e",
+  "status": "FROZEN BEFORE REAL-DATA SCREEN",
+  "audit_and_injection_order": [
+    4901,
+    4902,
+    4903,
+    2107,
+    9068,
+    14200,
+    14201,
+    14596,
+    14598,
+    14602,
+    14694,
+    14697
+  ],
+  "families": [
+    {
+      "family": "nist",
+      "month": "2017-09",
+      "systems": [
+        {
+          "system_id": 4901,
+          "month": "2017-09",
+          "channel": "ac_power_inv_14537",
+          "context": {
+            "lat": 39.1385,
+            "lon": -77.2155,
+            "capacity_kw": 242.5,
+            "utc_offset_hours": -5.0
+          },
+          "minutes": 1,
+          "alignment": "L",
+          "source_urls": [
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=1/system_4901__date_2017_09_01.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=10/system_4901__date_2017_09_10.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=11/system_4901__date_2017_09_11.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=12/system_4901__date_2017_09_12.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=13/system_4901__date_2017_09_13.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=14/system_4901__date_2017_09_14.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=15/system_4901__date_2017_09_15.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=16/system_4901__date_2017_09_16.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=17/system_4901__date_2017_09_17.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=18/system_4901__date_2017_09_18.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=19/system_4901__date_2017_09_19.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=2/system_4901__date_2017_09_02.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=20/system_4901__date_2017_09_20.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=21/system_4901__date_2017_09_21.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=22/system_4901__date_2017_09_22.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=23/system_4901__date_2017_09_23.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=24/system_4901__date_2017_09_24.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=25/system_4901__date_2017_09_25.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=26/system_4901__date_2017_09_26.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=27/system_4901__date_2017_09_27.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=28/system_4901__date_2017_09_28.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=29/system_4901__date_2017_09_29.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=3/system_4901__date_2017_09_03.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=30/system_4901__date_2017_09_30.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=4/system_4901__date_2017_09_04.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=5/system_4901__date_2017_09_05.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=6/system_4901__date_2017_09_06.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=7/system_4901__date_2017_09_07.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=8/system_4901__date_2017_09_08.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=9/system_4901__date_2017_09_09.csv"
+          ],
+          "time_column": "measured_on",
+          "mapped_path": "downloads/real-pass-check/prepared/2017-09/4901.csv",
+          "mapped_sha256": "63cc62957d1468f35d0bdc47185361585ae96ac352b0163c035bc599e2c739a6",
+          "lineage_path": "downloads/real-pass-check/prepared/2017-09/4901.lineage.json",
+          "lineage_sha256": "04394cd6483127eb3b66e73a0229c4e797aef42bf79baaeae94673868be29553",
+          "rows": 43149,
+          "expected": 43200,
+          "present_measurements": 43149,
+          "negatives": 0,
+          "bad_cells": 0,
+          "share": 0.9988194444444445,
+          "eligible": true,
+          "metric_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/parquet/metrics/metrics__system_4901__part000.parquet",
+          "timezone_evidence_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/parquet/pvdata/system_id=4901/year=2017/month=9/day=1/system_4901__date_2017_09_01.snappy.000.parquet",
+          "utc_minus_local_hours": [
+            5.0
+          ]
+        },
+        {
+          "system_id": 4902,
+          "month": "2017-09",
+          "channel": "ac_power_inv_14538",
+          "context": {
+            "lat": 39.1319,
+            "lon": -77.2141,
+            "capacity_kw": 270.7,
+            "utc_offset_hours": -5.0
+          },
+          "minutes": 1,
+          "alignment": "L",
+          "source_urls": [
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4902/year=2017/month=9/day=1/system_4902__date_2017_09_01.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4902/year=2017/month=9/day=10/system_4902__date_2017_09_10.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4902/year=2017/month=9/day=11/system_4902__date_2017_09_11.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4902/year=2017/month=9/day=12/system_4902__date_2017_09_12.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4902/year=2017/month=9/day=13/system_4902__date_2017_09_13.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4902/year=2017/month=9/day=14/system_4902__date_2017_09_14.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4902/year=2017/month=9/day=15/system_4902__date_2017_09_15.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4902/year=2017/month=9/day=16/system_4902__date_2017_09_16.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4902/year=2017/month=9/day=17/system_4902__date_2017_09_17.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4902/year=2017/month=9/day=18/system_4902__date_2017_09_18.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4902/year=2017/month=9/day=19/system_4902__date_2017_09_19.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4902/year=2017/month=9/day=2/system_4902__date_2017_09_02.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4902/year=2017/month=9/day=20/system_4902__date_2017_09_20.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4902/year=2017/month=9/day=21/system_4902__date_2017_09_21.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4902/year=2017/month=9/day=22/system_4902__date_2017_09_22.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4902/year=2017/month=9/day=23/system_4902__date_2017_09_23.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4902/year=2017/month=9/day=24/system_4902__date_2017_09_24.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4902/year=2017/month=9/day=25/system_4902__date_2017_09_25.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4902/year=2017/month=9/day=26/system_4902__date_2017_09_26.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4902/year=2017/month=9/day=27/system_4902__date_2017_09_27.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4902/year=2017/month=9/day=28/system_4902__date_2017_09_28.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4902/year=2017/month=9/day=29/system_4902__date_2017_09_29.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4902/year=2017/month=9/day=3/system_4902__date_2017_09_03.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4902/year=2017/month=9/day=30/system_4902__date_2017_09_30.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4902/year=2017/month=9/day=4/system_4902__date_2017_09_04.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4902/year=2017/month=9/day=5/system_4902__date_2017_09_05.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4902/year=2017/month=9/day=6/system_4902__date_2017_09_06.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4902/year=2017/month=9/day=7/system_4902__date_2017_09_07.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4902/year=2017/month=9/day=8/system_4902__date_2017_09_08.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4902/year=2017/month=9/day=9/system_4902__date_2017_09_09.csv"
+          ],
+          "time_column": "measured_on",
+          "mapped_path": "downloads/real-pass-check/prepared/2017-09/4902.csv",
+          "mapped_sha256": "c6e205ddd82768592e752048b5571022c4137eb7d54bd004a333bb50c5faffb2",
+          "lineage_path": "downloads/real-pass-check/prepared/2017-09/4902.lineage.json",
+          "lineage_sha256": "fb7683a25fce5bd75e88839d59d8beb96bbe0f0a80615e5451d37a8d8999c5bd",
+          "rows": 43178,
+          "expected": 43200,
+          "present_measurements": 43173,
+          "negatives": 0,
+          "bad_cells": 5,
+          "share": 0.999375,
+          "eligible": true,
+          "metric_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/parquet/metrics/metrics__system_4902__part000.parquet",
+          "timezone_evidence_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/parquet/pvdata/system_id=4902/year=2017/month=9/day=1/system_4902__date_2017_09_01.snappy.000.parquet",
+          "utc_minus_local_hours": [
+            5.0
+          ]
+        },
+        {
+          "system_id": 4903,
+          "month": "2017-09",
+          "channel": "ac_power_inv_14539",
+          "context": {
+            "lat": 39.1354,
+            "lon": -77.2156,
+            "capacity_kw": 73.7,
+            "utc_offset_hours": -5.0
+          },
+          "minutes": 1,
+          "alignment": "L",
+          "source_urls": [
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4903/year=2017/month=9/day=1/system_4903__date_2017_09_01.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4903/year=2017/month=9/day=10/system_4903__date_2017_09_10.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4903/year=2017/month=9/day=11/system_4903__date_2017_09_11.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4903/year=2017/month=9/day=12/system_4903__date_2017_09_12.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4903/year=2017/month=9/day=13/system_4903__date_2017_09_13.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4903/year=2017/month=9/day=14/system_4903__date_2017_09_14.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4903/year=2017/month=9/day=15/system_4903__date_2017_09_15.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4903/year=2017/month=9/day=16/system_4903__date_2017_09_16.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4903/year=2017/month=9/day=17/system_4903__date_2017_09_17.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4903/year=2017/month=9/day=18/system_4903__date_2017_09_18.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4903/year=2017/month=9/day=19/system_4903__date_2017_09_19.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4903/year=2017/month=9/day=2/system_4903__date_2017_09_02.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4903/year=2017/month=9/day=20/system_4903__date_2017_09_20.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4903/year=2017/month=9/day=21/system_4903__date_2017_09_21.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4903/year=2017/month=9/day=22/system_4903__date_2017_09_22.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4903/year=2017/month=9/day=23/system_4903__date_2017_09_23.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4903/year=2017/month=9/day=24/system_4903__date_2017_09_24.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4903/year=2017/month=9/day=25/system_4903__date_2017_09_25.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4903/year=2017/month=9/day=26/system_4903__date_2017_09_26.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4903/year=2017/month=9/day=27/system_4903__date_2017_09_27.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4903/year=2017/month=9/day=28/system_4903__date_2017_09_28.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4903/year=2017/month=9/day=29/system_4903__date_2017_09_29.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4903/year=2017/month=9/day=3/system_4903__date_2017_09_03.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4903/year=2017/month=9/day=30/system_4903__date_2017_09_30.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4903/year=2017/month=9/day=4/system_4903__date_2017_09_04.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4903/year=2017/month=9/day=5/system_4903__date_2017_09_05.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4903/year=2017/month=9/day=6/system_4903__date_2017_09_06.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4903/year=2017/month=9/day=7/system_4903__date_2017_09_07.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4903/year=2017/month=9/day=8/system_4903__date_2017_09_08.csv",
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4903/year=2017/month=9/day=9/system_4903__date_2017_09_09.csv"
+          ],
+          "time_column": "measured_on",
+          "mapped_path": "downloads/real-pass-check/prepared/2017-09/4903.csv",
+          "mapped_sha256": "8357aa9db58d28d6d141711401621e97ed0ce0a6451eb6f0ca53d67e321fe33f",
+          "lineage_path": "downloads/real-pass-check/prepared/2017-09/4903.lineage.json",
+          "lineage_sha256": "aa7932083eee1f1d01809086b203be4ac89bd91aecf8de530b800dae21192fbe",
+          "rows": 42714,
+          "expected": 43200,
+          "present_measurements": 42650,
+          "negatives": 21640,
+          "bad_cells": 64,
+          "share": 0.9872685185185185,
+          "eligible": true,
+          "metric_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/parquet/metrics/metrics__system_4903__part000.parquet",
+          "timezone_evidence_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/parquet/pvdata/system_id=4903/year=2017/month=9/day=1/system_4903__date_2017_09_01.snappy.000.parquet",
+          "utc_minus_local_hours": [
+            5.0
+          ]
+        }
+      ],
+      "fleet_path": "downloads/real-pass-check/prepared/2017-09/nist-fleet.csv",
+      "fleet_sha256": "84fd6e28757f75992be4855bd651bc2d1cede187c72daabd473a9620efdc63d4"
+    },
+    {
+      "family": "bounty",
+      "month": "2023-10",
+      "systems": [
+        {
+          "system_id": 2107,
+          "month": "2023-10",
+          "channel": "meter_revenue_grade_ac_output_meter_149578",
+          "context": {
+            "lat": 38.996306,
+            "lon": -122.134111,
+            "capacity_kw": 893.0,
+            "utc_offset_hours": -7.0
+          },
+          "minutes": 15,
+          "alignment": "L",
+          "source_urls": [
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/2023-solar-data-prize/2107_OEDI/data/2107_meter_15m_data.csv"
+          ],
+          "time_column": "measured_on",
+          "mapped_path": "downloads/real-pass-check/prepared/2023-10/2107.csv",
+          "mapped_sha256": "999e6c2bb2243209b42d51bd3458941bcf2a127d73a7e09e486632f3a5500905",
+          "lineage_path": "downloads/real-pass-check/prepared/2023-10/2107.lineage.json",
+          "lineage_sha256": "762fc62c50de34f3669ac26fedd688827b61ecd63a52d3fed9e4e9d21de7e192",
+          "rows": 2976,
+          "expected": 2976,
+          "present_measurements": 2976,
+          "negatives": 0,
+          "bad_cells": 0,
+          "share": 1.0,
+          "eligible": true
+        },
+        {
+          "system_id": 9068,
+          "month": "2023-10",
+          "channel": "meter_ac_power_(kw)_meter_150150",
+          "context": {
+            "lat": 40.3864,
+            "lon": -104.5512,
+            "capacity_kw": 4738.0,
+            "utc_offset_hours": -7
+          },
+          "minutes": 5,
+          "alignment": "L",
+          "source_urls": [
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/2023-solar-data-prize/9068_OEDI/data/9068_ac_power_data.csv"
+          ],
+          "time_column": "measured_on",
+          "mapped_path": "downloads/real-pass-check/prepared/2023-10/9068.csv",
+          "mapped_sha256": "1c433839c389176cf7ec47ff53c12737d5b4dccffa849cc28bbc6da7b8b37b37",
+          "lineage_path": "downloads/real-pass-check/prepared/2023-10/9068.lineage.json",
+          "lineage_sha256": "9de696fa0c0ba8f1f4031bf92d47bf65134015574a4b946b582b5db82c27f2c8",
+          "rows": 8928,
+          "expected": 8928,
+          "present_measurements": 8928,
+          "negatives": 4841,
+          "bad_cells": 0,
+          "share": 1.0,
+          "eligible": true
+        }
+      ],
+      "fleet_path": "downloads/real-pass-check/prepared/2023-10/bounty-fleet.csv",
+      "fleet_sha256": "2a92bd47c67435e245d634d8ebaf55a59daebf54faaf7a1386e181053b80d4cc"
+    },
+    {
+      "family": "sas",
+      "month": "2022-10",
+      "systems": [
+        {
+          "system_id": 14200,
+          "month": "2022-10",
+          "channel": "ac_power_meter_3105",
+          "context": {
+            "lat": 35.813315,
+            "lon": -78.748991,
+            "capacity_kw": 1000.0,
+            "utc_offset_hours": -4
+          },
+          "minutes": 5,
+          "alignment": "R",
+          "source_urls": [
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14200/year=2022/14200_all_channels_20220101_20221231.csv"
+          ],
+          "time_column": "utc_measured_on",
+          "mapped_path": "downloads/real-pass-check/prepared/2022-10/14200.csv",
+          "mapped_sha256": "a6ed53f0d9182b9192d14c5c951dfcf32fea0c82e29fb62b244e0b11ed2ffa35",
+          "lineage_path": "downloads/real-pass-check/prepared/2022-10/14200.lineage.json",
+          "lineage_sha256": "e9791d3cedcda7837901847e8d6593b79ee778257a33416cd26fde70f9b4bb82",
+          "rows": 8920,
+          "expected": 8928,
+          "present_measurements": 8920,
+          "negatives": 5025,
+          "bad_cells": 0,
+          "share": 0.9991039426523297,
+          "eligible": true
+        },
+        {
+          "system_id": 14201,
+          "month": "2022-10",
+          "channel": "ac_power_meter_3106",
+          "context": {
+            "lat": 35.812367,
+            "lon": -78.749346,
+            "capacity_kw": 1340.0,
+            "utc_offset_hours": -4
+          },
+          "minutes": 5,
+          "alignment": "R",
+          "source_urls": [
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14201/year=2022/14201_all_channels_20220101_20221231.csv"
+          ],
+          "time_column": "utc_measured_on",
+          "mapped_path": "downloads/real-pass-check/prepared/2022-10/14201.csv",
+          "mapped_sha256": "cb174dc971fa90e1d63a11f42ac56d51a1a7b8fe91d1bcc4c77bbe1107ad48fd",
+          "lineage_path": "downloads/real-pass-check/prepared/2022-10/14201.lineage.json",
+          "lineage_sha256": "5afd9e6865b835bba8f2edafb8dc214027bfed6e88e3c82014020d63739ba42f",
+          "rows": 8920,
+          "expected": 8928,
+          "present_measurements": 8920,
+          "negatives": 4917,
+          "bad_cells": 0,
+          "share": 0.9991039426523297,
+          "eligible": true
+        }
+      ],
+      "fleet_path": "downloads/real-pass-check/prepared/2022-10/sas-fleet.csv",
+      "fleet_sha256": "08f787b6c83f136002096ed210465c3293a1eafd87de08cb78865b1d2e235474"
+    },
+    {
+      "family": "pvdb",
+      "month": "2017-05",
+      "systems": [
+        {
+          "system_id": 14596,
+          "month": "2017-05",
+          "channel": "ac_power_inv_30286",
+          "context": {
+            "lat": 33.74496,
+            "lon": -117.87187,
+            "capacity_kw": 98.62,
+            "utc_offset_hours": -7.0
+          },
+          "minutes": 5,
+          "alignment": "L",
+          "source_urls": [
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14596/year=2017/14596_ac_20170101_20171231_corrected.csv"
+          ],
+          "time_column": "measured_on",
+          "mapped_path": "downloads/real-pass-check/prepared/2017-05/14596.csv",
+          "mapped_sha256": "0d7a670314b7b48dd9f9b533e97288edf369c2cd1057ede060c6b40eba418df4",
+          "lineage_path": "downloads/real-pass-check/prepared/2017-05/14596.lineage.json",
+          "lineage_sha256": "e0e586b37b066e0427428011c6dd5d6f175daad6914965619f64d8ddb7a95d18",
+          "rows": 8765,
+          "expected": 8928,
+          "present_measurements": 8765,
+          "negatives": 0,
+          "bad_cells": 0,
+          "share": 0.9817428315412187,
+          "eligible": true
+        },
+        {
+          "system_id": 14598,
+          "month": "2017-05",
+          "channel": "ac_power_inv_30289",
+          "context": {
+            "lat": 33.69577,
+            "lon": -117.87574,
+            "capacity_kw": 251.27,
+            "utc_offset_hours": -7.0
+          },
+          "minutes": 5,
+          "alignment": "L",
+          "source_urls": [
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14598/year=2017/14598_ac_20170101_20171231_corrected.csv"
+          ],
+          "time_column": "measured_on",
+          "mapped_path": "downloads/real-pass-check/prepared/2017-05/14598.csv",
+          "mapped_sha256": "afb1c36d028ab7b00aaa8c4421130cdf49d8835db3f207972329488cfcc33438",
+          "lineage_path": "downloads/real-pass-check/prepared/2017-05/14598.lineage.json",
+          "lineage_sha256": "cb8542b1d7a6611cfb459a34c55d8a8fded30e2c7971cea3528d8ad31a88f6b5",
+          "rows": 8766,
+          "expected": 8928,
+          "present_measurements": 8766,
+          "negatives": 4008,
+          "bad_cells": 0,
+          "share": 0.9818548387096774,
+          "eligible": true
+        },
+        {
+          "system_id": 14602,
+          "month": "2017-05",
+          "channel": "ac_power_inv_30296",
+          "context": {
+            "lat": 33.70432,
+            "lon": -117.87564,
+            "capacity_kw": 96.98,
+            "utc_offset_hours": -7.0
+          },
+          "minutes": 5,
+          "alignment": "L",
+          "source_urls": [
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14602/year=2017/14602_ac_20170101_20171231_corrected.csv"
+          ],
+          "time_column": "measured_on",
+          "mapped_path": "downloads/real-pass-check/prepared/2017-05/14602.csv",
+          "mapped_sha256": "e5cc6f30dc3569cbad0c87976f4e61a4e17c5b491430fd534f2ba92f4c10d9e6",
+          "lineage_path": "downloads/real-pass-check/prepared/2017-05/14602.lineage.json",
+          "lineage_sha256": "303385b623532ee95563b39c9e164e7e412432f5d9ee1d21d13c249f0ff878c4",
+          "rows": 8750,
+          "expected": 8928,
+          "present_measurements": 8750,
+          "negatives": 0,
+          "bad_cells": 0,
+          "share": 0.9800627240143369,
+          "eligible": true
+        },
+        {
+          "system_id": 14694,
+          "month": "2017-05",
+          "channel": "ac_power_inv_31111",
+          "context": {
+            "lat": 33.7293,
+            "lon": -117.84775,
+            "capacity_kw": 352.96,
+            "utc_offset_hours": -7.0
+          },
+          "minutes": 5,
+          "alignment": "L",
+          "source_urls": [
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14694/year=2017/14694_ac_20170101_20171231_corrected.csv"
+          ],
+          "time_column": "measured_on",
+          "mapped_path": "downloads/real-pass-check/prepared/2017-05/14694.csv",
+          "mapped_sha256": "ff7b16216f768805148a6dfffe7639524ac149d18a8fabaf3b91c4c6d6cb832f",
+          "lineage_path": "downloads/real-pass-check/prepared/2017-05/14694.lineage.json",
+          "lineage_sha256": "b09cca855732917e45af3d0eba75774a786219948194e2c0b245c53abb92beef",
+          "rows": 8769,
+          "expected": 8928,
+          "present_measurements": 8769,
+          "negatives": 194,
+          "bad_cells": 0,
+          "share": 0.9821908602150538,
+          "eligible": true
+        },
+        {
+          "system_id": 14697,
+          "month": "2017-05",
+          "channel": "ac_power_inv_31116",
+          "context": {
+            "lat": 33.72692,
+            "lon": -117.89714,
+            "capacity_kw": 455.27,
+            "utc_offset_hours": -7.0
+          },
+          "minutes": 5,
+          "alignment": "L",
+          "source_urls": [
+            "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14697/year=2017/14697_ac_20170101_20171231_corrected.csv"
+          ],
+          "time_column": "measured_on",
+          "mapped_path": "downloads/real-pass-check/prepared/2017-05/14697.csv",
+          "mapped_sha256": "efe97414b308a667347b3bf3df842b6b56d726412d8492fa0ebca1d5762353c6",
+          "lineage_path": "downloads/real-pass-check/prepared/2017-05/14697.lineage.json",
+          "lineage_sha256": "f5664d2900e38cf0302d0daa82c46c43477d6719cc2ff62eba142369b8b15a3c",
+          "rows": 8765,
+          "expected": 8928,
+          "present_measurements": 8765,
+          "negatives": 172,
+          "bad_cells": 0,
+          "share": 0.9817428315412187,
+          "eligible": true
+        }
+      ],
+      "fleet_path": "downloads/real-pass-check/prepared/2017-05/pvdb-fleet.csv",
+      "fleet_sha256": "1b67b9239c05973b59454d60d0b6081ab2d7b508318b7f4ba2c82cb345c963cb"
+    }
+  ]
+}

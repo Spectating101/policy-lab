@@ -1,0 +1,36 @@
+{
+  "schema": "policylab.e7_evaluator_release.v1",
+  "research_only": true,
+  "no_live_claim_issuance_or_project_cash_verified": true,
+  "python_models_executed_in_this_node_run": false,
+  "files": [
+    {
+      "case": "e6c",
+      "file": "e6c-assessment.json",
+      "sha256": "92754aab039c7e11030f984131618e9869ccd931b36838a2bdc1a3d314c75206",
+      "source_sha256": "23ae964b0fd205b75c84b004b2ab8daf9a7180ab871aee4d6b8f2b339913644c",
+      "original_source_pin_replay_verified": true
+    },
+    {
+      "case": "e6d",
+      "file": "e6d-assessment.json",
+      "sha256": "dc121502625d45e73e48b9ab6aa173c1ea4c0d4032aa86eb7a49d02028dd1bd2",
+      "source_sha256": "9e2e9ba2f075d50deaa0fb53edf71cf81d243269e5e01046c14ab6ac8482f850",
+      "original_source_pin_replay_verified": true
+    },
+    {
+      "case": "e6e",
+      "file": "e6e-assessment.json",
+      "sha256": "21afd7457053a1d01d6da803c14f97c9b6ec6efdc7b337aeca172fcaa1fa1f38",
+      "source_sha256": "be8199e9b3f1315e3da1f592992e531f934445753a76953a6bcd449de5ef40eb",
+      "original_source_pin_replay_verified": true
+    },
+    {
+      "case": "e6f",
+      "file": "e6f-assessment.json",
+      "sha256": "51c8c64cace312c15226be5695b803b4bbea506f01d3faf62470f1575b3296a3",
+      "source_sha256": "c4a943fab00945cb0f4a6b46b70abce398464649eaf3afe8accd18f03426a1b3",
+      "original_source_pin_replay_verified": true
+    }
+  ]
+}

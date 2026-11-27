@@ -1,0 +1,45 @@
+{
+  "frozen_order": [
+    4901,
+    4902,
+    4903,
+    2107,
+    9068,
+    14200,
+    14201,
+    14596,
+    14598,
+    14602,
+    14694,
+    14697
+  ],
+  "fleet_pass_ids": [],
+  "pass_audit": {
+    "required": 5,
+    "performed": 0,
+    "reason": "Zero fleet PASS sites among twelve frozen systems; no PASS site can be audited"
+  },
+  "planted_faults": [
+    {
+      "planned_fault": "labelled copied day",
+      "status": "NOT_RUN",
+      "caught": null,
+      "missed": null,
+      "reason": "Zero fleet PASS systems; no eligible distinct PASS base exists"
+    },
+    {
+      "planned_fault": "labelled six-hour stuck meter",
+      "status": "NOT_RUN",
+      "caught": null,
+      "missed": null,
+      "reason": "Zero fleet PASS systems; no eligible distinct PASS base exists"
+    },
+    {
+      "planned_fault": "labelled one-hour clock shift",
+      "status": "NOT_RUN",
+      "caught": null,
+      "missed": null,
+      "reason": "Zero fleet PASS systems; no eligible distinct PASS base exists"
+    }
+  ]
+}

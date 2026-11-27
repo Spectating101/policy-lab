@@ -1,0 +1,22 @@
+{
+  "_note": "Fictional. A 5 kW rooftop that uses part of its solar power on site and sells the surplus to the grid. The claim is on the self-used part (the basis of a Taiwan self-use T-REC), so it does not collide with the surplus already sold.",
+  "claim": { "basis": "self_consumption", "kwh": 11.2, "purpose": "self-use renewable certificate application" },
+  "site": {
+    "capacity_kw": 5,
+    "commissioning_date": "2025-09-01T00:00:00+08:00",
+    "grid_connection_date": "2025-09-10T00:00:00+08:00",
+    "permit_reference": "fictional utility contract DEMO-0001",
+    "capacity_evidence_reference": "fictional inverter datasheet and installer certificate"
+  },
+  "other_claims": [
+    { "scheme": "surplus sale to the utility", "covers": "export", "kwh": 14.9,
+      "period_start": "2026-03-01T00:00:00+08:00", "period_end": "2026-03-02T00:00:00+08:00",
+      "reference": "fictional surplus-sale contract" }
+  ],
+  "independent_records": [
+    { "kind": "surplus_sale_bill", "period_start": "2026-03-01T00:00:00+08:00", "period_end": "2026-03-02T00:00:00+08:00",
+      "export_kwh": 15.2, "import_kwh": 6.8, "reference": "fictional bill line for 2026-03-01" },
+    { "kind": "generation_meter_statement", "period_start": "2026-03-01T00:00:00+08:00", "period_end": "2026-03-02T00:00:00+08:00",
+      "generation_kwh": 26.1, "reference": "fictional reading of the separate generation meter for 2026-03-01" }
+  ]
+}

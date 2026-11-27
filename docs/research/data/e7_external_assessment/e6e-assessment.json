@@ -1,0 +1,601 @@
+{
+  "id": "e6e",
+  "assessment": {
+    "schema": "policylab.external_evidence_review.v1",
+    "source_type": "FROZEN_EXTERNAL_RESEARCH_SPECIMEN",
+    "case_id": "e6e",
+    "title": "PVDAQ 2020 sensor-conditioned conversion",
+    "question": "Can a fixed electrical converter reproduce site power with observed POA irradiance and cell temperature?",
+    "source_record": {
+      "evidence_hash": "2095dc4814b6a94491c2a43bae5c72fe8d305042bd67c5613f5030c7941f0477",
+      "identity_verified": true,
+      "source_bytes_independently_refetched_in_browser": false,
+      "external_owner_or_instrument_certified": false,
+      "evidence_intervals": 0,
+      "source_type": "CONDITIONAL_SENSOR_ASSISTED_MODEL_FIT",
+      "observation": "Original DOE/OEDI research-site POA irradiance, module temperature and AC power at matched minutes."
+    },
+    "support": [
+      {
+        "label": "2020 fixed-loss sensor-assisted energy bias",
+        "value": 2.444609,
+        "unit": "%",
+        "kind": "CONDITIONAL_RESEARCH_PASS"
+      },
+      {
+        "label": "2020 sensor-assisted daylight MAE",
+        "value": 21.036565,
+        "unit": "W",
+        "kind": "CONDITIONAL_RESEARCH_PASS"
+      }
+    ],
+    "not_established": [
+      "A narrow measured-sensor-conditioned one-week pass is not independent weather forecasting, signed energy export or cashflow.",
+      "Independent signed physical-energy issuance authority, actual project cash receipts and financial returns are not established."
+    ],
+    "next_evidence": [
+      "External non-site weather with precommitted season holdout",
+      "Other documented installation and measured output",
+      "Authenticated metering rights before issuance"
+    ],
+    "model_validation": "CONDITIONAL_SENSOR_ASSISTED_MODEL_FIT",
+    "provenance_level": "L0",
+    "policies": [
+      {
+        "policy": "LAB-CASE-OPEN-004",
+        "result": "BLOCKED",
+        "admitted_maximum_kwh": 0,
+        "blocking_rules": [
+          "POSITIVE_SURPLUS",
+          "ZERO_BLOCKERS"
+        ],
+        "decision_id": "e3d7bf41d40a828fa028dd31ee505b97c32deee38bde226595b0084d904057b0",
+        "receipt": {
+          "schema": "solarpunk.constraint.decision_receipt.v1",
+          "decision_id": "e3d7bf41d40a828fa028dd31ee505b97c32deee38bde226595b0084d904057b0",
+          "case_id": "E6E-PVDAQ-SYSTEM4-2019-2020-CONVERSION-VALIDATION",
+          "evaluated_at": "2026-10-20T00:00:00Z",
+          "policy": {
+            "id": "LAB-CASE-OPEN-004",
+            "version": "1.0.0",
+            "manifest_hash": "223dbb9a41e9362dc898fbf5d0ccffca8f1ac263279e1fbaa379c30b78c1aca8"
+          },
+          "evidence": [
+            {
+              "hash": "2095dc4814b6a94491c2a43bae5c72fe8d305042bd67c5613f5030c7941f0477",
+              "raw_included": false
+            }
+          ],
+          "contexts": [
+            {
+              "id": "e6e:pvdaq:system4:development_2019",
+              "hash": "a38abdcbf2ff87c1d7fd85a6976eb78009738b4081bfc9ef80cb1a1c1b467cf2"
+            },
+            {
+              "id": "e6e:pvdaq:system4:holdout_2020",
+              "hash": "83522ef5b452be738f388e98abf934a9fbdcc653a387bc2482112c448abb2c7f"
+            }
+          ],
+          "runtime": {
+            "package": "@solarpunk/constraint-core",
+            "package_version": "0.1.0-alpha.1",
+            "source_revision": "e6e.pvdaq_system4.sensor_conditioned_holdout.v0.1"
+          },
+          "evaluated_rules": [
+            {
+              "evaluation_id": "d3e7754819f1394afdd70d1364406a6a150ab195c2bf882e62fc1f53c1c6ddc2",
+              "calculator_id": "POSITIVE_SURPLUS",
+              "calculator_version": "1.0.0",
+              "policy_rule_id": "case.open.positive-surplus.v1",
+              "constraint_class": "ADMISSION_GATE",
+              "status": "BLOCK"
+            },
+            {
+              "evaluation_id": "7cdb4eaf0efc114d27c2d639a75b2110b700ff98cf4be245fa818803c64b5c1c",
+              "calculator_id": "ZERO_BLOCKERS",
+              "calculator_version": "1.0.0",
+              "policy_rule_id": "case.open.zero-blockers.v1",
+              "constraint_class": "ADMISSION_GATE",
+              "status": "BLOCK"
+            }
+          ],
+          "blocking_rules": [
+            "POSITIVE_SURPLUS",
+            "ZERO_BLOCKERS"
+          ],
+          "binding_constraints": [],
+          "result": "BLOCKED",
+          "data_boundary": "Frozen proof-of-model-calculation time only; original 2019 and 2020 PVDAQ source measurement times separately preserved. No issuance, settlement or paid energy receipt."
+        }
+      },
+      {
+        "policy": "ENERGY-CASE-PILOT-005",
+        "result": "BLOCKED",
+        "admitted_maximum_kwh": 0,
+        "blocking_rules": [
+          "POSITIVE_SURPLUS",
+          "ZERO_BLOCKERS",
+          "SIGNED_EVIDENCE",
+          "MIN_PROVENANCE"
+        ],
+        "decision_id": "b6c8fc976b779f2ebac8ee989ccced749508ee1687b0a01af739bc49a991d010",
+        "receipt": {
+          "schema": "solarpunk.constraint.decision_receipt.v1",
+          "decision_id": "b6c8fc976b779f2ebac8ee989ccced749508ee1687b0a01af739bc49a991d010",
+          "case_id": "E6E-PVDAQ-SYSTEM4-2019-2020-CONVERSION-VALIDATION",
+          "evaluated_at": "2026-10-20T00:00:00Z",
+          "policy": {
+            "id": "ENERGY-CASE-PILOT-005",
+            "version": "1.0.0",
+            "manifest_hash": "5d2037af61021d4fe9560389793975d633e13ad07c21743ab92e4bd6abf3cd5d"
+          },
+          "evidence": [
+            {
+              "hash": "2095dc4814b6a94491c2a43bae5c72fe8d305042bd67c5613f5030c7941f0477",
+              "raw_included": false
+            }
+          ],
+          "contexts": [
+            {
+              "id": "e6e:pvdaq:system4:development_2019",
+              "hash": "a38abdcbf2ff87c1d7fd85a6976eb78009738b4081bfc9ef80cb1a1c1b467cf2"
+            },
+            {
+              "id": "e6e:pvdaq:system4:holdout_2020",
+              "hash": "83522ef5b452be738f388e98abf934a9fbdcc653a387bc2482112c448abb2c7f"
+            }
+          ],
+          "runtime": {
+            "package": "@solarpunk/constraint-core",
+            "package_version": "0.1.0-alpha.1",
+            "source_revision": "e6e.pvdaq_system4.sensor_conditioned_holdout.v0.1"
+          },
+          "evaluated_rules": [
+            {
+              "evaluation_id": "a0f20bbc2faee4640594736a327756d15c1c80356572e26c515922eb80f69f95",
+              "calculator_id": "POSITIVE_SURPLUS",
+              "calculator_version": "1.0.0",
+              "policy_rule_id": "energy.pilot.positive-surplus.v1",
+              "constraint_class": "ADMISSION_GATE",
+              "status": "BLOCK"
+            },
+            {
+              "evaluation_id": "d56346254bdf7563be1d6498bf833b59b388d3d0556cad5d34438890d3457b0a",
+              "calculator_id": "ZERO_BLOCKERS",
+              "calculator_version": "1.0.0",
+              "policy_rule_id": "energy.pilot.zero-blockers.v1",
+              "constraint_class": "ADMISSION_GATE",
+              "status": "BLOCK"
+            },
+            {
+              "evaluation_id": "1de6545f5dda7cb65416e6d0b4ac43824db76240c588853a8633821201d2b41e",
+              "calculator_id": "SIGNED_EVIDENCE",
+              "calculator_version": "1.0.0",
+              "policy_rule_id": "energy.pilot.signed-evidence.v1",
+              "constraint_class": "ADMISSION_GATE",
+              "status": "BLOCK"
+            },
+            {
+              "evaluation_id": "7cf8437024b0f8fbf5f07b21e365a37b237acde4e15d2dd9978e809bf52cb7fb",
+              "calculator_id": "MIN_PROVENANCE",
+              "calculator_version": "1.0.0",
+              "policy_rule_id": "energy.pilot.minimum-provenance.v1",
+              "constraint_class": "ADMISSION_GATE",
+              "status": "BLOCK"
+            }
+          ],
+          "blocking_rules": [
+            "POSITIVE_SURPLUS",
+            "ZERO_BLOCKERS",
+            "SIGNED_EVIDENCE",
+            "MIN_PROVENANCE"
+          ],
+          "binding_constraints": [],
+          "result": "BLOCKED",
+          "data_boundary": "Frozen proof-of-model-calculation time only; original 2019 and 2020 PVDAQ source measurement times separately preserved. No issuance, settlement or paid energy receipt."
+        }
+      },
+      {
+        "policy": "ENERGY-CASE-STRICT-006",
+        "result": "BLOCKED",
+        "admitted_maximum_kwh": 0,
+        "blocking_rules": [
+          "POSITIVE_SURPLUS",
+          "ZERO_BLOCKERS",
+          "SIGNED_EVIDENCE",
+          "MIN_PROVENANCE",
+          "EXTERNAL_CORROBORATION"
+        ],
+        "decision_id": "f0b2891198476b1a107db8b9c17b4ce94175d74d32bc79ab41ddd066408c3164",
+        "receipt": {
+          "schema": "solarpunk.constraint.decision_receipt.v1",
+          "decision_id": "f0b2891198476b1a107db8b9c17b4ce94175d74d32bc79ab41ddd066408c3164",
+          "case_id": "E6E-PVDAQ-SYSTEM4-2019-2020-CONVERSION-VALIDATION",
+          "evaluated_at": "2026-10-20T00:00:00Z",
+          "policy": {
+            "id": "ENERGY-CASE-STRICT-006",
+            "version": "1.0.0",
+            "manifest_hash": "2e77e159bcddd9bf1791f5651634dd2e3ee9f0512bf162769051a84069e2bf13"
+          },
+          "evidence": [
+            {
+              "hash": "2095dc4814b6a94491c2a43bae5c72fe8d305042bd67c5613f5030c7941f0477",
+              "raw_included": false
+            }
+          ],
+          "contexts": [
+            {
+              "id": "e6e:pvdaq:system4:development_2019",
+              "hash": "a38abdcbf2ff87c1d7fd85a6976eb78009738b4081bfc9ef80cb1a1c1b467cf2"
+            },
+            {
+              "id": "e6e:pvdaq:system4:holdout_2020",
+              "hash": "83522ef5b452be738f388e98abf934a9fbdcc653a387bc2482112c448abb2c7f"
+            }
+          ],
+          "runtime": {
+            "package": "@solarpunk/constraint-core",
+            "package_version": "0.1.0-alpha.1",
+            "source_revision": "e6e.pvdaq_system4.sensor_conditioned_holdout.v0.1"
+          },
+          "evaluated_rules": [
+            {
+              "evaluation_id": "f5f59ccc59f18036b9450b3db545ff094610576a9f22c950c450416a59445561",
+              "calculator_id": "POSITIVE_SURPLUS",
+              "calculator_version": "1.0.0",
+              "policy_rule_id": "energy.strict.positive-surplus.v1",
+              "constraint_class": "ADMISSION_GATE",
+              "status": "BLOCK"
+            },
+            {
+              "evaluation_id": "489fca0af6ed892a66dae7ffc1d6a2f9551303c0210bbe9f5a9223e69f3c4f8a",
+              "calculator_id": "ZERO_BLOCKERS",
+              "calculator_version": "1.0.0",
+              "policy_rule_id": "energy.strict.zero-blockers.v1",
+              "constraint_class": "ADMISSION_GATE",
+              "status": "BLOCK"
+            },
+            {
+              "evaluation_id": "7d87df97693872b8cef1f8f7d6f7b4fdc0d727ea09f463a07ccc0024cc4fdf0b",
+              "calculator_id": "SIGNED_EVIDENCE",
+              "calculator_version": "1.0.0",
+              "policy_rule_id": "energy.strict.signed-evidence.v1",
+              "constraint_class": "ADMISSION_GATE",
+              "status": "BLOCK"
+            },
+            {
+              "evaluation_id": "b71b0990b5a97cbd0b3fdbc3bf64e8ed5114cbcfa39557859de18630128a9af5",
+              "calculator_id": "MIN_PROVENANCE",
+              "calculator_version": "1.0.0",
+              "policy_rule_id": "energy.strict.minimum-provenance.v1",
+              "constraint_class": "ADMISSION_GATE",
+              "status": "BLOCK"
+            },
+            {
+              "evaluation_id": "dbadd914e11be0dec366fc8c70c0557601c787bf41b740ca56fd8f8e5f446cc2",
+              "calculator_id": "EXTERNAL_CORROBORATION",
+              "calculator_version": "1.0.0",
+              "policy_rule_id": "energy.strict.external-corroboration.v1",
+              "constraint_class": "ADMISSION_GATE",
+              "status": "BLOCK"
+            }
+          ],
+          "blocking_rules": [
+            "POSITIVE_SURPLUS",
+            "ZERO_BLOCKERS",
+            "SIGNED_EVIDENCE",
+            "MIN_PROVENANCE",
+            "EXTERNAL_CORROBORATION"
+          ],
+          "binding_constraints": [],
+          "result": "BLOCKED",
+          "data_boundary": "Frozen proof-of-model-calculation time only; original 2019 and 2020 PVDAQ source measurement times separately preserved. No issuance, settlement or paid energy receipt."
+        }
+      }
+    ],
+    "decision_summary": "All three original policies BLOCKED at zero eligible physical kWh.",
+    "reproduction": {
+      "policy_core_replay_passed": true,
+      "envelope_and_model_context_hashes_verified": true,
+      "original_source_and_python_reexecution_required": true,
+      "detailed_method": "PVDAQ original partition hashes and source sensor row extracts are verified by the E6e CLI; in-browser review checks object and decision identities."
+    },
+    "boundary": "Reproduction of archived decision hashes is NOT independent attestation of external source truth, site ownership or realized financial claims.",
+    "exported_research_only": true,
+    "original_objects": {
+      "case_manifest": {
+        "case_id": "E6E-PVDAQ-SYSTEM4-2019-2020-CONVERSION-VALIDATION",
+        "subject": "2019 development / 2020 held-out physical AC output model of a documented 1kW solar array",
+        "case_type": "sensor_assisted_photovoltaic_model_research",
+        "spatial_identity": {
+          "site_id": "PVDAQ_SYSTEM_4",
+          "latitude": 39.7406,
+          "longitude": -105.1774
+        },
+        "measurement_window": {
+          "start": "2019-06-10T00:00:00-07:00",
+          "end": "2020-06-17T00:00:00-07:00"
+        },
+        "evidence_refs": [
+          "2095dc4814b6a94491c2a43bae5c72fe8d305042bd67c5613f5030c7941f0477"
+        ],
+        "context_refs": [
+          "e6e:pvdaq:system4:development_2019",
+          "e6e:pvdaq:system4:holdout_2020"
+        ],
+        "default_policy_ref": {
+          "id": "ENERGY-CASE-PILOT-005",
+          "version": "1.0.0"
+        },
+        "boundaries": [
+          "Conditional seven-day physical conversion model screening, not metered eligible grid surplus",
+          "Observed plane-of-array irradiance and module temperature supplied as contemporaneous model inputs",
+          "2019/2020 source gaps retained as missing; no interpolation or annual forecast",
+          "No operator-signed meter records, source-rights or actual project economics"
+        ]
+      },
+      "provenance": {
+        "schema": "solarpunk.constraint.provenance_decision.v1",
+        "level": "L0",
+        "rank": 0,
+        "label": "Adapter sample or fixture",
+        "stage": "public_lab_only",
+        "default_haircut_pct": 100,
+        "default_cap_kwh_day": 0,
+        "closed_pilot_candidate": false,
+        "paid_launch_hardware_candidate": false,
+        "cryptographically_verified": false,
+        "trusted_operator_context": false,
+        "reasons": [
+          "Sample, fixture, browser-local, or otherwise uncorroborated evidence remains public-lab only."
+        ],
+        "missing_for_next_level": [
+          "named real operator source",
+          "device or gateway identity anchored outside the uploaded registry",
+          "signed operator evidence under a documented custody process"
+        ],
+        "explicit_boundary": "Provenance class is an evidence-assurance classification, not proof of legal ownership, environmental-attribute ownership, redemption enforceability, or production audit completion."
+      },
+      "contexts": [
+        {
+          "schema": "solarpunk.constraint.context_manifest.v1",
+          "context_id": "e6e:pvdaq:system4:development_2019",
+          "context_type": "independent_physical_model_benchmark",
+          "label": "Original NLR PVDAQ System 4 development_2019 observed sensors vs fixed PVWatts",
+          "source": {
+            "provider": "DOE/NLR OEDI PVDAQ",
+            "system_id": 4,
+            "meta_sha256": "999cf2d2d556e3c7452ebd45e534566eef8cad4744cfea87823c49fc50ceb545",
+            "metrics_sha256": "6e377cb9698d4967ba7c5307dc077b3a7348c0c8ff989686afee3b9ab5487c16",
+            "gz_sha256": "72528cd50414ed26315a2939c069645acfaeb9a27d0aa5d51e67c4022cf929c5",
+            "source_sha256": "1347353a142d9466596435393cf9c26f70c76f691e4c5c7c849260b891c971b8",
+            "model_sha256": "95960ab99b0cca7f4bd91172e91a67a200e7c4c568b12317de1260781f2eed43",
+            "runner_sha256": "27ac05b42345a0c39331f24578265c9a91a323f06708b5b4242a8f0e4bed9ec0",
+            "protocol_sha256": "3c1c6960fe83d0973c252941213f30f8cfb30ab94115d50ae762e56de9c093ef",
+            "original_daily_objects": [
+              {
+                "key": "pvdaq/parquet/pvdata/system_id=4/year=2019/month=6/day=10/system_4__date_2019_06_10.snappy.000.parquet",
+                "sha256": "0c98372a3e8e64504463da60bf1780167cc36cd5a5211b9f7a4cb69b5a28057f"
+              },
+              {
+                "key": "pvdaq/parquet/pvdata/system_id=4/year=2019/month=6/day=11/system_4__date_2019_06_11.snappy.000.parquet",
+                "sha256": "99744ad4728d90ba0a4c00951de0b1b407f580ec95ce7f2d683be0d2fef3aaf6"
+              },
+              {
+                "key": "pvdaq/parquet/pvdata/system_id=4/year=2019/month=6/day=12/system_4__date_2019_06_12.snappy.000.parquet",
+                "sha256": "21ad541bb414f829076a7eeee259a546381fa47c874b6a5d4c27831108d7e548"
+              },
+              {
+                "key": "pvdaq/parquet/pvdata/system_id=4/year=2019/month=6/day=13/system_4__date_2019_06_13.snappy.000.parquet",
+                "sha256": "17165d527ae219621394e3a9fad78da13a549076939e90a3f5b87173d0d5c07b"
+              },
+              {
+                "key": "pvdaq/parquet/pvdata/system_id=4/year=2019/month=6/day=14/system_4__date_2019_06_14.snappy.000.parquet",
+                "sha256": "b65d6d27120ffb326c816a8aef7d77c6710d7a9a526a7b09a4e620406765c06f"
+              },
+              {
+                "key": "pvdaq/parquet/pvdata/system_id=4/year=2019/month=6/day=15/system_4__date_2019_06_15.snappy.000.parquet",
+                "sha256": "2b47a6084e2d6e8489563ec6af26cfc7ef5866ce8102cf14139c3783c6653849"
+              },
+              {
+                "key": "pvdaq/parquet/pvdata/system_id=4/year=2019/month=6/day=16/system_4__date_2019_06_16.snappy.000.parquet",
+                "sha256": "a8f456f69dac474962725b7d5732c3b446d40e3d1ab08f36479d89658edcf0f7"
+              }
+            ]
+          },
+          "spatial_identity": {
+            "latitude": 39.7406,
+            "longitude": -105.1774,
+            "spatial_reference": "WGS84"
+          },
+          "temporal_semantics": {
+            "split": "development_2019",
+            "local_source_timestamps": true,
+            "utc_measurements": true,
+            "missing_minutes_not_imputed": true,
+            "source_sensor_conditioned_not_weather_forecast": true
+          },
+          "values": {
+            "quality": {
+              "ac_negative_noise_minutes": 43,
+              "dc_negative_noise_minutes": 21,
+              "expected_minutes": 10080,
+              "missing_or_nonfinite_minutes": 0,
+              "missing_original_minutes": 40,
+              "original_paired_timestamp_rows": 10040,
+              "paired_coverage_fraction": 0.996032,
+              "paired_finite_minutes": 10040,
+              "poa_negative_noise_minutes": 3769
+            },
+            "fixed_physical_model_results": {
+              "pvwatts_reference_14pct_losses": {
+                "daylight_mae_pct_dc_nameplate": 2.076605,
+                "daylight_mae_w": 20.766053,
+                "daylight_pearson_r": 0.995858,
+                "daylight_poa_gte_50_minutes": 5286,
+                "daylight_rmse_w": 29.334149,
+                "fixed_loss_fraction": 0.140757,
+                "model_ac_energy_kwh_on_same_observed_minutes_only": 33.977223,
+                "operator_revenue_meter_attested": false,
+                "passes_illustrative_research_screen": true,
+                "predeclared_screening_thresholds": {
+                  "absolute_energy_bias_pct": 15,
+                  "nameplate_daylight_mae_pct": 15
+                },
+                "signed_energy_bias_pct": 3.522333,
+                "source_measured_ac_energy_kwh_for_observed_minutes_only": 32.821152,
+                "true_weather_only_forecast": false
+              },
+              "pvwatts_zero_loss_optimistic": {
+                "daylight_mae_pct_dc_nameplate": 7.664168,
+                "daylight_mae_w": 76.64168,
+                "daylight_pearson_r": 0.995649,
+                "daylight_poa_gte_50_minutes": 5286,
+                "daylight_rmse_w": 86.088237,
+                "fixed_loss_fraction": 0,
+                "model_ac_energy_kwh_on_same_observed_minutes_only": 39.517023,
+                "operator_revenue_meter_attested": false,
+                "passes_illustrative_research_screen": false,
+                "predeclared_screening_thresholds": {
+                  "absolute_energy_bias_pct": 15,
+                  "nameplate_daylight_mae_pct": 15
+                },
+                "signed_energy_bias_pct": 20.401083,
+                "source_measured_ac_energy_kwh_for_observed_minutes_only": 32.821152,
+                "true_weather_only_forecast": false
+              }
+            },
+            "source_module_count": 5,
+            "reported_dc_capacity_w": 1000,
+            "actual_periods_not_full_year": true
+          },
+          "hash_algorithm": "SHA-256",
+          "boundary": "Public PVDAQ AC/POA/module-temp instrument readings; no independent revenue-meter signature, weather-only site forecast, financial-contract receipts, or claim issuance authority.",
+          "context_hash": "a38abdcbf2ff87c1d7fd85a6976eb78009738b4081bfc9ef80cb1a1c1b467cf2"
+        },
+        {
+          "schema": "solarpunk.constraint.context_manifest.v1",
+          "context_id": "e6e:pvdaq:system4:holdout_2020",
+          "context_type": "independent_physical_model_benchmark",
+          "label": "Original NLR PVDAQ System 4 holdout_2020 observed sensors vs fixed PVWatts",
+          "source": {
+            "provider": "DOE/NLR OEDI PVDAQ",
+            "system_id": 4,
+            "meta_sha256": "999cf2d2d556e3c7452ebd45e534566eef8cad4744cfea87823c49fc50ceb545",
+            "metrics_sha256": "6e377cb9698d4967ba7c5307dc077b3a7348c0c8ff989686afee3b9ab5487c16",
+            "gz_sha256": "72528cd50414ed26315a2939c069645acfaeb9a27d0aa5d51e67c4022cf929c5",
+            "source_sha256": "1347353a142d9466596435393cf9c26f70c76f691e4c5c7c849260b891c971b8",
+            "model_sha256": "95960ab99b0cca7f4bd91172e91a67a200e7c4c568b12317de1260781f2eed43",
+            "runner_sha256": "27ac05b42345a0c39331f24578265c9a91a323f06708b5b4242a8f0e4bed9ec0",
+            "protocol_sha256": "3c1c6960fe83d0973c252941213f30f8cfb30ab94115d50ae762e56de9c093ef",
+            "original_daily_objects": [
+              {
+                "key": "pvdaq/parquet/pvdata/system_id=4/year=2020/month=6/day=10/system_4__date_2020_06_10.snappy.000.parquet",
+                "sha256": "2274d96b1a9d0d1be9e95860ca6f12dc50f49ea4ce21c5c8dda04877b94f06a8"
+              },
+              {
+                "key": "pvdaq/parquet/pvdata/system_id=4/year=2020/month=6/day=11/system_4__date_2020_06_11.snappy.000.parquet",
+                "sha256": "5ff30692345d6bf045eed1c071f18d08260528f258edeafb2c0c8f9589ce103c"
+              },
+              {
+                "key": "pvdaq/parquet/pvdata/system_id=4/year=2020/month=6/day=12/system_4__date_2020_06_12.snappy.000.parquet",
+                "sha256": "fe79f6933cd0859189e86494938f118cd5ccf7efce01b6ce5b87dcfcea59a907"
+              },
+              {
+                "key": "pvdaq/parquet/pvdata/system_id=4/year=2020/month=6/day=13/system_4__date_2020_06_13.snappy.000.parquet",
+                "sha256": "42e72ddb93cc147fb279484a86c6b886b23e3a874a9ee134f3c718eb05773db2"
+              },
+              {
+                "key": "pvdaq/parquet/pvdata/system_id=4/year=2020/month=6/day=14/system_4__date_2020_06_14.snappy.000.parquet",
+                "sha256": "d37410fec18ddabad2dcdf155931fff7d86d8a56944ae97711627202849d73dc"
+              },
+              {
+                "key": "pvdaq/parquet/pvdata/system_id=4/year=2020/month=6/day=15/system_4__date_2020_06_15.snappy.000.parquet",
+                "sha256": "e30dd4ff871b44230ba27d50375c2ac6c7515845994ac131344590dd3eb357fb"
+              },
+              {
+                "key": "pvdaq/parquet/pvdata/system_id=4/year=2020/month=6/day=16/system_4__date_2020_06_16.snappy.000.parquet",
+                "sha256": "40963e7c0b72f50ca9084ff7f2957b295afa1d57f17b09c46de279bf75f9f976"
+              }
+            ]
+          },
+          "spatial_identity": {
+            "latitude": 39.7406,
+            "longitude": -105.1774,
+            "spatial_reference": "WGS84"
+          },
+          "temporal_semantics": {
+            "split": "holdout_2020",
+            "local_source_timestamps": true,
+            "utc_measurements": true,
+            "missing_minutes_not_imputed": true,
+            "source_sensor_conditioned_not_weather_forecast": true
+          },
+          "values": {
+            "quality": {
+              "ac_negative_noise_minutes": 50,
+              "dc_negative_noise_minutes": 12,
+              "expected_minutes": 10080,
+              "missing_or_nonfinite_minutes": 0,
+              "missing_original_minutes": 427,
+              "original_paired_timestamp_rows": 9653,
+              "paired_coverage_fraction": 0.957639,
+              "paired_finite_minutes": 9653,
+              "poa_negative_noise_minutes": 3416
+            },
+            "fixed_physical_model_results": {
+              "pvwatts_reference_14pct_losses": {
+                "daylight_mae_pct_dc_nameplate": 2.103656,
+                "daylight_mae_w": 21.036565,
+                "daylight_pearson_r": 0.996083,
+                "daylight_poa_gte_50_minutes": 5142,
+                "daylight_rmse_w": 29.101898,
+                "fixed_loss_fraction": 0.140757,
+                "model_ac_energy_kwh_on_same_observed_minutes_only": 36.245941,
+                "operator_revenue_meter_attested": false,
+                "passes_illustrative_research_screen": true,
+                "predeclared_screening_thresholds": {
+                  "absolute_energy_bias_pct": 15,
+                  "nameplate_daylight_mae_pct": 15
+                },
+                "signed_energy_bias_pct": 2.444609,
+                "source_measured_ac_energy_kwh_for_observed_minutes_only": 35.381014,
+                "true_weather_only_forecast": false
+              },
+              "pvwatts_zero_loss_optimistic": {
+                "daylight_mae_pct_dc_nameplate": 7.980617,
+                "daylight_mae_w": 79.806171,
+                "daylight_pearson_r": 0.996016,
+                "daylight_poa_gte_50_minutes": 5142,
+                "daylight_rmse_w": 87.313306,
+                "fixed_loss_fraction": 0,
+                "model_ac_energy_kwh_on_same_observed_minutes_only": 42.190591,
+                "operator_revenue_meter_attested": false,
+                "passes_illustrative_research_screen": false,
+                "predeclared_screening_thresholds": {
+                  "absolute_energy_bias_pct": 15,
+                  "nameplate_daylight_mae_pct": 15
+                },
+                "signed_energy_bias_pct": 19.246416,
+                "source_measured_ac_energy_kwh_for_observed_minutes_only": 35.381014,
+                "true_weather_only_forecast": false
+              }
+            },
+            "source_module_count": 5,
+            "reported_dc_capacity_w": 1000,
+            "actual_periods_not_full_year": true
+          },
+          "hash_algorithm": "SHA-256",
+          "boundary": "Public PVDAQ AC/POA/module-temp instrument readings; no independent revenue-meter signature, weather-only site forecast, financial-contract receipts, or claim issuance authority.",
+          "context_hash": "83522ef5b452be738f388e98abf934a9fbdcc653a387bc2482112c448abb2c7f"
+        }
+      ],
+      "evidence_hash": "2095dc4814b6a94491c2a43bae5c72fe8d305042bd67c5613f5030c7941f0477",
+      "raw_intervals_withheld_for_privacy": true
+    }
+  },
+  "source_sha256": "be8199e9b3f1315e3da1f592992e531f934445753a76953a6bcd449de5ef40eb",
+  "source_file": "e6e_pvdaq_system4_policy_assessment.json",
+  "original_source_pin_replay_verified": true,
+  "python_engine_reexecuted_in_this_run": false
+}

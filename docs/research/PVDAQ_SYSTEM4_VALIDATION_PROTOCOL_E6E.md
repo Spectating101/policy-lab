@@ -1,0 +1,17 @@
+# E6e PVDAQ System 4 — protocol frozen ahead of holdout
+
+**2026-10-20.** Previously inspected: PVDAQ metadata and raw sample days 2019-06-15, 2021-06-15. Have NOT inspected 2020 readings; selected 2020 as holdout. Do not call the result independent of PVDAQ sensor records or call the study preregistered by a third party.
+
+**Source:** DOE/NLR PVDAQ OEDI system_id=4, x-Si-1, Golden Colorado. Published July 2025 inventory (SHA256 54ddbd1ef044a7eb822ddf8bf3e53f319606598cc37b20d05c96b4631e03d65c), official system metadata at pvdaq/csv/system_metadata/4_system_metadata.json, and per-day original parquet records under pvdaq/parquet/pvdata/system_id=4. Array: five 200 W Sanyo HIP-200BA3 modules, 1 kW DC, fixed tilt 40°, azimuth 180°, about 39.7406 N -105.1774 W. Original metrics table IDs: 313 plane-of-array irradiance W/m², 314 DC power W, 315 AC power W, 320 ambient temperature °C, 321 module temperature °C. Original timestamp strings include local and UTC.
+
+**Fixed split:** Development diagnostics 2019 June 10–16 inclusive (seven complete source daily partitions); independent time-held-out test 2020 June 10–16 inclusive. Do not select the best individual weather days or substitute missing dates. Raw source daily parquet originals are downloaded outside Git and every object key/SHA pinned; share compact source-derived paired measurements for reproducibility.
+
+**Predeclared physical models:** pvlib 0.13.1 PVWatts DC conversion driven by 1,000 W DC nameplate, *observed* PVDAQ POA irradiance and *observed* PVDAQ module temperature (NOT independently forecast weather), gamma_pdc -0.0045/°C, pvlib PVWatts inverter 96% nominal. Two fixed system-loss assumptions: 14.0757% reference losses and zero-loss optimistic reference. No fit to development or holdout period and no switching preferred scenario after seeing holdout results. This is sensor-assisted electricity conversion validation, not a forecast from independent meteorology.
+
+**Metrics:** 1-minute paired coverage, input missingness, irradiance/output negative noise clipped at zero and counted, observed/predicted AC kWh integrated, signed energy bias %, daylight POA ≥50 W/m² MAE/RMSE in W, daylight nameplate-normalized MAE %, and daytime Pearson correlation. Require ≥95% paired source minutes per period to claim a scored comparison. If insufficient, report data-insufficient instead of imputing.
+
+**Fixed screening diagnostics (research only, NOT certification):** holdout absolute integrated energy bias ≤15% and daylight nameplate-normalized MAE ≤15%; these thresholds are selected before viewing 2020 measurements and are not industry standards. Do not characterize a seven-day in-sample condition as investment-grade, a year-round forecast, verified operator meter authenticity or an issuing asset. Even when physically accurate, Policy Lab evidence assurance remains L0/nonoperator and **BLOCKED at zero eligible kWh** unless actual eligible signed meter evidence and rights exist.
+
+The metadata reports QA caveats including clipping/orientation; original time-series/source channel values and timestamps must be checked. A result conditional on the site's own irradiance and module temperature sensors is fundamentally less independent than a full weather-to-power forecast.
+
+**Stop rules:** No hidden calibration, no live assets or metering rights, no source license assertion without terms review, no bankable finance, no production deployment, no merge to main. If the holdout reveals source schema/quality issues, document post-protocol changes transparently.

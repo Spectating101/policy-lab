@@ -1,0 +1,119 @@
+{
+ "hs_commit": "f28a29e6269d54fc5db308119c0c21b8913e87d0",
+ "kicad": "9.0.2",
+ "results": {
+  "dc_measurement_logger": {
+   "exit": 0,
+   "build_ready": false,
+   "fabrication_ready": false,
+   "circuit_readiness": "logical_preview",
+   "drc_errors": 0,
+   "internal_electrical_errors": 0,
+   "trust_level": "blocked",
+   "kicad_erc_errors": [
+    [
+     "power_pin_not_driven",
+     "Symbol U1 Pin GND [GND, Power input, Line]"
+    ]
+   ],
+   "warnings": [
+    "I2C nets detected \u2014 confirm 4.7k pull-ups to VCC on SDA/SCL (often on breakout boards).",
+    "MCU without explicit decoupling capacitor in netlist \u2014 add 100nF near each IC power pin.",
+    "U4: neo6m_gps uses synthetic through-hole pads. Use the original native PCB source/edit path and verify its actual footprint geometry before fabrication.",
+    "U5: ina219-current uses synthetic through-hole pads. Use the original native PCB source/edit path and verify its actual footprint geometry before fabrication.",
+    "Unfamiliar component electrical contracts are unassessed; a generic ERC pass does not establish their voltage, current or pin-role compatibility."
+   ],
+   "firmware_lines": 13
+  },
+  "s0_pulse_gateway": {
+   "exit": 0,
+   "build_ready": false,
+   "fabrication_ready": false,
+   "circuit_readiness": "logical_preview",
+   "drc_errors": 0,
+   "internal_electrical_errors": 0,
+   "trust_level": "blocked",
+   "kicad_erc_errors": [
+    [
+     "power_pin_not_driven",
+     "Symbol U1 Pin GND [GND, Power input, Line]"
+    ],
+    [
+     "pin_not_connected",
+     "Symbol U5 Pin CATHODE [Cathode_(2), Power input, Line]"
+    ]
+   ],
+   "warnings": [
+    "I2C nets detected \u2014 confirm 4.7k pull-ups to VCC on SDA/SCL (often on breakout boards).",
+    "MCU without explicit decoupling capacitor in netlist \u2014 add 100nF near each IC power pin.",
+    "U4: neo6m_gps uses synthetic through-hole pads. Use the original native PCB source/edit path and verify its actual footprint geometry before fabrication.",
+    "U5: 4n35-optocoupler uses synthetic through-hole pads. Use the original native PCB source/edit path and verify its actual footprint geometry before fabrication.",
+    "Unfamiliar component electrical contracts are unassessed; a generic ERC pass does not establish their voltage, current or pin-role compatibility."
+   ],
+   "firmware_lines": 13
+  },
+  "stock:usb_esp_bme280": {
+   "exit": 0,
+   "build_ready": false,
+   "fabrication_ready": false,
+   "circuit_readiness": "build_ready",
+   "drc_errors": 0,
+   "internal_electrical_errors": 0,
+   "trust_level": "blocked",
+   "kicad_erc_errors": [
+    [
+     "power_pin_not_driven",
+     "Symbol U1 Pin GND [GND, Power input, Line]"
+    ]
+   ],
+   "warnings": [
+    "I2C-class sensor detected \u2014 confirm 4.7k pull-ups to VCC on SDA/SCL."
+   ],
+   "firmware_lines": 13
+  },
+  "stock:usb_esp_dht22": {
+   "exit": 0,
+   "build_ready": false,
+   "fabrication_ready": false,
+   "circuit_readiness": "build_ready",
+   "drc_errors": 0,
+   "internal_electrical_errors": 0,
+   "trust_level": "blocked",
+   "kicad_erc_errors": [
+    [
+     "power_pin_not_driven",
+     "Symbol U1 Pin GND [GND, Power input, Line]"
+    ],
+    [
+     "pin_not_connected",
+     "Symbol U2 Pin 3V3 [3V3, Power output, Line]"
+    ]
+   ],
+   "warnings": [],
+   "firmware_lines": 24
+  },
+  "stock:usb_esp_oled": {
+   "exit": 0,
+   "build_ready": false,
+   "fabrication_ready": false,
+   "circuit_readiness": "build_ready",
+   "drc_errors": 0,
+   "internal_electrical_errors": 0,
+   "trust_level": "blocked",
+   "kicad_erc_errors": [
+    [
+     "power_pin_not_driven",
+     "Symbol U1 Pin GND [GND, Power input, Line]"
+    ],
+    [
+     "pin_not_connected",
+     "Symbol U2 Pin 3V3 [3V3, Power output, Line]"
+    ]
+   ],
+   "warnings": [
+    "I2C-class sensor detected \u2014 confirm 4.7k pull-ups to VCC on SDA/SCL."
+   ],
+   "firmware_lines": 13
+  }
+ }
+}

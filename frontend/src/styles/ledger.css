@@ -1,0 +1,890 @@
+/* Ledger world: the front page (#lab) and its shared pieces (stamps, ruled sheet).
+   Tokens live in index.css :root. Solar amber appears only on generation data. */
+
+.lg-page {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 4vw, 40px) 24px;
+  color: var(--ink);
+}
+
+/* Opening: the question, and two equal doors */
+.lg-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: end;
+  padding: clamp(24px, 3.4vw, 44px) 0 clamp(20px, 2.2vw, 28px);
+}
+
+.lg-hero h1 {
+  font-size: clamp(2.5rem, 5vw, 4.1rem);
+  font-weight: 760;
+  font-stretch: 70%;
+  line-height: 0.94;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.lg-hero p {
+  margin-top: 20px;
+  max-width: 52ch;
+  font-size: 1.125rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.lg-doors {
+  display: grid;
+  gap: 12px;
+}
+
+.lg-doors button {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  padding: 16px 20px 17px;
+  text-align: left;
+  color: var(--ink);
+  background: var(--slip);
+  border: 1px solid var(--ink);
+  border-radius: 3px;
+  cursor: pointer;
+  transition: background-color 160ms cubic-bezier(0.16, 1, 0.3, 1), color 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lg-doors button strong {
+  font-size: 1.3rem;
+  font-weight: 700;
+  font-stretch: 82%;
+}
+
+.lg-doors button span {
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+.lg-doors button:hover {
+  color: var(--slip);
+  background: var(--ink);
+}
+
+.lg-doors button:hover span {
+  color: #D5DBE1;
+}
+
+/* The ruled sheet */
+.lg-sheet {
+  background-color: var(--slip);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  box-shadow: 0 1px 1px rgba(27, 36, 48, 0.05), 0 18px 40px -24px rgba(27, 36, 48, 0.35);
+}
+
+.lg-sheet-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 24px;
+  padding: 18px clamp(16px, 3vw, 28px) 14px;
+  background: var(--slip);
+  border-bottom: 3px double var(--ink);
+}
+
+.lg-sheet-head h2 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  font-stretch: 85%;
+}
+
+.lg-sheet-head p {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.lg-sheet-head a,
+.lg-tick a {
+  color: var(--ink);
+  text-underline-offset: 3px;
+  text-decoration-color: var(--rule-blue);
+}
+
+.lg-sheet-body {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+}
+
+.lg-posting {
+  position: relative;
+  padding: 22px clamp(16px, 3vw, 28px);
+}
+
+/* A real day, in solar amber */
+.lg-chart {
+  --chart-h: 140px;
+  position: relative;
+  margin: 0;
+}
+
+.lg-chart svg {
+  display: block;
+  width: 100%;
+  height: var(--chart-h);
+}
+
+.lg-chart-bar {
+  fill: var(--solar);
+}
+
+.lg-chart-grid {
+  stroke: var(--rule-blue);
+  stroke-width: 1;
+  opacity: 0.55;
+  vector-effect: non-scaling-stroke;
+}
+
+.lg-chart-cap {
+  stroke: var(--ink);
+  stroke-width: 1;
+  stroke-dasharray: 5 4;
+  vector-effect: non-scaling-stroke;
+}
+
+.lg-chart-base {
+  stroke: var(--ink);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.lg-chart-cap-label {
+  position: absolute;
+  top: calc(var(--chart-h) * var(--cap-at));
+  left: 0;
+  padding: 0 6px 0 0;
+  font-size: 0.8rem;
+  line-height: 1;
+  color: var(--ink-soft);
+  background: var(--slip);
+  transform: translateY(-140%);
+}
+
+.lg-decision {
+  padding: 6px 0 14px;
+}
+
+.lg-decision .lg-stamp::first-letter {
+  text-transform: uppercase;
+}
+
+.lg-chart-hours {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 6px;
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+
+/* Posting: claimed against the file */
+.lg-figures {
+  width: 100%;
+  margin-top: 22px;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.lg-figures th {
+  padding: 0 0 4px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: left;
+  color: var(--ink-soft);
+}
+
+.lg-figures td {
+  padding: 0 0 8px;
+  border-bottom: 3px double var(--ink);
+}
+
+.lg-figures th + th,
+.lg-figures td + td {
+  padding-left: 18px;
+  border-left: 1px solid var(--rule-blue);
+}
+
+.lg-figure del {
+  text-decoration: line-through 3px var(--stamp-block);
+}
+
+.lg-correction {
+  margin-left: 10px;
+  font-size: 0.55em;
+  font-weight: 650;
+  font-stretch: 80%;
+  text-decoration: none;
+  color: var(--stamp-block);
+  display: inline-block;
+}
+
+.lg-correction span {
+  font-size: 0.75em;
+  font-weight: 500;
+  color: var(--stamp-block);
+}
+
+.lg-figure {
+  font-size: clamp(2.2rem, 4.4vw, 3.4rem);
+  font-weight: 720;
+  font-stretch: 72%;
+  line-height: 1;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.lg-figure label {
+  cursor: inherit;
+}
+
+.lg-figure span {
+  font-size: 1rem;
+  font-weight: 500;
+  font-stretch: 100%;
+  color: var(--ink-soft);
+}
+
+.lg-figure-file {
+  color: var(--ink-soft);
+}
+
+.lg-figure-over {
+  color: var(--stamp-block);
+}
+
+/* The claim scale: drag the claim along the same kWh axis as the file */
+.lg-scale {
+  position: relative;
+  margin-top: 40px;
+  padding-bottom: 22px;
+}
+
+.lg-scale-track {
+  position: relative;
+  height: 12px;
+  background-color: rgba(157, 180, 200, 0.22);
+}
+
+.lg-scale-tick {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--rule-blue);
+}
+
+.lg-scale-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--ink);
+}
+
+.lg-scale-over {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: var(--stamp-block);
+}
+
+.lg-scale-file {
+  position: absolute;
+  top: -8px;
+  bottom: -8px;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--ink);
+}
+
+.lg-scale-input {
+  position: absolute;
+  top: -10px;
+  left: 0;
+  width: 100%;
+  height: 32px;
+  margin: 0;
+  background: transparent;
+  cursor: ew-resize;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.lg-scale-input::-webkit-slider-runnable-track {
+  height: 32px;
+  background: transparent;
+}
+
+.lg-scale-input::-moz-range-track {
+  height: 32px;
+  background: transparent;
+}
+
+.lg-scale-input::-webkit-slider-thumb {
+  width: 16px;
+  height: 32px;
+  background: var(--slip);
+  border: 2px solid var(--ink);
+  border-radius: 2px;
+  box-shadow: 0 2px 6px rgba(27, 36, 48, 0.25);
+  -webkit-appearance: none;
+}
+
+.lg-scale-input::-moz-range-thumb {
+  width: 12px;
+  height: 28px;
+  background: var(--slip);
+  border: 2px solid var(--ink);
+  border-radius: 2px;
+  box-shadow: 0 2px 6px rgba(27, 36, 48, 0.25);
+}
+
+.lg-scale-input:focus-visible {
+  outline: 2px solid var(--stamp-missing);
+  outline-offset: 4px;
+}
+
+.lg-scale-marks {
+  position: absolute;
+  inset: auto 0 0;
+  height: 16px;
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+
+.lg-scale-marks span {
+  position: absolute;
+  top: 0;
+  white-space: nowrap;
+}
+
+.lg-scale-marks .lg-scale-file-label {
+  top: -50px;
+  transform: translateX(-50%);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.lg-hint {
+  margin-top: 10px;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+.lg-red {
+  color: var(--stamp-block);
+}
+
+/* Paperwork: example declarations */
+.lg-papers {
+  display: grid;
+  gap: 12px;
+  margin: 22px 0 0;
+  padding: 16px 0 0;
+  border: 0;
+  border-top: 1px solid var(--ink);
+}
+
+.lg-papers legend {
+  float: left;
+  width: 100%;
+  padding: 0;
+  font-weight: 700;
+}
+
+.lg-papers legend span {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+.lg-papers-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+
+.lg-papers-label {
+  font-size: 0.95rem;
+}
+
+.lg-segments {
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: auto;
+  border: 1px solid var(--ink);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.lg-segments label {
+  position: relative;
+  padding: 6px 12px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  background: var(--slip);
+}
+
+.lg-segments label + label {
+  border-left: 1px solid var(--ink);
+}
+
+.lg-segments label.on {
+  color: var(--slip);
+  background: var(--ink);
+}
+
+.lg-segments input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-width: 24px;
+  min-height: 24px;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.lg-segments label:focus-within {
+  outline: 2px solid var(--stamp-missing);
+  outline-offset: -4px;
+}
+
+.lg-segments label.on:focus-within {
+  outline-color: var(--slip);
+}
+
+.lg-papers-row,
+.lg-tick {
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--rule-blue);
+}
+
+.lg-tick {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.lg-tick input {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--ink);
+}
+
+/* Reconciliation */
+.lg-reconcile {
+  padding: 22px clamp(16px, 3vw, 28px) 24px;
+  border-left: 1px solid var(--rule-blue);
+  background: rgba(251, 252, 252, 0.72);
+}
+
+.lg-reconcile-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 3px double var(--ink);
+}
+
+.lg-reconcile h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  font-stretch: 85%;
+}
+
+.lg-reconcile ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lg-line {
+  padding: 12px 0 13px;
+  border-bottom: 1px solid var(--rule-blue);
+}
+
+.lg-line-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.lg-line-head strong {
+  font-weight: 650;
+}
+
+.lg-line p {
+  margin-top: 4px;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.lg-block .lg-line-head strong,
+.lg-block p {
+  color: var(--stamp-block);
+}
+
+.lg-total {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 3px double var(--ink);
+}
+
+.lg-total-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.lg-total-head strong {
+  font-size: 1.1rem;
+}
+
+.lg-total p {
+  margin-top: 10px;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.lg-total .lg-ref {
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
+/* Rubber stamps: the word carries the result, the ink repeats it */
+.lg-stamp {
+  flex: none;
+  display: inline-block;
+  padding: 3px 8px 2px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  font-stretch: 78%;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border: 2px solid currentColor;
+  border-radius: 3px;
+  transition: color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lg-stamp-pass { color: var(--stamp-pass); background: rgba(35, 112, 74, 0.06); }
+.lg-stamp-block { color: var(--stamp-block); background: rgba(179, 38, 30, 0.06); }
+.lg-stamp-missing { color: var(--stamp-missing); background: rgba(45, 85, 160, 0.06); }
+.lg-stamp-warning { color: var(--stamp-warn); background: rgba(224, 162, 27, 0.1); }
+
+.lg-stamp-large {
+  padding: 6px 14px 5px;
+  font-size: 1.25rem;
+  border-width: 2px;
+}
+
+/* The study */
+.st-study {
+  padding: clamp(64px, 9vw, 112px) 0 clamp(40px, 6vw, 72px);
+  outline: none;
+}
+
+.st-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(20px, 4vw, 56px);
+  align-items: start;
+  margin-bottom: 32px;
+}
+
+.st-intro h2 {
+  font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+  font-weight: 740;
+  font-stretch: 74%;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.st-intro p {
+  max-width: 62ch;
+  font-size: 1.02rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.st-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--slip);
+  border: 1px solid var(--rule);
+}
+
+.st-table th,
+.st-table td {
+  padding: 10px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--rule-blue);
+}
+
+.st-table thead th {
+  font-size: 0.85rem;
+  font-weight: 650;
+  color: var(--ink-soft);
+  border-bottom: 2px solid var(--ink);
+}
+
+.st-table tbody th {
+  font-weight: 500;
+}
+
+.st-note {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+
+/* Controls sit on a washed band; one double rule closes the band, not every control row. */
+.st-clean th,
+.st-clean td {
+  background: var(--surface-2);
+}
+
+.st-clean:last-child th,
+.st-clean:last-child td {
+  border-bottom: 3px double var(--ink);
+}
+
+.st-short {
+  display: none;
+}
+
+@media (max-width: 560px) {
+  .st-long {
+    display: none;
+  }
+
+  .st-short {
+    display: inline;
+  }
+}
+
+.st-word {
+  width: auto;
+  margin-right: 0;
+  font-weight: 650;
+  font-size: 0.9rem;
+}
+
+.st-num {
+  width: 30%;
+  white-space: nowrap;
+}
+
+.st-fig {
+  display: inline-block;
+  width: 5.2ch;
+  margin-right: 12px;
+  text-align: right;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.st-bar {
+  display: inline-block;
+  width: calc(100% - 5.2ch - 16px);
+  max-width: 220px;
+  height: 8px;
+  vertical-align: middle;
+  background: rgba(157, 180, 200, 0.3);
+}
+
+.st-bar span {
+  display: block;
+  height: 100%;
+}
+
+.st-bar-alone span {
+  background: var(--ink-soft);
+}
+
+.st-bar-record span {
+  background: var(--ink);
+}
+
+.st-after {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(220px, 1fr);
+  gap: clamp(20px, 4vw, 56px);
+  margin-top: 36px;
+}
+
+.st-after h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  font-stretch: 85%;
+}
+
+.st-after p {
+  margin-top: 10px;
+  max-width: 66ch;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.st-links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--ink);
+}
+
+.st-links li {
+  border-bottom: 1px solid var(--rule-blue);
+}
+
+.st-links a {
+  display: block;
+  padding: 10px 0;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--rule-blue);
+  text-underline-offset: 4px;
+}
+
+.st-links a:hover {
+  text-decoration-color: var(--ink);
+}
+
+/* Limits, stated once */
+.lg-limits {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: clamp(16px, 4vw, 56px);
+  padding: 32px 0 clamp(48px, 7vw, 80px);
+  border-top: 3px double var(--ink);
+}
+
+.lg-limits h2 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  font-stretch: 85%;
+}
+
+.lg-limits p {
+  max-width: 60ch;
+  line-height: 1.6;
+}
+
+/* Controlled cases */
+.lg-cases {
+  padding: 32px 0 clamp(56px, 8vw, 96px);
+  border-top: 1px solid var(--ink);
+}
+
+.lg-cases-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px 32px;
+  margin-bottom: 24px;
+}
+
+.lg-cases-head h2 {
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-weight: 720;
+  font-stretch: 78%;
+}
+
+.lg-cases-head p {
+  margin-top: 8px;
+  max-width: 62ch;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+
+.lg-cases .platform-panel header h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  .lg-hero,
+  .lg-sheet-body,
+  .st-intro,
+  .st-after,
+  .lg-limits {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lg-reconcile {
+    border-left: 0;
+    border-top: 3px double var(--ink);
+  }
+}
+
+@media (max-width: 560px) {
+  .st-table th,
+  .st-table td {
+    padding: 9px 10px;
+  }
+
+  .st-num {
+    width: auto;
+    white-space: normal;
+  }
+
+  .st-bar {
+    display: block;
+    width: 100%;
+    margin-top: 4px;
+  }
+
+  .st-fig {
+    width: auto;
+    margin: 0;
+  }
+
+  .lg-chart {
+    --chart-h: 132px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lg-doors button,
+  .lg-stamp {
+    transition: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .lg-segments {
+    display: grid;
+    grid-auto-columns: 1fr;
+    width: 100%;
+  }
+
+  .lg-segments label {
+    text-align: center;
+  }
+}
+
+/* Check flow headings wrap into even lines rather than leaving one word alone. */
+.ck-shell :is(h1, h2, h3),
+.e11-start-shell :is(h1, h2, h3) {
+  text-wrap: balance;
+}

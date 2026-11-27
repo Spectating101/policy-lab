@@ -1,0 +1,9 @@
+{
+  "status": "completed",
+  "job_id": "pilot-f7-runtime3",
+  "action": "hardware-policy-review",
+  "parent_job_id": null,
+  "input_sha256": "f773ce4a7e79947af48c1418dd61d253ec6621554a740bd904bdf503879cad61",
+  "result_sha256": "b99fb7b3fe72f9b524547ab859a2e8a0d26c2b1f0d0f12f868c68513a9ec2a79",
+  "completed_at": "2026-11-19T07:50:42.623Z"
+}

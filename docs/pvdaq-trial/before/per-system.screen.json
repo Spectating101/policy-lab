@@ -1,0 +1,1224 @@
+{
+  "10000": {
+    "site_id": "PVDAQ-10000",
+    "status": "HOLD",
+    "reasons": [
+      "NIGHT_OUTPUT could not be checked, so it cannot clear this site. No night interval was examined: no reading lies wholly in the dark at the site (readings too coarse, or a period with no full night).",
+      "PEER_YIELD could not be checked, so it cannot clear this site. Only 0 neighbouring sites to compare with (at least 10 needed).",
+      "COPIED_SERIES could not be checked, so it cannot clear this site. No other sites to compare with."
+    ],
+    "total_kwh": 226.58,
+    "whole_days": 31,
+    "partial_days": 0,
+    "not_checked": [
+      "NIGHT_OUTPUT: No night interval was examined: no reading lies wholly in the dark at the site (readings too coarse, or a period with no full night).",
+      "PEER_YIELD: Only 0 neighbouring sites to compare with (at least 10 needed).",
+      "COPIED_SERIES: No other sites to compare with."
+    ],
+    "not_run": [
+      "WEATHER_YIELD: no calibrated weather_ratio and no sunshine data were supplied."
+    ],
+    "checks": [
+      {
+        "id": "DATA_COMPLETENESS",
+        "status": "PASS",
+        "metric": 1,
+        "threshold": 0.95
+      },
+      {
+        "id": "DAYLIGHT_FLATLINE",
+        "status": "PASS",
+        "metric": 1,
+        "threshold": 6
+      },
+      {
+        "id": "REPEATED_DAYS",
+        "status": "PASS",
+        "metric": 0,
+        "threshold": 0
+      },
+      {
+        "id": "NIGHT_OUTPUT",
+        "status": "HOLD",
+        "metric": null,
+        "threshold": 0.20394736842105265,
+        "could_not_check": true
+      },
+      {
+        "id": "PEER_YIELD",
+        "status": "HOLD",
+        "metric": null,
+        "threshold": 1.397,
+        "could_not_check": true
+      },
+      {
+        "id": "COPIED_SERIES",
+        "status": "HOLD",
+        "metric": 0,
+        "threshold": 0,
+        "could_not_check": true
+      }
+    ]
+  },
+  "10014": {
+    "site_id": "PVDAQ-10014",
+    "status": "HOLD",
+    "reasons": [
+      "NIGHT_OUTPUT could not be checked, so it cannot clear this site. No night interval was examined: no reading lies wholly in the dark at the site (readings too coarse, or a period with no full night).",
+      "PEER_YIELD could not be checked, so it cannot clear this site. Only 0 neighbouring sites to compare with (at least 10 needed).",
+      "COPIED_SERIES could not be checked, so it cannot clear this site. No other sites to compare with."
+    ],
+    "total_kwh": 891.382,
+    "whole_days": 31,
+    "partial_days": 0,
+    "not_checked": [
+      "NIGHT_OUTPUT: No night interval was examined: no reading lies wholly in the dark at the site (readings too coarse, or a period with no full night).",
+      "PEER_YIELD: Only 0 neighbouring sites to compare with (at least 10 needed).",
+      "COPIED_SERIES: No other sites to compare with."
+    ],
+    "not_run": [
+      "WEATHER_YIELD: no calibrated weather_ratio and no sunshine data were supplied."
+    ],
+    "checks": [
+      {
+        "id": "DATA_COMPLETENESS",
+        "status": "PASS",
+        "metric": 1,
+        "threshold": 0.95
+      },
+      {
+        "id": "DAYLIGHT_FLATLINE",
+        "status": "PASS",
+        "metric": 1,
+        "threshold": 6
+      },
+      {
+        "id": "REPEATED_DAYS",
+        "status": "PASS",
+        "metric": 0,
+        "threshold": 0
+      },
+      {
+        "id": "NIGHT_OUTPUT",
+        "status": "HOLD",
+        "metric": null,
+        "threshold": 0.20394736842105265,
+        "could_not_check": true
+      },
+      {
+        "id": "PEER_YIELD",
+        "status": "HOLD",
+        "metric": null,
+        "threshold": 1.397,
+        "could_not_check": true
+      },
+      {
+        "id": "COPIED_SERIES",
+        "status": "HOLD",
+        "metric": 0,
+        "threshold": 0,
+        "could_not_check": true
+      }
+    ]
+  },
+  "10017": {
+    "site_id": "PVDAQ-10017",
+    "status": "HOLD",
+    "reasons": [
+      "NIGHT_OUTPUT could not be checked, so it cannot clear this site. No night interval was examined: no reading lies wholly in the dark at the site (readings too coarse, or a period with no full night).",
+      "PEER_YIELD could not be checked, so it cannot clear this site. Only 0 neighbouring sites to compare with (at least 10 needed).",
+      "COPIED_SERIES could not be checked, so it cannot clear this site. No other sites to compare with."
+    ],
+    "total_kwh": 239.903,
+    "whole_days": 31,
+    "partial_days": 0,
+    "not_checked": [
+      "NIGHT_OUTPUT: No night interval was examined: no reading lies wholly in the dark at the site (readings too coarse, or a period with no full night).",
+      "PEER_YIELD: Only 0 neighbouring sites to compare with (at least 10 needed).",
+      "COPIED_SERIES: No other sites to compare with."
+    ],
+    "not_run": [
+      "WEATHER_YIELD: no calibrated weather_ratio and no sunshine data were supplied."
+    ],
+    "checks": [
+      {
+        "id": "DATA_COMPLETENESS",
+        "status": "PASS",
+        "metric": 1,
+        "threshold": 0.95
+      },
+      {
+        "id": "DAYLIGHT_FLATLINE",
+        "status": "PASS",
+        "metric": 1,
+        "threshold": 6
+      },
+      {
+        "id": "REPEATED_DAYS",
+        "status": "PASS",
+        "metric": 0,
+        "threshold": 0
+      },
+      {
+        "id": "NIGHT_OUTPUT",
+        "status": "HOLD",
+        "metric": null,
+        "threshold": 0.20394736842105265,
+        "could_not_check": true
+      },
+      {
+        "id": "PEER_YIELD",
+        "status": "HOLD",
+        "metric": null,
+        "threshold": 1.397,
+        "could_not_check": true
+      },
+      {
+        "id": "COPIED_SERIES",
+        "status": "HOLD",
+        "metric": 0,
+        "threshold": 0,
+        "could_not_check": true
+      }
+    ]
+  },
+  "10020": {
+    "site_id": "PVDAQ-10020",
+    "status": "HOLD",
+    "reasons": [
+      "NIGHT_OUTPUT could not be checked, so it cannot clear this site. No night interval was examined: no reading lies wholly in the dark at the site (readings too coarse, or a period with no full night).",
+      "PEER_YIELD could not be checked, so it cannot clear this site. Only 0 neighbouring sites to compare with (at least 10 needed).",
+      "COPIED_SERIES could not be checked, so it cannot clear this site. No other sites to compare with."
+    ],
+    "total_kwh": 467.636,
+    "whole_days": 31,
+    "partial_days": 0,
+    "not_checked": [
+      "NIGHT_OUTPUT: No night interval was examined: no reading lies wholly in the dark at the site (readings too coarse, or a period with no full night).",
+      "PEER_YIELD: Only 0 neighbouring sites to compare with (at least 10 needed).",
+      "COPIED_SERIES: No other sites to compare with."
+    ],
+    "not_run": [
+      "WEATHER_YIELD: no calibrated weather_ratio and no sunshine data were supplied."
+    ],
+    "checks": [
+      {
+        "id": "DATA_COMPLETENESS",
+        "status": "PASS",
+        "metric": 1,
+        "threshold": 0.95
+      },
+      {
+        "id": "DAYLIGHT_FLATLINE",
+        "status": "PASS",
+        "metric": 1,
+        "threshold": 6
+      },
+      {
+        "id": "REPEATED_DAYS",
+        "status": "PASS",
+        "metric": 0,
+        "threshold": 0
+      },
+      {
+        "id": "NIGHT_OUTPUT",
+        "status": "HOLD",
+        "metric": null,
+        "threshold": 0.20394736842105265,
+        "could_not_check": true
+      },
+      {
+        "id": "PEER_YIELD",
+        "status": "HOLD",
+        "metric": null,
+        "threshold": 1.397,
+        "could_not_check": true
+      },
+      {
+        "id": "COPIED_SERIES",
+        "status": "HOLD",
+        "metric": 0,
+        "threshold": 0,
+        "could_not_check": true
+      }
+    ]
+  },
+  "10021": {
+    "site_id": "PVDAQ-10021",
+    "status": "HOLD",
+    "reasons": [
+      "NIGHT_OUTPUT could not be checked, so it cannot clear this site. No night interval was examined: no reading lies wholly in the dark at the site (readings too coarse, or a period with no full night).",
+      "PEER_YIELD could not be checked, so it cannot clear this site. Only 0 neighbouring sites to compare with (at least 10 needed).",
+      "COPIED_SERIES could not be checked, so it cannot clear this site. No other sites to compare with."
+    ],
+    "total_kwh": 599.921,
+    "whole_days": 31,
+    "partial_days": 0,
+    "not_checked": [
+      "NIGHT_OUTPUT: No night interval was examined: no reading lies wholly in the dark at the site (readings too coarse, or a period with no full night).",
+      "PEER_YIELD: Only 0 neighbouring sites to compare with (at least 10 needed).",
+      "COPIED_SERIES: No other sites to compare with."
+    ],
+    "not_run": [
+      "WEATHER_YIELD: no calibrated weather_ratio and no sunshine data were supplied."
+    ],
+    "checks": [
+      {
+        "id": "DATA_COMPLETENESS",
+        "status": "PASS",
+        "metric": 1,
+        "threshold": 0.95
+      },
+      {
+        "id": "DAYLIGHT_FLATLINE",
+        "status": "PASS",
+        "metric": 1,
+        "threshold": 6
+      },
+      {
+        "id": "REPEATED_DAYS",
+        "status": "PASS",
+        "metric": 0,
+        "threshold": 0
+      },
+      {
+        "id": "NIGHT_OUTPUT",
+        "status": "HOLD",
+        "metric": null,
+        "threshold": 0.20394736842105265,
+        "could_not_check": true
+      },
+      {
+        "id": "PEER_YIELD",
+        "status": "HOLD",
+        "metric": null,
+        "threshold": 1.397,
+        "could_not_check": true
+      },
+      {
+        "id": "COPIED_SERIES",
+        "status": "HOLD",
+        "metric": 0,
+        "threshold": 0,
+        "could_not_check": true
+      }
+    ]
+  },
+  "10022": {
+    "site_id": "PVDAQ-10022",
+    "status": "HOLD",
+    "reasons": [
+      "NIGHT_OUTPUT could not be checked, so it cannot clear this site. No night interval was examined: no reading lies wholly in the dark at the site (readings too coarse, or a period with no full night).",
+      "PEER_YIELD could not be checked, so it cannot clear this site. Only 0 neighbouring sites to compare with (at least 10 needed).",
+      "COPIED_SERIES could not be checked, so it cannot clear this site. No other sites to compare with."
+    ],
+    "total_kwh": 467.634,
+    "whole_days": 31,
+    "partial_days": 0,
+    "not_checked": [
+      "NIGHT_OUTPUT: No night interval was examined: no reading lies wholly in the dark at the site (readings too coarse, or a period with no full night).",
+      "PEER_YIELD: Only 0 neighbouring sites to compare with (at least 10 needed).",
+      "COPIED_SERIES: No other sites to compare with."
+    ],
+    "not_run": [
+      "WEATHER_YIELD: no calibrated weather_ratio and no sunshine data were supplied."
+    ],
+    "checks": [
+      {
+        "id": "DATA_COMPLETENESS",
+        "status": "PASS",
+        "metric": 1,
+        "threshold": 0.95
+      },
+      {
+        "id": "DAYLIGHT_FLATLINE",
+        "status": "PASS",
+        "metric": 1,
+        "threshold": 6
+      },
+      {
+        "id": "REPEATED_DAYS",
+        "status": "PASS",
+        "metric": 0,
+        "threshold": 0
+      },
+      {
+        "id": "NIGHT_OUTPUT",
+        "status": "HOLD",
+        "metric": null,
+        "threshold": 0.20394736842105265,
+        "could_not_check": true
+      },
+      {
+        "id": "PEER_YIELD",
+        "status": "HOLD",
+        "metric": null,
+        "threshold": 1.397,
+        "could_not_check": true
+      },
+      {
+        "id": "COPIED_SERIES",
+        "status": "HOLD",
+        "metric": 0,
+        "threshold": 0,
+        "could_not_check": true
+      }
+    ]
+  },
+  "10034": {
+    "site_id": "PVDAQ-10034",
+    "status": "HOLD",
+    "reasons": [
+      "NIGHT_OUTPUT could not be checked, so it cannot clear this site. No night interval was examined: no reading lies wholly in the dark at the site (readings too coarse, or a period with no full night).",
+      "PEER_YIELD could not be checked, so it cannot clear this site. Only 0 neighbouring sites to compare with (at least 10 needed).",
+      "COPIED_SERIES could not be checked, so it cannot clear this site. No other sites to compare with."
+    ],
+    "total_kwh": 74.332,
+    "whole_days": 31,
+    "partial_days": 0,
+    "not_checked": [
+      "NIGHT_OUTPUT: No night interval was examined: no reading lies wholly in the dark at the site (readings too coarse, or a period with no full night).",
+      "PEER_YIELD: Only 0 neighbouring sites to compare with (at least 10 needed).",
+      "COPIED_SERIES: No other sites to compare with."
+    ],
+    "not_run": [
+      "WEATHER_YIELD: no calibrated weather_ratio and no sunshine data were supplied."
+    ],
+    "checks": [
+      {
+        "id": "DATA_COMPLETENESS",
+        "status": "PASS",
+        "metric": 1,
+        "threshold": 0.95
+      },
+      {
+        "id": "DAYLIGHT_FLATLINE",
+        "status": "PASS",
+        "metric": 1,
+        "threshold": 6
+      },
+      {
+        "id": "REPEATED_DAYS",
+        "status": "PASS",
+        "metric": 0,
+        "threshold": 0
+      },
+      {
+        "id": "NIGHT_OUTPUT",
+        "status": "HOLD",
+        "metric": null,
+        "threshold": 0.20394736842105265,
+        "could_not_check": true
+      },
+      {
+        "id": "PEER_YIELD",
+        "status": "HOLD",
+        "metric": null,
+        "threshold": 1.397,
+        "could_not_check": true
+      },
+      {
+        "id": "COPIED_SERIES",
+        "status": "HOLD",
+        "metric": 0,
+        "threshold": 0,
+        "could_not_check": true
+      }
+    ]
+  },
+  "10046": {
+    "site_id": "PVDAQ-10046",
+    "status": "HOLD",
+    "reasons": [
+      "NIGHT_OUTPUT could not be checked, so it cannot clear this site. No night interval was examined: no reading lies wholly in the dark at the site (readings too coarse, or a period with no full night).",
+      "PEER_YIELD could not be checked, so it cannot clear this site. Only 0 neighbouring sites to compare with (at least 10 needed).",
+      "COPIED_SERIES could not be checked, so it cannot clear this site. No other sites to compare with."
+    ],
+    "total_kwh": 509.312,
+    "whole_days": 31,
+    "partial_days": 0,
+    "not_checked": [
+      "NIGHT_OUTPUT: No night interval was examined: no reading lies wholly in the dark at the site (readings too coarse, or a period with no full night).",
+      "PEER_YIELD: Only 0 neighbouring sites to compare with (at least 10 needed).",
+      "COPIED_SERIES: No other sites to compare with."
+    ],
+    "not_run": [
+      "WEATHER_YIELD: no calibrated weather_ratio and no sunshine data were supplied."
+    ],
+    "checks": [
+      {
+        "id": "DATA_COMPLETENESS",
+        "status": "PASS",
+        "metric": 1,
+        "threshold": 0.95
+      },
+      {
+        "id": "DAYLIGHT_FLATLINE",
+        "status": "PASS",
+        "metric": 1,
+        "threshold": 6
+      },
+      {
+        "id": "REPEATED_DAYS",
+        "status": "PASS",
+        "metric": 0,
+        "threshold": 0
+      },
+      {
+        "id": "NIGHT_OUTPUT",
+        "status": "HOLD",
+        "metric": null,
+        "threshold": 0.20394736842105265,
+        "could_not_check": true
+      },
+      {
+        "id": "PEER_YIELD",
+        "status": "HOLD",
+        "metric": null,
+        "threshold": 1.397,
+        "could_not_check": true
+      },
+      {
+        "id": "COPIED_SERIES",
+        "status": "HOLD",
+        "metric": 0,
+        "threshold": 0,
+        "could_not_check": true
+      }
+    ]
+  },
+  "10053": {
+    "site_id": "PVDAQ-10053",
+    "status": "HOLD",
+    "reasons": [
+      "NIGHT_OUTPUT could not be checked, so it cannot clear this site. No night interval was examined: no reading lies wholly in the dark at the site (readings too coarse, or a period with no full night).",
+      "PEER_YIELD could not be checked, so it cannot clear this site. Only 0 neighbouring sites to compare with (at least 10 needed).",
+      "COPIED_SERIES could not be checked, so it cannot clear this site. No other sites to compare with."
+    ],
+    "total_kwh": 394.429,
+    "whole_days": 31,
+    "partial_days": 0,
+    "not_checked": [
+      "NIGHT_OUTPUT: No night interval was examined: no reading lies wholly in the dark at the site (readings too coarse, or a period with no full night).",
+      "PEER_YIELD: Only 0 neighbouring sites to compare with (at least 10 needed).",
+      "COPIED_SERIES: No other sites to compare with."
+    ],
+    "not_run": [
+      "WEATHER_YIELD: no calibrated weather_ratio and no sunshine data were supplied."
+    ],
+    "checks": [
+      {
+        "id": "DATA_COMPLETENESS",
+        "status": "PASS",
+        "metric": 1,
+        "threshold": 0.95
+      },
+      {
+        "id": "DAYLIGHT_FLATLINE",
+        "status": "PASS",
+        "metric": 1,
+        "threshold": 6
+      },
+      {
+        "id": "REPEATED_DAYS",
+        "status": "PASS",
+        "metric": 0,
+        "threshold": 0
+      },
+      {
+        "id": "NIGHT_OUTPUT",
+        "status": "HOLD",
+        "metric": null,
+        "threshold": 0.20394736842105265,
+        "could_not_check": true
+      },
+      {
+        "id": "PEER_YIELD",
+        "status": "HOLD",
+        "metric": null,
+        "threshold": 1.397,
+        "could_not_check": true
+      },
+      {
+        "id": "COPIED_SERIES",
+        "status": "HOLD",
+        "metric": 0,
+        "threshold": 0,
+        "could_not_check": true
+      }
+    ]
+  },
+  "10058": {
+    "site_id": "PVDAQ-10058",
+    "status": "HOLD",
+    "reasons": [
+      "NIGHT_OUTPUT could not be checked, so it cannot clear this site. No night interval was examined: no reading lies wholly in the dark at the site (readings too coarse, or a period with no full night).",
+      "PEER_YIELD could not be checked, so it cannot clear this site. Only 0 neighbouring sites to compare with (at least 10 needed).",
+      "COPIED_SERIES could not be checked, so it cannot clear this site. No other sites to compare with."
+    ],
+    "total_kwh": 509.312,
+    "whole_days": 31,
+    "partial_days": 0,
+    "not_checked": [
+      "NIGHT_OUTPUT: No night interval was examined: no reading lies wholly in the dark at the site (readings too coarse, or a period with no full night).",
+      "PEER_YIELD: Only 0 neighbouring sites to compare with (at least 10 needed).",
+      "COPIED_SERIES: No other sites to compare with."
+    ],
+    "not_run": [
+      "WEATHER_YIELD: no calibrated weather_ratio and no sunshine data were supplied."
+    ],
+    "checks": [
+      {
+        "id": "DATA_COMPLETENESS",
+        "status": "PASS",
+        "metric": 1,
+        "threshold": 0.95
+      },
+      {
+        "id": "DAYLIGHT_FLATLINE",
+        "status": "PASS",
+        "metric": 1,
+        "threshold": 6
+      },
+      {
+        "id": "REPEATED_DAYS",
+        "status": "PASS",
+        "metric": 0,
+        "threshold": 0
+      },
+      {
+        "id": "NIGHT_OUTPUT",
+        "status": "HOLD",
+        "metric": null,
+        "threshold": 0.20394736842105265,
+        "could_not_check": true
+      },
+      {
+        "id": "PEER_YIELD",
+        "status": "HOLD",
+        "metric": null,
+        "threshold": 1.397,
+        "could_not_check": true
+      },
+      {
+        "id": "COPIED_SERIES",
+        "status": "HOLD",
+        "metric": 0,
+        "threshold": 0,
+        "could_not_check": true
+      }
+    ]
+  },
+  "10060": {
+    "site_id": "PVDAQ-10060",
+    "status": "HOLD",
+    "reasons": [
+      "NIGHT_OUTPUT could not be checked, so it cannot clear this site. No night interval was examined: no reading lies wholly in the dark at the site (readings too coarse, or a period with no full night).",
+      "PEER_YIELD could not be checked, so it cannot clear this site. Only 0 neighbouring sites to compare with (at least 10 needed).",
+      "COPIED_SERIES could not be checked, so it cannot clear this site. No other sites to compare with."
+    ],
+    "total_kwh": 228.294,
+    "whole_days": 31,
+    "partial_days": 0,
+    "not_checked": [
+      "NIGHT_OUTPUT: No night interval was examined: no reading lies wholly in the dark at the site (readings too coarse, or a period with no full night).",
+      "PEER_YIELD: Only 0 neighbouring sites to compare with (at least 10 needed).",
+      "COPIED_SERIES: No other sites to compare with."
+    ],
+    "not_run": [
+      "WEATHER_YIELD: no calibrated weather_ratio and no sunshine data were supplied."
+    ],
+    "checks": [
+      {
+        "id": "DATA_COMPLETENESS",
+        "status": "PASS",
+        "metric": 1,
+        "threshold": 0.95
+      },
+      {
+        "id": "DAYLIGHT_FLATLINE",
+        "status": "PASS",
+        "metric": 1,
+        "threshold": 6
+      },
+      {
+        "id": "REPEATED_DAYS",
+        "status": "PASS",
+        "metric": 0,
+        "threshold": 0
+      },
+      {
+        "id": "NIGHT_OUTPUT",
+        "status": "HOLD",
+        "metric": null,
+        "threshold": 0.20394736842105265,
+        "could_not_check": true
+      },
+      {
+        "id": "PEER_YIELD",
+        "status": "HOLD",
+        "metric": null,
+        "threshold": 1.397,
+        "could_not_check": true
+      },
+      {
+        "id": "COPIED_SERIES",
+        "status": "HOLD",
+        "metric": 0,
+        "threshold": 0,
+        "could_not_check": true
+      }
+    ]
+  },
+  "10081": {
+    "site_id": "PVDAQ-10081",
+    "status": "HOLD",
+    "reasons": [
+      "The file is incomplete: 1 internal interval readings are missing. Checks on missing readings cannot clear them.",
+      "NIGHT_OUTPUT could not be checked, so it cannot clear this site. No night interval was examined: no reading lies wholly in the dark at the site (readings too coarse, or a period with no full night).",
+      "PEER_YIELD could not be checked, so it cannot clear this site. Only 0 neighbouring sites to compare with (at least 10 needed).",
+      "COPIED_SERIES could not be checked, so it cannot clear this site. No other sites to compare with."
+    ],
+    "total_kwh": 263.44,
+    "whole_days": 30,
+    "partial_days": 0,
+    "not_checked": [
+      "NIGHT_OUTPUT: No night interval was examined: no reading lies wholly in the dark at the site (readings too coarse, or a period with no full night).",
+      "PEER_YIELD: Only 0 neighbouring sites to compare with (at least 10 needed).",
+      "COPIED_SERIES: No other sites to compare with."
+    ],
+    "not_run": [
+      "WEATHER_YIELD: no calibrated weather_ratio and no sunshine data were supplied."
+    ],
+    "checks": [
+      {
+        "id": "DATA_COMPLETENESS",
+        "status": "HOLD",
+        "metric": 0.967741935483871,
+        "threshold": 0.95
+      },
+      {
+        "id": "DAYLIGHT_FLATLINE",
+        "status": "PASS",
+        "metric": 1,
+        "threshold": 6
+      },
+      {
+        "id": "REPEATED_DAYS",
+        "status": "PASS",
+        "metric": 0,
+        "threshold": 0
+      },
+      {
+        "id": "NIGHT_OUTPUT",
+        "status": "HOLD",
+        "metric": null,
+        "threshold": 0.19736842105263158,
+        "could_not_check": true
+      },
+      {
+        "id": "PEER_YIELD",
+        "status": "HOLD",
+        "metric": null,
+        "threshold": 1.397,
+        "could_not_check": true
+      },
+      {
+        "id": "COPIED_SERIES",
+        "status": "HOLD",
+        "metric": 0,
+        "threshold": 0,
+        "could_not_check": true
+      }
+    ]
+  },
+  "10083": {
+    "site_id": "PVDAQ-10083",
+    "status": "HOLD",
+    "reasons": [
+      "1 pair of days has identical interval readings (for example days 9 and 11). Real days are never identical; this looks like a copied day.",
+      "NIGHT_OUTPUT could not be checked, so it cannot clear this site. No night interval was examined: no reading lies wholly in the dark at the site (readings too coarse, or a period with no full night).",
+      "PEER_YIELD could not be checked, so it cannot clear this site. Only 0 neighbouring sites to compare with (at least 10 needed).",
+      "COPIED_SERIES could not be checked, so it cannot clear this site. No other sites to compare with."
+    ],
+    "total_kwh": 542.995,
+    "whole_days": 31,
+    "partial_days": 0,
+    "not_checked": [
+      "NIGHT_OUTPUT: No night interval was examined: no reading lies wholly in the dark at the site (readings too coarse, or a period with no full night).",
+      "PEER_YIELD: Only 0 neighbouring sites to compare with (at least 10 needed).",
+      "COPIED_SERIES: No other sites to compare with."
+    ],
+    "not_run": [
+      "WEATHER_YIELD: no calibrated weather_ratio and no sunshine data were supplied."
+    ],
+    "checks": [
+      {
+        "id": "DATA_COMPLETENESS",
+        "status": "PASS",
+        "metric": 1,
+        "threshold": 0.95
+      },
+      {
+        "id": "DAYLIGHT_FLATLINE",
+        "status": "PASS",
+        "metric": 1,
+        "threshold": 6
+      },
+      {
+        "id": "REPEATED_DAYS",
+        "status": "HOLD",
+        "metric": 1,
+        "threshold": 0
+      },
+      {
+        "id": "NIGHT_OUTPUT",
+        "status": "HOLD",
+        "metric": null,
+        "threshold": 0.20394736842105265,
+        "could_not_check": true
+      },
+      {
+        "id": "PEER_YIELD",
+        "status": "HOLD",
+        "metric": null,
+        "threshold": 1.397,
+        "could_not_check": true
+      },
+      {
+        "id": "COPIED_SERIES",
+        "status": "HOLD",
+        "metric": 0,
+        "threshold": 0,
+        "could_not_check": true
+      }
+    ]
+  },
+  "10085": {
+    "site_id": "PVDAQ-10085",
+    "status": "HOLD",
+    "reasons": [
+      "NIGHT_OUTPUT could not be checked, so it cannot clear this site. No night interval was examined: no reading lies wholly in the dark at the site (readings too coarse, or a period with no full night).",
+      "PEER_YIELD could not be checked, so it cannot clear this site. Only 0 neighbouring sites to compare with (at least 10 needed).",
+      "COPIED_SERIES could not be checked, so it cannot clear this site. No other sites to compare with."
+    ],
+    "total_kwh": 687.471,
+    "whole_days": 31,
+    "partial_days": 0,
+    "not_checked": [
+      "NIGHT_OUTPUT: No night interval was examined: no reading lies wholly in the dark at the site (readings too coarse, or a period with no full night).",
+      "PEER_YIELD: Only 0 neighbouring sites to compare with (at least 10 needed).",
+      "COPIED_SERIES: No other sites to compare with."
+    ],
+    "not_run": [
+      "WEATHER_YIELD: no calibrated weather_ratio and no sunshine data were supplied."
+    ],
+    "checks": [
+      {
+        "id": "DATA_COMPLETENESS",
+        "status": "PASS",
+        "metric": 1,
+        "threshold": 0.95
+      },
+      {
+        "id": "DAYLIGHT_FLATLINE",
+        "status": "PASS",
+        "metric": 1,
+        "threshold": 6
+      },
+      {
+        "id": "REPEATED_DAYS",
+        "status": "PASS",
+        "metric": 0,
+        "threshold": 0
+      },
+      {
+        "id": "NIGHT_OUTPUT",
+        "status": "HOLD",
+        "metric": null,
+        "threshold": 0.20394736842105265,
+        "could_not_check": true
+      },
+      {
+        "id": "PEER_YIELD",
+        "status": "HOLD",
+        "metric": null,
+        "threshold": 1.397,
+        "could_not_check": true
+      },
+      {
+        "id": "COPIED_SERIES",
+        "status": "HOLD",
+        "metric": 0,
+        "threshold": 0,
+        "could_not_check": true
+      }
+    ]
+  },
+  "10087": {
+    "site_id": "PVDAQ-10087",
+    "status": "HOLD",
+    "reasons": [
+      "NIGHT_OUTPUT could not be checked, so it cannot clear this site. No night interval was examined: no reading lies wholly in the dark at the site (readings too coarse, or a period with no full night).",
+      "PEER_YIELD could not be checked, so it cannot clear this site. Only 0 neighbouring sites to compare with (at least 10 needed).",
+      "COPIED_SERIES could not be checked, so it cannot clear this site. No other sites to compare with."
+    ],
+    "total_kwh": 344.702,
+    "whole_days": 31,
+    "partial_days": 0,
+    "not_checked": [
+      "NIGHT_OUTPUT: No night interval was examined: no reading lies wholly in the dark at the site (readings too coarse, or a period with no full night).",
+      "PEER_YIELD: Only 0 neighbouring sites to compare with (at least 10 needed).",
+      "COPIED_SERIES: No other sites to compare with."
+    ],
+    "not_run": [
+      "WEATHER_YIELD: no calibrated weather_ratio and no sunshine data were supplied."
+    ],
+    "checks": [
+      {
+        "id": "DATA_COMPLETENESS",
+        "status": "PASS",
+        "metric": 1,
+        "threshold": 0.95
+      },
+      {
+        "id": "DAYLIGHT_FLATLINE",
+        "status": "PASS",
+        "metric": 1,
+        "threshold": 6
+      },
+      {
+        "id": "REPEATED_DAYS",
+        "status": "PASS",
+        "metric": 0,
+        "threshold": 0
+      },
+      {
+        "id": "NIGHT_OUTPUT",
+        "status": "HOLD",
+        "metric": null,
+        "threshold": 0.20394736842105265,
+        "could_not_check": true
+      },
+      {
+        "id": "PEER_YIELD",
+        "status": "HOLD",
+        "metric": null,
+        "threshold": 1.397,
+        "could_not_check": true
+      },
+      {
+        "id": "COPIED_SERIES",
+        "status": "HOLD",
+        "metric": 0,
+        "threshold": 0,
+        "could_not_check": true
+      }
+    ]
+  },
+  "10089": {
+    "site_id": "PVDAQ-10089",
+    "status": "HOLD",
+    "reasons": [
+      "NIGHT_OUTPUT could not be checked, so it cannot clear this site. No night interval was examined: no reading lies wholly in the dark at the site (readings too coarse, or a period with no full night).",
+      "PEER_YIELD could not be checked, so it cannot clear this site. Only 0 neighbouring sites to compare with (at least 10 needed).",
+      "COPIED_SERIES could not be checked, so it cannot clear this site. No other sites to compare with."
+    ],
+    "total_kwh": 1539.662,
+    "whole_days": 31,
+    "partial_days": 0,
+    "not_checked": [
+      "NIGHT_OUTPUT: No night interval was examined: no reading lies wholly in the dark at the site (readings too coarse, or a period with no full night).",
+      "PEER_YIELD: Only 0 neighbouring sites to compare with (at least 10 needed).",
+      "COPIED_SERIES: No other sites to compare with."
+    ],
+    "not_run": [
+      "WEATHER_YIELD: no calibrated weather_ratio and no sunshine data were supplied."
+    ],
+    "checks": [
+      {
+        "id": "DATA_COMPLETENESS",
+        "status": "PASS",
+        "metric": 1,
+        "threshold": 0.95
+      },
+      {
+        "id": "DAYLIGHT_FLATLINE",
+        "status": "PASS",
+        "metric": 1,
+        "threshold": 6
+      },
+      {
+        "id": "REPEATED_DAYS",
+        "status": "PASS",
+        "metric": 0,
+        "threshold": 0
+      },
+      {
+        "id": "NIGHT_OUTPUT",
+        "status": "HOLD",
+        "metric": null,
+        "threshold": 0.20394736842105265,
+        "could_not_check": true
+      },
+      {
+        "id": "PEER_YIELD",
+        "status": "HOLD",
+        "metric": null,
+        "threshold": 1.397,
+        "could_not_check": true
+      },
+      {
+        "id": "COPIED_SERIES",
+        "status": "HOLD",
+        "metric": 0,
+        "threshold": 0,
+        "could_not_check": true
+      }
+    ]
+  },
+  "10094": {
+    "site_id": "PVDAQ-10094",
+    "status": "HOLD",
+    "reasons": [
+      "NIGHT_OUTPUT could not be checked, so it cannot clear this site. No night interval was examined: no reading lies wholly in the dark at the site (readings too coarse, or a period with no full night).",
+      "PEER_YIELD could not be checked, so it cannot clear this site. Only 0 neighbouring sites to compare with (at least 10 needed).",
+      "COPIED_SERIES could not be checked, so it cannot clear this site. No other sites to compare with."
+    ],
+    "total_kwh": 140.489,
+    "whole_days": 31,
+    "partial_days": 0,
+    "not_checked": [
+      "NIGHT_OUTPUT: No night interval was examined: no reading lies wholly in the dark at the site (readings too coarse, or a period with no full night).",
+      "PEER_YIELD: Only 0 neighbouring sites to compare with (at least 10 needed).",
+      "COPIED_SERIES: No other sites to compare with."
+    ],
+    "not_run": [
+      "WEATHER_YIELD: no calibrated weather_ratio and no sunshine data were supplied."
+    ],
+    "checks": [
+      {
+        "id": "DATA_COMPLETENESS",
+        "status": "PASS",
+        "metric": 1,
+        "threshold": 0.95
+      },
+      {
+        "id": "DAYLIGHT_FLATLINE",
+        "status": "PASS",
+        "metric": 1,
+        "threshold": 6
+      },
+      {
+        "id": "REPEATED_DAYS",
+        "status": "PASS",
+        "metric": 0,
+        "threshold": 0
+      },
+      {
+        "id": "NIGHT_OUTPUT",
+        "status": "HOLD",
+        "metric": null,
+        "threshold": 0.20394736842105265,
+        "could_not_check": true
+      },
+      {
+        "id": "PEER_YIELD",
+        "status": "HOLD",
+        "metric": null,
+        "threshold": 1.397,
+        "could_not_check": true
+      },
+      {
+        "id": "COPIED_SERIES",
+        "status": "HOLD",
+        "metric": 0,
+        "threshold": 0,
+        "could_not_check": true
+      }
+    ]
+  },
+  "10099": {
+    "site_id": "PVDAQ-10099",
+    "status": "HOLD",
+    "reasons": [
+      "NIGHT_OUTPUT could not be checked, so it cannot clear this site. No night interval was examined: no reading lies wholly in the dark at the site (readings too coarse, or a period with no full night).",
+      "PEER_YIELD could not be checked, so it cannot clear this site. Only 0 neighbouring sites to compare with (at least 10 needed).",
+      "COPIED_SERIES could not be checked, so it cannot clear this site. No other sites to compare with."
+    ],
+    "total_kwh": 141.414,
+    "whole_days": 31,
+    "partial_days": 0,
+    "not_checked": [
+      "NIGHT_OUTPUT: No night interval was examined: no reading lies wholly in the dark at the site (readings too coarse, or a period with no full night).",
+      "PEER_YIELD: Only 0 neighbouring sites to compare with (at least 10 needed).",
+      "COPIED_SERIES: No other sites to compare with."
+    ],
+    "not_run": [
+      "WEATHER_YIELD: no calibrated weather_ratio and no sunshine data were supplied."
+    ],
+    "checks": [
+      {
+        "id": "DATA_COMPLETENESS",
+        "status": "PASS",
+        "metric": 1,
+        "threshold": 0.95
+      },
+      {
+        "id": "DAYLIGHT_FLATLINE",
+        "status": "PASS",
+        "metric": 1,
+        "threshold": 6
+      },
+      {
+        "id": "REPEATED_DAYS",
+        "status": "PASS",
+        "metric": 0,
+        "threshold": 0
+      },
+      {
+        "id": "NIGHT_OUTPUT",
+        "status": "HOLD",
+        "metric": null,
+        "threshold": 0.20394736842105265,
+        "could_not_check": true
+      },
+      {
+        "id": "PEER_YIELD",
+        "status": "HOLD",
+        "metric": null,
+        "threshold": 1.397,
+        "could_not_check": true
+      },
+      {
+        "id": "COPIED_SERIES",
+        "status": "HOLD",
+        "metric": 0,
+        "threshold": 0,
+        "could_not_check": true
+      }
+    ]
+  },
+  "10106": {
+    "site_id": "PVDAQ-10106",
+    "status": "HOLD",
+    "reasons": [
+      "NIGHT_OUTPUT could not be checked, so it cannot clear this site. No night interval was examined: no reading lies wholly in the dark at the site (readings too coarse, or a period with no full night).",
+      "PEER_YIELD could not be checked, so it cannot clear this site. Only 0 neighbouring sites to compare with (at least 10 needed).",
+      "COPIED_SERIES could not be checked, so it cannot clear this site. No other sites to compare with."
+    ],
+    "total_kwh": 508.266,
+    "whole_days": 31,
+    "partial_days": 0,
+    "not_checked": [
+      "NIGHT_OUTPUT: No night interval was examined: no reading lies wholly in the dark at the site (readings too coarse, or a period with no full night).",
+      "PEER_YIELD: Only 0 neighbouring sites to compare with (at least 10 needed).",
+      "COPIED_SERIES: No other sites to compare with."
+    ],
+    "not_run": [
+      "WEATHER_YIELD: no calibrated weather_ratio and no sunshine data were supplied."
+    ],
+    "checks": [
+      {
+        "id": "DATA_COMPLETENESS",
+        "status": "PASS",
+        "metric": 1,
+        "threshold": 0.95
+      },
+      {
+        "id": "DAYLIGHT_FLATLINE",
+        "status": "PASS",
+        "metric": 1,
+        "threshold": 6
+      },
+      {
+        "id": "REPEATED_DAYS",
+        "status": "PASS",
+        "metric": 0,
+        "threshold": 0
+      },
+      {
+        "id": "NIGHT_OUTPUT",
+        "status": "HOLD",
+        "metric": null,
+        "threshold": 0.20394736842105265,
+        "could_not_check": true
+      },
+      {
+        "id": "PEER_YIELD",
+        "status": "HOLD",
+        "metric": null,
+        "threshold": 1.397,
+        "could_not_check": true
+      },
+      {
+        "id": "COPIED_SERIES",
+        "status": "HOLD",
+        "metric": 0,
+        "threshold": 0,
+        "could_not_check": true
+      }
+    ]
+  },
+  "10108": {
+    "site_id": "PVDAQ-10108",
+    "status": "HOLD",
+    "reasons": [
+      "NIGHT_OUTPUT could not be checked, so it cannot clear this site. No night interval was examined: no reading lies wholly in the dark at the site (readings too coarse, or a period with no full night).",
+      "PEER_YIELD could not be checked, so it cannot clear this site. Only 0 neighbouring sites to compare with (at least 10 needed).",
+      "COPIED_SERIES could not be checked, so it cannot clear this site. No other sites to compare with."
+    ],
+    "total_kwh": 856.354,
+    "whole_days": 31,
+    "partial_days": 0,
+    "not_checked": [
+      "NIGHT_OUTPUT: No night interval was examined: no reading lies wholly in the dark at the site (readings too coarse, or a period with no full night).",
+      "PEER_YIELD: Only 0 neighbouring sites to compare with (at least 10 needed).",
+      "COPIED_SERIES: No other sites to compare with."
+    ],
+    "not_run": [
+      "WEATHER_YIELD: no calibrated weather_ratio and no sunshine data were supplied."
+    ],
+    "checks": [
+      {
+        "id": "DATA_COMPLETENESS",
+        "status": "PASS",
+        "metric": 1,
+        "threshold": 0.95
+      },
+      {
+        "id": "DAYLIGHT_FLATLINE",
+        "status": "PASS",
+        "metric": 1,
+        "threshold": 6
+      },
+      {
+        "id": "REPEATED_DAYS",
+        "status": "PASS",
+        "metric": 0,
+        "threshold": 0
+      },
+      {
+        "id": "NIGHT_OUTPUT",
+        "status": "HOLD",
+        "metric": null,
+        "threshold": 0.20394736842105265,
+        "could_not_check": true
+      },
+      {
+        "id": "PEER_YIELD",
+        "status": "HOLD",
+        "metric": null,
+        "threshold": 1.397,
+        "could_not_check": true
+      },
+      {
+        "id": "COPIED_SERIES",
+        "status": "HOLD",
+        "metric": 0,
+        "threshold": 0,
+        "could_not_check": true
+      }
+    ]
+  }
+}

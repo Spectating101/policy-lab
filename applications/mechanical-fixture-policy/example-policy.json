@@ -1,0 +1,15 @@
+{
+  "schema": "policylab.mechanical_fixture_policy.v1",
+  "id": "unpowered-nominal-tray",
+  "version": "0.1.0",
+  "scope": "digital_design",
+  "enabled": true,
+  "constraints": [
+    {"id": "board-collision", "fact": "metric.nominal_board_collision_mm3", "operator": "<=", "value": 0.00001, "unit": "mm^3"},
+    {"id": "usb-corridor", "fact": "metric.usb_corridor_collision_mm3", "operator": "<=", "value": 0.00001, "unit": "mm^3"},
+    {"id": "edge-gap", "fact": "metric.nominal_edge_gap_mm", "operator": ">=", "value": 0.35, "unit": "mm"},
+    {"id": "base-width", "fact": "metric.base_width_mm", "operator": "<=", "value": 55, "unit": "mm"},
+    {"id": "base-depth", "fact": "metric.base_depth_mm", "operator": "<=", "value": 55, "unit": "mm"}
+  ],
+  "revision_requirements": {"min_nominal_edge_gap_mm": 0.35}
+}

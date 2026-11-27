@@ -1,0 +1,25 @@
+{
+  "schema": "policylab.e12_source_manifest.v1",
+  "source": "upb-nlp/PV-Generation-Dataset",
+  "source_revision": "a26efb4cb001618037602e1df571b5df0cf264e6",
+  "original_path": "site_a/site_a_hourly_weather.csv",
+  "source_sha256": "4999bf6c38c679528eaf014c6ba8c8dba76e375d6313f255e8fc49d34f31a749",
+  "source_bytes": 1997620,
+  "excerpt_sha256": "6c701cc3286092be03d4c10a1e18578f07733c2d05454b248fc0955994491c2c",
+  "excerpt_hours": 48,
+  "excerpt_dates": [
+    "2025-06-10",
+    "2025-06-11"
+  ],
+  "source_type": "THIRD_PARTY_PUBLISHED_HUAWEI_INVERTER_SITE_A_NOT_A_REVENUE_METER",
+  "published_timezone": "Europe/Bucharest DST-naive",
+  "derived_offsets_for_extracted_June_hours": "+03:00",
+  "verified_source_owner_or_meter_signature": false,
+  "measured_grid_export": false,
+  "site_load_available": false,
+  "eligible_surplus_known": false,
+  "rated_capacity_kw": 50,
+  "license": "CC-BY-4.0",
+  "url": "https://github.com/upb-nlp/PV-Generation-Dataset",
+  "methodology": "Source author describes active_power_kw as hourly resampled AC inverter power, daily_energy_kwh as reset counter, cumulative_energy_kwh lifetime; neither proves site-load or independently metered export"
+}

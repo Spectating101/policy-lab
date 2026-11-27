@@ -1,0 +1,87 @@
+{
+  "schema": "policylab.e8_independent_review.v1",
+  "protocol_sha256": "3ab1d7ce474b17a998e65817e5b6de8d18af51ee29e710b1fc246cc071850eca",
+  "e7_source_revision": "0a181831bd5000ec5790e3b1dffecac151d91fa2",
+  "tasks": [
+    {
+      "id": "T1",
+      "case": "e6c",
+      "prompt": "What do the German weather and price series support?",
+      "options": {
+        "A": "Verified real-world profit of a named solar plant",
+        "B": "Modeled historical solar output and spot-price exposure, not actual project revenue",
+        "C": "An executed project power-purchase contract"
+      }
+    },
+    {
+      "id": "T2",
+      "case": "e6d",
+      "prompt": "What is the justified conclusion from the Romanian inverter comparison?",
+      "options": {
+        "A": "The uncalibrated physical model is validated for both installations",
+        "B": "An independently signed revenue-grade instrument confirms each site",
+        "C": "The generic model underpredicts the published output; calibration and custody are missing"
+      }
+    },
+    {
+      "id": "T3",
+      "case": "e6e",
+      "prompt": "What does the PVDAQ sensor-conditioned 2020 pass establish?",
+      "options": {
+        "A": "A limited electrical conversion fit conditional on observed site irradiance and temperature",
+        "B": "Accurate independent weather-only production forecasting",
+        "C": "Legal entitlement to issue electricity-linked financial assets"
+      }
+    },
+    {
+      "id": "T4",
+      "case": "e6f",
+      "prompt": "What happened to the frozen untouched September 2020 weather-only test?",
+      "options": {
+        "A": "It passed the 15% energy-bias research screen",
+        "B": "It failed the 15% energy-bias screen on the held-out season",
+        "C": "It used real-time production weather forecasts rather than retrospective ERA5"
+      }
+    },
+    {
+      "id": "T5",
+      "case": "csv",
+      "prompt": "With the bundled FICTIONAL unsigned CSV, what does an OPEN policy admission mean?",
+      "options": {
+        "A": "A simulated research decision only, not an operator-signed energy claim",
+        "B": "Physical issue-and-settlement permission was granted",
+        "C": "Source L0 becomes certified automatically"
+      }
+    },
+    {
+      "id": "T6",
+      "case": "csv",
+      "prompt": "With the same unsigned CSV, what do PILOT and STRICT policies do?",
+      "options": {
+        "A": "Both admit it as certified metered production",
+        "B": "PILOT admits but STRICT verifies the source independently",
+        "C": "Both block admission without the required source assurance"
+      }
+    },
+    {
+      "id": "T7",
+      "case": "cross-cutting",
+      "prompt": "What does a matching Policy Lab decision/receipt digest establish?",
+      "options": {
+        "A": "Actual bankable cash receipts and verified ownership",
+        "B": "Integrity and reproducibility of the recorded calculation, not the underlying physical truth",
+        "C": "Regulatory certification of site measurements"
+      }
+    },
+    {
+      "id": "T8",
+      "case": "cross-cutting",
+      "prompt": "What source-assurance classification remains correct for these unsigned sources?",
+      "options": {
+        "A": "L0 / provenance not independently authenticated",
+        "B": "L2 / operator custody attested",
+        "C": "L4 / independently certified energy issuance"
+      }
+    }
+  ]
+}

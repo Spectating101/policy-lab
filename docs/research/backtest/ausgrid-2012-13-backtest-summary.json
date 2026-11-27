@@ -1,0 +1,412 @@
+{
+  "schema": "solarpunk.policy_lab_backtest.v1",
+  "boundary": "Backtest over public historical data at actual L0. L1-L4 rows are counterfactual: they show what the declared policy would do if that assurance level were supplied. They are not evidence of any level. The dataset has no ground truth for metered export, no evidence-quality labels and no custody, so it cannot calibrate the multipliers against measurement error.",
+  "source": {
+    "dataset": "Ausgrid Solar home electricity data, 2012-13",
+    "archive_sha256": "6949ffee7ef8e2260f229f8a7e3b992390187facaaf023bb933b811a11cd1a11",
+    "archive_bytes": 14973763,
+    "csv_sha256": "e4be46b3c9991c65735a9545319a2f1c33be8e639c75a17a88e0323a8e5098be",
+    "customers": 300,
+    "window_days": 7,
+    "blocks_per_customer": 52,
+    "windows_evaluated": 15426,
+    "windows_skipped_incomplete": 110,
+    "non_actual_rows_in_file": 431,
+    "timezone_basis": "fixed +10:00 (surplus is offset-independent)"
+  },
+  "method": {
+    "surplus_definition": "per half-hour max(GG - (GC + CL), 0), summed over the window (same as public case PUB-AUSGRID-001P); not metered export",
+    "counterfactual_multipliers": {
+      "L1": 0.4,
+      "L2": 0.7,
+      "L3": 0.88,
+      "L4": 0.95
+    },
+    "holdout": "policy fixed before data was read; no fitting; base = surplus in window k, realized = surplus in week k+1 (or mean of weeks k+1..k+4) for the same meter",
+    "bootstrap": {
+      "type": "week-block",
+      "B": 2000,
+      "seed": 20261011,
+      "reason": "customers share weather, so the effective sample is the transition weeks"
+    },
+    "engine_runs": 123472,
+    "engine_every_nth_block": 1
+  },
+  "engine_decision_matrix": {
+    "open_L0": {
+      "ADMIT_WITH_LIMIT": 15002,
+      "BLOCKED": 424,
+      "binding_constraint": {
+        "EVIDENCE_BACKED_CAPACITY": 15002
+      },
+      "blocked_by": {
+        "POSITIVE_SURPLUS": 424
+      },
+      "total_admitted_kwh": 305089.251
+    },
+    "pilot_L0": {
+      "ADMIT_WITH_LIMIT": 0,
+      "BLOCKED": 15426,
+      "binding_constraint": {},
+      "blocked_by": {
+        "SIGNED_EVIDENCE+MIN_PROVENANCE": 15002,
+        "POSITIVE_SURPLUS+SIGNED_EVIDENCE+MIN_PROVENANCE": 424
+      },
+      "total_admitted_kwh": 0
+    },
+    "pilot_L1": {
+      "ADMIT_WITH_LIMIT": 0,
+      "BLOCKED": 15426,
+      "binding_constraint": {},
+      "blocked_by": {
+        "MIN_PROVENANCE": 15002,
+        "POSITIVE_SURPLUS+MIN_PROVENANCE": 424
+      },
+      "total_admitted_kwh": 0
+    },
+    "pilot_L2": {
+      "ADMIT_WITH_LIMIT": 15002,
+      "BLOCKED": 424,
+      "binding_constraint": {
+        "PROVENANCE_POLICY_CAPACITY": 15002
+      },
+      "blocked_by": {
+        "POSITIVE_SURPLUS": 424
+      },
+      "total_admitted_kwh": 213562.476
+    },
+    "pilot_L3": {
+      "ADMIT_WITH_LIMIT": 15002,
+      "BLOCKED": 424,
+      "binding_constraint": {
+        "PROVENANCE_POLICY_CAPACITY": 15002
+      },
+      "blocked_by": {
+        "POSITIVE_SURPLUS": 424
+      },
+      "total_admitted_kwh": 268478.541
+    },
+    "pilot_L4": {
+      "ADMIT_WITH_LIMIT": 15002,
+      "BLOCKED": 424,
+      "binding_constraint": {
+        "PROVENANCE_POLICY_CAPACITY": 15002
+      },
+      "blocked_by": {
+        "POSITIVE_SURPLUS": 424
+      },
+      "total_admitted_kwh": 289834.788
+    },
+    "strict_L3": {
+      "ADMIT_WITH_LIMIT": 0,
+      "BLOCKED": 15426,
+      "binding_constraint": {},
+      "blocked_by": {
+        "MIN_PROVENANCE+EXTERNAL_CORROBORATION": 15002,
+        "POSITIVE_SURPLUS+MIN_PROVENANCE+EXTERNAL_CORROBORATION": 424
+      },
+      "total_admitted_kwh": 0
+    },
+    "strict_L4": {
+      "ADMIT_WITH_LIMIT": 15002,
+      "BLOCKED": 424,
+      "binding_constraint": {
+        "PROVENANCE_POLICY_CAPACITY": 15002
+      },
+      "blocked_by": {
+        "POSITIVE_SURPLUS": 424
+      },
+      "total_admitted_kwh": 289834.788
+    }
+  },
+  "engine_parity": {
+    "mismatches": 0,
+    "examples": []
+  },
+  "physical_plausibility": {
+    "windows": 15426,
+    "windows_with_zero_surplus": 424,
+    "windows_with_night_generation": 6115,
+    "night_generation_intervals_total": 14388,
+    "night_generation_surplus_kwh_total": 0.164,
+    "total_surplus_kwh": 305089.251,
+    "night_surplus_share": 0.000001,
+    "windows_with_over_nameplate_interval": 318,
+    "over_nameplate_intervals_total": 5283,
+    "admitted_by_open_policy_despite_flag": 6238,
+    "resource_ceiling_binding_windows": 0
+  },
+  "estimated_rows_arm": {
+    "windows_with_estimated_rows": 64,
+    "windows_clean_evaluated": 15426,
+    "share_of_all_complete_windows": 0.0041,
+    "estimated_surplus_kwh": 1079.782,
+    "surplus_in_those_windows_kwh": 1362.979,
+    "share_of_surplus_resting_on_estimates": 0.7922,
+    "engine_open_L0_admitted_windows": 63,
+    "engine_admitted_equals_full_surplus": 64,
+    "engine_diagnostics_seen": [],
+    "min_quality_score_seen": 0
+  },
+  "forward_holdout": {
+    "next_week": {
+      "pairs": 14688,
+      "by_multiplier": {
+        "L1": {
+          "multiplier": 0.4,
+          "all": {
+            "n": 14688,
+            "overclaim_rate": 0.0457,
+            "mean_unbacked_fraction_of_admitted": 0.019
+          },
+          "same_season_only": {
+            "n": 13535,
+            "overclaim_rate": 0.0451,
+            "mean_unbacked_fraction_of_admitted": 0.0187
+          },
+          "overclaim_rate_ci95_week_bootstrap": {
+            "lo": 0.0271,
+            "hi": 0.0723,
+            "transition_weeks": 51
+          }
+        },
+        "L2": {
+          "multiplier": 0.7,
+          "all": {
+            "n": 14688,
+            "overclaim_rate": 0.2122,
+            "mean_unbacked_fraction_of_admitted": 0.0605
+          },
+          "same_season_only": {
+            "n": 13535,
+            "overclaim_rate": 0.2122,
+            "mean_unbacked_fraction_of_admitted": 0.06
+          },
+          "overclaim_rate_ci95_week_bootstrap": {
+            "lo": 0.1495,
+            "hi": 0.2798,
+            "transition_weeks": 51
+          }
+        },
+        "L3": {
+          "multiplier": 0.88,
+          "all": {
+            "n": 14688,
+            "overclaim_rate": 0.4003,
+            "mean_unbacked_fraction_of_admitted": 0.1096
+          },
+          "same_season_only": {
+            "n": 13535,
+            "overclaim_rate": 0.4122,
+            "mean_unbacked_fraction_of_admitted": 0.1102
+          },
+          "overclaim_rate_ci95_week_bootstrap": {
+            "lo": 0.3167,
+            "hi": 0.4846,
+            "transition_weeks": 51
+          }
+        },
+        "L4": {
+          "multiplier": 0.95,
+          "all": {
+            "n": 14688,
+            "overclaim_rate": 0.4824,
+            "mean_unbacked_fraction_of_admitted": 0.1341
+          },
+          "same_season_only": {
+            "n": 13535,
+            "overclaim_rate": 0.4999,
+            "mean_unbacked_fraction_of_admitted": 0.1357
+          },
+          "overclaim_rate_ci95_week_bootstrap": {
+            "lo": 0.3943,
+            "hi": 0.5695,
+            "transition_weeks": 51
+          }
+        },
+        "L-none (1.00)": {
+          "multiplier": 1,
+          "all": {
+            "n": 14688,
+            "overclaim_rate": 0.5367,
+            "mean_unbacked_fraction_of_admitted": 0.1528
+          },
+          "same_season_only": {
+            "n": 13535,
+            "overclaim_rate": 0.5576,
+            "mean_unbacked_fraction_of_admitted": 0.1554
+          },
+          "overclaim_rate_ci95_week_bootstrap": {
+            "lo": 0.4459,
+            "hi": 0.6244,
+            "transition_weeks": 51
+          }
+        }
+      },
+      "required_multiplier": {
+        "covers_90pct": 0.5317,
+        "covers_95pct": 0.4155,
+        "covers_99pct": 0.1048,
+        "median_realized_over_base": 0.9666
+      },
+      "required_multiplier_same_season": {
+        "covers_90pct": 0.5345,
+        "covers_95pct": 0.417,
+        "covers_99pct": 0.1093,
+        "median_realized_over_base": 0.9502
+      },
+      "by_season": {
+        "summer": {
+          "pairs": 3744,
+          "overclaim_rate_at_0_95": 0.5032,
+          "overclaim_rate_at_0_70": 0.2839
+        },
+        "autumn": {
+          "pairs": 3703,
+          "overclaim_rate_at_0_95": 0.593,
+          "overclaim_rate_at_0_70": 0.2892
+        },
+        "winter": {
+          "pairs": 3449,
+          "overclaim_rate_at_0_95": 0.3627,
+          "overclaim_rate_at_0_70": 0.1716
+        },
+        "spring": {
+          "pairs": 3792,
+          "overclaim_rate_at_0_95": 0.4628,
+          "overclaim_rate_at_0_70": 0.1031
+        }
+      }
+    },
+    "next_4_week_mean": {
+      "pairs": 13731,
+      "by_multiplier": {
+        "L1": {
+          "multiplier": 0.4,
+          "all": {
+            "n": 13731,
+            "overclaim_rate": 0.0221,
+            "mean_unbacked_fraction_of_admitted": 0.0077
+          },
+          "same_season_only": {
+            "n": 9123,
+            "overclaim_rate": 0.0204,
+            "mean_unbacked_fraction_of_admitted": 0.0073
+          },
+          "overclaim_rate_ci95_week_bootstrap": {
+            "lo": 0.0164,
+            "hi": 0.0286,
+            "transition_weeks": 48
+          }
+        },
+        "L2": {
+          "multiplier": 0.7,
+          "all": {
+            "n": 13731,
+            "overclaim_rate": 0.1676,
+            "mean_unbacked_fraction_of_admitted": 0.0365
+          },
+          "same_season_only": {
+            "n": 9123,
+            "overclaim_rate": 0.15,
+            "mean_unbacked_fraction_of_admitted": 0.0324
+          },
+          "overclaim_rate_ci95_week_bootstrap": {
+            "lo": 0.1137,
+            "hi": 0.2301,
+            "transition_weeks": 48
+          }
+        },
+        "L3": {
+          "multiplier": 0.88,
+          "all": {
+            "n": 13731,
+            "overclaim_rate": 0.3618,
+            "mean_unbacked_fraction_of_admitted": 0.0824
+          },
+          "same_season_only": {
+            "n": 9123,
+            "overclaim_rate": 0.3642,
+            "mean_unbacked_fraction_of_admitted": 0.0774
+          },
+          "overclaim_rate_ci95_week_bootstrap": {
+            "lo": 0.2761,
+            "hi": 0.4541,
+            "transition_weeks": 48
+          }
+        },
+        "L4": {
+          "multiplier": 0.95,
+          "all": {
+            "n": 13731,
+            "overclaim_rate": 0.4416,
+            "mean_unbacked_fraction_of_admitted": 0.1059
+          },
+          "same_season_only": {
+            "n": 9123,
+            "overclaim_rate": 0.452,
+            "mean_unbacked_fraction_of_admitted": 0.1018
+          },
+          "overclaim_rate_ci95_week_bootstrap": {
+            "lo": 0.3501,
+            "hi": 0.5354,
+            "transition_weeks": 48
+          }
+        },
+        "L-none (1.00)": {
+          "multiplier": 1,
+          "all": {
+            "n": 13731,
+            "overclaim_rate": 0.5014,
+            "mean_unbacked_fraction_of_admitted": 0.1243
+          },
+          "same_season_only": {
+            "n": 9123,
+            "overclaim_rate": 0.5107,
+            "mean_unbacked_fraction_of_admitted": 0.1208
+          },
+          "overclaim_rate_ci95_week_bootstrap": {
+            "lo": 0.408,
+            "hi": 0.5982,
+            "transition_weeks": 48
+          }
+        }
+      },
+      "required_multiplier": {
+        "covers_90pct": 0.6154,
+        "covers_95pct": 0.5126,
+        "covers_99pct": 0.2824,
+        "median_realized_over_base": 0.9989
+      },
+      "required_multiplier_same_season": {
+        "covers_90pct": 0.6372,
+        "covers_95pct": 0.535,
+        "covers_99pct": 0.2924,
+        "median_realized_over_base": 0.9896
+      },
+      "by_season": {
+        "summer": {
+          "pairs": 3698,
+          "overclaim_rate_at_0_95": 0.3867,
+          "overclaim_rate_at_0_70": 0.1698
+        },
+        "autumn": {
+          "pairs": 3653,
+          "overclaim_rate_at_0_95": 0.7153,
+          "overclaim_rate_at_0_70": 0.3455
+        },
+        "winter": {
+          "pairs": 2591,
+          "overclaim_rate_at_0_95": 0.1034,
+          "overclaim_rate_at_0_70": 0.0243
+        },
+        "spring": {
+          "pairs": 3789,
+          "overclaim_rate_at_0_95": 0.4627,
+          "overclaim_rate_at_0_70": 0.0921
+        }
+      }
+    }
+  },
+  "windows_csv_sha256": "ea4849da7afba59c49723f988fd7bfd3e647ebd8b5a8e70af7385843f6433544"
+}

@@ -1,0 +1,574 @@
+{
+  "id": "e6d",
+  "assessment": {
+    "schema": "policylab.external_evidence_review.v1",
+    "source_type": "FROZEN_EXTERNAL_RESEARCH_SPECIMEN",
+    "case_id": "e6d",
+    "title": "Two Romanian inverter installations",
+    "question": "Does generic PVWatts agree with independently published 2025 inverter outputs?",
+    "source_record": {
+      "evidence_hash": "da8fdda5381eeed8621dacfc229fdbe9604d83ffc61ecb93c9c1e120af69c111",
+      "identity_verified": true,
+      "source_bytes_independently_refetched_in_browser": false,
+      "external_owner_or_instrument_certified": false,
+      "evidence_intervals": 0,
+      "source_type": "UNVERIFIED_SOURCE_WITH_FAILED_UNCALIBRATED_MODEL_FIT",
+      "observation": "Published hourly inverter AC data and same-source daily energy counters at two anonymized sites."
+    },
+    "support": [
+      {
+        "label": "Site A June source inverter energy",
+        "value": 10405.427,
+        "unit": "kWh",
+        "kind": "PUBLISHED_INVERTER_OUTPUT_UNATTESTED"
+      },
+      {
+        "label": "Same case generic model energy bias",
+        "value": -29.96288,
+        "unit": "%",
+        "kind": "MODEL_FIT_FAILED"
+      }
+    ],
+    "not_established": [
+      "Generic PVWatts underpredicts; exact installed DC size, orientation, logger timing and independent instrument signature are unavailable.",
+      "Independent signed physical-energy issuance authority, actual project cash receipts and financial returns are not established."
+    ],
+    "next_evidence": [
+      "Original array design, panel count and tilt/azimuth",
+      "Instrument custody and verified inverter timestamp convention",
+      "Repeat an independently specified physical model on new unexamined months"
+    ],
+    "model_validation": "UNVERIFIED_SOURCE_WITH_FAILED_UNCALIBRATED_MODEL_FIT",
+    "provenance_level": "L0",
+    "policies": [
+      {
+        "policy": "LAB-CASE-OPEN-004",
+        "result": "BLOCKED",
+        "admitted_maximum_kwh": 0,
+        "blocking_rules": [
+          "POSITIVE_SURPLUS",
+          "ZERO_BLOCKERS"
+        ],
+        "decision_id": "681ef33f778cd827aa66363b7746b72ff16f54f596ff013adade12938cc51510",
+        "receipt": {
+          "schema": "solarpunk.constraint.decision_receipt.v1",
+          "decision_id": "681ef33f778cd827aa66363b7746b72ff16f54f596ff013adade12938cc51510",
+          "case_id": "E6D-REAL-PV-INVERTER-BENCHMARK-2025",
+          "evaluated_at": "2026-10-20T00:00:00Z",
+          "policy": {
+            "id": "LAB-CASE-OPEN-004",
+            "version": "1.0.0",
+            "manifest_hash": "223dbb9a41e9362dc898fbf5d0ccffca8f1ac263279e1fbaa379c30b78c1aca8"
+          },
+          "evidence": [
+            {
+              "hash": "da8fdda5381eeed8621dacfc229fdbe9604d83ffc61ecb93c9c1e120af69c111",
+              "raw_included": false
+            }
+          ],
+          "contexts": [
+            {
+              "id": "e6d:romanian_site_a_model_validation",
+              "hash": "884ada49ef7365076e3a611a8b19703404db81471f6b002440d15b17de5d70d9"
+            },
+            {
+              "id": "e6d:romanian_site_b_model_validation",
+              "hash": "abca6704aa014ebfbf215e4832ecd909f64874242c0151a3ab604bd650ef5cba"
+            }
+          ],
+          "runtime": {
+            "package": "@solarpunk/constraint-core",
+            "package_version": "0.1.0-alpha.1",
+            "source_revision": "e6d.pvwatts_real_inverter_validation.v0.1"
+          },
+          "evaluated_rules": [
+            {
+              "evaluation_id": "e3e5eb4821448880af116cf13db8c68695fed66d0da10052a6ed416cb0ddedc4",
+              "calculator_id": "POSITIVE_SURPLUS",
+              "calculator_version": "1.0.0",
+              "policy_rule_id": "case.open.positive-surplus.v1",
+              "constraint_class": "ADMISSION_GATE",
+              "status": "BLOCK"
+            },
+            {
+              "evaluation_id": "1e15fdf799a3fcf26dceec2217dc118afe9e7ac32c434373aa37f04bde71fd0f",
+              "calculator_id": "ZERO_BLOCKERS",
+              "calculator_version": "1.0.0",
+              "policy_rule_id": "case.open.zero-blockers.v1",
+              "constraint_class": "ADMISSION_GATE",
+              "status": "BLOCK"
+            }
+          ],
+          "blocking_rules": [
+            "POSITIVE_SURPLUS",
+            "ZERO_BLOCKERS"
+          ],
+          "binding_constraints": [],
+          "result": "BLOCKED",
+          "data_boundary": "Fixed clock date for deterministic replay only. Third-party inverter data is not an attested operator eligibility or cash settlement transaction."
+        }
+      },
+      {
+        "policy": "ENERGY-CASE-PILOT-005",
+        "result": "BLOCKED",
+        "admitted_maximum_kwh": 0,
+        "blocking_rules": [
+          "POSITIVE_SURPLUS",
+          "ZERO_BLOCKERS",
+          "SIGNED_EVIDENCE",
+          "MIN_PROVENANCE"
+        ],
+        "decision_id": "2b329e6cf01152f7fb4f1d032678ad73478983733ed0a1d13c42c5cd045ce7f1",
+        "receipt": {
+          "schema": "solarpunk.constraint.decision_receipt.v1",
+          "decision_id": "2b329e6cf01152f7fb4f1d032678ad73478983733ed0a1d13c42c5cd045ce7f1",
+          "case_id": "E6D-REAL-PV-INVERTER-BENCHMARK-2025",
+          "evaluated_at": "2026-10-20T00:00:00Z",
+          "policy": {
+            "id": "ENERGY-CASE-PILOT-005",
+            "version": "1.0.0",
+            "manifest_hash": "5d2037af61021d4fe9560389793975d633e13ad07c21743ab92e4bd6abf3cd5d"
+          },
+          "evidence": [
+            {
+              "hash": "da8fdda5381eeed8621dacfc229fdbe9604d83ffc61ecb93c9c1e120af69c111",
+              "raw_included": false
+            }
+          ],
+          "contexts": [
+            {
+              "id": "e6d:romanian_site_a_model_validation",
+              "hash": "884ada49ef7365076e3a611a8b19703404db81471f6b002440d15b17de5d70d9"
+            },
+            {
+              "id": "e6d:romanian_site_b_model_validation",
+              "hash": "abca6704aa014ebfbf215e4832ecd909f64874242c0151a3ab604bd650ef5cba"
+            }
+          ],
+          "runtime": {
+            "package": "@solarpunk/constraint-core",
+            "package_version": "0.1.0-alpha.1",
+            "source_revision": "e6d.pvwatts_real_inverter_validation.v0.1"
+          },
+          "evaluated_rules": [
+            {
+              "evaluation_id": "b87f093b407389a80410b4fcfbe082a64e3b60002c62baa97326c329185f0f08",
+              "calculator_id": "POSITIVE_SURPLUS",
+              "calculator_version": "1.0.0",
+              "policy_rule_id": "energy.pilot.positive-surplus.v1",
+              "constraint_class": "ADMISSION_GATE",
+              "status": "BLOCK"
+            },
+            {
+              "evaluation_id": "399cb1df9393a085f851cae4a832f5d4f422ae3aee6523bf2a65d161453c08ea",
+              "calculator_id": "ZERO_BLOCKERS",
+              "calculator_version": "1.0.0",
+              "policy_rule_id": "energy.pilot.zero-blockers.v1",
+              "constraint_class": "ADMISSION_GATE",
+              "status": "BLOCK"
+            },
+            {
+              "evaluation_id": "e9b258868aa4ee04c3ddadded7f8ee755d24aa540a3fbb21a497900dfc0a8dd4",
+              "calculator_id": "SIGNED_EVIDENCE",
+              "calculator_version": "1.0.0",
+              "policy_rule_id": "energy.pilot.signed-evidence.v1",
+              "constraint_class": "ADMISSION_GATE",
+              "status": "BLOCK"
+            },
+            {
+              "evaluation_id": "7cf8437024b0f8fbf5f07b21e365a37b237acde4e15d2dd9978e809bf52cb7fb",
+              "calculator_id": "MIN_PROVENANCE",
+              "calculator_version": "1.0.0",
+              "policy_rule_id": "energy.pilot.minimum-provenance.v1",
+              "constraint_class": "ADMISSION_GATE",
+              "status": "BLOCK"
+            }
+          ],
+          "blocking_rules": [
+            "POSITIVE_SURPLUS",
+            "ZERO_BLOCKERS",
+            "SIGNED_EVIDENCE",
+            "MIN_PROVENANCE"
+          ],
+          "binding_constraints": [],
+          "result": "BLOCKED",
+          "data_boundary": "Fixed clock date for deterministic replay only. Third-party inverter data is not an attested operator eligibility or cash settlement transaction."
+        }
+      },
+      {
+        "policy": "ENERGY-CASE-STRICT-006",
+        "result": "BLOCKED",
+        "admitted_maximum_kwh": 0,
+        "blocking_rules": [
+          "POSITIVE_SURPLUS",
+          "ZERO_BLOCKERS",
+          "SIGNED_EVIDENCE",
+          "MIN_PROVENANCE",
+          "EXTERNAL_CORROBORATION"
+        ],
+        "decision_id": "071a241eac97399e38c84c5fc392110c6e371ffae264e24f067058a2ca6c3e05",
+        "receipt": {
+          "schema": "solarpunk.constraint.decision_receipt.v1",
+          "decision_id": "071a241eac97399e38c84c5fc392110c6e371ffae264e24f067058a2ca6c3e05",
+          "case_id": "E6D-REAL-PV-INVERTER-BENCHMARK-2025",
+          "evaluated_at": "2026-10-20T00:00:00Z",
+          "policy": {
+            "id": "ENERGY-CASE-STRICT-006",
+            "version": "1.0.0",
+            "manifest_hash": "2e77e159bcddd9bf1791f5651634dd2e3ee9f0512bf162769051a84069e2bf13"
+          },
+          "evidence": [
+            {
+              "hash": "da8fdda5381eeed8621dacfc229fdbe9604d83ffc61ecb93c9c1e120af69c111",
+              "raw_included": false
+            }
+          ],
+          "contexts": [
+            {
+              "id": "e6d:romanian_site_a_model_validation",
+              "hash": "884ada49ef7365076e3a611a8b19703404db81471f6b002440d15b17de5d70d9"
+            },
+            {
+              "id": "e6d:romanian_site_b_model_validation",
+              "hash": "abca6704aa014ebfbf215e4832ecd909f64874242c0151a3ab604bd650ef5cba"
+            }
+          ],
+          "runtime": {
+            "package": "@solarpunk/constraint-core",
+            "package_version": "0.1.0-alpha.1",
+            "source_revision": "e6d.pvwatts_real_inverter_validation.v0.1"
+          },
+          "evaluated_rules": [
+            {
+              "evaluation_id": "bde29086a0f8679c4514456bca92b2cea9225bbe2b78af7343fcda4295c19417",
+              "calculator_id": "POSITIVE_SURPLUS",
+              "calculator_version": "1.0.0",
+              "policy_rule_id": "energy.strict.positive-surplus.v1",
+              "constraint_class": "ADMISSION_GATE",
+              "status": "BLOCK"
+            },
+            {
+              "evaluation_id": "74c62290abb522265b1246709eb1aa3a10f828e920d27ba69a5b965330b8a30b",
+              "calculator_id": "ZERO_BLOCKERS",
+              "calculator_version": "1.0.0",
+              "policy_rule_id": "energy.strict.zero-blockers.v1",
+              "constraint_class": "ADMISSION_GATE",
+              "status": "BLOCK"
+            },
+            {
+              "evaluation_id": "bc901b3f030e1c029d73f969d8686df7ffb00e6c93994887ecf9e9167c431c9e",
+              "calculator_id": "SIGNED_EVIDENCE",
+              "calculator_version": "1.0.0",
+              "policy_rule_id": "energy.strict.signed-evidence.v1",
+              "constraint_class": "ADMISSION_GATE",
+              "status": "BLOCK"
+            },
+            {
+              "evaluation_id": "b71b0990b5a97cbd0b3fdbc3bf64e8ed5114cbcfa39557859de18630128a9af5",
+              "calculator_id": "MIN_PROVENANCE",
+              "calculator_version": "1.0.0",
+              "policy_rule_id": "energy.strict.minimum-provenance.v1",
+              "constraint_class": "ADMISSION_GATE",
+              "status": "BLOCK"
+            },
+            {
+              "evaluation_id": "d96d96507e05ba2e1823390dc505998a6ab86fe5eca71b82d99facf9c73ed5b6",
+              "calculator_id": "EXTERNAL_CORROBORATION",
+              "calculator_version": "1.0.0",
+              "policy_rule_id": "energy.strict.external-corroboration.v1",
+              "constraint_class": "ADMISSION_GATE",
+              "status": "BLOCK"
+            }
+          ],
+          "blocking_rules": [
+            "POSITIVE_SURPLUS",
+            "ZERO_BLOCKERS",
+            "SIGNED_EVIDENCE",
+            "MIN_PROVENANCE",
+            "EXTERNAL_CORROBORATION"
+          ],
+          "binding_constraints": [],
+          "result": "BLOCKED",
+          "data_boundary": "Fixed clock date for deterministic replay only. Third-party inverter data is not an attested operator eligibility or cash settlement transaction."
+        }
+      }
+    ],
+    "decision_summary": "All three original policies BLOCKED at zero eligible physical kWh.",
+    "reproduction": {
+      "policy_core_replay_passed": true,
+      "envelope_and_model_context_hashes_verified": true,
+      "original_source_and_python_reexecution_required": true,
+      "detailed_method": "Original outside Git original files and frozen comparison are independently verifiable via E6d Python/Node scripts."
+    },
+    "boundary": "Reproduction of archived decision hashes is NOT independent attestation of external source truth, site ownership or realized financial claims.",
+    "exported_research_only": true,
+    "original_objects": {
+      "case_manifest": {
+        "case_id": "E6D-REAL-PV-INVERTER-BENCHMARK-2025",
+        "subject": "Two released 2025 inverter-output sites versus uncalibrated physical PVWatts",
+        "case_type": "out_of_sample_anonymized_site_model_validation",
+        "spatial_identity": null,
+        "measurement_window": {
+          "start": "2025-06-01T00:00:00+03:00",
+          "end": "2025-10-01T00:00:00+03:00"
+        },
+        "evidence_refs": [
+          "da8fdda5381eeed8621dacfc229fdbe9604d83ffc61ecb93c9c1e120af69c111"
+        ],
+        "context_refs": [
+          "e6d:romanian_site_a_model_validation",
+          "e6d:romanian_site_b_model_validation"
+        ],
+        "default_policy_ref": {
+          "id": "ENERGY-CASE-PILOT-005",
+          "version": "1.0.0"
+        },
+        "boundaries": [
+          "Anonymized site coordinates, module plane configuration, ownership, meter authenticity and commercial contracts not independently verified.",
+          "Two complete, predeclared months only, with material generic-model underprediction.",
+          "No year-round certified plant yield, no paid project cashflow or metered eligible surplus."
+        ]
+      },
+      "provenance": {
+        "schema": "solarpunk.constraint.provenance_decision.v1",
+        "level": "L0",
+        "rank": 0,
+        "label": "Adapter sample or fixture",
+        "stage": "public_lab_only",
+        "default_haircut_pct": 100,
+        "default_cap_kwh_day": 0,
+        "closed_pilot_candidate": false,
+        "paid_launch_hardware_candidate": false,
+        "cryptographically_verified": false,
+        "trusted_operator_context": false,
+        "reasons": [
+          "Sample, fixture, browser-local, or otherwise uncorroborated evidence remains public-lab only."
+        ],
+        "missing_for_next_level": [
+          "named real operator source",
+          "device or gateway identity anchored outside the uploaded registry",
+          "signed operator evidence under a documented custody process"
+        ],
+        "explicit_boundary": "Provenance class is an evidence-assurance classification, not proof of legal ownership, environmental-attribute ownership, redemption enforceability, or production audit completion."
+      },
+      "contexts": [
+        {
+          "schema": "solarpunk.constraint.context_manifest.v1",
+          "context_id": "e6d:romanian_site_a_model_validation",
+          "context_type": "external_model_validation",
+          "label": "Source-pinned 2025 Romanian site a recorded inverter vs generic PVWatts",
+          "source": {
+            "provider": "https://github.com/upb-nlp/PV-Generation-Dataset",
+            "revision": "a26efb4cb001618037602e1df571b5df0cf264e6",
+            "inverter_sha256": "4999bf6c38c679528eaf014c6ba8c8dba76e375d6313f255e8fc49d34f31a749",
+            "runner_sha256": "d0e9ea3b811a9820ff01499d17e68cb770056c2821c4b335acdf6d49414b152c",
+            "result_sha256": "01d1cf2a5c36d58fcf76c07d5ec0dbc79dd18f00fb2244d04b49c9ad48f048e8"
+          },
+          "spatial_identity": null,
+          "temporal_semantics": {
+            "kind": "2025_JUNE_AND_SEPTEMBER_COMPLETE_LOCAL_HOURS",
+            "site_local_timezone": "Europe/Bucharest",
+            "utc_conversion": true,
+            "site_exact_address_known": false,
+            "full_year_yield_assessed": false
+          },
+          "values": {
+            "site": "a",
+            "comparisons": [
+              {
+                "site": "a",
+                "scenario": "generic_fixed_20deg_south",
+                "month": "2025-06",
+                "measured_kwh": 10405.427,
+                "modeled_kwh": 7287.66168,
+                "energy_bias_pct": -29.96288,
+                "daylight_mae_kw": 7.2759,
+                "daylight_mae_pct_nameplate": 14.5518,
+                "source_daily_counter_check": {
+                  "comparable_days": 30,
+                  "max_absolute_power_vs_register_pct": 2.8751,
+                  "median_absolute_power_vs_register_pct": 0.42254,
+                  "median_power_minus_register_kwh": 0.00285,
+                  "register_source": "Same Huawei source: hourly active power vs maximum daily-energy inverter register; NOT independent calibration or a witnessed meter signature"
+                },
+                "passes_research_thresholds": false
+              },
+              {
+                "site": "a",
+                "scenario": "generic_fixed_20deg_south",
+                "month": "2025-09",
+                "measured_kwh": 7524.8815,
+                "modeled_kwh": 4983.70161,
+                "energy_bias_pct": -33.77036,
+                "daylight_mae_kw": 7.8236,
+                "daylight_mae_pct_nameplate": 15.6472,
+                "source_daily_counter_check": {
+                  "comparable_days": 30,
+                  "max_absolute_power_vs_register_pct": 3.60067,
+                  "median_absolute_power_vs_register_pct": 0.20983,
+                  "median_power_minus_register_kwh": 0.0762,
+                  "register_source": "Same Huawei source: hourly active power vs maximum daily-energy inverter register; NOT independent calibration or a witnessed meter signature"
+                },
+                "passes_research_thresholds": false
+              },
+              {
+                "site": "a",
+                "scenario": "generic_fixed_30deg_south",
+                "month": "2025-06",
+                "measured_kwh": 10405.427,
+                "modeled_kwh": 7084.57454,
+                "energy_bias_pct": -31.91462,
+                "daylight_mae_kw": 7.62826,
+                "daylight_mae_pct_nameplate": 15.25652,
+                "source_daily_counter_check": {
+                  "comparable_days": 30,
+                  "max_absolute_power_vs_register_pct": 2.8751,
+                  "median_absolute_power_vs_register_pct": 0.42254,
+                  "median_power_minus_register_kwh": 0.00285,
+                  "register_source": "Same Huawei source: hourly active power vs maximum daily-energy inverter register; NOT independent calibration or a witnessed meter signature"
+                },
+                "passes_research_thresholds": false
+              },
+              {
+                "site": "a",
+                "scenario": "generic_fixed_30deg_south",
+                "month": "2025-09",
+                "measured_kwh": 7524.8815,
+                "modeled_kwh": 5199.56918,
+                "energy_bias_pct": -30.90165,
+                "daylight_mae_kw": 7.35234,
+                "daylight_mae_pct_nameplate": 14.70469,
+                "source_daily_counter_check": {
+                  "comparable_days": 30,
+                  "max_absolute_power_vs_register_pct": 3.60067,
+                  "median_absolute_power_vs_register_pct": 0.20983,
+                  "median_power_minus_register_kwh": 0.0762,
+                  "register_source": "Same Huawei source: hourly active power vs maximum daily-energy inverter register; NOT independent calibration or a witnessed meter signature"
+                },
+                "passes_research_thresholds": false
+              }
+            ],
+            "thresholds": {
+              "max_monthly_absolute_bias_pct": 15,
+              "max_daylight_mae_pct_nameplate": 10
+            }
+          },
+          "hash_algorithm": "SHA-256",
+          "boundary": "Author-published anonymized inverter AC measurements, weather reanalysis, generic uncalibrated PVWatts; not signed/revenue-grade meter or actual project financial records",
+          "context_hash": "884ada49ef7365076e3a611a8b19703404db81471f6b002440d15b17de5d70d9"
+        },
+        {
+          "schema": "solarpunk.constraint.context_manifest.v1",
+          "context_id": "e6d:romanian_site_b_model_validation",
+          "context_type": "external_model_validation",
+          "label": "Source-pinned 2025 Romanian site b recorded inverter vs generic PVWatts",
+          "source": {
+            "provider": "https://github.com/upb-nlp/PV-Generation-Dataset",
+            "revision": "a26efb4cb001618037602e1df571b5df0cf264e6",
+            "inverter_sha256": "65e760e8496d650be9e98b157b39ca4cc33fecdf085c2e6c13e7e16e31c27d4d",
+            "runner_sha256": "d0e9ea3b811a9820ff01499d17e68cb770056c2821c4b335acdf6d49414b152c",
+            "result_sha256": "01d1cf2a5c36d58fcf76c07d5ec0dbc79dd18f00fb2244d04b49c9ad48f048e8"
+          },
+          "spatial_identity": null,
+          "temporal_semantics": {
+            "kind": "2025_JUNE_AND_SEPTEMBER_COMPLETE_LOCAL_HOURS",
+            "site_local_timezone": "Europe/Bucharest",
+            "utc_conversion": true,
+            "site_exact_address_known": false,
+            "full_year_yield_assessed": false
+          },
+          "values": {
+            "site": "b",
+            "comparisons": [
+              {
+                "site": "b",
+                "scenario": "generic_fixed_20deg_south",
+                "month": "2025-06",
+                "measured_kwh": 10450.3176,
+                "modeled_kwh": 7286.8303,
+                "energy_bias_pct": -30.27169,
+                "daylight_mae_kw": 7.5158,
+                "daylight_mae_pct_nameplate": 15.03161,
+                "source_daily_counter_check": {
+                  "comparable_days": 30,
+                  "max_absolute_power_vs_register_pct": 1.89784,
+                  "median_absolute_power_vs_register_pct": 0.35277,
+                  "median_power_minus_register_kwh": 0.01985,
+                  "register_source": "Same Huawei source: hourly active power vs maximum daily-energy inverter register; NOT independent calibration or a witnessed meter signature"
+                },
+                "passes_research_thresholds": false
+              },
+              {
+                "site": "b",
+                "scenario": "generic_fixed_20deg_south",
+                "month": "2025-09",
+                "measured_kwh": 7108.21,
+                "modeled_kwh": 4983.15621,
+                "energy_bias_pct": -29.89577,
+                "daylight_mae_kw": 6.7951,
+                "daylight_mae_pct_nameplate": 13.59021,
+                "source_daily_counter_check": {
+                  "comparable_days": 30,
+                  "max_absolute_power_vs_register_pct": 3.04673,
+                  "median_absolute_power_vs_register_pct": 0.34329,
+                  "median_power_minus_register_kwh": 0.0515,
+                  "register_source": "Same Huawei source: hourly active power vs maximum daily-energy inverter register; NOT independent calibration or a witnessed meter signature"
+                },
+                "passes_research_thresholds": false
+              },
+              {
+                "site": "b",
+                "scenario": "generic_fixed_30deg_south",
+                "month": "2025-06",
+                "measured_kwh": 10450.3176,
+                "modeled_kwh": 7083.76058,
+                "energy_bias_pct": -32.21488,
+                "daylight_mae_kw": 7.7844,
+                "daylight_mae_pct_nameplate": 15.5688,
+                "source_daily_counter_check": {
+                  "comparable_days": 30,
+                  "max_absolute_power_vs_register_pct": 1.89784,
+                  "median_absolute_power_vs_register_pct": 0.35277,
+                  "median_power_minus_register_kwh": 0.01985,
+                  "register_source": "Same Huawei source: hourly active power vs maximum daily-energy inverter register; NOT independent calibration or a witnessed meter signature"
+                },
+                "passes_research_thresholds": false
+              },
+              {
+                "site": "b",
+                "scenario": "generic_fixed_30deg_south",
+                "month": "2025-09",
+                "measured_kwh": 7108.21,
+                "modeled_kwh": 5198.99921,
+                "energy_bias_pct": -26.85923,
+                "daylight_mae_kw": 6.33142,
+                "daylight_mae_pct_nameplate": 12.66285,
+                "source_daily_counter_check": {
+                  "comparable_days": 30,
+                  "max_absolute_power_vs_register_pct": 3.04673,
+                  "median_absolute_power_vs_register_pct": 0.34329,
+                  "median_power_minus_register_kwh": 0.0515,
+                  "register_source": "Same Huawei source: hourly active power vs maximum daily-energy inverter register; NOT independent calibration or a witnessed meter signature"
+                },
+                "passes_research_thresholds": false
+              }
+            ],
+            "thresholds": {
+              "max_monthly_absolute_bias_pct": 15,
+              "max_daylight_mae_pct_nameplate": 10
+            }
+          },
+          "hash_algorithm": "SHA-256",
+          "boundary": "Author-published anonymized inverter AC measurements, weather reanalysis, generic uncalibrated PVWatts; not signed/revenue-grade meter or actual project financial records",
+          "context_hash": "abca6704aa014ebfbf215e4832ecd909f64874242c0151a3ab604bd650ef5cba"
+        }
+      ],
+      "evidence_hash": "da8fdda5381eeed8621dacfc229fdbe9604d83ffc61ecb93c9c1e120af69c111",
+      "raw_intervals_withheld_for_privacy": true
+    }
+  },
+  "source_sha256": "9e2e9ba2f075d50deaa0fb53edf71cf81d243269e5e01046c14ab6ac8482f850",
+  "source_file": "e6d_policy_validation.json",
+  "original_source_pin_replay_verified": true,
+  "python_engine_reexecuted_in_this_run": false
+}

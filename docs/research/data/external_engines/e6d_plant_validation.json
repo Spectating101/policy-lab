@@ -1,0 +1,311 @@
+{
+  "evidence_gate": {
+    "actual_site_geometry_verified": false,
+    "eligible_meter_backed_policy_claim_allowed": false,
+    "independent_operator_or_calibration_audit": false,
+    "observed_inverter_data_from_third_party_release": true,
+    "realized_wholesale_revenue_available": false,
+    "recorded_inverter_output_available": true,
+    "site_specific_financial_returns_proven": false,
+    "verified_ppa_or_contract_income_available": false
+  },
+  "limitations": [
+    "Upstream dataset states actual 5min Huawei inverter records; Policy Lab does not independently authenticate meter calibration, signing, plant ownership or original logger identity.",
+    "The named installation exact GPS coordinates and panel orientations are intentionally anonymized/unavailable, so PVWatts assumptions cannot be uniquely calibrated.",
+    "Weather is Open-Meteo historical reanalysis joined by authors, not a ground-truth pyranometer. Temporal alignment convention is not independently operator certified.",
+    "A 2025 June and September comparison tests out-of-project generation model errors but is not a representative full-year prediction-quality statement.",
+    "Inverter AC hourly mean power approximates hourly energy; source daily and lifetime cumulative registers cannot be assumed consistently complete. Reconcile separately before finance use.",
+    "A low model error does not attest actual commercial payment, metering eligibility or regulatory certification."
+  ],
+  "model": {
+    "dc_ac_ratio": 1.15,
+    "default_losses_pct": 14.0757,
+    "engine": "PySAM.Pvwattsv8",
+    "inverter_load_shaping_or_curtailment_verified": false,
+    "location_latitude": 45.0,
+    "location_longitude": 23.3,
+    "model_weather_padding": "Only the two scored months have complete original weather and output. Other source missing hours are zero-filled; model annual output must NOT be used.",
+    "module_tilt_and_azimuth_verified": false,
+    "site_exact_coordinates_known": false,
+    "timezone": "UTC model, Europe/Bucharest original measurement timestamps",
+    "version": "7.1.1.post1"
+  },
+  "protocol": {
+    "evaluated_months": [
+      "2025-06",
+      "2025-09"
+    ],
+    "models_preselected_before_model_run": true,
+    "months_preselected_before_model_run": true,
+    "no_parameter_fitting": true,
+    "score_definitions": {
+      "bias_pct": "100*(PVWatts predicted hourly energy sum / observed source hourly mean kW sum - 1)",
+      "daylight_mae_kw": "Mean absolute hourly AC power prediction error at GHI>=25 W/m2",
+      "daylight_rmse_kw": "RMSE across those same evaluated source hours"
+    },
+    "score_units": "Observed inverter hourly mean power approximated as kWh per hour. Does not substitute logged cumulative energy. Explicit coverage and daylight GHI>=25.",
+    "sites": [
+      "a",
+      "b"
+    ],
+    "source_meter_authentication": "NOT independently confirmed by operator or calibration certificate"
+  },
+  "results": [
+    {
+      "inverter_daily_counter_consistency": {
+        "2025-06": {
+          "comparable_days": 30,
+          "max_absolute_power_vs_register_pct": 2.8751,
+          "median_absolute_power_vs_register_pct": 0.42254,
+          "median_power_minus_register_kwh": 0.00285,
+          "register_source": "Same Huawei source: hourly active power vs maximum daily-energy inverter register; NOT independent calibration or a witnessed meter signature"
+        },
+        "2025-09": {
+          "comparable_days": 30,
+          "max_absolute_power_vs_register_pct": 3.60067,
+          "median_absolute_power_vs_register_pct": 0.20983,
+          "median_power_minus_register_kwh": 0.0762,
+          "register_source": "Same Huawei source: hourly active power vs maximum daily-energy inverter register; NOT independent calibration or a witnessed meter signature"
+        }
+      },
+      "missing_yearly_hourly_weather_elsewhere": 260,
+      "monthly_metrics": {
+        "2025-06": {
+          "aggregate_bias_pct": -29.96288,
+          "daylight_hours_ghi_at_least_25_wm2": 450,
+          "daylight_mae_kw": 7.2759,
+          "daylight_mae_pct_50kw": 14.5518,
+          "daylight_rmse_kw": 9.64204,
+          "measured_above_50kw_hours": 0,
+          "measured_inverter_ac_energy_kwh_approx": 10405.427,
+          "nighttime_measured_power_kwh": 165.8497,
+          "observed_hour_count": 720,
+          "original_inverter_status_missing_hours": 180,
+          "pvwatts_ac_energy_kwh": 7287.66168
+        },
+        "2025-09": {
+          "aggregate_bias_pct": -33.77036,
+          "daylight_hours_ghi_at_least_25_wm2": 349,
+          "daylight_mae_kw": 7.8236,
+          "daylight_mae_pct_50kw": 15.6472,
+          "daylight_rmse_kw": 10.52855,
+          "measured_above_50kw_hours": 2,
+          "measured_inverter_ac_energy_kwh_approx": 7524.8815,
+          "nighttime_measured_power_kwh": 451.957,
+          "observed_hour_count": 720,
+          "original_inverter_status_missing_hours": 257,
+          "pvwatts_ac_energy_kwh": 4983.70161
+        }
+      },
+      "scenario": {
+        "array_type": 1,
+        "azimuth_deg": 180.0,
+        "name": "generic_fixed_20deg_south",
+        "tilt_deg": 20.0
+      },
+      "site": "a",
+      "site_metadata_verified_to_exact_address": false
+    },
+    {
+      "inverter_daily_counter_consistency": {
+        "2025-06": {
+          "comparable_days": 30,
+          "max_absolute_power_vs_register_pct": 1.89784,
+          "median_absolute_power_vs_register_pct": 0.35277,
+          "median_power_minus_register_kwh": 0.01985,
+          "register_source": "Same Huawei source: hourly active power vs maximum daily-energy inverter register; NOT independent calibration or a witnessed meter signature"
+        },
+        "2025-09": {
+          "comparable_days": 30,
+          "max_absolute_power_vs_register_pct": 3.04673,
+          "median_absolute_power_vs_register_pct": 0.34329,
+          "median_power_minus_register_kwh": 0.0515,
+          "register_source": "Same Huawei source: hourly active power vs maximum daily-energy inverter register; NOT independent calibration or a witnessed meter signature"
+        }
+      },
+      "missing_yearly_hourly_weather_elsewhere": 2997,
+      "monthly_metrics": {
+        "2025-06": {
+          "aggregate_bias_pct": -30.27169,
+          "daylight_hours_ghi_at_least_25_wm2": 450,
+          "daylight_mae_kw": 7.5158,
+          "daylight_mae_pct_50kw": 15.03161,
+          "daylight_rmse_kw": 9.89492,
+          "measured_above_50kw_hours": 0,
+          "measured_inverter_ac_energy_kwh_approx": 10450.3176,
+          "nighttime_measured_power_kwh": 188.1953,
+          "observed_hour_count": 720,
+          "original_inverter_status_missing_hours": 179,
+          "pvwatts_ac_energy_kwh": 7286.8303
+        },
+        "2025-09": {
+          "aggregate_bias_pct": -29.89577,
+          "daylight_hours_ghi_at_least_25_wm2": 349,
+          "daylight_mae_kw": 6.7951,
+          "daylight_mae_pct_50kw": 13.59021,
+          "daylight_rmse_kw": 9.25416,
+          "measured_above_50kw_hours": 0,
+          "measured_inverter_ac_energy_kwh_approx": 7108.21,
+          "nighttime_measured_power_kwh": 446.3721,
+          "observed_hour_count": 720,
+          "original_inverter_status_missing_hours": 256,
+          "pvwatts_ac_energy_kwh": 4983.15621
+        }
+      },
+      "scenario": {
+        "array_type": 1,
+        "azimuth_deg": 180.0,
+        "name": "generic_fixed_20deg_south",
+        "tilt_deg": 20.0
+      },
+      "site": "b",
+      "site_metadata_verified_to_exact_address": false
+    },
+    {
+      "inverter_daily_counter_consistency": {
+        "2025-06": {
+          "comparable_days": 30,
+          "max_absolute_power_vs_register_pct": 2.8751,
+          "median_absolute_power_vs_register_pct": 0.42254,
+          "median_power_minus_register_kwh": 0.00285,
+          "register_source": "Same Huawei source: hourly active power vs maximum daily-energy inverter register; NOT independent calibration or a witnessed meter signature"
+        },
+        "2025-09": {
+          "comparable_days": 30,
+          "max_absolute_power_vs_register_pct": 3.60067,
+          "median_absolute_power_vs_register_pct": 0.20983,
+          "median_power_minus_register_kwh": 0.0762,
+          "register_source": "Same Huawei source: hourly active power vs maximum daily-energy inverter register; NOT independent calibration or a witnessed meter signature"
+        }
+      },
+      "missing_yearly_hourly_weather_elsewhere": 260,
+      "monthly_metrics": {
+        "2025-06": {
+          "aggregate_bias_pct": -31.91462,
+          "daylight_hours_ghi_at_least_25_wm2": 450,
+          "daylight_mae_kw": 7.62826,
+          "daylight_mae_pct_50kw": 15.25652,
+          "daylight_rmse_kw": 9.83926,
+          "measured_above_50kw_hours": 0,
+          "measured_inverter_ac_energy_kwh_approx": 10405.427,
+          "nighttime_measured_power_kwh": 165.8497,
+          "observed_hour_count": 720,
+          "original_inverter_status_missing_hours": 180,
+          "pvwatts_ac_energy_kwh": 7084.57454
+        },
+        "2025-09": {
+          "aggregate_bias_pct": -30.90165,
+          "daylight_hours_ghi_at_least_25_wm2": 349,
+          "daylight_mae_kw": 7.35234,
+          "daylight_mae_pct_50kw": 14.70469,
+          "daylight_rmse_kw": 9.88247,
+          "measured_above_50kw_hours": 2,
+          "measured_inverter_ac_energy_kwh_approx": 7524.8815,
+          "nighttime_measured_power_kwh": 451.957,
+          "observed_hour_count": 720,
+          "original_inverter_status_missing_hours": 257,
+          "pvwatts_ac_energy_kwh": 5199.56918
+        }
+      },
+      "scenario": {
+        "array_type": 1,
+        "azimuth_deg": 180.0,
+        "name": "generic_fixed_30deg_south",
+        "tilt_deg": 30.0
+      },
+      "site": "a",
+      "site_metadata_verified_to_exact_address": false
+    },
+    {
+      "inverter_daily_counter_consistency": {
+        "2025-06": {
+          "comparable_days": 30,
+          "max_absolute_power_vs_register_pct": 1.89784,
+          "median_absolute_power_vs_register_pct": 0.35277,
+          "median_power_minus_register_kwh": 0.01985,
+          "register_source": "Same Huawei source: hourly active power vs maximum daily-energy inverter register; NOT independent calibration or a witnessed meter signature"
+        },
+        "2025-09": {
+          "comparable_days": 30,
+          "max_absolute_power_vs_register_pct": 3.04673,
+          "median_absolute_power_vs_register_pct": 0.34329,
+          "median_power_minus_register_kwh": 0.0515,
+          "register_source": "Same Huawei source: hourly active power vs maximum daily-energy inverter register; NOT independent calibration or a witnessed meter signature"
+        }
+      },
+      "missing_yearly_hourly_weather_elsewhere": 2997,
+      "monthly_metrics": {
+        "2025-06": {
+          "aggregate_bias_pct": -32.21488,
+          "daylight_hours_ghi_at_least_25_wm2": 450,
+          "daylight_mae_kw": 7.7844,
+          "daylight_mae_pct_50kw": 15.5688,
+          "daylight_rmse_kw": 10.07267,
+          "measured_above_50kw_hours": 0,
+          "measured_inverter_ac_energy_kwh_approx": 10450.3176,
+          "nighttime_measured_power_kwh": 188.1953,
+          "observed_hour_count": 720,
+          "original_inverter_status_missing_hours": 179,
+          "pvwatts_ac_energy_kwh": 7083.76058
+        },
+        "2025-09": {
+          "aggregate_bias_pct": -26.85923,
+          "daylight_hours_ghi_at_least_25_wm2": 349,
+          "daylight_mae_kw": 6.33142,
+          "daylight_mae_pct_50kw": 12.66285,
+          "daylight_rmse_kw": 8.65371,
+          "measured_above_50kw_hours": 0,
+          "measured_inverter_ac_energy_kwh_approx": 7108.21,
+          "nighttime_measured_power_kwh": 446.3721,
+          "observed_hour_count": 720,
+          "original_inverter_status_missing_hours": 256,
+          "pvwatts_ac_energy_kwh": 5198.99921
+        }
+      },
+      "scenario": {
+        "array_type": 1,
+        "azimuth_deg": 180.0,
+        "name": "generic_fixed_30deg_south",
+        "tilt_deg": 30.0
+      },
+      "site": "b",
+      "site_metadata_verified_to_exact_address": false
+    }
+  ],
+  "schema": "policylab.e6d_real_solar_meter_comparison.v0.1",
+  "source": {
+    "author_citation": "Linca, N.-R.; Rebedea, T.-E.; Ruseti, S.; Dascalu, M. (2026). Two-Site Solar PV Inverter & Weather Dataset (Romania). GitHub.",
+    "data_status": "Author-released anonymized five-minute inverter exports resampled to hourly and joined to weather; NOT INDEPENDENTLY AUDITED REVENUE_GRADE_METER",
+    "file_sha256": {
+      "a": "4999bf6c38c679528eaf014c6ba8c8dba76e375d6313f255e8fc49d34f31a749",
+      "b": "65e760e8496d650be9e98b157b39ca4cc33fecdf085c2e6c13e7e16e31c27d4d"
+    },
+    "license": "CC-BY-4.0 (dataset maintainer declaration); weather columns derived from Open-Meteo archive and separate terms may apply",
+    "repository": "https://github.com/upb-nlp/PV-Generation-Dataset",
+    "revision": "a26efb4cb001618037602e1df571b5df0cf264e6",
+    "sites": [
+      "50 kWp class, Huawei SUN2000 50KTL-M0, approximate 45.0N 23.3E",
+      "50 kWp class, Huawei SUN2000 50K-M0, approximate 45.0N 23.3E"
+    ],
+    "time_source_warning": "Open-Meteo weather joined by dataset author; interval semantics of inverter resampling and weather must be independently audited before finance decisions",
+    "timestamps": "Europe/Bucharest local DST-naive, converted to UTC to run PVWatts; only fully covered summer months"
+  },
+  "weather_interval_alignment_sensitivity": [
+    {
+      "interpretation": "CLOCK_ALIGNMENT_DIAGNOSTIC_NOT_HIDDEN_BEST_FIT",
+      "june_daylight_mae_kw": 6.29037,
+      "scenario": "generic_fixed_20deg_south",
+      "september_daylight_mae_kw": 6.7402,
+      "site": "a",
+      "weather_relative_hour_shift": -1
+    },
+    {
+      "interpretation": "CLOCK_ALIGNMENT_DIAGNOSTIC_NOT_HIDDEN_BEST_FIT",
+      "june_daylight_mae_kw": 8.83512,
+      "scenario": "generic_fixed_20deg_south",
+      "september_daylight_mae_kw": 9.79798,
+      "site": "a",
+      "weather_relative_hour_shift": 1
+    }
+  ]
+}

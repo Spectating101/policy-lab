@@ -1,0 +1,107 @@
+{
+  "evidence_sha256": "a5613482afb31662f5a792157bf67a6a287d60fbed279ec448347e94ab94abf9",
+  "source_cells_verified": {
+    "2107": 2976,
+    "4901": 43149
+  },
+  "runs_verified": 25,
+  "plants_verified": [
+    {
+      "key": "2107-copied-day",
+      "verified": true,
+      "target_intervals": 96,
+      "changed_csv_rows": 46,
+      "changed_power_values": 46,
+      "kwh_removed": -121.60000100001344
+    },
+    {
+      "key": "2107-stuck-2h",
+      "verified": true,
+      "target_intervals": 8,
+      "changed_csv_rows": 7,
+      "changed_power_values": 7,
+      "kwh_removed": 341.4399999999878
+    },
+    {
+      "key": "2107-stuck-6h",
+      "verified": true,
+      "target_intervals": 24,
+      "changed_csv_rows": 23,
+      "changed_power_values": 23,
+      "kwh_removed": 2211.5199989999965
+    },
+    {
+      "key": "2107-clock-30m",
+      "verified": true,
+      "target_intervals": 2976,
+      "changed_csv_rows": 2976,
+      "changed_power_values": 0,
+      "kwh_removed": 0.0
+    },
+    {
+      "key": "2107-clock-60m",
+      "verified": true,
+      "target_intervals": 2976,
+      "changed_csv_rows": 2976,
+      "changed_power_values": 0,
+      "kwh_removed": 0.0
+    },
+    {
+      "key": "2107-drop-50pct-5d",
+      "verified": true,
+      "target_intervals": 480,
+      "changed_csv_rows": 480,
+      "changed_power_values": 237,
+      "kwh_removed": 11688.39999749999
+    },
+    {
+      "key": "4901-copied-day",
+      "verified": true,
+      "target_intervals": 1440,
+      "changed_csv_rows": 768,
+      "changed_power_values": 768,
+      "kwh_removed": -81.33543333333364
+    },
+    {
+      "key": "4901-stuck-2h",
+      "verified": true,
+      "target_intervals": 120,
+      "changed_csv_rows": 119,
+      "changed_power_values": 119,
+      "kwh_removed": 82.51183333333393
+    },
+    {
+      "key": "4901-stuck-6h",
+      "verified": true,
+      "target_intervals": 360,
+      "changed_csv_rows": 359,
+      "changed_power_values": 359,
+      "kwh_removed": 625.9121666666688
+    },
+    {
+      "key": "4901-clock-30m",
+      "verified": true,
+      "target_intervals": 43149,
+      "changed_csv_rows": 43149,
+      "changed_power_values": 0,
+      "kwh_removed": 0.0
+    },
+    {
+      "key": "4901-clock-60m",
+      "verified": true,
+      "target_intervals": 43149,
+      "changed_csv_rows": 43149,
+      "changed_power_values": 0,
+      "kwh_removed": 0.0
+    },
+    {
+      "key": "4901-drop-50pct-5d",
+      "verified": true,
+      "target_intervals": 7189,
+      "changed_csv_rows": 7189,
+      "changed_power_values": 3587,
+      "kwh_removed": 2060.558466666669
+    }
+  ],
+  "scope": "All selected source cells and plant rows, hashes, report extracts, totals, gap preservation and classifications. No screen or threshold modifications."
+}

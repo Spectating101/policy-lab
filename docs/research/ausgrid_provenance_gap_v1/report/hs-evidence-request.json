@@ -1,0 +1,30 @@
+{
+  "schema": "policylab.hs_energy_evidence_request.v1",
+  "source_case_id": "PUB-AUSGRID-001P",
+  "evidence_scope": "HISTORICAL_2012_PUBLIC_AUSGRID",
+  "disposition": "NO_HARDWARE_FOR_HISTORICAL_RECORD",
+  "requested_but_not_authorized": "READ_ONLY_SOURCE_ADAPTER_FOR_FUTURE_CONSENTING_SITE",
+  "current_operator_source_known": false,
+  "original_equipment_model_known": false,
+  "physical_meter_access_granted": false,
+  "first_external_inputs_required": [
+    "Identified source holder and consented data-acquisition scope",
+    "Raw original current-site meter/inverter/utility export and acquisition history",
+    "Meter make/model, native interface and export channel/register semantics",
+    "Whether direct grid export is separately metered at an identified boundary",
+    "Any existing utility corroboration, meter accuracy and timebase records"
+  ],
+  "allowed_next_engineering_actions": [
+    "Document existing hardware and read-only interface capabilities after access",
+    "Assess whether a source adapter can preserve native bytes and source metadata",
+    "Propose a guarded independent observation only for a new future measurement window"
+  ],
+  "prohibited_conclusions": [
+    "A new sensor cannot retrospectively validate July 2012 half-hour readings",
+    "DC load energy cannot be relabeled as gross PV production or directly metered export",
+    "An unverified device/signature/owner field does not raise Policy Lab assurance"
+  ],
+  "fabrication_authorized": false,
+  "electrical_operation_authorized": false,
+  "material_purchase_authorized": false
+}

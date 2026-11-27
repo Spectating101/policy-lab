@@ -1,0 +1,143 @@
+{
+  "schema": "policylab.de_eeg_2025_to_2026_statutory_trueup_window_audit_e5h.v0.1",
+  "period": "January–September 2026 observed cash account",
+  "reported_months": 9,
+  "original_primary_sources": {
+    "cash2025": "2430842aab15715fb3378ea0b1cf55fac2df10e6c9a404c009ec007e06662016",
+    "cash2026": "e03caf908a70db67f4399a7d5e8f94c1a2093a0927c6c7abe54133b702ff00fd"
+  },
+  "legal_deadlines": {
+    "year_end_2025_accounts": "2026-08-31",
+    "trueup_claim_payment": "2026-09-15"
+  },
+  "prior_2025_account": {
+    "unadjusted_2025_year_end_balance_eur_cents": 153932204394,
+    "original_2025_audit_correction_eur_cents": 68094778,
+    "audited_2025_year_end_balance_eur_cents": 154000299172
+  },
+  "observed_2026": {
+    "refund_to_federal_government_may_eur_cents": 154026565447,
+    "may_refund_less_audited_2025_balance_eur_cents": 26266275,
+    "sept_mixed_18_19_20_cash_recoveries_eur_cents": 125187678953,
+    "sept_20_correction_out_eur_cents": 27313607585,
+    "sept_19_refunds_out_eur_cents": 54393928000,
+    "sept_selected_channels_net_in_eur_cents": 43480143368,
+    "january_to_september_net_account_movement_eur_cents": 76970050160,
+    "september_book_account_balance_eur_cents": 230902254554
+  },
+  "cash_months": [
+    {
+      "month": "2026-01",
+      "recoveries_enfg_18_19_20_income_eur_cents": 0,
+      "federal_advance_to_eeg_income_eur_cents": 29073947399,
+      "correction_enfg20_expense_eur_cents": 0,
+      "repayment_enfg19_expense_eur_cents": 0,
+      "main_eeg_plant_support_outflow_eur_cents": 79381395043,
+      "federal_repayment_enfg6_7_expense_eur_cents": 0,
+      "total_income_eur_cents": 48241514626,
+      "total_expense_eur_cents": 84114186188,
+      "net_cash_movement_eur_cents": -35872671562
+    },
+    {
+      "month": "2026-02",
+      "recoveries_enfg_18_19_20_income_eur_cents": 0,
+      "federal_advance_to_eeg_income_eur_cents": 45226140398,
+      "correction_enfg20_expense_eur_cents": 94175538,
+      "repayment_enfg19_expense_eur_cents": -593893,
+      "main_eeg_plant_support_outflow_eur_cents": 61828631855,
+      "federal_repayment_enfg6_7_expense_eur_cents": 0,
+      "total_income_eur_cents": 62279592598,
+      "total_expense_eur_cents": 64808317496,
+      "net_cash_movement_eur_cents": -2528724898
+    },
+    {
+      "month": "2026-03",
+      "recoveries_enfg_18_19_20_income_eur_cents": 92891668,
+      "federal_advance_to_eeg_income_eur_cents": 57178763218,
+      "correction_enfg20_expense_eur_cents": 13670549,
+      "repayment_enfg19_expense_eur_cents": 56897621,
+      "main_eeg_plant_support_outflow_eur_cents": 88720466408,
+      "federal_repayment_enfg6_7_expense_eur_cents": 0,
+      "total_income_eur_cents": 85485314349,
+      "total_expense_eur_cents": 90864048308,
+      "net_cash_movement_eur_cents": -5378733959
+    },
+    {
+      "month": "2026-04",
+      "recoveries_enfg_18_19_20_income_eur_cents": 36318627,
+      "federal_advance_to_eeg_income_eur_cents": 125179495746,
+      "correction_enfg20_expense_eur_cents": 0,
+      "repayment_enfg19_expense_eur_cents": 6413014,
+      "main_eeg_plant_support_outflow_eur_cents": 138061244097,
+      "federal_repayment_enfg6_7_expense_eur_cents": 0,
+      "total_income_eur_cents": 141787971220,
+      "total_expense_eur_cents": 141036961282,
+      "net_cash_movement_eur_cents": 751009938
+    },
+    {
+      "month": "2026-05",
+      "recoveries_enfg_18_19_20_income_eur_cents": 52342863,
+      "federal_advance_to_eeg_income_eur_cents": 316744504719,
+      "correction_enfg20_expense_eur_cents": 62897928,
+      "repayment_enfg19_expense_eur_cents": 239260623,
+      "main_eeg_plant_support_outflow_eur_cents": 198722630463,
+      "federal_repayment_enfg6_7_expense_eur_cents": 154026565447,
+      "total_income_eur_cents": 339191572367,
+      "total_expense_eur_cents": 356575730157,
+      "net_cash_movement_eur_cents": -17384157790
+    },
+    {
+      "month": "2026-06",
+      "recoveries_enfg_18_19_20_income_eur_cents": 85014936,
+      "federal_advance_to_eeg_income_eur_cents": 181389127384,
+      "correction_enfg20_expense_eur_cents": 0,
+      "repayment_enfg19_expense_eur_cents": 89299767,
+      "main_eeg_plant_support_outflow_eur_cents": 204969276903,
+      "federal_repayment_enfg6_7_expense_eur_cents": 0,
+      "total_income_eur_cents": 225761849747,
+      "total_expense_eur_cents": 208597247938,
+      "net_cash_movement_eur_cents": 17164601809
+    },
+    {
+      "month": "2026-07",
+      "recoveries_enfg_18_19_20_income_eur_cents": 7084121,
+      "federal_advance_to_eeg_income_eur_cents": 164590846664,
+      "correction_enfg20_expense_eur_cents": 0,
+      "repayment_enfg19_expense_eur_cents": 0,
+      "main_eeg_plant_support_outflow_eur_cents": 191424964261,
+      "federal_repayment_enfg6_7_expense_eur_cents": 0,
+      "total_income_eur_cents": 206128069034,
+      "total_expense_eur_cents": 197317270338,
+      "net_cash_movement_eur_cents": 8810798696
+    },
+    {
+      "month": "2026-08",
+      "recoveries_enfg_18_19_20_income_eur_cents": 806372960,
+      "federal_advance_to_eeg_income_eur_cents": 185588697563,
+      "correction_enfg20_expense_eur_cents": 4520,
+      "repayment_enfg19_expense_eur_cents": 11425191,
+      "main_eeg_plant_support_outflow_eur_cents": 192401835476,
+      "federal_repayment_enfg6_7_expense_eur_cents": 0,
+      "total_income_eur_cents": 234346590595,
+      "total_expense_eur_cents": 197568830429,
+      "net_cash_movement_eur_cents": 36777760166
+    },
+    {
+      "month": "2026-09",
+      "recoveries_enfg_18_19_20_income_eur_cents": 125187678953,
+      "federal_advance_to_eeg_income_eur_cents": 154246421197,
+      "correction_enfg20_expense_eur_cents": 27313607585,
+      "repayment_enfg19_expense_eur_cents": 54393928000,
+      "main_eeg_plant_support_outflow_eur_cents": 161704041860,
+      "federal_repayment_enfg6_7_expense_eur_cents": 0,
+      "total_income_eur_cents": 322180122122,
+      "total_expense_eur_cents": 247549954362,
+      "net_cash_movement_eur_cents": 74630167760
+    }
+  ],
+  "entity_id_2025_to_2026_cash_journal_linked": false,
+  "original_unmatched_2025_cash_vs_2026_entitlement_year_eur_cents": 72369891839,
+  "cash_receiver_tax_incidence_derived": false,
+  "causal_policy_effect_derived": false,
+  "conclusion": "2026 statutory settlement cashflow exists, exact 2025-basis attribution blocked by aggregated account categories"
+}

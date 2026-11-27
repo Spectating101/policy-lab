@@ -1,0 +1,58 @@
+[
+  {
+    "system_id": 2107,
+    "month": "2023-10",
+    "channel": "meter_revenue_grade_ac_output_meter_149578",
+    "context": {
+      "lat": 38.996306,
+      "lon": -122.134111,
+      "capacity_kw": 893.0,
+      "utc_offset_hours": -7.0
+    },
+    "minutes": 15,
+    "alignment": "L",
+    "source_urls": [
+      "https://oedi-data-lake.s3.amazonaws.com/pvdaq/2023-solar-data-prize/2107_OEDI/data/2107_meter_15m_data.csv"
+    ],
+    "time_column": "measured_on",
+    "mapped_path": "downloads/real-pass-check/prepared/2023-10/2107.csv",
+    "mapped_sha256": "999e6c2bb2243209b42d51bd3458941bcf2a127d73a7e09e486632f3a5500905",
+    "lineage_path": "downloads/real-pass-check/prepared/2023-10/2107.lineage.json",
+    "lineage_sha256": "762fc62c50de34f3669ac26fedd688827b61ecd63a52d3fed9e4e9d21de7e192",
+    "rows": 2976,
+    "expected": 2976,
+    "present_measurements": 2976,
+    "negatives": 0,
+    "bad_cells": 0,
+    "share": 1.0,
+    "eligible": true
+  },
+  {
+    "system_id": 9068,
+    "month": "2023-10",
+    "channel": "meter_ac_power_(kw)_meter_150150",
+    "context": {
+      "lat": 40.3864,
+      "lon": -104.5512,
+      "capacity_kw": 4738.0,
+      "utc_offset_hours": -7
+    },
+    "minutes": 5,
+    "alignment": "L",
+    "source_urls": [
+      "https://oedi-data-lake.s3.amazonaws.com/pvdaq/2023-solar-data-prize/9068_OEDI/data/9068_ac_power_data.csv"
+    ],
+    "time_column": "measured_on",
+    "mapped_path": "downloads/real-pass-check/prepared/2023-10/9068.csv",
+    "mapped_sha256": "1c433839c389176cf7ec47ff53c12737d5b4dccffa849cc28bbc6da7b8b37b37",
+    "lineage_path": "downloads/real-pass-check/prepared/2023-10/9068.lineage.json",
+    "lineage_sha256": "9de696fa0c0ba8f1f4031bf92d47bf65134015574a4b946b582b5db82c27f2c8",
+    "rows": 8928,
+    "expected": 8928,
+    "present_measurements": 8928,
+    "negatives": 4841,
+    "bad_cells": 0,
+    "share": 1.0,
+    "eligible": true
+  }
+]

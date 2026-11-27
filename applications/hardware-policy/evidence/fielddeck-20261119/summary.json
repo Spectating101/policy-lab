@@ -1,0 +1,463 @@
+{
+  "baseline_projects": [
+    {
+      "case_id": "fielddeck-7",
+      "evidence": "/workspace/scratch/bf5133d16b4b/fielddeck-policy-pilot/evidence/fielddeck-7-revision1.json",
+      "metrics": {
+        "case_depth_mm": 285.0,
+        "case_height_mm": 64.0,
+        "case_width_mm": 310.0,
+        "minimum_supply_current_margin_a": 0.48,
+        "planning_cost_usd": 336.73,
+        "solid_petg_mass_g": 841.025,
+        "stress_current_margin_a": 0.48,
+        "work_runtime_lower_h": 2.781818,
+        "work_runtime_upper_h": 3.927273
+      },
+      "project_id": "digital-728227cbd60046c5a4ab8ade7986d413",
+      "requirements_met": true,
+      "revision": 1,
+      "sha256": "87ae6e217e8401348d81eddd5af1505e2a18fc5ed8e01e2cc02842e69dd8208c"
+    },
+    {
+      "case_id": "fielddeck-5",
+      "evidence": "/workspace/scratch/bf5133d16b4b/fielddeck-policy-pilot/evidence/fielddeck-5-revision1.json",
+      "metrics": {
+        "high_keyboard_source_margin_a": 0.08,
+        "ordinary_source_margin_a": 0.48,
+        "work_runtime_lower_h": 3.166,
+        "work_runtime_upper_h": 4.469,
+        "work_system_power_w": 7.25
+      },
+      "project_id": "digital-f3ede6f10821490eb4e00e8178447f08",
+      "requirements_met": true,
+      "revision": 1,
+      "sha256": "4c5f3a8b3dc126be2adbd2ea06859bd277b88cbffba4ebe9750529d0f2df925c"
+    }
+  ],
+  "consumer_sha256": "141f3b9c45afb9f809a144df37de96442da883ddce2c0638ff3e79cb91ca6698",
+  "contract_parity": {
+    "passed": true,
+    "unit_count": 73
+  },
+  "higher_load_revision": {
+    "case_id": "fielddeck-5",
+    "evidence": "/workspace/scratch/bf5133d16b4b/fielddeck-policy-pilot/evidence/fielddeck-5-revision2.json",
+    "metrics": {
+      "high_keyboard_source_margin_a": 0.08,
+      "ordinary_source_margin_a": 0.48,
+      "work_runtime_lower_h": 2.55,
+      "work_runtime_upper_h": 3.6,
+      "work_system_power_w": 9.0
+    },
+    "project_id": "digital-f3ede6f10821490eb4e00e8178447f08",
+    "requirements_met": false,
+    "revision": 2,
+    "sha256": "cc90d6517fb056b6460ecda98f02f2445ef7e8761afd2ccb0803f353c679cd88"
+  },
+  "hs_exporter_sha256": "a9fdce8e22abfc4da67621ed594773ef071c91fea9b4f1be6e238ee37cf2245e",
+  "negative_controls": {
+    "changed_evidence": {
+      "exit_code": 1,
+      "reason": "HS evidence bytes do not match the expected SHA-256.",
+      "rejected": true
+    },
+    "stale_feedback": {
+      "message": "The project changed after the policy assessment; export and assess the new revision.",
+      "rejected": true,
+      "type": "RevisionConflict"
+    },
+    "wrong_expected_hash": {
+      "exit_code": 1,
+      "reason": "HS evidence bytes do not match the expected SHA-256.",
+      "rejected": true
+    }
+  },
+  "physical_authority_granted": false,
+  "proposal_sha256": "2b1a0604cc622e618bf77148938bdb110bd6585a6bc72955e01e637a61896b2b",
+  "reviews": {
+    "pilot-f5-load-r1": {
+      "decision": "ADMIT_WITH_LIMIT",
+      "implementation_sha256": {
+        "../../packages/constraint-core/src/constraints.js": "13818f9e8f8fe2b8b38fd6c8ac118d4442d243e0a06b207dff98a72745599b82",
+        "../../packages/constraint-core/src/decision.js": "c77a53ac9b94901522e6fb09871210a0245c8453adaf3a72c7bca012623574a5",
+        "../../packages/constraint-core/src/receipt.js": "79e613910b51b96079737021e87bca223476866799b8c6c2d38fa96e32b79081",
+        "../../packages/constraint-core/src/stable.js": "4c10779d153dc04e96336335a1f96c428c031bb1b680cc6a0012bc17b49b7619",
+        "../../packages/policy-foundation/src/index.js": "3fcb5225faa646e5eefdeeb1a3e925779c1075dddfa9b2b8dab851319faced17",
+        "./review.mjs": "141f3b9c45afb9f809a144df37de96442da883ddce2c0638ff3e79cb91ca6698"
+      },
+      "replayed": true,
+      "review_sha256": "2676638ca279dfb217614cf5e123e5a0bce4665455463cc4d5ec91d1fad53d89",
+      "source_binding": {
+        "evidence_sha256": "4c5f3a8b3dc126be2adbd2ea06859bd277b88cbffba4ebe9750529d0f2df925c",
+        "project_id": "digital-f3ede6f10821490eb4e00e8178447f08",
+        "revision": 1,
+        "run_id": "5beab88db63e486c8f7ed066b59a9fe1"
+      },
+      "target_results": [
+        {
+          "actual": 3.166,
+          "basis": "modeled",
+          "explanation": "metric.work_runtime_lower_h is 3.166 h; target >= 3 h.",
+          "fact": "metric.work_runtime_lower_h",
+          "id": "work-runtime",
+          "operator": ">=",
+          "passed": true,
+          "reason": "TARGET_MET",
+          "source_path": "/study/summary/metrics/work_runtime_lower_h",
+          "unit": "h",
+          "value": 3
+        },
+        {
+          "actual": 0.48,
+          "basis": "modeled",
+          "explanation": "metric.ordinary_source_margin_a is 0.48 A; target >= 0.3 A.",
+          "fact": "metric.ordinary_source_margin_a",
+          "id": "source-margin",
+          "operator": ">=",
+          "passed": true,
+          "reason": "TARGET_MET",
+          "source_path": "/study/summary/metrics/ordinary_source_margin_a",
+          "unit": "A",
+          "value": 0.3
+        },
+        {
+          "actual": 7.25,
+          "basis": "modeled",
+          "explanation": "metric.work_system_power_w is 7.25 W; target <= 8 W.",
+          "fact": "metric.work_system_power_w",
+          "id": "work-power",
+          "operator": "<=",
+          "passed": true,
+          "reason": "TARGET_MET",
+          "source_path": "/study/summary/metrics/work_system_power_w",
+          "unit": "W",
+          "value": 8
+        }
+      ],
+      "unmet_constraints": []
+    },
+    "pilot-f5-load-r2": {
+      "decision": "BLOCKED",
+      "implementation_sha256": {
+        "../../packages/constraint-core/src/constraints.js": "13818f9e8f8fe2b8b38fd6c8ac118d4442d243e0a06b207dff98a72745599b82",
+        "../../packages/constraint-core/src/decision.js": "c77a53ac9b94901522e6fb09871210a0245c8453adaf3a72c7bca012623574a5",
+        "../../packages/constraint-core/src/receipt.js": "79e613910b51b96079737021e87bca223476866799b8c6c2d38fa96e32b79081",
+        "../../packages/constraint-core/src/stable.js": "4c10779d153dc04e96336335a1f96c428c031bb1b680cc6a0012bc17b49b7619",
+        "../../packages/policy-foundation/src/index.js": "3fcb5225faa646e5eefdeeb1a3e925779c1075dddfa9b2b8dab851319faced17",
+        "./review.mjs": "141f3b9c45afb9f809a144df37de96442da883ddce2c0638ff3e79cb91ca6698"
+      },
+      "replayed": true,
+      "review_sha256": "0ef7b91680680e9e8edf68824e6cb4fbbc8d921afd4f8b103c01e886dde81d3b",
+      "source_binding": {
+        "evidence_sha256": "cc90d6517fb056b6460ecda98f02f2445ef7e8761afd2ccb0803f353c679cd88",
+        "project_id": "digital-f3ede6f10821490eb4e00e8178447f08",
+        "revision": 2,
+        "run_id": "79f4b1e48ece41c68e83328fed54c4ee"
+      },
+      "target_results": [
+        {
+          "actual": 2.55,
+          "basis": "modeled",
+          "explanation": "metric.work_runtime_lower_h is 2.55 h; target >= 3 h.",
+          "fact": "metric.work_runtime_lower_h",
+          "id": "work-runtime",
+          "operator": ">=",
+          "passed": false,
+          "reason": "TARGET_NOT_MET",
+          "source_path": "/study/summary/metrics/work_runtime_lower_h",
+          "unit": "h",
+          "value": 3
+        },
+        {
+          "actual": 0.48,
+          "basis": "modeled",
+          "explanation": "metric.ordinary_source_margin_a is 0.48 A; target >= 0.3 A.",
+          "fact": "metric.ordinary_source_margin_a",
+          "id": "source-margin",
+          "operator": ">=",
+          "passed": true,
+          "reason": "TARGET_MET",
+          "source_path": "/study/summary/metrics/ordinary_source_margin_a",
+          "unit": "A",
+          "value": 0.3
+        },
+        {
+          "actual": 9,
+          "basis": "modeled",
+          "explanation": "metric.work_system_power_w is 9 W; target <= 8 W.",
+          "fact": "metric.work_system_power_w",
+          "id": "work-power",
+          "operator": "<=",
+          "passed": false,
+          "reason": "TARGET_NOT_MET",
+          "source_path": "/study/summary/metrics/work_system_power_w",
+          "unit": "W",
+          "value": 8
+        }
+      ],
+      "unmet_constraints": [
+        {
+          "actual": 2.55,
+          "explanation": "Revise the design to satisfy HS constraint work_runtime.",
+          "id": "engineering.work_runtime",
+          "limit": 3,
+          "reason": "ENGINEERING_CONSTRAINT_FAILED",
+          "unit": "h"
+        },
+        {
+          "actual": 2.55,
+          "basis": "modeled",
+          "explanation": "metric.work_runtime_lower_h is 2.55 h; target >= 3 h.",
+          "fact": "metric.work_runtime_lower_h",
+          "id": "work-runtime",
+          "operator": ">=",
+          "passed": false,
+          "reason": "TARGET_NOT_MET",
+          "source_path": "/study/summary/metrics/work_runtime_lower_h",
+          "unit": "h",
+          "value": 3
+        },
+        {
+          "actual": 9,
+          "basis": "modeled",
+          "explanation": "metric.work_system_power_w is 9 W; target <= 8 W.",
+          "fact": "metric.work_system_power_w",
+          "id": "work-power",
+          "operator": "<=",
+          "passed": false,
+          "reason": "TARGET_NOT_MET",
+          "source_path": "/study/summary/metrics/work_system_power_w",
+          "unit": "W",
+          "value": 8
+        }
+      ]
+    },
+    "pilot-f5-missing": {
+      "decision": "BLOCKED",
+      "implementation_sha256": {
+        "../../packages/constraint-core/src/constraints.js": "13818f9e8f8fe2b8b38fd6c8ac118d4442d243e0a06b207dff98a72745599b82",
+        "../../packages/constraint-core/src/decision.js": "c77a53ac9b94901522e6fb09871210a0245c8453adaf3a72c7bca012623574a5",
+        "../../packages/constraint-core/src/receipt.js": "79e613910b51b96079737021e87bca223476866799b8c6c2d38fa96e32b79081",
+        "../../packages/constraint-core/src/stable.js": "4c10779d153dc04e96336335a1f96c428c031bb1b680cc6a0012bc17b49b7619",
+        "../../packages/policy-foundation/src/index.js": "3fcb5225faa646e5eefdeeb1a3e925779c1075dddfa9b2b8dab851319faced17",
+        "./review.mjs": "141f3b9c45afb9f809a144df37de96442da883ddce2c0638ff3e79cb91ca6698"
+      },
+      "replayed": true,
+      "review_sha256": "7c7543b87021a39947346516321772c7162c091cf9280c225114e067011c382a",
+      "source_binding": {
+        "evidence_sha256": "4c5f3a8b3dc126be2adbd2ea06859bd277b88cbffba4ebe9750529d0f2df925c",
+        "project_id": "digital-f3ede6f10821490eb4e00e8178447f08",
+        "revision": 1,
+        "run_id": "5beab88db63e486c8f7ed066b59a9fe1"
+      },
+      "target_results": [
+        {
+          "actual": null,
+          "basis": null,
+          "explanation": "Collect metric.measured_energy_wh in Wh; the exported design contains no such fact.",
+          "fact": "metric.measured_energy_wh",
+          "id": "measured-energy",
+          "operator": ">=",
+          "passed": false,
+          "reason": "MISSING_FACT",
+          "source_path": null,
+          "unit": "Wh",
+          "value": 1
+        }
+      ],
+      "unmet_constraints": [
+        {
+          "actual": null,
+          "basis": null,
+          "explanation": "Collect metric.measured_energy_wh in Wh; the exported design contains no such fact.",
+          "fact": "metric.measured_energy_wh",
+          "id": "measured-energy",
+          "operator": ">=",
+          "passed": false,
+          "reason": "MISSING_FACT",
+          "source_path": null,
+          "unit": "Wh",
+          "value": 1
+        }
+      ]
+    },
+    "pilot-f5-physical": {
+      "decision": "BLOCKED",
+      "implementation_sha256": {
+        "../../packages/constraint-core/src/constraints.js": "13818f9e8f8fe2b8b38fd6c8ac118d4442d243e0a06b207dff98a72745599b82",
+        "../../packages/constraint-core/src/decision.js": "c77a53ac9b94901522e6fb09871210a0245c8453adaf3a72c7bca012623574a5",
+        "../../packages/constraint-core/src/receipt.js": "79e613910b51b96079737021e87bca223476866799b8c6c2d38fa96e32b79081",
+        "../../packages/constraint-core/src/stable.js": "4c10779d153dc04e96336335a1f96c428c031bb1b680cc6a0012bc17b49b7619",
+        "../../packages/policy-foundation/src/index.js": "3fcb5225faa646e5eefdeeb1a3e925779c1075dddfa9b2b8dab851319faced17",
+        "./review.mjs": "141f3b9c45afb9f809a144df37de96442da883ddce2c0638ff3e79cb91ca6698"
+      },
+      "replayed": true,
+      "review_sha256": "44e29d668cff51e498bb366dd1895fec99a29e4afa4541f6936b7468796d9d7c",
+      "source_binding": {
+        "evidence_sha256": "4c5f3a8b3dc126be2adbd2ea06859bd277b88cbffba4ebe9750529d0f2df925c",
+        "project_id": "digital-f3ede6f10821490eb4e00e8178447f08",
+        "revision": 1,
+        "run_id": "5beab88db63e486c8f7ed066b59a9fe1"
+      },
+      "target_results": [
+        {
+          "actual": 3.166,
+          "basis": "modeled",
+          "explanation": "metric.work_runtime_lower_h is 3.166 h; target >= 3 h.",
+          "fact": "metric.work_runtime_lower_h",
+          "id": "work-runtime",
+          "operator": ">=",
+          "passed": true,
+          "reason": "TARGET_MET",
+          "source_path": "/study/summary/metrics/work_runtime_lower_h",
+          "unit": "h",
+          "value": 3
+        }
+      ],
+      "unmet_constraints": [
+        {
+          "explanation": "Obtain independent physical evidence and an appropriate authorization workflow; this digital source cannot authorize operation.",
+          "id": "digital-scope",
+          "reason": "PHYSICAL_EVIDENCE_REQUIRED"
+        }
+      ]
+    },
+    "pilot-f5-runtime3": {
+      "decision": "ADMIT_WITH_LIMIT",
+      "implementation_sha256": {
+        "../../packages/constraint-core/src/constraints.js": "13818f9e8f8fe2b8b38fd6c8ac118d4442d243e0a06b207dff98a72745599b82",
+        "../../packages/constraint-core/src/decision.js": "c77a53ac9b94901522e6fb09871210a0245c8453adaf3a72c7bca012623574a5",
+        "../../packages/constraint-core/src/receipt.js": "79e613910b51b96079737021e87bca223476866799b8c6c2d38fa96e32b79081",
+        "../../packages/constraint-core/src/stable.js": "4c10779d153dc04e96336335a1f96c428c031bb1b680cc6a0012bc17b49b7619",
+        "../../packages/policy-foundation/src/index.js": "3fcb5225faa646e5eefdeeb1a3e925779c1075dddfa9b2b8dab851319faced17",
+        "./review.mjs": "141f3b9c45afb9f809a144df37de96442da883ddce2c0638ff3e79cb91ca6698"
+      },
+      "replayed": true,
+      "review_sha256": "9c21216ecaea2d9321e7b8bdc0c17b6a3010d07a49fec3588b7d439962ec4f9b",
+      "source_binding": {
+        "evidence_sha256": "4c5f3a8b3dc126be2adbd2ea06859bd277b88cbffba4ebe9750529d0f2df925c",
+        "project_id": "digital-f3ede6f10821490eb4e00e8178447f08",
+        "revision": 1,
+        "run_id": "5beab88db63e486c8f7ed066b59a9fe1"
+      },
+      "target_results": [
+        {
+          "actual": 3.166,
+          "basis": "modeled",
+          "explanation": "metric.work_runtime_lower_h is 3.166 h; target >= 3 h.",
+          "fact": "metric.work_runtime_lower_h",
+          "id": "work-runtime",
+          "operator": ">=",
+          "passed": true,
+          "reason": "TARGET_MET",
+          "source_path": "/study/summary/metrics/work_runtime_lower_h",
+          "unit": "h",
+          "value": 3
+        }
+      ],
+      "unmet_constraints": []
+    },
+    "pilot-f5-runtime4": {
+      "decision": "BLOCKED",
+      "implementation_sha256": {
+        "../../packages/constraint-core/src/constraints.js": "13818f9e8f8fe2b8b38fd6c8ac118d4442d243e0a06b207dff98a72745599b82",
+        "../../packages/constraint-core/src/decision.js": "c77a53ac9b94901522e6fb09871210a0245c8453adaf3a72c7bca012623574a5",
+        "../../packages/constraint-core/src/receipt.js": "79e613910b51b96079737021e87bca223476866799b8c6c2d38fa96e32b79081",
+        "../../packages/constraint-core/src/stable.js": "4c10779d153dc04e96336335a1f96c428c031bb1b680cc6a0012bc17b49b7619",
+        "../../packages/policy-foundation/src/index.js": "3fcb5225faa646e5eefdeeb1a3e925779c1075dddfa9b2b8dab851319faced17",
+        "./review.mjs": "141f3b9c45afb9f809a144df37de96442da883ddce2c0638ff3e79cb91ca6698"
+      },
+      "replayed": true,
+      "review_sha256": "f3a8a2961e1a551ff4cc79b68c741cbb91f6e8ccff71f3d1fa5397771bff7eaf",
+      "source_binding": {
+        "evidence_sha256": "4c5f3a8b3dc126be2adbd2ea06859bd277b88cbffba4ebe9750529d0f2df925c",
+        "project_id": "digital-f3ede6f10821490eb4e00e8178447f08",
+        "revision": 1,
+        "run_id": "5beab88db63e486c8f7ed066b59a9fe1"
+      },
+      "target_results": [
+        {
+          "actual": 3.166,
+          "basis": "modeled",
+          "explanation": "metric.work_runtime_lower_h is 3.166 h; target >= 4 h.",
+          "fact": "metric.work_runtime_lower_h",
+          "id": "work-runtime",
+          "operator": ">=",
+          "passed": false,
+          "reason": "TARGET_NOT_MET",
+          "source_path": "/study/summary/metrics/work_runtime_lower_h",
+          "unit": "h",
+          "value": 4
+        }
+      ],
+      "unmet_constraints": [
+        {
+          "actual": 3.166,
+          "basis": "modeled",
+          "explanation": "metric.work_runtime_lower_h is 3.166 h; target >= 4 h.",
+          "fact": "metric.work_runtime_lower_h",
+          "id": "work-runtime",
+          "operator": ">=",
+          "passed": false,
+          "reason": "TARGET_NOT_MET",
+          "source_path": "/study/summary/metrics/work_runtime_lower_h",
+          "unit": "h",
+          "value": 4
+        }
+      ]
+    },
+    "pilot-f7-runtime3": {
+      "decision": "BLOCKED",
+      "implementation_sha256": {
+        "../../packages/constraint-core/src/constraints.js": "13818f9e8f8fe2b8b38fd6c8ac118d4442d243e0a06b207dff98a72745599b82",
+        "../../packages/constraint-core/src/decision.js": "c77a53ac9b94901522e6fb09871210a0245c8453adaf3a72c7bca012623574a5",
+        "../../packages/constraint-core/src/receipt.js": "79e613910b51b96079737021e87bca223476866799b8c6c2d38fa96e32b79081",
+        "../../packages/constraint-core/src/stable.js": "4c10779d153dc04e96336335a1f96c428c031bb1b680cc6a0012bc17b49b7619",
+        "../../packages/policy-foundation/src/index.js": "3fcb5225faa646e5eefdeeb1a3e925779c1075dddfa9b2b8dab851319faced17",
+        "./review.mjs": "141f3b9c45afb9f809a144df37de96442da883ddce2c0638ff3e79cb91ca6698"
+      },
+      "replayed": true,
+      "review_sha256": "b99fb7b3fe72f9b524547ab859a2e8a0d26c2b1f0d0f12f868c68513a9ec2a79",
+      "source_binding": {
+        "evidence_sha256": "87ae6e217e8401348d81eddd5af1505e2a18fc5ed8e01e2cc02842e69dd8208c",
+        "project_id": "digital-728227cbd60046c5a4ab8ade7986d413",
+        "revision": 1,
+        "run_id": "0b431bae57ec44b0b2d254732b41aaa6"
+      },
+      "target_results": [
+        {
+          "actual": 2.781818,
+          "basis": "modeled",
+          "explanation": "metric.work_runtime_lower_h is 2.781818 h; target >= 3 h.",
+          "fact": "metric.work_runtime_lower_h",
+          "id": "work-runtime",
+          "operator": ">=",
+          "passed": false,
+          "reason": "TARGET_NOT_MET",
+          "source_path": "/study/summary/metrics/work_runtime_lower_h",
+          "unit": "h",
+          "value": 3
+        }
+      ],
+      "unmet_constraints": [
+        {
+          "actual": 2.781818,
+          "basis": "modeled",
+          "explanation": "metric.work_runtime_lower_h is 2.781818 h; target >= 3 h.",
+          "fact": "metric.work_runtime_lower_h",
+          "id": "work-runtime",
+          "operator": ">=",
+          "passed": false,
+          "reason": "TARGET_NOT_MET",
+          "source_path": "/study/summary/metrics/work_runtime_lower_h",
+          "unit": "h",
+          "value": 3
+        }
+      ]
+    }
+  },
+  "runner_sha256": "acb319ac977ceda3d148e612b593b582083b8f16661847b79d7de1000dbb53c2",
+  "schema": "policylab.hardware_policy_pilot.v1",
+  "scope": "Real saved registered CAD/calculation builds and one executed native numeric revision; all engineering performance remains modeled. No physical test or monetary claim."
+}

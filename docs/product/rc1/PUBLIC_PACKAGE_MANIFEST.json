@@ -1,0 +1,48 @@
+{
+  "schema": "policylab.rc1_public_product_package.v1",
+  "research_only": true,
+  "source_assurance": "L0",
+  "full_E19_dossier_for_native_inverter_supported": false,
+  "external_user_value_validated": false,
+  "source_attribution": "Linca et al., PV-Generation-Dataset CC BY 4.0; https://github.com/upb-nlp/PV-Generation-Dataset",
+  "zip_path": "frontend/public/kits/policy-lab-rc1-public-evidence.zip",
+  "zip_sha256": "319bd27b390d8f14d4efab3a55e2cbcca1cf136b8bc8f623e731856c74161ce1",
+  "zip_bytes": 10961,
+  "members": [
+    {
+      "name": "site_a_published_inverter.csv",
+      "sha256": "c75822f7a7aa40bc690eeb7a75ecceeb5a1a2cafcb0257e3555067d768e8a319",
+      "bytes": 2718
+    },
+    {
+      "name": "site_b_published_inverter.csv",
+      "sha256": "14fb51a4148e2029f98a92a7ff6d41d10e3c8fa013f4ed9b8b582f97cb591f64",
+      "bytes": 2718
+    },
+    {
+      "name": "START_HERE.md",
+      "sha256": "99da981a7d65b67b3bffc53c4ff9c4ce39513521da6df75c27c4dfda78b03da3",
+      "bytes": 1954
+    },
+    {
+      "name": "BENCHMARK_PROTOCOL_FROZEN.json",
+      "sha256": "f2ef5399b20674e877046e9b4c0db673b27b4295aabf4bdd31264a183e1b52e0",
+      "bytes": 3441
+    },
+    {
+      "name": "BENCHMARK_RESULTS.json",
+      "sha256": "bedf54a799d8bfce14e284e1775053ce600a79829bc1cc14c4a65449bec7f186",
+      "bytes": 9028
+    },
+    {
+      "name": "RESEARCH_REPORT.md",
+      "sha256": "46e763286471d2e67070bb3494ef52294dcbcf597309d0c9b073b4674c07eee0",
+      "bytes": 1864
+    },
+    {
+      "name": "ANALYST_DECISION_BRIEF.md",
+      "sha256": "e8fc8657374a4ca0048fa17064146e2067984b7c1c506afdcb9c2a64caca708f",
+      "bytes": 5245
+    }
+  ]
+}

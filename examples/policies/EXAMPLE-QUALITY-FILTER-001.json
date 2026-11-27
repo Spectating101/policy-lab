@@ -1,0 +1,38 @@
+{
+  "schema": "solarpunk.constraint.policy_manifest.v2",
+  "id": "EXAMPLE-QUALITY-FILTER-001",
+  "version": "1.0.0",
+  "name": "Open case with source quality filter",
+  "description": "Example policy fork. Same gates and ceilings as LAB-CASE-OPEN-004, but surplus from intervals the source scored below 0.5 is excluded before the evidence ceiling is applied. Not a built-in policy.",
+  "admission_rules": [
+    { "rule_id": "example.quality.positive-surplus.v1", "calculator_id": "POSITIVE_SURPLUS", "parameters": {} },
+    { "rule_id": "example.quality.zero-blockers.v1", "calculator_id": "ZERO_BLOCKERS", "parameters": {} }
+  ],
+  "quantity_rules": [
+    {
+      "rule_id": "example.quality.filtered-capacity.v1",
+      "calculator_id": "QUALITY_FILTERED_CAPACITY",
+      "parameters": { "unit": "ENERGY_CLAIM_UNIT", "quantity_decimals": 6, "rate": 1, "min_quality": 0.5, "unscored": "include" }
+    },
+    {
+      "rule_id": "example.quality.resource-context.v1",
+      "calculator_id": "RESOURCE_CONTEXT_CAPACITY",
+      "parameters": {
+        "unit": "ENERGY_CLAIM_UNIT",
+        "quantity_decimals": 6,
+        "context_type": "resource_model",
+        "value_path": "values.annual_ac_kwh",
+        "days_per_year": 365,
+        "rate": 1,
+        "capacity_multiplier": 1
+      }
+    },
+    {
+      "rule_id": "example.quality.absolute-cap.v1",
+      "calculator_id": "ABSOLUTE_POLICY_CAP",
+      "parameters": { "unit": "ENERGY_CLAIM_UNIT", "quantity_decimals": 6, "maximum": 10000 }
+    }
+  ],
+  "settlement": { "explicit_capacity_required": true, "legal_redemption_not_implied": true },
+  "governance": { "authority": "example, not a governed policy", "mutable_by": "declared temporary policy fork" }
+}

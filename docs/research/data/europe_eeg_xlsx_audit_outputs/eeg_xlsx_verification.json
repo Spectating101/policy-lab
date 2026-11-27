@@ -1,0 +1,22 @@
+{
+  "schema": "policylab.eeg_xlsx_cross_source_review_summary.v0.1",
+  "reporting_year": 2025,
+  "original_official_xlsx_sha256": "3a2375c45c25544ec627f2d3df72316bf7ff09f42f1d7a60a2847eb47c7746ac",
+  "original_official_pdf_sha256": "a582ff7d91fce66acdf135418e760557a7765ba5a54f51c02c3c8e9ab42ae0e9",
+  "confirmed_comparison_numeric_checks": 275,
+  "categories": 5,
+  "regional_solar_cells_reviewed": 25,
+  "other_direct_marketing_solar_mwh": 5885544.088,
+  "feed_in_solar_payment_eur": 8928349025.53,
+  "market_premium_only_solar_eur": 1776316928.14,
+  "comparison_result": "PINNED_2025_OFFICIAL_PDF_XLSX_AGREE_FOR_275_CHECKS",
+  "source_certification": "INTERNAL_STRUCTURAL_CROSS_SOURCE_REPRODUCTION_NOT_EXTERNAL_FINANCIAL_AUDIT",
+  "scope_gates": {
+    "claims_actual_new_solar_project_cost": false,
+    "claims_all_physical_solar_grid_injection": false,
+    "claims_entire_german_solar_revenue": false,
+    "claims_net_eeg_federal_budget": false,
+    "per_payer_or_taxpayer_cost": false,
+    "reconciled_2025_gross_support_categories": true
+  }
+}

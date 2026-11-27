@@ -1,0 +1,388 @@
+{
+  "generated_at": "2026-05-21T16:05:30.139Z",
+  "title": "SolarPunk Intelligence Layer v1",
+  "framing": "Off-chain AI/statistical intelligence for renewable-energy mint claims, pilot risk, and finance readiness. AI advises; contracts decide.",
+  "implementation_stage": "deterministic_risk_stack_v1_no_llm_required",
+  "advisory_only": true,
+  "contract_authority": [
+    "registered signatures",
+    "oracle role",
+    "source-hash replay protection",
+    "attestation validity windows",
+    "reserve and grid-stress controls",
+    "supply cap and fee logic"
+  ],
+  "data_sources": {
+    "operator_intake": "state/product/operator_data_intake.json",
+    "resource_benchmark": "state/product/resource_benchmark_lab.json",
+    "nrel_training_lab": "state/product/nrel_solar_training_lab.json",
+    "hardware_provenance": "state/product/hardware_provenance_model.json",
+    "economic_launch_readiness": "state/product/economic_launch_readiness.json",
+    "finance_dossier": "state/product/spk_finance_dossier.json",
+    "monetary_stress_harness": "state/product/monetary_stress_harness.json",
+    "nasa_parameter": "NASA POWER ALLSKY_SFC_SW_DWN",
+    "benchmark_model": "daily_ac_kwh = NASA_GHI_kWh_m2_day * system_kWdc * (1 - PVWatts_loss_pct)"
+  },
+  "model": {
+    "type": "capacity_scaled_nasa_pvwatts_risk_stack",
+    "expected_low_multiplier": 0.65,
+    "expected_high_multiplier": 1.55,
+    "max_capacity_factor": 0.9,
+    "risk_labels": [
+      "normal",
+      "review",
+      "suspicious"
+    ],
+    "future_upgrade": "Optional LLM can summarize this deterministic report, but should not approve minting or launch readiness.",
+    "training_baseline": "NREL/PVWatts date-matched daily rows improve scoring and future forecasting; they remain modeled data, not meter truth."
+  },
+  "summary": {
+    "operator_name": "SolarPunk sample 10 kW rooftop",
+    "site_id": "sample-rooftop-10kw",
+    "meter_id": "TW-TY-0001",
+    "capacity_kw": 10,
+    "rows_scored": 7,
+    "expected_daily_kwh": 27.5017,
+    "expected_daily_low_kwh": 17.8761,
+    "expected_daily_high_kwh": 42.6276,
+    "total_reported_generation_kwh": 235.7,
+    "total_eligible_surplus_kwh": 103.8,
+    "average_reported_generation_kwh": 33.6714,
+    "average_deviation_pct": 3.3805,
+    "average_absolute_deviation_pct": 32.8559,
+    "max_anomaly_score": 0.1176,
+    "highest_risk_day": "2026-05-06",
+    "risk_counts": {
+      "normal": 7,
+      "review": 0,
+      "suspicious": 0
+    },
+    "overall_risk": "normal_public_lab_fixture",
+    "provenance_level": "L0",
+    "real_value_mint_allowed": false,
+    "review_note": "Energy values are statistically plausible for a public-lab sample, but L0 provenance means the data cannot support real-value SPK issuance.",
+    "nrel_training": {
+      "available": true,
+      "training_stage": "public_model_baseline_ready",
+      "source_artifact": "state/product/nrel_solar_training_lab.json",
+      "reference_site": "Taoyuan 10 kW rooftop",
+      "reference_site_annual_ac_kwh": 11743.0994,
+      "reference_site_average_daily_ac_kwh": 32.1729,
+      "reference_weather_source": "NSRDB PSM V3 Himawari tmy-2020 3.2.0",
+      "reference_site_rows": 365,
+      "total_training_rows": 1095,
+      "operator_crosscheck_average_absolute_deviation_pct": 32.8559
+    }
+  },
+  "risk_profile": {
+    "version": "risk_stack_v1",
+    "summary": {
+      "categories": 6,
+      "normal": 2,
+      "review_or_worse": 4,
+      "strongest_signal": "data_quality",
+      "weakest_signal": "hardware_provenance",
+      "readiness": "public_lab_only"
+    },
+    "categories": [
+      {
+        "id": "physical_plausibility",
+        "label": "Physical plausibility",
+        "score": 0.1176,
+        "status": "normal",
+        "evidence": "7 rows scored; 0 rows flagged",
+        "interpretation": "Some rows deviate from the modeled baseline but stay below review thresholds."
+      },
+      {
+        "id": "data_quality",
+        "label": "Data quality/signatures",
+        "score": 0.0536,
+        "status": "normal",
+        "evidence": "7/7 signatures verified; average quality 0.9757",
+        "interpretation": "Checks whether accepted rows are signed and meet quality thresholds."
+      },
+      {
+        "id": "hardware_provenance",
+        "label": "Hardware/data provenance",
+        "score": 0.95,
+        "status": "blocked",
+        "evidence": "L0",
+        "interpretation": "Adapter sample or fixture; Software normalization, signing, replay protection, and verifier compatibility."
+      },
+      {
+        "id": "economic_viability",
+        "label": "Economic viability",
+        "score": 0.6863,
+        "status": "suspicious",
+        "evidence": "best current p50 DSCR 0.3764x",
+        "interpretation": "The empirical economics are now measurable and externally inspectable, but current assumptions do not justify an unsupported paid launch."
+      },
+      {
+        "id": "redemption_shortfall",
+        "label": "Redemption/shortfall reserve",
+        "score": 0.3941,
+        "status": "review",
+        "evidence": "$3940.99 worst additional buffer required",
+        "interpretation": "Stress scenarios need a named reserve before real-value redemption can be promised."
+      },
+      {
+        "id": "pilot_readiness",
+        "label": "Overall pilot readiness",
+        "score": 0.9,
+        "status": "blocked",
+        "evidence": "real_value_mint_allowed=false; provenance=L0",
+        "interpretation": "Current sample remains public-lab only; closed pilot needs real operator hardware evidence and economics."
+      }
+    ]
+  },
+  "forecast": {
+    "horizon_days": 7,
+    "method": "capacity_scaled_nasa_pvwatts_with_observed_surplus_ratio",
+    "observed_surplus_ratio": 0.44039,
+    "confidence": "wide_public_lab_band",
+    "scenarios": [
+      {
+        "label": "low",
+        "generation_kwh": 125.1327,
+        "eligible_surplus_kwh": 55.1072,
+        "net_spk_preview": 2.752607
+      },
+      {
+        "label": "base",
+        "generation_kwh": 192.5119,
+        "eligible_surplus_kwh": 84.7804,
+        "net_spk_preview": 4.23478
+      },
+      {
+        "label": "high",
+        "generation_kwh": 298.3934,
+        "eligible_surplus_kwh": 131.4096,
+        "net_spk_preview": 6.563909
+      }
+    ],
+    "limitation": "Forecast uses current sample surplus ratio and resource baseline; it is not a production forecast until real site telemetry exists."
+  },
+  "finance_readiness": {
+    "stage": "finance_model_ready_but_capital_and_revenue_blocked",
+    "finance_checks_passed": 3,
+    "finance_checks_total": 5,
+    "closed_pilot_economic_status": "requires_anchor_tariff_ppa_capex_reduction_or_support_capital",
+    "paid_mainnet_economic_status": "blocked_by_unit_economics_and_protocol_revenue",
+    "minimum_annual_support_required_usd": 2875.48,
+    "minimum_capital_support_required_usd": 23046.29,
+    "opex_coverage_ratio": 0.000185,
+    "worst_additional_buffer_required_usd": 3940.99,
+    "interpretation": "Finance intelligence is advisory: it sizes support, revenue, and reserve gaps; it does not authorize paid launch."
+  },
+  "adversarial_checks": {
+    "checks": [
+      {
+        "id": "impossible_generation",
+        "expected_flag": "physical_or_energy_balance_violation",
+        "caught": true,
+        "risk_label": "suspicious",
+        "anomaly_score": 1,
+        "flags": [
+          "physical_or_energy_balance_violation",
+          "above_expected_solar_range"
+        ]
+      },
+      {
+        "id": "export_exceeds_generation",
+        "expected_flag": "physical_or_energy_balance_violation",
+        "caught": true,
+        "risk_label": "suspicious",
+        "anomaly_score": 1,
+        "flags": [
+          "physical_or_energy_balance_violation",
+          "below_expected_solar_range",
+          "very_high_export_ratio"
+        ]
+      },
+      {
+        "id": "surplus_overclaim",
+        "expected_flag": "physical_or_energy_balance_violation",
+        "caught": true,
+        "risk_label": "suspicious",
+        "anomaly_score": 1,
+        "flags": [
+          "physical_or_energy_balance_violation",
+          "below_expected_solar_range"
+        ]
+      },
+      {
+        "id": "low_quality_claim",
+        "expected_flag": "low_quality_score",
+        "caught": true,
+        "risk_label": "review",
+        "anomaly_score": 0.3719,
+        "flags": [
+          "below_expected_solar_range",
+          "low_quality_score"
+        ]
+      }
+    ],
+    "passed": 4,
+    "total": 4,
+    "all_caught": true
+  },
+  "scored_rows": [
+    {
+      "date": "2026-05-01",
+      "meter_id": "TW-TY-0001",
+      "site_id": "sample-rooftop-10kw",
+      "baseline_source": "nrel_pvwatts_month_day",
+      "reported_generation_kwh": 31.2,
+      "reported_export_kwh": 12.8,
+      "eligible_surplus_kwh": 12.8,
+      "expected_generation_kwh": 47.8112,
+      "expected_low_kwh": 31.0773,
+      "expected_high_kwh": 74.1074,
+      "deviation_pct": -34.7433,
+      "quality_score": 0.98,
+      "anomaly_score": 0,
+      "risk_label": "normal",
+      "flags": [
+        "within_expected_range"
+      ]
+    },
+    {
+      "date": "2026-05-02",
+      "meter_id": "TW-TY-0001",
+      "site_id": "sample-rooftop-10kw",
+      "baseline_source": "nrel_pvwatts_month_day",
+      "reported_generation_kwh": 28.6,
+      "reported_export_kwh": 8.4,
+      "eligible_surplus_kwh": 8.4,
+      "expected_generation_kwh": 20.5992,
+      "expected_low_kwh": 13.3895,
+      "expected_high_kwh": 31.9288,
+      "deviation_pct": 38.8403,
+      "quality_score": 0.97,
+      "anomaly_score": 0,
+      "risk_label": "normal",
+      "flags": [
+        "within_expected_range"
+      ]
+    },
+    {
+      "date": "2026-05-03",
+      "meter_id": "TW-TY-0001",
+      "site_id": "sample-rooftop-10kw",
+      "baseline_source": "nrel_pvwatts_month_day",
+      "reported_generation_kwh": 34.9,
+      "reported_export_kwh": 18.8,
+      "eligible_surplus_kwh": 18.8,
+      "expected_generation_kwh": 36.4735,
+      "expected_low_kwh": 23.7078,
+      "expected_high_kwh": 56.5339,
+      "deviation_pct": -4.3141,
+      "quality_score": 0.98,
+      "anomaly_score": 0,
+      "risk_label": "normal",
+      "flags": [
+        "within_expected_range"
+      ]
+    },
+    {
+      "date": "2026-05-04",
+      "meter_id": "TW-TY-0001",
+      "site_id": "sample-rooftop-10kw",
+      "baseline_source": "nrel_pvwatts_month_day",
+      "reported_generation_kwh": 41.3,
+      "reported_export_kwh": 21.6,
+      "eligible_surplus_kwh": 21.6,
+      "expected_generation_kwh": 36.2815,
+      "expected_low_kwh": 23.583,
+      "expected_high_kwh": 56.2363,
+      "deviation_pct": 13.8321,
+      "quality_score": 0.99,
+      "anomaly_score": 0,
+      "risk_label": "normal",
+      "flags": [
+        "within_expected_range"
+      ]
+    },
+    {
+      "date": "2026-05-05",
+      "meter_id": "TW-TY-0001",
+      "site_id": "sample-rooftop-10kw",
+      "baseline_source": "nrel_pvwatts_month_day",
+      "reported_generation_kwh": 22.4,
+      "reported_export_kwh": 1.4,
+      "eligible_surplus_kwh": 1.4,
+      "expected_generation_kwh": 39.3264,
+      "expected_low_kwh": 25.5622,
+      "expected_high_kwh": 60.9559,
+      "deviation_pct": -43.0408,
+      "quality_score": 0.95,
+      "anomaly_score": 0.0773,
+      "risk_label": "normal",
+      "flags": [
+        "below_expected_solar_range"
+      ]
+    },
+    {
+      "date": "2026-05-06",
+      "meter_id": "TW-TY-0001",
+      "site_id": "sample-rooftop-10kw",
+      "baseline_source": "nrel_pvwatts_month_day",
+      "reported_generation_kwh": 37.8,
+      "reported_export_kwh": 18.9,
+      "eligible_surplus_kwh": 18.9,
+      "expected_generation_kwh": 21.7048,
+      "expected_low_kwh": 14.1081,
+      "expected_high_kwh": 33.6424,
+      "deviation_pct": 74.155,
+      "quality_score": 0.98,
+      "anomaly_score": 0.1176,
+      "risk_label": "normal",
+      "flags": [
+        "above_expected_solar_range"
+      ]
+    },
+    {
+      "date": "2026-05-07",
+      "meter_id": "TW-TY-0001",
+      "site_id": "sample-rooftop-10kw",
+      "baseline_source": "nrel_pvwatts_month_day",
+      "reported_generation_kwh": 39.5,
+      "reported_export_kwh": 21.9,
+      "eligible_surplus_kwh": 21.9,
+      "expected_generation_kwh": 50.0414,
+      "expected_low_kwh": 32.5269,
+      "expected_high_kwh": 77.5642,
+      "deviation_pct": -21.0654,
+      "quality_score": 0.98,
+      "anomaly_score": 0,
+      "risk_label": "normal",
+      "flags": [
+        "within_expected_range"
+      ]
+    }
+  ],
+  "audit_dossier": {
+    "title": "SPK Intelligence Audit Dossier",
+    "operator_submitted": "235.7 kWh generation, 103.8 kWh eligible surplus",
+    "expected_range": "17.8761-42.6276 kWh/day",
+    "deviation": "3.3805% average daily deviation from NASA/PV benchmark",
+    "risk": "normal_public_lab_fixture",
+    "contract_action_boundary": "AI advises; contracts decide. SPK minting still depends on signed attestations, replay protection, oracle roles, source-hash uniqueness, reserve checks, and contract rules.",
+    "review_note": "Energy values are statistically plausible for a public-lab sample, but L0 provenance means the data cannot support real-value SPK issuance.",
+    "supporting_data": [
+      "operator CSV/profile intake",
+      "signed reading bundle",
+      "NASA POWER solar benchmark",
+      "NREL/PVWatts daily training baseline",
+      "SPK mint preview",
+      "hardware provenance label",
+      "finance readiness and monetary stress artifacts"
+    ]
+  },
+  "boundaries": [
+    "This layer does not mint SPK and does not approve SPK minting.",
+    "It does not prove physical truth; it flags whether reported values look plausible against a resource baseline.",
+    "Current sample is L0 public-lab data, so real-value issuance remains blocked even when risk is normal.",
+    "Production use would need real operator data, stronger hardware provenance, audit scope, and legal redemption terms."
+  ]
+}

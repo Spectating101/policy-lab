@@ -1,0 +1,1081 @@
+{
+  "schema": "policylab.hardware_policy_review.v1",
+  "adapter_version": "1.0.0",
+  "implementation_sha256": {
+    "./review.mjs": "141f3b9c45afb9f809a144df37de96442da883ddce2c0638ff3e79cb91ca6698",
+    "../../packages/policy-foundation/src/index.js": "3fcb5225faa646e5eefdeeb1a3e925779c1075dddfa9b2b8dab851319faced17",
+    "../../packages/constraint-core/src/constraints.js": "13818f9e8f8fe2b8b38fd6c8ac118d4442d243e0a06b207dff98a72745599b82",
+    "../../packages/constraint-core/src/decision.js": "c77a53ac9b94901522e6fb09871210a0245c8453adaf3a72c7bca012623574a5",
+    "../../packages/constraint-core/src/receipt.js": "79e613910b51b96079737021e87bca223476866799b8c6c2d38fa96e32b79081",
+    "../../packages/constraint-core/src/stable.js": "4c10779d153dc04e96336335a1f96c428c031bb1b680cc6a0012bc17b49b7619"
+  },
+  "source_binding": {
+    "evidence_sha256": "87ae6e217e8401348d81eddd5af1505e2a18fc5ed8e01e2cc02842e69dd8208c",
+    "project_id": "digital-728227cbd60046c5a4ab8ade7986d413",
+    "revision": 1,
+    "run_id": "0b431bae57ec44b0b2d254732b41aaa6"
+  },
+  "policy": {
+    "schema": "policylab.hardware_policy.v1",
+    "id": "portable-runtime-3h",
+    "version": "1.0.0",
+    "scope": "digital_design",
+    "enabled": true,
+    "constraints": [
+      {
+        "id": "work-runtime",
+        "fact": "metric.work_runtime_lower_h",
+        "operator": ">=",
+        "value": 3,
+        "unit": "h"
+      }
+    ],
+    "revision_requirements": {
+      "minimum_work_runtime_h": 3
+    }
+  },
+  "evidence_kind": "digital_design",
+  "physical_authority_granted": false,
+  "decision": "BLOCKED",
+  "assessment": {
+    "schema": "policylab.application_assessment.v1",
+    "application": {
+      "id": "hardware-design-review",
+      "version": "1.0.0"
+    },
+    "policy": {
+      "schema": "policylab.application_policy.v1",
+      "id": "portable-runtime-3h",
+      "version": "1.0.0",
+      "application_id": "hardware-design-review",
+      "adapter_version": "1.0.0",
+      "enabled": true,
+      "max_per_action": 1,
+      "output_unit": "DIGITAL_REVIEW",
+      "parameters": {
+        "hardware_policy": {
+          "schema": "policylab.hardware_policy.v1",
+          "id": "portable-runtime-3h",
+          "version": "1.0.0",
+          "scope": "digital_design",
+          "enabled": true,
+          "constraints": [
+            {
+              "id": "work-runtime",
+              "fact": "metric.work_runtime_lower_h",
+              "operator": ">=",
+              "value": 3,
+              "unit": "h"
+            }
+          ],
+          "revision_requirements": {
+            "minimum_work_runtime_h": 3
+          }
+        }
+      }
+    },
+    "evidence": {
+      "schema": "policylab.application_evidence.v1",
+      "application_id": "hardware-design-review",
+      "event_id": "428117836e3730f66d8e4103a78d83d88dfd1055b4b894a01fdae659f6f8eaca",
+      "subject": "digital-728227cbd60046c5a4ab8ade7986d413",
+      "facts": {
+        "evidence_sha256": "87ae6e217e8401348d81eddd5af1505e2a18fc5ed8e01e2cc02842e69dd8208c",
+        "hs_source": {
+          "audit_scope": "Stored revision identity, declared result consistency, artifact hashes and ZIP membership only; no new native verification, measurement or physical test.",
+          "case_id": "fielddeck-7",
+          "evidence_kind": "digital_design",
+          "facts": [
+            {
+              "basis": "modeled",
+              "id": "metric.case_depth_mm",
+              "source_path": "/study/summary/metrics/case_depth_mm",
+              "unit": "mm",
+              "value": 285
+            },
+            {
+              "basis": "modeled",
+              "id": "metric.case_height_mm",
+              "source_path": "/study/summary/metrics/case_height_mm",
+              "unit": "mm",
+              "value": 64
+            },
+            {
+              "basis": "modeled",
+              "id": "metric.case_width_mm",
+              "source_path": "/study/summary/metrics/case_width_mm",
+              "unit": "mm",
+              "value": 310
+            },
+            {
+              "basis": "modeled",
+              "id": "metric.minimum_supply_current_margin_a",
+              "source_path": "/study/summary/metrics/minimum_supply_current_margin_a",
+              "unit": "A",
+              "value": 0.48
+            },
+            {
+              "basis": "modeled",
+              "id": "metric.planning_cost_usd",
+              "source_path": "/study/summary/metrics/planning_cost_usd",
+              "unit": "USD",
+              "value": 336.73
+            },
+            {
+              "basis": "modeled",
+              "id": "metric.solid_petg_mass_g",
+              "source_path": "/study/summary/metrics/solid_petg_mass_g",
+              "unit": "g",
+              "value": 841.025
+            },
+            {
+              "basis": "modeled",
+              "id": "metric.stress_current_margin_a",
+              "source_path": "/study/summary/metrics/stress_current_margin_a",
+              "unit": "A",
+              "value": 0.48
+            },
+            {
+              "basis": "modeled",
+              "id": "metric.work_runtime_lower_h",
+              "source_path": "/study/summary/metrics/work_runtime_lower_h",
+              "unit": "h",
+              "value": 2.781818
+            },
+            {
+              "basis": "modeled",
+              "id": "metric.work_runtime_upper_h",
+              "source_path": "/study/summary/metrics/work_runtime_upper_h",
+              "unit": "h",
+              "value": 3.927273
+            },
+            {
+              "basis": "design_requirement",
+              "id": "requirement.keyboard_current_a",
+              "source_path": "/study/summary/requirements/keyboard_current_a",
+              "unit": "A",
+              "value": 0.1
+            },
+            {
+              "basis": "design_requirement",
+              "id": "requirement.maximum_case_depth_mm",
+              "source_path": "/study/summary/requirements/maximum_case_depth_mm",
+              "unit": "mm",
+              "value": 300
+            },
+            {
+              "basis": "design_requirement",
+              "id": "requirement.maximum_case_height_mm",
+              "source_path": "/study/summary/requirements/maximum_case_height_mm",
+              "unit": "mm",
+              "value": 75
+            },
+            {
+              "basis": "design_requirement",
+              "id": "requirement.maximum_case_width_mm",
+              "source_path": "/study/summary/requirements/maximum_case_width_mm",
+              "unit": "mm",
+              "value": 320
+            },
+            {
+              "basis": "design_requirement",
+              "id": "requirement.minimum_supply_margin_a",
+              "source_path": "/study/summary/requirements/minimum_supply_margin_a",
+              "unit": "A",
+              "value": 0.3
+            },
+            {
+              "basis": "design_requirement",
+              "id": "requirement.minimum_work_runtime_h",
+              "source_path": "/study/summary/requirements/minimum_work_runtime_h",
+              "unit": "h",
+              "value": 2.5
+            },
+            {
+              "basis": "design_requirement",
+              "id": "requirement.pi_work_current_a",
+              "source_path": "/study/summary/requirements/pi_work_current_a",
+              "unit": "A",
+              "value": 1
+            },
+            {
+              "basis": "design_requirement",
+              "id": "requirement.printer_bed_x_mm",
+              "source_path": "/study/summary/requirements/printer_bed_x_mm",
+              "unit": "mm",
+              "value": 220
+            },
+            {
+              "basis": "design_requirement",
+              "id": "requirement.printer_bed_y_mm",
+              "source_path": "/study/summary/requirements/printer_bed_y_mm",
+              "unit": "mm",
+              "value": 220
+            }
+          ],
+          "integrity_audit": {
+            "artifact_integrity": true,
+            "checks": {
+              "ASSEMBLY.md": true,
+              "BACKEND.md": true,
+              "BOM.csv": true,
+              "CONNECTIONS.md": true,
+              "LICENSE_HS.txt": true,
+              "README.md": true,
+              "STUDY.zip": true,
+              "STUDY_README.md": true,
+              "analysis/calculations.json": true,
+              "analysis/power_runtime.png": true,
+              "analysis/verification.json": true,
+              "author_cad.py": true,
+              "bom.json": true,
+              "cad/FIELDDECK_7.glb": true,
+              "cad/FIELDDECK_7.step": true,
+              "cad/geometry_report.json": true,
+              "cad/print/face_front_left.step": true,
+              "cad/print/face_front_left.stl": true,
+              "cad/print/face_front_right.step": true,
+              "cad/print/face_front_right.stl": true,
+              "cad/print/face_rear_left.step": true,
+              "cad/print/face_rear_left.stl": true,
+              "cad/print/face_rear_right.step": true,
+              "cad/print/face_rear_right.stl": true,
+              "cad/print/fan_duct.step": true,
+              "cad/print/fan_duct.stl": true,
+              "cad/print/fan_guard.step": true,
+              "cad/print/fan_guard.stl": true,
+              "cad/print/foot_1.step": true,
+              "cad/print/foot_1.stl": true,
+              "cad/print/foot_2.step": true,
+              "cad/print/foot_2.stl": true,
+              "cad/print/foot_3.step": true,
+              "cad/print/foot_3.stl": true,
+              "cad/print/foot_4.step": true,
+              "cad/print/foot_4.stl": true,
+              "cad/print/seam_plate_1.step": true,
+              "cad/print/seam_plate_1.stl": true,
+              "cad/print/seam_plate_2.step": true,
+              "cad/print/seam_plate_2.stl": true,
+              "cad/print/seam_plate_3.step": true,
+              "cad/print/seam_plate_3.stl": true,
+              "cad/print/seam_plate_4.step": true,
+              "cad/print/seam_plate_4.stl": true,
+              "cad/print/seam_plate_5.step": true,
+              "cad/print/seam_plate_5.stl": true,
+              "cad/print/seam_plate_6.step": true,
+              "cad/print/seam_plate_6.stl": true,
+              "cad/print/tray_front_left.step": true,
+              "cad/print/tray_front_left.stl": true,
+              "cad/print/tray_front_right.step": true,
+              "cad/print/tray_front_right.stl": true,
+              "cad/print/tray_rear_left.step": true,
+              "cad/print/tray_rear_left.stl": true,
+              "cad/print/tray_rear_right.step": true,
+              "cad/print/tray_rear_right.stl": true,
+              "design.json": true,
+              "engineering.py": true,
+              "render_device.py": true,
+              "requirements.json": true,
+              "software/README.md": true,
+              "software/healthcheck.sh": true,
+              "software/setup.sh": true,
+              "sources/references.json": true,
+              "sources/touch_display2_7inch.step": true,
+              "sources/touch_display2_LICENSE.txt": true,
+              "study-contract.json": true,
+              "study-verification.json": true,
+              "study_contract.py": true,
+              "verified_claims_and_revision_identity": true,
+              "verify_device.py": true,
+              "views/assembled.png": true,
+              "views/dimensioned_layout.png": true,
+              "views/dimensioned_layout.svg": true,
+              "views/exploded.png": true,
+              "views/internal.png": true,
+              "zip_contents_match_verified_files": true
+            },
+            "error": null,
+            "native_verification": {
+              "performed": false,
+              "requested": false
+            },
+            "ok": true,
+            "physical_authority_granted": false,
+            "project_id": "digital-728227cbd60046c5a4ab8ade7986d413",
+            "requirements_met": true,
+            "revision": 1,
+            "run_id": "0b431bae57ec44b0b2d254732b41aaa6",
+            "schema": "hardware_splicer.digital_audit.v1"
+          },
+          "package": {
+            "bytes": 2631658,
+            "path": "STUDY.zip",
+            "sha256": "662dcb5a1cb0d669a756a22c25069e11356db66c8c9a0b2925b73084d4d094db"
+          },
+          "physical_authority_granted": false,
+          "project_id": "digital-728227cbd60046c5a4ab8ade7986d413",
+          "revision": 1,
+          "run_id": "0b431bae57ec44b0b2d254732b41aaa6",
+          "schema": "hardware_splicer.policy_evidence.v1",
+          "source_revision": {
+            "exporter_sha256": "a9fdce8e22abfc4da67621ed594773ef071c91fea9b4f1be6e238ee37cf2245e",
+            "meaning": "Exporter checkout only; original design inputs are study.summary.source_sha256.",
+            "repository_commit": "f28a29e6269d54fc5db308119c0c21b8913e87d0",
+            "working_tree_dirty": true
+          },
+          "study": {
+            "artifact_manifest": {
+              "ASSEMBLY.md": {
+                "bytes": 8261,
+                "sha256": "d1c39725839065a79900209d14b7aa7978cdc5200b7c3163e17273710ca43f1b"
+              },
+              "BACKEND.md": {
+                "bytes": 1909,
+                "sha256": "74889eee47719f057d8a38ae6cb9ab6ff6995ff4b087059e7094c0a232ddc188"
+              },
+              "BOM.csv": {
+                "bytes": 5754,
+                "sha256": "046bd3d3fbbb41cef1810a0a0079e9249e98a2eacd6db11add60514a9ea47c8e"
+              },
+              "CONNECTIONS.md": {
+                "bytes": 4498,
+                "sha256": "ca0c5880a23af89deeee51cc968114f33bafb228064756b481b50903dfaea025"
+              },
+              "LICENSE_HS.txt": {
+                "bytes": 1102,
+                "sha256": "e243ac85fd7b0580eba9147640bd18047c3f4f799def65081f95b3a929518be6"
+              },
+              "README.md": {
+                "bytes": 8722,
+                "sha256": "c5551dc9d4e1d870a2a0cb69a4e896151b490190c26e63a95bed53473746f25a"
+              },
+              "STUDY.zip": {
+                "bytes": 2631658,
+                "sha256": "662dcb5a1cb0d669a756a22c25069e11356db66c8c9a0b2925b73084d4d094db"
+              },
+              "STUDY_README.md": {
+                "bytes": 2534,
+                "sha256": "d272598fe3370797a5382f96a1f6890d0354f759e07dfbf7db025c1dcb9f326f"
+              },
+              "analysis/calculations.json": {
+                "bytes": 7534,
+                "sha256": "bae8ed052a7525d442b06d6cbb81fea4c091cc487c316ef0c80cdf3ed588c996"
+              },
+              "analysis/power_runtime.png": {
+                "bytes": 135803,
+                "sha256": "b4d7629df4955e99661a995201a7a67ad29ba723fab43109fe03f4dffcfe369c"
+              },
+              "analysis/verification.json": {
+                "bytes": 11279,
+                "sha256": "b57d4b7c5ff833326fb72543c31dde7a0eb26943870519f43838bb7587331066"
+              },
+              "author_cad.py": {
+                "bytes": 17615,
+                "sha256": "000480690a347006001ba026098183597caf6275860a24c69dd06c8cc7e4119c"
+              },
+              "bom.json": {
+                "bytes": 10799,
+                "sha256": "480a43aedbbb4bcd1b30ac6a7170a995c89b5bd92defe43fcb41c11ab4d47679"
+              },
+              "cad/FIELDDECK_7.glb": {
+                "bytes": 1019388,
+                "sha256": "4a49b003ea0f204460b518a84f731bc77f703607b59c51c20c7f7c401f196f96"
+              },
+              "cad/FIELDDECK_7.step": {
+                "bytes": 4586011,
+                "sha256": "46cc4accb22a210e03cb6ea3ecc589d47610db31535e3de6905fa960451bc183"
+              },
+              "cad/geometry_report.json": {
+                "bytes": 19184,
+                "sha256": "a041d5e7b5b2e7f9d0908d3bfed466fdeed82847fa7df4f6eb7b25f7274defd0"
+              },
+              "cad/print/face_front_left.step": {
+                "bytes": 38778,
+                "sha256": "040ecc15259490c799e0c703173f3bd5afdbb3bba33cc9f7bc9cbbb8165709e0"
+              },
+              "cad/print/face_front_left.stl": {
+                "bytes": 41884,
+                "sha256": "28f330e32f1408bbbb6a0c977242eacd23338a9d22c6744e05b27e246480aa65"
+              },
+              "cad/print/face_front_right.step": {
+                "bytes": 38930,
+                "sha256": "a77ce3bf51ef53372e32e7461ee36cc81cc4230cbee99ad7b5457c1dd5b0fb45"
+              },
+              "cad/print/face_front_right.stl": {
+                "bytes": 41884,
+                "sha256": "32e7954edae763a0cfc007837a865055945457ef6214b2276faadb75cadd46cc"
+              },
+              "cad/print/face_rear_left.step": {
+                "bytes": 117112,
+                "sha256": "cc130be47611c55292f52dc7197cd5ec61deabfcff7cab0106f5cad200b623e6"
+              },
+              "cad/print/face_rear_left.stl": {
+                "bytes": 174084,
+                "sha256": "60c51629b6a870a8638a0ba2992d11e68720962eb04f5e19c660d456ccef1123"
+              },
+              "cad/print/face_rear_right.step": {
+                "bytes": 92443,
+                "sha256": "a24e77e50cbe5caecbf4bf3979f011c7fd4be8abdc607942a3e3ce17427824de"
+              },
+              "cad/print/face_rear_right.stl": {
+                "bytes": 89084,
+                "sha256": "806dd8e3701496edd1ff9b8068940fca972c253fe63bb4e4e97b9b3b2866aea6"
+              },
+              "cad/print/fan_duct.step": {
+                "bytes": 67507,
+                "sha256": "ac85ee8d38e68a2733847e1de724f265fed53ed364e1efec17a058fdf14ee4c6"
+              },
+              "cad/print/fan_duct.stl": {
+                "bytes": 87284,
+                "sha256": "b94ad7519be910e4f87043c2513b7a159206c49ffe98476cc2469135186a2856"
+              },
+              "cad/print/fan_guard.step": {
+                "bytes": 118517,
+                "sha256": "67ba98956312d3cd7ab3d213884bf2568fb7847a498fa1990187bd49ff01bc9b"
+              },
+              "cad/print/fan_guard.stl": {
+                "bytes": 87084,
+                "sha256": "9142c924d5c462ee493e0f18e3205dd382dd65b7d4879d5d8a6b5871536dc55c"
+              },
+              "cad/print/foot_1.step": {
+                "bytes": 5615,
+                "sha256": "3d62c37d210ce8d468a1b8cc4d0b5de071e6014de1b80064ea058e5dc6e7ef04"
+              },
+              "cad/print/foot_1.stl": {
+                "bytes": 16684,
+                "sha256": "54bb09479b3519c30aabf9ab13b333f16d5fe84d2a5af64327d3acf531574eef"
+              },
+              "cad/print/foot_2.step": {
+                "bytes": 5615,
+                "sha256": "3f5a056b2b6e8dfde2c4d33fd3241066db11edd12a5731f0b099c1bd5d3534be"
+              },
+              "cad/print/foot_2.stl": {
+                "bytes": 16684,
+                "sha256": "54bb09479b3519c30aabf9ab13b333f16d5fe84d2a5af64327d3acf531574eef"
+              },
+              "cad/print/foot_3.step": {
+                "bytes": 5615,
+                "sha256": "1bd11d64444f1e37d8cfac6d888661dd6b9f02849dd5a198d71ea54d86ce1715"
+              },
+              "cad/print/foot_3.stl": {
+                "bytes": 16684,
+                "sha256": "54bb09479b3519c30aabf9ab13b333f16d5fe84d2a5af64327d3acf531574eef"
+              },
+              "cad/print/foot_4.step": {
+                "bytes": 5615,
+                "sha256": "5c5b4e3407007e45b4e218e14e2fa5b6954277ef0494d587050f05877e06e8aa"
+              },
+              "cad/print/foot_4.stl": {
+                "bytes": 16684,
+                "sha256": "54bb09479b3519c30aabf9ab13b333f16d5fe84d2a5af64327d3acf531574eef"
+              },
+              "cad/print/seam_plate_1.step": {
+                "bytes": 34344,
+                "sha256": "d881eab4bcaa05470b52e5c33469e6ec055a1407384225b0e66d77ff09cb8623"
+              },
+              "cad/print/seam_plate_1.stl": {
+                "bytes": 68684,
+                "sha256": "e6a32d28036e98e26cdb7d35b9294fe0360d34a4dec43745c07d465c42c23fe6"
+              },
+              "cad/print/seam_plate_2.step": {
+                "bytes": 34344,
+                "sha256": "079787ece547ffb30a38c3310e919a104962ba6a5b5c528e26a7c1fad05f7703"
+              },
+              "cad/print/seam_plate_2.stl": {
+                "bytes": 68684,
+                "sha256": "e6a32d28036e98e26cdb7d35b9294fe0360d34a4dec43745c07d465c42c23fe6"
+              },
+              "cad/print/seam_plate_3.step": {
+                "bytes": 34344,
+                "sha256": "00146d58414639df87d1b37c9d8a27652eec09bae63f0f8bd0c648a988b9b3ff"
+              },
+              "cad/print/seam_plate_3.stl": {
+                "bytes": 68684,
+                "sha256": "e6a32d28036e98e26cdb7d35b9294fe0360d34a4dec43745c07d465c42c23fe6"
+              },
+              "cad/print/seam_plate_4.step": {
+                "bytes": 34344,
+                "sha256": "86b565532f00668e319450af8660ebd65fcc4208ed198dbe0f2ea4a5a9226056"
+              },
+              "cad/print/seam_plate_4.stl": {
+                "bytes": 68684,
+                "sha256": "e6a32d28036e98e26cdb7d35b9294fe0360d34a4dec43745c07d465c42c23fe6"
+              },
+              "cad/print/seam_plate_5.step": {
+                "bytes": 34344,
+                "sha256": "3a6fb5d70ccf6a42525e37a9faa9200b0b16ca792970c8106333fc7e55c6c4cc"
+              },
+              "cad/print/seam_plate_5.stl": {
+                "bytes": 68684,
+                "sha256": "533161fdb334469ea9bc19c6dfccaf2a9b13f4a7ef87206c7332295575b387b3"
+              },
+              "cad/print/seam_plate_6.step": {
+                "bytes": 34344,
+                "sha256": "72c8f37e5a59145a1f027654d288a50889bba1693db8ba449e52f080abaea94e"
+              },
+              "cad/print/seam_plate_6.stl": {
+                "bytes": 68684,
+                "sha256": "533161fdb334469ea9bc19c6dfccaf2a9b13f4a7ef87206c7332295575b387b3"
+              },
+              "cad/print/tray_front_left.step": {
+                "bytes": 300419,
+                "sha256": "7418c7e57e568ee345fc2e0fea02a30fb5798da9764426151ea98a89f26bb93f"
+              },
+              "cad/print/tray_front_left.stl": {
+                "bytes": 213484,
+                "sha256": "b210b3dcc1d28feaa4b37b01e7bf3fea724feffea9b126c9d81449cf3da51be3"
+              },
+              "cad/print/tray_front_right.step": {
+                "bytes": 191828,
+                "sha256": "82d2634d3e618a0d733f270a79b170c0471fe7efab656369f3176f7299d4bfc5"
+              },
+              "cad/print/tray_front_right.stl": {
+                "bytes": 206484,
+                "sha256": "c659884ad33cec5c8bcf61665af3fe9534d4497fea5dd55d3f2bb91d8693645f"
+              },
+              "cad/print/tray_rear_left.step": {
+                "bytes": 373628,
+                "sha256": "06c2883f7fc453833120dbda23217581a6c1a7229fffa6d70524cb5e115c18b2"
+              },
+              "cad/print/tray_rear_left.stl": {
+                "bytes": 556084,
+                "sha256": "94690741e3226308bd413cc231cab1287da0dd8843813eb8b69748d686fced8a"
+              },
+              "cad/print/tray_rear_right.step": {
+                "bytes": 364162,
+                "sha256": "009b424a845225a60a526336da11bb0f8918a9271a8ff7fc474c10a0ab8ea866"
+              },
+              "cad/print/tray_rear_right.stl": {
+                "bytes": 420084,
+                "sha256": "6dc6dac8764a7c1d5dc66589f67f40ff7b3468b25ed512180dc41598448ce045"
+              },
+              "design.json": {
+                "bytes": 5598,
+                "sha256": "0883100a6ae3accd11c70fd731cc98bf46646b878ab5ce37a086b386bb73e192"
+              },
+              "engineering.py": {
+                "bytes": 5889,
+                "sha256": "1e8924b81567366ca692cebcec2061c38721c3829f230cabe864c96aa9983de5"
+              },
+              "render_device.py": {
+                "bytes": 5879,
+                "sha256": "f492d5b1a8d7865a56af21c203a67e1e2993bc3c0a2c1b6d836185e5ba2127f5"
+              },
+              "requirements.json": {
+                "bytes": 287,
+                "sha256": "59340c6898e6f3596bf8057d79e7b2361f5e194024977e6b6219994f13a38ba2"
+              },
+              "software/README.md": {
+                "bytes": 2929,
+                "sha256": "0921d006e4777065ff6f1cf463c9c41526549cb8a6b98af6e3aaaa2b9b18cad0"
+              },
+              "software/healthcheck.sh": {
+                "bytes": 964,
+                "sha256": "0d54729e2183ecd4c4b30710b4a65dc02b5cbcaee62773a7f846ca0cef250528"
+              },
+              "software/setup.sh": {
+                "bytes": 1329,
+                "sha256": "b4ea5a11c76e46f32fba768e157a53a271080deb3f86e8b2a561036f17f659f9"
+              },
+              "sources/references.json": {
+                "bytes": 7298,
+                "sha256": "8f3ef24868bffe6289cd515a9d704d4bd2c2533da586c9ca763fe843aeb49088"
+              },
+              "sources/touch_display2_7inch.step": {
+                "bytes": 1352219,
+                "sha256": "8a977a4d6a6fdd1253b9f69274d41bc308eff57b3268ccdbf4214f5dacda1a57"
+              },
+              "sources/touch_display2_LICENSE.txt": {
+                "bytes": 1881,
+                "sha256": "4ca2d350552b24137e55587e13fb09a249b757c6af49652ff02ea524d154c7fc"
+              },
+              "study-contract.json": {
+                "bytes": 5567,
+                "sha256": "128066fb9fc1bf30cd51ea51319a0d1f552306a104d93082fedb5a320145b4b9"
+              },
+              "study-verification.json": {
+                "bytes": 12143,
+                "sha256": "7e355a1bce3c21329426a251abe30971d8a93a487ed0ab3b1c8d513f2596ff46"
+              },
+              "study_contract.py": {
+                "bytes": 15076,
+                "sha256": "69d141f403e5399a63a6a0743545b741e5b79eae1deb0b4f0038f89a55504b9f"
+              },
+              "verify_device.py": {
+                "bytes": 16358,
+                "sha256": "325fdddfcb152fc8c2ac326e18e57a9175016d43dbfab271b8c6298bcfbc1f76"
+              },
+              "views/assembled.png": {
+                "bytes": 73980,
+                "sha256": "344543e84c2f3d31b5ef65a8dd5b53eb636aff792680007f874624bd99a2dca7"
+              },
+              "views/dimensioned_layout.png": {
+                "bytes": 145830,
+                "sha256": "94800d1277ea12f9bed6697d3b9a55ea3761e7bda042ce3689de9db7158db430"
+              },
+              "views/dimensioned_layout.svg": {
+                "bytes": 81625,
+                "sha256": "45a6970932ea93cf869fc26827a342479edbe02c30c8dbdcdaae440a865bcff4"
+              },
+              "views/exploded.png": {
+                "bytes": 72911,
+                "sha256": "146698cfb55ff369a2c030ca9953a0c4931c2dc95e0a9531100b0dbf7ea40d46"
+              },
+              "views/internal.png": {
+                "bytes": 69194,
+                "sha256": "17ee6e7742127b8c02db6cfa12bb8b3b7ba36629580c7cfd23e61b7005095597"
+              }
+            },
+            "attempt_id": null,
+            "change_request": "Verified native baseline",
+            "job_id": null,
+            "parent_revision": null,
+            "revision": 1,
+            "run_id": "0b431bae57ec44b0b2d254732b41aaa6",
+            "saved_at": "2026-11-19T07:45:21.171916+00:00",
+            "summary": {
+              "artifact_integrity": true,
+              "case_id": "fielddeck-7",
+              "constraints": [
+                {
+                  "actual": 2.781818,
+                  "id": "work_runtime",
+                  "label": "Conservative work-runtime scenario",
+                  "limit": 2.5,
+                  "passed": true,
+                  "unit": "h"
+                },
+                {
+                  "actual": 0.48,
+                  "id": "supply_current_margin",
+                  "label": "Smallest ordinary-operation single-port current margin",
+                  "limit": 0.3,
+                  "passed": true,
+                  "unit": "A"
+                },
+                {
+                  "actual": 2.92,
+                  "id": "sensitivity_supply_limit",
+                  "label": "Largest modelled current including keyboard sensitivity",
+                  "limit": 3,
+                  "passed": true,
+                  "unit": "A"
+                },
+                {
+                  "actual": 0.57,
+                  "id": "usb_current_limit",
+                  "label": "Largest modelled USB load",
+                  "limit": 1.2,
+                  "passed": true,
+                  "unit": "A"
+                },
+                {
+                  "actual": 310,
+                  "id": "case_width",
+                  "label": "Nominal enclosure width",
+                  "limit": 320,
+                  "passed": true,
+                  "unit": "mm"
+                },
+                {
+                  "actual": 285,
+                  "id": "case_depth",
+                  "label": "Nominal enclosure depth",
+                  "limit": 300,
+                  "passed": true,
+                  "unit": "mm"
+                },
+                {
+                  "actual": 64,
+                  "id": "case_height",
+                  "label": "Nominal enclosure height",
+                  "limit": 75,
+                  "passed": true,
+                  "unit": "mm"
+                },
+                {
+                  "actual": 154.85,
+                  "id": "print_bed_x",
+                  "label": "Largest printed-part x span",
+                  "limit": 220,
+                  "passed": true,
+                  "unit": "mm"
+                },
+                {
+                  "actual": 144.85,
+                  "id": "print_bed_y",
+                  "label": "Largest printed-part y span",
+                  "limit": 220,
+                  "passed": true,
+                  "unit": "mm"
+                },
+                {
+                  "actual": 0.9949378429526526,
+                  "id": "display_post_bending",
+                  "label": "Ideal display-post bending stress",
+                  "limit": 10,
+                  "passed": true,
+                  "unit": "MPa"
+                }
+              ],
+              "engine": "Registered native CAD and engineering case",
+              "metrics": {
+                "case_depth_mm": 285,
+                "case_height_mm": 64,
+                "case_width_mm": 310,
+                "minimum_supply_current_margin_a": 0.48,
+                "planning_cost_usd": 336.73,
+                "solid_petg_mass_g": 841.025,
+                "stress_current_margin_a": 0.48,
+                "work_runtime_lower_h": 2.781818,
+                "work_runtime_upper_h": 3.927273
+              },
+              "physical_authority_granted": false,
+              "physical_work_requested": false,
+              "requirements": {
+                "keyboard_current_a": 0.1,
+                "maximum_case_depth_mm": 300,
+                "maximum_case_height_mm": 75,
+                "maximum_case_width_mm": 320,
+                "minimum_supply_margin_a": 0.3,
+                "minimum_work_runtime_h": 2.5,
+                "pi_work_current_a": 1,
+                "printer_bed_x_mm": 220,
+                "printer_bed_y_mm": 220
+              },
+              "requirements_met": true,
+              "scope_limits": [
+                "Digital geometry and declared calculation/simulation models only.",
+                "No purchased/owned hardware, physical fit, operation or fabrication is established."
+              ],
+              "source_sha256": {
+                "ASSEMBLY.md": "d1c39725839065a79900209d14b7aa7978cdc5200b7c3163e17273710ca43f1b",
+                "BACKEND.md": "74889eee47719f057d8a38ae6cb9ab6ff6995ff4b087059e7094c0a232ddc188",
+                "CONNECTIONS.md": "ca0c5880a23af89deeee51cc968114f33bafb228064756b481b50903dfaea025",
+                "README.md": "c5551dc9d4e1d870a2a0cb69a4e896151b490190c26e63a95bed53473746f25a",
+                "author_cad.py": "000480690a347006001ba026098183597caf6275860a24c69dd06c8cc7e4119c",
+                "bom.json": "480a43aedbbb4bcd1b30ac6a7170a995c89b5bd92defe43fcb41c11ab4d47679",
+                "design.json": "0883100a6ae3accd11c70fd731cc98bf46646b878ab5ce37a086b386bb73e192",
+                "engineering.py": "1e8924b81567366ca692cebcec2061c38721c3829f230cabe864c96aa9983de5",
+                "render_device.py": "f492d5b1a8d7865a56af21c203a67e1e2993bc3c0a2c1b6d836185e5ba2127f5",
+                "software/README.md": "0921d006e4777065ff6f1cf463c9c41526549cb8a6b98af6e3aaaa2b9b18cad0",
+                "software/healthcheck.sh": "0d54729e2183ecd4c4b30710b4a65dc02b5cbcaee62773a7f846ca0cef250528",
+                "software/setup.sh": "b4ea5a11c76e46f32fba768e157a53a271080deb3f86e8b2a561036f17f659f9",
+                "sources/references.json": "8f3ef24868bffe6289cd515a9d704d4bd2c2533da586c9ca763fe843aeb49088",
+                "sources/touch_display2_7inch.step": "8a977a4d6a6fdd1253b9f69274d41bc308eff57b3268ccdbf4214f5dacda1a57",
+                "sources/touch_display2_LICENSE.txt": "4ca2d350552b24137e55587e13fb09a249b757c6af49652ff02ea524d154c7fc",
+                "study_contract.py": "69d141f403e5399a63a6a0743545b741e5b79eae1deb0b4f0038f89a55504b9f",
+                "verify_device.py": "325fdddfcb152fc8c2ac326e18e57a9175016d43dbfab271b8c6298bcfbc1f76"
+              }
+            }
+          },
+          "unmapped_numeric_fields": []
+        },
+        "consumer_implementation": {
+          "./review.mjs": "141f3b9c45afb9f809a144df37de96442da883ddce2c0638ff3e79cb91ca6698",
+          "../../packages/policy-foundation/src/index.js": "3fcb5225faa646e5eefdeeb1a3e925779c1075dddfa9b2b8dab851319faced17",
+          "../../packages/constraint-core/src/constraints.js": "13818f9e8f8fe2b8b38fd6c8ac118d4442d243e0a06b207dff98a72745599b82",
+          "../../packages/constraint-core/src/decision.js": "c77a53ac9b94901522e6fb09871210a0245c8453adaf3a72c7bca012623574a5",
+          "../../packages/constraint-core/src/receipt.js": "79e613910b51b96079737021e87bca223476866799b8c6c2d38fa96e32b79081",
+          "../../packages/constraint-core/src/stable.js": "4c10779d153dc04e96336335a1f96c428c031bb1b680cc6a0012bc17b49b7619"
+        },
+        "consumer_runtime": {
+          "package": "policylab.hardware-policy",
+          "package_version": "1.0.0",
+          "source_revision": "local-working-tree"
+        }
+      }
+    },
+    "request": {
+      "subject": "digital-728227cbd60046c5a4ab8ade7986d413",
+      "quantity": 1
+    },
+    "event_key": "ddb1444e8a61c1987fb14be1538c26dbc78d49472796a07a16e35fa25138db3b",
+    "entitlement": 1,
+    "allowable_quantity": 1,
+    "decision": {
+      "schema": "solarpunk.constraint.decision_result.v1",
+      "case_id": "hardware-design-review:428117836e3730f66d8e4103a78d83d88dfd1055b4b894a01fdae659f6f8eaca",
+      "case_hash": "7f0bea81b83dd0b248f79e32baae2a22b4ef99befce145f9c46f30e89a937391",
+      "policy_id": "portable-runtime-3h",
+      "policy_version": "1.0.0",
+      "policy_manifest_hash": "1b133c68a30b762e793e46149bb36eab6ec2b6c68ff9c09a5d94e0e7da0ebf29",
+      "evidence_hashes": [
+        "585dfbbd1cabf049c1bff1157eac96a3158752326a3439429d5b6cc509b0f62f"
+      ],
+      "context_refs": [],
+      "admission": {
+        "result": "BLOCK",
+        "evaluations": [
+          {
+            "schema": "solarpunk.constraint.constraint_evaluation.v1",
+            "calculator_id": "foundation:policy-enabled",
+            "calculator_version": "1.0.0",
+            "constraint_class": "ADMISSION_GATE",
+            "policy_rule_id": "foundation:policy-enabled",
+            "status": "PASS",
+            "unit": null,
+            "quantity_decimals": null,
+            "capacity": null,
+            "input_refs": [
+              "1b133c68a30b762e793e46149bb36eab6ec2b6c68ff9c09a5d94e0e7da0ebf29",
+              "585dfbbd1cabf049c1bff1157eac96a3158752326a3439429d5b6cc509b0f62f"
+            ],
+            "observed_inputs": {},
+            "parameters": {},
+            "assumptions": [],
+            "warnings": [],
+            "explanation": "Application policy is enabled.",
+            "boundary": "Application decision under declared inputs and a registered module; source truth and real-world rights remain external.",
+            "evaluation_id": "2d4d8d311b81a220a8c5f66fd27fb5a0a2f534af56fcf59936250f5aaef65341"
+          },
+          {
+            "schema": "solarpunk.constraint.constraint_evaluation.v1",
+            "calculator_id": "foundation:subject-binding",
+            "calculator_version": "1.0.0",
+            "constraint_class": "ADMISSION_GATE",
+            "policy_rule_id": "foundation:subject-binding",
+            "status": "PASS",
+            "unit": null,
+            "quantity_decimals": null,
+            "capacity": null,
+            "input_refs": [
+              "1b133c68a30b762e793e46149bb36eab6ec2b6c68ff9c09a5d94e0e7da0ebf29",
+              "585dfbbd1cabf049c1bff1157eac96a3158752326a3439429d5b6cc509b0f62f"
+            ],
+            "observed_inputs": {},
+            "parameters": {},
+            "assumptions": [],
+            "warnings": [],
+            "explanation": "The requested recipient must match the evidence subject.",
+            "boundary": "Application decision under declared inputs and a registered module; source truth and real-world rights remain external.",
+            "evaluation_id": "dfebb65e024d6f0f0ed10755364e63187cf042b2fdd259bc38724dcb1a870e86"
+          },
+          {
+            "schema": "solarpunk.constraint.constraint_evaluation.v1",
+            "calculator_id": "hardware-design-review:digital-scope",
+            "calculator_version": "1.0.0",
+            "constraint_class": "ADMISSION_GATE",
+            "policy_rule_id": "hardware-design-review:digital-scope",
+            "status": "PASS",
+            "unit": null,
+            "quantity_decimals": null,
+            "capacity": null,
+            "input_refs": [
+              "1b133c68a30b762e793e46149bb36eab6ec2b6c68ff9c09a5d94e0e7da0ebf29",
+              "585dfbbd1cabf049c1bff1157eac96a3158752326a3439429d5b6cc509b0f62f"
+            ],
+            "observed_inputs": {},
+            "parameters": {},
+            "assumptions": [],
+            "warnings": [],
+            "explanation": "This review concerns modeled digital design only.",
+            "boundary": "Application decision under declared inputs and a registered module; source truth and real-world rights remain external.",
+            "evaluation_id": "b1e5ce7639f873e428a336257215d727f745d0bde040b0dc722ee5e4d66b5371"
+          },
+          {
+            "schema": "solarpunk.constraint.constraint_evaluation.v1",
+            "calculator_id": "hardware-design-review:engineering-requirements",
+            "calculator_version": "1.0.0",
+            "constraint_class": "ADMISSION_GATE",
+            "policy_rule_id": "hardware-design-review:engineering-requirements",
+            "status": "PASS",
+            "unit": null,
+            "quantity_decimals": null,
+            "capacity": null,
+            "input_refs": [
+              "1b133c68a30b762e793e46149bb36eab6ec2b6c68ff9c09a5d94e0e7da0ebf29",
+              "585dfbbd1cabf049c1bff1157eac96a3158752326a3439429d5b6cc509b0f62f"
+            ],
+            "observed_inputs": {},
+            "parameters": {},
+            "assumptions": [],
+            "warnings": [],
+            "explanation": "The archived HS engineering constraints passed.",
+            "boundary": "Application decision under declared inputs and a registered module; source truth and real-world rights remain external.",
+            "evaluation_id": "a73d953b55f37c846dfbe47f5242251898c7b71ae9150e6d5bb5216fcccd82ee"
+          },
+          {
+            "schema": "solarpunk.constraint.constraint_evaluation.v1",
+            "calculator_id": "hardware-design-review:target.work-runtime",
+            "calculator_version": "1.0.0",
+            "constraint_class": "ADMISSION_GATE",
+            "policy_rule_id": "hardware-design-review:target.work-runtime",
+            "status": "BLOCK",
+            "unit": null,
+            "quantity_decimals": null,
+            "capacity": null,
+            "input_refs": [
+              "1b133c68a30b762e793e46149bb36eab6ec2b6c68ff9c09a5d94e0e7da0ebf29",
+              "585dfbbd1cabf049c1bff1157eac96a3158752326a3439429d5b6cc509b0f62f"
+            ],
+            "observed_inputs": {},
+            "parameters": {},
+            "assumptions": [],
+            "warnings": [],
+            "explanation": "metric.work_runtime_lower_h is 2.781818 h; target >= 3 h.",
+            "boundary": "Application decision under declared inputs and a registered module; source truth and real-world rights remain external.",
+            "evaluation_id": "f379ee7619f22c680db6fa6c775a33b734138c2e944e85f4d44e4c9c3ac6f993"
+          },
+          {
+            "schema": "solarpunk.constraint.constraint_evaluation.v1",
+            "calculator_id": "foundation:requested-quantity",
+            "calculator_version": "1.0.0",
+            "constraint_class": "ADMISSION_GATE",
+            "policy_rule_id": "foundation:requested-quantity",
+            "status": "PASS",
+            "unit": null,
+            "quantity_decimals": null,
+            "capacity": null,
+            "input_refs": [
+              "1b133c68a30b762e793e46149bb36eab6ec2b6c68ff9c09a5d94e0e7da0ebf29",
+              "585dfbbd1cabf049c1bff1157eac96a3158752326a3439429d5b6cc509b0f62f"
+            ],
+            "observed_inputs": {},
+            "parameters": {},
+            "assumptions": [],
+            "warnings": [],
+            "explanation": "Requested 1; evidence entitlement 1; policy limit 1.",
+            "boundary": "Application decision under declared inputs and a registered module; source truth and real-world rights remain external.",
+            "evaluation_id": "1fae9e4f83f0ea4030c4910b204e72773180386e3504444810dbdff05dd73818"
+          }
+        ],
+        "blocking_rules": [
+          "hardware-design-review:target.work-runtime"
+        ]
+      },
+      "capacity": {
+        "evaluated": false,
+        "unit": null,
+        "quantity_decimals": null,
+        "evaluations": [],
+        "admitted_maximum": 0,
+        "binding_constraints": []
+      },
+      "decision": "BLOCKED",
+      "warnings": [
+        "This application uses declared facts; an accepted decision does not authenticate its source."
+      ],
+      "boundary": "Application decision under declared inputs and a registered module; source truth and real-world rights remain external.",
+      "decision_id": "bd149df73cf1010c545fcbfb25747e42c36f597a90f04671ccff235f9fb724fd"
+    },
+    "receipt": {
+      "schema": "solarpunk.constraint.decision_receipt.v1",
+      "decision_id": "bd149df73cf1010c545fcbfb25747e42c36f597a90f04671ccff235f9fb724fd",
+      "case_id": "hardware-design-review:428117836e3730f66d8e4103a78d83d88dfd1055b4b894a01fdae659f6f8eaca",
+      "evaluated_at": "2026-11-19T07:50:42.611Z",
+      "policy": {
+        "id": "portable-runtime-3h",
+        "version": "1.0.0",
+        "manifest_hash": "1b133c68a30b762e793e46149bb36eab6ec2b6c68ff9c09a5d94e0e7da0ebf29"
+      },
+      "evidence": [
+        {
+          "hash": "585dfbbd1cabf049c1bff1157eac96a3158752326a3439429d5b6cc509b0f62f",
+          "raw_included": true
+        }
+      ],
+      "contexts": [],
+      "runtime": {
+        "package": "policylab.hardware-policy",
+        "package_version": "1.0.0",
+        "source_revision": "local-working-tree"
+      },
+      "evaluated_rules": [
+        {
+          "evaluation_id": "2d4d8d311b81a220a8c5f66fd27fb5a0a2f534af56fcf59936250f5aaef65341",
+          "calculator_id": "foundation:policy-enabled",
+          "calculator_version": "1.0.0",
+          "policy_rule_id": "foundation:policy-enabled",
+          "constraint_class": "ADMISSION_GATE",
+          "status": "PASS"
+        },
+        {
+          "evaluation_id": "dfebb65e024d6f0f0ed10755364e63187cf042b2fdd259bc38724dcb1a870e86",
+          "calculator_id": "foundation:subject-binding",
+          "calculator_version": "1.0.0",
+          "policy_rule_id": "foundation:subject-binding",
+          "constraint_class": "ADMISSION_GATE",
+          "status": "PASS"
+        },
+        {
+          "evaluation_id": "b1e5ce7639f873e428a336257215d727f745d0bde040b0dc722ee5e4d66b5371",
+          "calculator_id": "hardware-design-review:digital-scope",
+          "calculator_version": "1.0.0",
+          "policy_rule_id": "hardware-design-review:digital-scope",
+          "constraint_class": "ADMISSION_GATE",
+          "status": "PASS"
+        },
+        {
+          "evaluation_id": "a73d953b55f37c846dfbe47f5242251898c7b71ae9150e6d5bb5216fcccd82ee",
+          "calculator_id": "hardware-design-review:engineering-requirements",
+          "calculator_version": "1.0.0",
+          "policy_rule_id": "hardware-design-review:engineering-requirements",
+          "constraint_class": "ADMISSION_GATE",
+          "status": "PASS"
+        },
+        {
+          "evaluation_id": "f379ee7619f22c680db6fa6c775a33b734138c2e944e85f4d44e4c9c3ac6f993",
+          "calculator_id": "hardware-design-review:target.work-runtime",
+          "calculator_version": "1.0.0",
+          "policy_rule_id": "hardware-design-review:target.work-runtime",
+          "constraint_class": "ADMISSION_GATE",
+          "status": "BLOCK"
+        },
+        {
+          "evaluation_id": "1fae9e4f83f0ea4030c4910b204e72773180386e3504444810dbdff05dd73818",
+          "calculator_id": "foundation:requested-quantity",
+          "calculator_version": "1.0.0",
+          "policy_rule_id": "foundation:requested-quantity",
+          "constraint_class": "ADMISSION_GATE",
+          "status": "PASS"
+        }
+      ],
+      "blocking_rules": [
+        "hardware-design-review:target.work-runtime"
+      ],
+      "binding_constraints": [],
+      "result": "BLOCKED",
+      "data_boundary": "Local application assessment; exported snapshots include all supplied application facts."
+    }
+  },
+  "target_results": [
+    {
+      "id": "work-runtime",
+      "fact": "metric.work_runtime_lower_h",
+      "operator": ">=",
+      "value": 3,
+      "unit": "h",
+      "actual": 2.781818,
+      "source_path": "/study/summary/metrics/work_runtime_lower_h",
+      "basis": "modeled",
+      "passed": false,
+      "reason": "TARGET_NOT_MET",
+      "explanation": "metric.work_runtime_lower_h is 2.781818 h; target >= 3 h."
+    }
+  ],
+  "unmet_constraints": [
+    {
+      "id": "work-runtime",
+      "fact": "metric.work_runtime_lower_h",
+      "operator": ">=",
+      "value": 3,
+      "unit": "h",
+      "actual": 2.781818,
+      "source_path": "/study/summary/metrics/work_runtime_lower_h",
+      "basis": "modeled",
+      "passed": false,
+      "reason": "TARGET_NOT_MET",
+      "explanation": "metric.work_runtime_lower_h is 2.781818 h; target >= 3 h."
+    }
+  ],
+  "revision_requirements": {
+    "minimum_work_runtime_h": 3
+  },
+  "evidence_scope": {
+    "exporter_audit": "HS stored-artifact integrity audit; native tools not rerun",
+    "consumer_check": "Original export bytes, revision identity, internal consistency, explicit units and policy targets",
+    "source_authentication": "Expected hash supplied by caller; a hash alone does not establish source identity or physical truth"
+  },
+  "boundary": "A modeled design review under declared targets. No physical operation, measurement, fabrication, purchase or payment is authorized."
+}

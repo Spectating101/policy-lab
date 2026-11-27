@@ -1,0 +1,28 @@
+{
+  "node": "v24.18.0",
+  "npm": "11.16.0",
+  "python": "3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]",
+  "sha256": {
+    "docs/TRY_IT.md": "34be2442812b1e89f918f6a06a4b8a2e39baba3d00406ffefb79c88ba292ecf3",
+    "packages/constraint-core/src/contextChecks.js": "061ff27e26a8d79ec31c4ad064527ebe4f2f51cf9c70d332a3c49cd72580b2c7",
+    "packages/constraint-core/src/fleetScreen.js": "756ea3a6b6794f26192a6b516903e7ed246f2d49599af48adc726435bca8ec68",
+    "packages/constraint-core/src/screenCsv.js": "24d31d45fd2bc58ff3fd9371961da9d35d00596dacfc24e51c2ccaffc25f69fb",
+    "packages/policy-lab/bin/screen.mjs": "a54472d00852d18d2041c298b7665b21642a3a4850343347cd89d431471c8209",
+    "downloads/real-pass-check/policy-lab-verification-0.1.0-rc.1.tgz": "5201d9bc5f763b85f00be041e5ab6ba365ebdf3801ce7e275287261f9aabccdf"
+  },
+  "pyarrow": "23.0.1",
+  "selection_commit": "2244dcb",
+  "eligibility_commit": "fbcacbd",
+  "frozen_cohort_commit": "1a76875",
+  "install_commands": [
+    "npm pack ./packages/policy-lab --pack-destination downloads/real-pass-check",
+    "npm init -y",
+    "npm install --offline --ignore-scripts ../policy-lab-verification-0.1.0-rc.1.tgz"
+  ],
+  "example_result": {
+    "PASS": 10,
+    "HOLD": 2,
+    "exit": 2
+  },
+  "product_diff_from_baseline": "empty: packages/constraint-core/src, packages/policy-lab, docs/TRY_IT.md"
+}

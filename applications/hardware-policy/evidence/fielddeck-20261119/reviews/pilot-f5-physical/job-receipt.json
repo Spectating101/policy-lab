@@ -1,0 +1,9 @@
+{
+  "status": "completed",
+  "job_id": "pilot-f5-physical",
+  "action": "hardware-policy-review",
+  "parent_job_id": null,
+  "input_sha256": "9aecb6b45ffb84a742da52018bcc23276062509475f8aef06af79befcd7ff8f5",
+  "result_sha256": "44e29d668cff51e498bb366dd1895fec99a29e4afa4541f6936b7468796d9d7c",
+  "completed_at": "2026-11-19T07:50:43.439Z"
+}

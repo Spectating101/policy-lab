@@ -1,0 +1,91 @@
+PVDAQ subdaily trial: prospective selection and audit rule
+========================================================
+
+This rule is to be committed before any candidate is screened. Screening
+outcomes will not determine inclusion, month, channel or replacements.
+
+Source and eligibility
+----------------------
+Use anonymous public OEDI PVDAQ older per-system parquet/CSV interval series,
+not the 2025 daily PVOutput rollups. Enumerate the public index and retain the
+index responses. A system must have publisher-declared latitude, longitude,
+positive nameplate capacity (kW), timezone, and a documented AC generation
+channel with engineering units, interval aggregation and timestamp alignment.
+Accept interval AC energy or interval-average AC power at a regular native
+cadence of 15 minutes or finer, dividing a day. Do not treat an instantaneous
+sample, cumulative counter, daily rollup or DC channel as interval AC energy.
+An unresolved channel or timestamp meaning is ineligible and recorded.
+
+Cohort and month (fixed before outcomes)
+---------------------------------------
+Use one common local calendar month, at least 28 days, with no timezone-offset
+change at any included system. A candidate must have observations spanning at
+least 28 local dates in that month; do not require a clean or complete signal.
+Consider months newest first, then numeric system IDs ascending. Choose the
+newest month with at least 20 eligible IDs, and its first 20 numeric IDs.
+Evaluate available catalog/metadata coverage before downloading time series
+where possible. If a catalog overstates actual coverage, record the exclusion
+and continue the same deterministic ordering. Preserve every exclusion and
+its reason; never replace a system because of a screening outcome. Distinct
+public IDs are not assumed to be distinct physical installations.
+
+Preparation and provenance
+--------------------------
+Follow docs/TRY_IT.md as it stands at this commit. Retain raw bytes in ignored
+downloads/pvdaq-subdaily/. Record all fetched URLs (including catalog, metadata,
+documentation, listing pages and unsuccessful probes), UTC retrieval times,
+HTTP results, byte lengths and SHA-256 of saved responses in a committed
+manifest. Failed requests with no response bytes have null hashes and an exact
+error. No raw readings, prepared readings or planted readings are committed.
+Record chosen source channels, units, aggregation, time alignment, dates,
+metadata and omissions. Never interpolate, clamp, fill absent readings, invent
+night values, or retune a check. Convert W/Wh only as the publisher documents;
+convert average kW to interval kWh using duration/60 per TRY_IT.md. Stop on an
+unresolved guide/source requirement rather than invent an interpretation.
+
+Screen and review
+-----------------
+Use the guide install and unchanged packed CLI for the whole fleet and each
+system separately; retain JSON and exit status. Review every fleet HOLD as
+true problem / false alarm / unclear using source-level counts, timestamps,
+values and metadata. Report unavailable evidence separately from detected
+faults and do not label it a false alarm without adequate evidence. Isolated
+runs necessarily lack peer and copy evidence; record their results and review
+any additional single-system findings against raw data too.
+
+Audit the first five fleet PASS systems in ascending numeric ID order. This
+ordering is chosen now, before seeing outcomes. If fewer than five PASS, audit
+all and state the shortfall without selecting a cleaner replacement cohort.
+Inspect missing/duplicate timestamps, source invalid/negative values, long
+constant daytime runs, exact repeated daily profiles, night production and
+profile timing. A raw anomaly is not proof of a hardware fault. Report false
+alarms over adjudicable HOLDs and audited misses over audited PASSs, with counts
+of unclear reviews and explicit limits; do not estimate population sensitivity
+without independently labelled real faults.
+
+Planted detection check (always labelled planted)
+------------------------------------------------
+Use copies of the first three fleet PASS IDs ascending. If fewer than three
+exist, report detection check infeasible; do not call HOLD originals PASS.
+Plant one fault per copy in that same order: (1) replace the second complete
+local day with the first complete day values, (2) repeat the original local
+09:00 interval value for six hours on the second complete local day, (3) shift
+all timestamps one hour later while leaving site context/values unchanged.
+For the stuck fault use 09:00-15:00 local; if its first value is zero use the
+first productive six-hour daylight window on that day and record it. Give
+planted copies a PLANTED label and screen each in its original fleet position,
+replacing the original (never compare a planted copy against its own original).
+Caught means a check finding attributable to the planted fault, not simply
+HOLD because of unavailable evidence or an unrelated baseline reason. Report
+check IDs, baseline difference, and caught/missed for each feasible injection.
+All planted files and outputs stay inside the ignored download folder.
+
+Stopping rule and reporting
+---------------------------
+If the public older series or required semantics/context are unreachable or
+cannot supply the required cohort, stop the experiment and report exact URLs,
+HTTP/errors, eligibility failures and unresolved evidence. Do not substitute
+daily rollups, another provider, fabricated observations or tuned thresholds.
+Write docs/PVDAQ_SUBDAILY_TRIAL.md, run the requested suites unchanged, and
+record what remains unproven. No successful validation claim follows from a
+blocked acquisition, unavailable evidence or a planted fault alone.

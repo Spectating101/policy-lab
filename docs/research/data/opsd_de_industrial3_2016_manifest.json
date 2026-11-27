@@ -1,0 +1,27 @@
+{
+  "schema": "policylab.opsd_2016_measured_industrial_hourly_v0.1",
+  "source_publisher": "Open Power System Data / CoSSMic",
+  "dataset_release": "2020-04-15",
+  "source_url": "https://data.open-power-system-data.org/household_data/2020-04-15/household_data_60min_singleindex.csv",
+  "license": "CC BY 4.0 (publisher lists Creative Commons Attribution-International)",
+  "dataset_page": "https://data.open-power-system-data.org/household_data/2020-04-15",
+  "input_full_source_sha256": "15956440b27465686eae2abf5895cbc3dab80f934a891bcb2f4f944428e97d60",
+  "derived_csv_sha256": "716ccb416f03578bd184737788bf90b25b352386df83e9d6823f6f042c647bef",
+  "source_measurement_period": "2016 UTC calendar year",
+  "channels": [
+    "DE_KN_industrial3_compressor",
+    "DE_KN_industrial3_cooling_aggregate",
+    "DE_KN_industrial3_cooling_pumps",
+    "DE_KN_industrial3_ventilation"
+  ],
+  "units": "Original cumulative kWh readings; differenced to kWh per 1-hour interval, timestamp is interval START (reading at t+1 minus reading at t)",
+  "timezone": "Europe/Berlin, IANA conversion from UTC; weekday Monday=0",
+  "source_data_quality": "Publisher says data gaps can be interpolated/filled; flagged two-point differences were excluded, but missing unflagged artifacts cannot be ruled out",
+  "counts": {
+    "calendar_2016_rows": 8784,
+    "valid_derived_hourly_rows": 8730,
+    "excluded_interpolated_endpoint": 54
+  },
+  "technology_interpretation": "Small industrial/research-institute submeter traces; device technical flexibility NOT documented",
+  "prohibition": "Not 2025 consumption. Pairing derived 2016 archetypes with 2025 SMARD is synthetic across years; no customer price agreement, settlement evidence, or observed response."
+}

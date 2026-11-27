@@ -1,0 +1,3768 @@
+{
+  "prepared_at": "2026-11-15T05:11:35.187509+00:00",
+  "period": "2025-01-01/2025-02-01 local, fixed offset",
+  "resolution_minutes": 1440,
+  "selection_rule": "docs/pvdaq-trial/SELECTION.md",
+  "selected": [
+    {
+      "system_id": 10000,
+      "name": "Pvoutput.org Erics System",
+      "timezone": "America/Chicago",
+      "utc_offset_hours": -6.0,
+      "latitude": "44.914573",
+      "longitude": "-93.162525",
+      "capacity_kw": "5.85",
+      "source_key": "pvdaq/csv/pvdata/system_id=10000/year=2025/10000_ac_20250101_20250223.csv",
+      "metadata_key": "pvdaq/csv/system_metadata/10000_system_metadata.json",
+      "column": "ac_energy_inv_16421_daily_sum",
+      "rows": 31,
+      "omitted": [],
+      "lineage": [
+        {
+          "date": "2025-01-01",
+          "source_line": 2
+        },
+        {
+          "date": "2025-01-02",
+          "source_line": 3
+        },
+        {
+          "date": "2025-01-03",
+          "source_line": 4
+        },
+        {
+          "date": "2025-01-04",
+          "source_line": 5
+        },
+        {
+          "date": "2025-01-05",
+          "source_line": 6
+        },
+        {
+          "date": "2025-01-06",
+          "source_line": 7
+        },
+        {
+          "date": "2025-01-07",
+          "source_line": 8
+        },
+        {
+          "date": "2025-01-08",
+          "source_line": 9
+        },
+        {
+          "date": "2025-01-09",
+          "source_line": 10
+        },
+        {
+          "date": "2025-01-10",
+          "source_line": 11
+        },
+        {
+          "date": "2025-01-11",
+          "source_line": 12
+        },
+        {
+          "date": "2025-01-12",
+          "source_line": 13
+        },
+        {
+          "date": "2025-01-13",
+          "source_line": 14
+        },
+        {
+          "date": "2025-01-14",
+          "source_line": 15
+        },
+        {
+          "date": "2025-01-15",
+          "source_line": 16
+        },
+        {
+          "date": "2025-01-16",
+          "source_line": 17
+        },
+        {
+          "date": "2025-01-17",
+          "source_line": 18
+        },
+        {
+          "date": "2025-01-18",
+          "source_line": 19
+        },
+        {
+          "date": "2025-01-19",
+          "source_line": 20
+        },
+        {
+          "date": "2025-01-20",
+          "source_line": 21
+        },
+        {
+          "date": "2025-01-21",
+          "source_line": 22
+        },
+        {
+          "date": "2025-01-22",
+          "source_line": 23
+        },
+        {
+          "date": "2025-01-23",
+          "source_line": 24
+        },
+        {
+          "date": "2025-01-24",
+          "source_line": 25
+        },
+        {
+          "date": "2025-01-25",
+          "source_line": 26
+        },
+        {
+          "date": "2025-01-26",
+          "source_line": 27
+        },
+        {
+          "date": "2025-01-27",
+          "source_line": 28
+        },
+        {
+          "date": "2025-01-28",
+          "source_line": 29
+        },
+        {
+          "date": "2025-01-29",
+          "source_line": 30
+        },
+        {
+          "date": "2025-01-30",
+          "source_line": 31
+        },
+        {
+          "date": "2025-01-31",
+          "source_line": 32
+        }
+      ],
+      "total_kwh": 226.58
+    },
+    {
+      "system_id": 10014,
+      "name": "Pvoutput.org Oakhurst",
+      "timezone": "America/Los_Angeles",
+      "utc_offset_hours": -8.0,
+      "latitude": "37.358162",
+      "longitude": "-119.679978",
+      "capacity_kw": "6.0",
+      "source_key": "pvdaq/csv/pvdata/system_id=10014/year=2025/10014_ac_20250101_20250223.csv",
+      "metadata_key": "pvdaq/csv/system_metadata/10014_system_metadata.json",
+      "column": "ac_energy_inv_16435_daily_sum",
+      "rows": 31,
+      "omitted": [],
+      "lineage": [
+        {
+          "date": "2025-01-01",
+          "source_line": 2
+        },
+        {
+          "date": "2025-01-02",
+          "source_line": 3
+        },
+        {
+          "date": "2025-01-03",
+          "source_line": 4
+        },
+        {
+          "date": "2025-01-04",
+          "source_line": 5
+        },
+        {
+          "date": "2025-01-05",
+          "source_line": 6
+        },
+        {
+          "date": "2025-01-06",
+          "source_line": 7
+        },
+        {
+          "date": "2025-01-07",
+          "source_line": 8
+        },
+        {
+          "date": "2025-01-08",
+          "source_line": 9
+        },
+        {
+          "date": "2025-01-09",
+          "source_line": 10
+        },
+        {
+          "date": "2025-01-10",
+          "source_line": 11
+        },
+        {
+          "date": "2025-01-11",
+          "source_line": 12
+        },
+        {
+          "date": "2025-01-12",
+          "source_line": 13
+        },
+        {
+          "date": "2025-01-13",
+          "source_line": 14
+        },
+        {
+          "date": "2025-01-14",
+          "source_line": 15
+        },
+        {
+          "date": "2025-01-15",
+          "source_line": 16
+        },
+        {
+          "date": "2025-01-16",
+          "source_line": 17
+        },
+        {
+          "date": "2025-01-17",
+          "source_line": 18
+        },
+        {
+          "date": "2025-01-18",
+          "source_line": 19
+        },
+        {
+          "date": "2025-01-19",
+          "source_line": 20
+        },
+        {
+          "date": "2025-01-20",
+          "source_line": 21
+        },
+        {
+          "date": "2025-01-21",
+          "source_line": 22
+        },
+        {
+          "date": "2025-01-22",
+          "source_line": 23
+        },
+        {
+          "date": "2025-01-23",
+          "source_line": 24
+        },
+        {
+          "date": "2025-01-24",
+          "source_line": 25
+        },
+        {
+          "date": "2025-01-25",
+          "source_line": 26
+        },
+        {
+          "date": "2025-01-26",
+          "source_line": 27
+        },
+        {
+          "date": "2025-01-27",
+          "source_line": 28
+        },
+        {
+          "date": "2025-01-28",
+          "source_line": 29
+        },
+        {
+          "date": "2025-01-29",
+          "source_line": 30
+        },
+        {
+          "date": "2025-01-30",
+          "source_line": 31
+        },
+        {
+          "date": "2025-01-31",
+          "source_line": 32
+        }
+      ],
+      "total_kwh": 891.382
+    },
+    {
+      "system_id": 10017,
+      "name": "Pvoutput.org Andrews 30 Sunpower 240s",
+      "timezone": "America/New_York",
+      "utc_offset_hours": -5.0,
+      "latitude": "40.006855",
+      "longitude": "-75.802725",
+      "capacity_kw": "7.2",
+      "source_key": "pvdaq/csv/pvdata/system_id=10017/year=2025/10017_ac_20250101_20250224.csv",
+      "metadata_key": "pvdaq/csv/system_metadata/10017_system_metadata.json",
+      "column": "ac_energy_inv_16438_daily_sum",
+      "rows": 31,
+      "omitted": [],
+      "lineage": [
+        {
+          "date": "2025-01-01",
+          "source_line": 2
+        },
+        {
+          "date": "2025-01-02",
+          "source_line": 3
+        },
+        {
+          "date": "2025-01-03",
+          "source_line": 4
+        },
+        {
+          "date": "2025-01-04",
+          "source_line": 5
+        },
+        {
+          "date": "2025-01-05",
+          "source_line": 6
+        },
+        {
+          "date": "2025-01-06",
+          "source_line": 7
+        },
+        {
+          "date": "2025-01-07",
+          "source_line": 8
+        },
+        {
+          "date": "2025-01-08",
+          "source_line": 9
+        },
+        {
+          "date": "2025-01-09",
+          "source_line": 10
+        },
+        {
+          "date": "2025-01-10",
+          "source_line": 11
+        },
+        {
+          "date": "2025-01-11",
+          "source_line": 12
+        },
+        {
+          "date": "2025-01-12",
+          "source_line": 13
+        },
+        {
+          "date": "2025-01-13",
+          "source_line": 14
+        },
+        {
+          "date": "2025-01-14",
+          "source_line": 15
+        },
+        {
+          "date": "2025-01-15",
+          "source_line": 16
+        },
+        {
+          "date": "2025-01-16",
+          "source_line": 17
+        },
+        {
+          "date": "2025-01-17",
+          "source_line": 18
+        },
+        {
+          "date": "2025-01-18",
+          "source_line": 19
+        },
+        {
+          "date": "2025-01-19",
+          "source_line": 20
+        },
+        {
+          "date": "2025-01-20",
+          "source_line": 21
+        },
+        {
+          "date": "2025-01-21",
+          "source_line": 22
+        },
+        {
+          "date": "2025-01-22",
+          "source_line": 23
+        },
+        {
+          "date": "2025-01-23",
+          "source_line": 24
+        },
+        {
+          "date": "2025-01-24",
+          "source_line": 25
+        },
+        {
+          "date": "2025-01-25",
+          "source_line": 26
+        },
+        {
+          "date": "2025-01-26",
+          "source_line": 27
+        },
+        {
+          "date": "2025-01-27",
+          "source_line": 28
+        },
+        {
+          "date": "2025-01-28",
+          "source_line": 29
+        },
+        {
+          "date": "2025-01-29",
+          "source_line": 30
+        },
+        {
+          "date": "2025-01-30",
+          "source_line": 31
+        },
+        {
+          "date": "2025-01-31",
+          "source_line": 32
+        }
+      ],
+      "total_kwh": 239.903
+    },
+    {
+      "system_id": 10020,
+      "name": "Pvoutput.org Schaffer",
+      "timezone": "America/Los_Angeles",
+      "utc_offset_hours": -8.0,
+      "latitude": "33.754828",
+      "longitude": "-117.769851",
+      "capacity_kw": "6.525",
+      "source_key": "pvdaq/csv/pvdata/system_id=10020/year=2025/10020_ac_20250101_20250224.csv",
+      "metadata_key": "pvdaq/csv/system_metadata/10020_system_metadata.json",
+      "column": "ac_energy_inv_16441_daily_sum",
+      "rows": 31,
+      "omitted": [],
+      "lineage": [
+        {
+          "date": "2025-01-01",
+          "source_line": 2
+        },
+        {
+          "date": "2025-01-02",
+          "source_line": 3
+        },
+        {
+          "date": "2025-01-03",
+          "source_line": 4
+        },
+        {
+          "date": "2025-01-04",
+          "source_line": 5
+        },
+        {
+          "date": "2025-01-05",
+          "source_line": 6
+        },
+        {
+          "date": "2025-01-06",
+          "source_line": 7
+        },
+        {
+          "date": "2025-01-07",
+          "source_line": 8
+        },
+        {
+          "date": "2025-01-08",
+          "source_line": 9
+        },
+        {
+          "date": "2025-01-09",
+          "source_line": 10
+        },
+        {
+          "date": "2025-01-10",
+          "source_line": 11
+        },
+        {
+          "date": "2025-01-11",
+          "source_line": 12
+        },
+        {
+          "date": "2025-01-12",
+          "source_line": 13
+        },
+        {
+          "date": "2025-01-13",
+          "source_line": 14
+        },
+        {
+          "date": "2025-01-14",
+          "source_line": 15
+        },
+        {
+          "date": "2025-01-15",
+          "source_line": 16
+        },
+        {
+          "date": "2025-01-16",
+          "source_line": 17
+        },
+        {
+          "date": "2025-01-17",
+          "source_line": 18
+        },
+        {
+          "date": "2025-01-18",
+          "source_line": 19
+        },
+        {
+          "date": "2025-01-19",
+          "source_line": 20
+        },
+        {
+          "date": "2025-01-20",
+          "source_line": 21
+        },
+        {
+          "date": "2025-01-21",
+          "source_line": 22
+        },
+        {
+          "date": "2025-01-22",
+          "source_line": 23
+        },
+        {
+          "date": "2025-01-23",
+          "source_line": 24
+        },
+        {
+          "date": "2025-01-24",
+          "source_line": 25
+        },
+        {
+          "date": "2025-01-25",
+          "source_line": 26
+        },
+        {
+          "date": "2025-01-26",
+          "source_line": 27
+        },
+        {
+          "date": "2025-01-27",
+          "source_line": 28
+        },
+        {
+          "date": "2025-01-28",
+          "source_line": 29
+        },
+        {
+          "date": "2025-01-29",
+          "source_line": 30
+        },
+        {
+          "date": "2025-01-30",
+          "source_line": 31
+        },
+        {
+          "date": "2025-01-31",
+          "source_line": 32
+        }
+      ],
+      "total_kwh": 467.63599999999997
+    },
+    {
+      "system_id": 10021,
+      "name": "Pvoutput.org Salt Lake City UT",
+      "timezone": "America/Denver",
+      "utc_offset_hours": -7.0,
+      "latitude": "40.706246",
+      "longitude": "-111.85657",
+      "capacity_kw": "6.72",
+      "source_key": "pvdaq/csv/pvdata/system_id=10021/year=2025/10021_ac_20250101_20250224.csv",
+      "metadata_key": "pvdaq/csv/system_metadata/10021_system_metadata.json",
+      "column": "ac_energy_inv_16442_daily_sum",
+      "rows": 31,
+      "omitted": [],
+      "lineage": [
+        {
+          "date": "2025-01-01",
+          "source_line": 2
+        },
+        {
+          "date": "2025-01-02",
+          "source_line": 3
+        },
+        {
+          "date": "2025-01-03",
+          "source_line": 4
+        },
+        {
+          "date": "2025-01-04",
+          "source_line": 5
+        },
+        {
+          "date": "2025-01-05",
+          "source_line": 6
+        },
+        {
+          "date": "2025-01-06",
+          "source_line": 7
+        },
+        {
+          "date": "2025-01-07",
+          "source_line": 8
+        },
+        {
+          "date": "2025-01-08",
+          "source_line": 9
+        },
+        {
+          "date": "2025-01-09",
+          "source_line": 10
+        },
+        {
+          "date": "2025-01-10",
+          "source_line": 11
+        },
+        {
+          "date": "2025-01-11",
+          "source_line": 12
+        },
+        {
+          "date": "2025-01-12",
+          "source_line": 13
+        },
+        {
+          "date": "2025-01-13",
+          "source_line": 14
+        },
+        {
+          "date": "2025-01-14",
+          "source_line": 15
+        },
+        {
+          "date": "2025-01-15",
+          "source_line": 16
+        },
+        {
+          "date": "2025-01-16",
+          "source_line": 17
+        },
+        {
+          "date": "2025-01-17",
+          "source_line": 18
+        },
+        {
+          "date": "2025-01-18",
+          "source_line": 19
+        },
+        {
+          "date": "2025-01-19",
+          "source_line": 20
+        },
+        {
+          "date": "2025-01-20",
+          "source_line": 21
+        },
+        {
+          "date": "2025-01-21",
+          "source_line": 22
+        },
+        {
+          "date": "2025-01-22",
+          "source_line": 23
+        },
+        {
+          "date": "2025-01-23",
+          "source_line": 24
+        },
+        {
+          "date": "2025-01-24",
+          "source_line": 25
+        },
+        {
+          "date": "2025-01-25",
+          "source_line": 26
+        },
+        {
+          "date": "2025-01-26",
+          "source_line": 27
+        },
+        {
+          "date": "2025-01-27",
+          "source_line": 28
+        },
+        {
+          "date": "2025-01-28",
+          "source_line": 29
+        },
+        {
+          "date": "2025-01-29",
+          "source_line": 30
+        },
+        {
+          "date": "2025-01-30",
+          "source_line": 31
+        },
+        {
+          "date": "2025-01-31",
+          "source_line": 32
+        }
+      ],
+      "total_kwh": 599.921
+    },
+    {
+      "system_id": 10022,
+      "name": "Pvoutput.org Schaffer 2 (Auto Updates)",
+      "timezone": "America/Los_Angeles",
+      "utc_offset_hours": -8.0,
+      "latitude": "33.739571",
+      "longitude": "-117.78618",
+      "capacity_kw": "6.525",
+      "source_key": "pvdaq/csv/pvdata/system_id=10022/year=2025/10022_ac_20250101_20250224.csv",
+      "metadata_key": "pvdaq/csv/system_metadata/10022_system_metadata.json",
+      "column": "ac_energy_inv_16443_daily_sum",
+      "rows": 31,
+      "omitted": [],
+      "lineage": [
+        {
+          "date": "2025-01-01",
+          "source_line": 2
+        },
+        {
+          "date": "2025-01-02",
+          "source_line": 3
+        },
+        {
+          "date": "2025-01-03",
+          "source_line": 4
+        },
+        {
+          "date": "2025-01-04",
+          "source_line": 5
+        },
+        {
+          "date": "2025-01-05",
+          "source_line": 6
+        },
+        {
+          "date": "2025-01-06",
+          "source_line": 7
+        },
+        {
+          "date": "2025-01-07",
+          "source_line": 8
+        },
+        {
+          "date": "2025-01-08",
+          "source_line": 9
+        },
+        {
+          "date": "2025-01-09",
+          "source_line": 10
+        },
+        {
+          "date": "2025-01-10",
+          "source_line": 11
+        },
+        {
+          "date": "2025-01-11",
+          "source_line": 12
+        },
+        {
+          "date": "2025-01-12",
+          "source_line": 13
+        },
+        {
+          "date": "2025-01-13",
+          "source_line": 14
+        },
+        {
+          "date": "2025-01-14",
+          "source_line": 15
+        },
+        {
+          "date": "2025-01-15",
+          "source_line": 16
+        },
+        {
+          "date": "2025-01-16",
+          "source_line": 17
+        },
+        {
+          "date": "2025-01-17",
+          "source_line": 18
+        },
+        {
+          "date": "2025-01-18",
+          "source_line": 19
+        },
+        {
+          "date": "2025-01-19",
+          "source_line": 20
+        },
+        {
+          "date": "2025-01-20",
+          "source_line": 21
+        },
+        {
+          "date": "2025-01-21",
+          "source_line": 22
+        },
+        {
+          "date": "2025-01-22",
+          "source_line": 23
+        },
+        {
+          "date": "2025-01-23",
+          "source_line": 24
+        },
+        {
+          "date": "2025-01-24",
+          "source_line": 25
+        },
+        {
+          "date": "2025-01-25",
+          "source_line": 26
+        },
+        {
+          "date": "2025-01-26",
+          "source_line": 27
+        },
+        {
+          "date": "2025-01-27",
+          "source_line": 28
+        },
+        {
+          "date": "2025-01-28",
+          "source_line": 29
+        },
+        {
+          "date": "2025-01-29",
+          "source_line": 30
+        },
+        {
+          "date": "2025-01-30",
+          "source_line": 31
+        },
+        {
+          "date": "2025-01-31",
+          "source_line": 32
+        }
+      ],
+      "total_kwh": 467.634
+    },
+    {
+      "system_id": 10034,
+      "name": "Pvoutput.org DickThompson-MariettaNY_USA",
+      "timezone": "America/New_York",
+      "utc_offset_hours": -5.0,
+      "latitude": "42.907903",
+      "longitude": "-76.301451",
+      "capacity_kw": "4.41",
+      "source_key": "pvdaq/csv/pvdata/system_id=10034/year=2025/10034_ac_20250101_20250224.csv",
+      "metadata_key": "pvdaq/csv/system_metadata/10034_system_metadata.json",
+      "column": "ac_energy_inv_16455_daily_sum",
+      "rows": 31,
+      "omitted": [],
+      "lineage": [
+        {
+          "date": "2025-01-01",
+          "source_line": 2
+        },
+        {
+          "date": "2025-01-02",
+          "source_line": 3
+        },
+        {
+          "date": "2025-01-03",
+          "source_line": 4
+        },
+        {
+          "date": "2025-01-04",
+          "source_line": 5
+        },
+        {
+          "date": "2025-01-05",
+          "source_line": 6
+        },
+        {
+          "date": "2025-01-06",
+          "source_line": 7
+        },
+        {
+          "date": "2025-01-07",
+          "source_line": 8
+        },
+        {
+          "date": "2025-01-08",
+          "source_line": 9
+        },
+        {
+          "date": "2025-01-09",
+          "source_line": 10
+        },
+        {
+          "date": "2025-01-10",
+          "source_line": 11
+        },
+        {
+          "date": "2025-01-11",
+          "source_line": 12
+        },
+        {
+          "date": "2025-01-12",
+          "source_line": 13
+        },
+        {
+          "date": "2025-01-13",
+          "source_line": 14
+        },
+        {
+          "date": "2025-01-14",
+          "source_line": 15
+        },
+        {
+          "date": "2025-01-15",
+          "source_line": 16
+        },
+        {
+          "date": "2025-01-16",
+          "source_line": 17
+        },
+        {
+          "date": "2025-01-17",
+          "source_line": 18
+        },
+        {
+          "date": "2025-01-18",
+          "source_line": 19
+        },
+        {
+          "date": "2025-01-19",
+          "source_line": 20
+        },
+        {
+          "date": "2025-01-20",
+          "source_line": 21
+        },
+        {
+          "date": "2025-01-21",
+          "source_line": 22
+        },
+        {
+          "date": "2025-01-22",
+          "source_line": 23
+        },
+        {
+          "date": "2025-01-23",
+          "source_line": 24
+        },
+        {
+          "date": "2025-01-24",
+          "source_line": 25
+        },
+        {
+          "date": "2025-01-25",
+          "source_line": 26
+        },
+        {
+          "date": "2025-01-26",
+          "source_line": 27
+        },
+        {
+          "date": "2025-01-27",
+          "source_line": 28
+        },
+        {
+          "date": "2025-01-28",
+          "source_line": 29
+        },
+        {
+          "date": "2025-01-29",
+          "source_line": 30
+        },
+        {
+          "date": "2025-01-30",
+          "source_line": 31
+        },
+        {
+          "date": "2025-01-31",
+          "source_line": 32
+        }
+      ],
+      "total_kwh": 74.33200000000001
+    },
+    {
+      "system_id": 10046,
+      "name": "Pvoutput.org IMANsNYPower4MyVOLTmaxPanel",
+      "timezone": "America/New_York",
+      "utc_offset_hours": -5.0,
+      "latitude": "41.823502",
+      "longitude": "-73.773153",
+      "capacity_kw": "8.82",
+      "source_key": "pvdaq/csv/pvdata/system_id=10046/year=2025/10046_ac_20250101_20250224.csv",
+      "metadata_key": "pvdaq/csv/system_metadata/10046_system_metadata.json",
+      "column": "ac_energy_inv_16467_daily_sum",
+      "rows": 31,
+      "omitted": [],
+      "lineage": [
+        {
+          "date": "2025-01-01",
+          "source_line": 2
+        },
+        {
+          "date": "2025-01-02",
+          "source_line": 3
+        },
+        {
+          "date": "2025-01-03",
+          "source_line": 4
+        },
+        {
+          "date": "2025-01-04",
+          "source_line": 5
+        },
+        {
+          "date": "2025-01-05",
+          "source_line": 6
+        },
+        {
+          "date": "2025-01-06",
+          "source_line": 7
+        },
+        {
+          "date": "2025-01-07",
+          "source_line": 8
+        },
+        {
+          "date": "2025-01-08",
+          "source_line": 9
+        },
+        {
+          "date": "2025-01-09",
+          "source_line": 10
+        },
+        {
+          "date": "2025-01-10",
+          "source_line": 11
+        },
+        {
+          "date": "2025-01-11",
+          "source_line": 12
+        },
+        {
+          "date": "2025-01-12",
+          "source_line": 13
+        },
+        {
+          "date": "2025-01-13",
+          "source_line": 14
+        },
+        {
+          "date": "2025-01-14",
+          "source_line": 15
+        },
+        {
+          "date": "2025-01-15",
+          "source_line": 16
+        },
+        {
+          "date": "2025-01-16",
+          "source_line": 17
+        },
+        {
+          "date": "2025-01-17",
+          "source_line": 18
+        },
+        {
+          "date": "2025-01-18",
+          "source_line": 19
+        },
+        {
+          "date": "2025-01-19",
+          "source_line": 20
+        },
+        {
+          "date": "2025-01-20",
+          "source_line": 21
+        },
+        {
+          "date": "2025-01-21",
+          "source_line": 22
+        },
+        {
+          "date": "2025-01-22",
+          "source_line": 23
+        },
+        {
+          "date": "2025-01-23",
+          "source_line": 24
+        },
+        {
+          "date": "2025-01-24",
+          "source_line": 25
+        },
+        {
+          "date": "2025-01-25",
+          "source_line": 26
+        },
+        {
+          "date": "2025-01-26",
+          "source_line": 27
+        },
+        {
+          "date": "2025-01-27",
+          "source_line": 28
+        },
+        {
+          "date": "2025-01-28",
+          "source_line": 29
+        },
+        {
+          "date": "2025-01-29",
+          "source_line": 30
+        },
+        {
+          "date": "2025-01-30",
+          "source_line": 31
+        },
+        {
+          "date": "2025-01-31",
+          "source_line": 32
+        }
+      ],
+      "total_kwh": 509.312
+    },
+    {
+      "system_id": 10053,
+      "name": "Pvoutput.org Solar Bear",
+      "timezone": "America/Los_Angeles",
+      "utc_offset_hours": -8.0,
+      "latitude": "45.511033",
+      "longitude": "-122.794381",
+      "capacity_kw": "6.58",
+      "source_key": "pvdaq/csv/pvdata/system_id=10053/year=2025/10053_ac_20250101_20250223.csv",
+      "metadata_key": "pvdaq/csv/system_metadata/10053_system_metadata.json",
+      "column": "ac_energy_inv_16474_daily_sum",
+      "rows": 31,
+      "omitted": [],
+      "lineage": [
+        {
+          "date": "2025-01-01",
+          "source_line": 2
+        },
+        {
+          "date": "2025-01-02",
+          "source_line": 3
+        },
+        {
+          "date": "2025-01-03",
+          "source_line": 4
+        },
+        {
+          "date": "2025-01-04",
+          "source_line": 5
+        },
+        {
+          "date": "2025-01-05",
+          "source_line": 6
+        },
+        {
+          "date": "2025-01-06",
+          "source_line": 7
+        },
+        {
+          "date": "2025-01-07",
+          "source_line": 8
+        },
+        {
+          "date": "2025-01-08",
+          "source_line": 9
+        },
+        {
+          "date": "2025-01-09",
+          "source_line": 10
+        },
+        {
+          "date": "2025-01-10",
+          "source_line": 11
+        },
+        {
+          "date": "2025-01-11",
+          "source_line": 12
+        },
+        {
+          "date": "2025-01-12",
+          "source_line": 13
+        },
+        {
+          "date": "2025-01-13",
+          "source_line": 14
+        },
+        {
+          "date": "2025-01-14",
+          "source_line": 15
+        },
+        {
+          "date": "2025-01-15",
+          "source_line": 16
+        },
+        {
+          "date": "2025-01-16",
+          "source_line": 17
+        },
+        {
+          "date": "2025-01-17",
+          "source_line": 18
+        },
+        {
+          "date": "2025-01-18",
+          "source_line": 19
+        },
+        {
+          "date": "2025-01-19",
+          "source_line": 20
+        },
+        {
+          "date": "2025-01-20",
+          "source_line": 21
+        },
+        {
+          "date": "2025-01-21",
+          "source_line": 22
+        },
+        {
+          "date": "2025-01-22",
+          "source_line": 23
+        },
+        {
+          "date": "2025-01-23",
+          "source_line": 24
+        },
+        {
+          "date": "2025-01-24",
+          "source_line": 25
+        },
+        {
+          "date": "2025-01-25",
+          "source_line": 26
+        },
+        {
+          "date": "2025-01-26",
+          "source_line": 27
+        },
+        {
+          "date": "2025-01-27",
+          "source_line": 28
+        },
+        {
+          "date": "2025-01-28",
+          "source_line": 29
+        },
+        {
+          "date": "2025-01-29",
+          "source_line": 30
+        },
+        {
+          "date": "2025-01-30",
+          "source_line": 31
+        },
+        {
+          "date": "2025-01-31",
+          "source_line": 32
+        }
+      ],
+      "total_kwh": 394.429
+    },
+    {
+      "system_id": 10058,
+      "name": "Pvoutput.org IMANsNYPower4MyVOLTmaxInverter",
+      "timezone": "America/New_York",
+      "utc_offset_hours": -5.0,
+      "latitude": "41.823502",
+      "longitude": "-73.773165",
+      "capacity_kw": "8.1",
+      "source_key": "pvdaq/csv/pvdata/system_id=10058/year=2025/10058_ac_20250101_20250224.csv",
+      "metadata_key": "pvdaq/csv/system_metadata/10058_system_metadata.json",
+      "column": "ac_energy_inv_16479_daily_sum",
+      "rows": 31,
+      "omitted": [],
+      "lineage": [
+        {
+          "date": "2025-01-01",
+          "source_line": 2
+        },
+        {
+          "date": "2025-01-02",
+          "source_line": 3
+        },
+        {
+          "date": "2025-01-03",
+          "source_line": 4
+        },
+        {
+          "date": "2025-01-04",
+          "source_line": 5
+        },
+        {
+          "date": "2025-01-05",
+          "source_line": 6
+        },
+        {
+          "date": "2025-01-06",
+          "source_line": 7
+        },
+        {
+          "date": "2025-01-07",
+          "source_line": 8
+        },
+        {
+          "date": "2025-01-08",
+          "source_line": 9
+        },
+        {
+          "date": "2025-01-09",
+          "source_line": 10
+        },
+        {
+          "date": "2025-01-10",
+          "source_line": 11
+        },
+        {
+          "date": "2025-01-11",
+          "source_line": 12
+        },
+        {
+          "date": "2025-01-12",
+          "source_line": 13
+        },
+        {
+          "date": "2025-01-13",
+          "source_line": 14
+        },
+        {
+          "date": "2025-01-14",
+          "source_line": 15
+        },
+        {
+          "date": "2025-01-15",
+          "source_line": 16
+        },
+        {
+          "date": "2025-01-16",
+          "source_line": 17
+        },
+        {
+          "date": "2025-01-17",
+          "source_line": 18
+        },
+        {
+          "date": "2025-01-18",
+          "source_line": 19
+        },
+        {
+          "date": "2025-01-19",
+          "source_line": 20
+        },
+        {
+          "date": "2025-01-20",
+          "source_line": 21
+        },
+        {
+          "date": "2025-01-21",
+          "source_line": 22
+        },
+        {
+          "date": "2025-01-22",
+          "source_line": 23
+        },
+        {
+          "date": "2025-01-23",
+          "source_line": 24
+        },
+        {
+          "date": "2025-01-24",
+          "source_line": 25
+        },
+        {
+          "date": "2025-01-25",
+          "source_line": 26
+        },
+        {
+          "date": "2025-01-26",
+          "source_line": 27
+        },
+        {
+          "date": "2025-01-27",
+          "source_line": 28
+        },
+        {
+          "date": "2025-01-28",
+          "source_line": 29
+        },
+        {
+          "date": "2025-01-29",
+          "source_line": 30
+        },
+        {
+          "date": "2025-01-30",
+          "source_line": 31
+        },
+        {
+          "date": "2025-01-31",
+          "source_line": 32
+        }
+      ],
+      "total_kwh": 509.312
+    },
+    {
+      "system_id": 10060,
+      "name": "Pvoutput.org Shirley and Chris Solar",
+      "timezone": "America/Los_Angeles",
+      "utc_offset_hours": -8.0,
+      "latitude": "37.889125",
+      "longitude": "-122.29371",
+      "capacity_kw": "2.25",
+      "source_key": "pvdaq/csv/pvdata/system_id=10060/year=2025/10060_ac_20250101_20250224.csv",
+      "metadata_key": "pvdaq/csv/system_metadata/10060_system_metadata.json",
+      "column": "ac_energy_inv_16481_daily_sum",
+      "rows": 31,
+      "omitted": [],
+      "lineage": [
+        {
+          "date": "2025-01-01",
+          "source_line": 2
+        },
+        {
+          "date": "2025-01-02",
+          "source_line": 3
+        },
+        {
+          "date": "2025-01-03",
+          "source_line": 4
+        },
+        {
+          "date": "2025-01-04",
+          "source_line": 5
+        },
+        {
+          "date": "2025-01-05",
+          "source_line": 6
+        },
+        {
+          "date": "2025-01-06",
+          "source_line": 7
+        },
+        {
+          "date": "2025-01-07",
+          "source_line": 8
+        },
+        {
+          "date": "2025-01-08",
+          "source_line": 9
+        },
+        {
+          "date": "2025-01-09",
+          "source_line": 10
+        },
+        {
+          "date": "2025-01-10",
+          "source_line": 11
+        },
+        {
+          "date": "2025-01-11",
+          "source_line": 12
+        },
+        {
+          "date": "2025-01-12",
+          "source_line": 13
+        },
+        {
+          "date": "2025-01-13",
+          "source_line": 14
+        },
+        {
+          "date": "2025-01-14",
+          "source_line": 15
+        },
+        {
+          "date": "2025-01-15",
+          "source_line": 16
+        },
+        {
+          "date": "2025-01-16",
+          "source_line": 17
+        },
+        {
+          "date": "2025-01-17",
+          "source_line": 18
+        },
+        {
+          "date": "2025-01-18",
+          "source_line": 19
+        },
+        {
+          "date": "2025-01-19",
+          "source_line": 20
+        },
+        {
+          "date": "2025-01-20",
+          "source_line": 21
+        },
+        {
+          "date": "2025-01-21",
+          "source_line": 22
+        },
+        {
+          "date": "2025-01-22",
+          "source_line": 23
+        },
+        {
+          "date": "2025-01-23",
+          "source_line": 24
+        },
+        {
+          "date": "2025-01-24",
+          "source_line": 25
+        },
+        {
+          "date": "2025-01-25",
+          "source_line": 26
+        },
+        {
+          "date": "2025-01-26",
+          "source_line": 27
+        },
+        {
+          "date": "2025-01-27",
+          "source_line": 28
+        },
+        {
+          "date": "2025-01-28",
+          "source_line": 29
+        },
+        {
+          "date": "2025-01-29",
+          "source_line": 30
+        },
+        {
+          "date": "2025-01-30",
+          "source_line": 31
+        },
+        {
+          "date": "2025-01-31",
+          "source_line": 32
+        }
+      ],
+      "total_kwh": 228.29399999999998
+    },
+    {
+      "system_id": 10081,
+      "name": "Pvoutput.org Squire Oaks Farm",
+      "timezone": "America/New_York",
+      "utc_offset_hours": -5.0,
+      "latitude": "39.279498",
+      "longitude": "-77.651917",
+      "capacity_kw": "4.4",
+      "source_key": "pvdaq/csv/pvdata/system_id=10081/year=2025/10081_ac_20250101_20250224.csv",
+      "metadata_key": "pvdaq/csv/system_metadata/10081_system_metadata.json",
+      "column": "ac_energy_inv_16502_daily_sum",
+      "rows": 30,
+      "omitted": [],
+      "lineage": [
+        {
+          "date": "2025-01-01",
+          "source_line": 2
+        },
+        {
+          "date": "2025-01-02",
+          "source_line": 3
+        },
+        {
+          "date": "2025-01-03",
+          "source_line": 4
+        },
+        {
+          "date": "2025-01-04",
+          "source_line": 5
+        },
+        {
+          "date": "2025-01-05",
+          "source_line": 6
+        },
+        {
+          "date": "2025-01-07",
+          "source_line": 7
+        },
+        {
+          "date": "2025-01-08",
+          "source_line": 8
+        },
+        {
+          "date": "2025-01-09",
+          "source_line": 9
+        },
+        {
+          "date": "2025-01-10",
+          "source_line": 10
+        },
+        {
+          "date": "2025-01-11",
+          "source_line": 11
+        },
+        {
+          "date": "2025-01-12",
+          "source_line": 12
+        },
+        {
+          "date": "2025-01-13",
+          "source_line": 13
+        },
+        {
+          "date": "2025-01-14",
+          "source_line": 14
+        },
+        {
+          "date": "2025-01-15",
+          "source_line": 15
+        },
+        {
+          "date": "2025-01-16",
+          "source_line": 16
+        },
+        {
+          "date": "2025-01-17",
+          "source_line": 17
+        },
+        {
+          "date": "2025-01-18",
+          "source_line": 18
+        },
+        {
+          "date": "2025-01-19",
+          "source_line": 19
+        },
+        {
+          "date": "2025-01-20",
+          "source_line": 20
+        },
+        {
+          "date": "2025-01-21",
+          "source_line": 21
+        },
+        {
+          "date": "2025-01-22",
+          "source_line": 22
+        },
+        {
+          "date": "2025-01-23",
+          "source_line": 23
+        },
+        {
+          "date": "2025-01-24",
+          "source_line": 24
+        },
+        {
+          "date": "2025-01-25",
+          "source_line": 25
+        },
+        {
+          "date": "2025-01-26",
+          "source_line": 26
+        },
+        {
+          "date": "2025-01-27",
+          "source_line": 27
+        },
+        {
+          "date": "2025-01-28",
+          "source_line": 28
+        },
+        {
+          "date": "2025-01-29",
+          "source_line": 29
+        },
+        {
+          "date": "2025-01-30",
+          "source_line": 30
+        },
+        {
+          "date": "2025-01-31",
+          "source_line": 31
+        }
+      ],
+      "total_kwh": 263.44
+    },
+    {
+      "system_id": 10083,
+      "name": "Pvoutput.org 8ynEvD8dUjo6",
+      "timezone": "Pacific/Honolulu",
+      "utc_offset_hours": -10.0,
+      "latitude": "21.284",
+      "longitude": "-157.79925",
+      "capacity_kw": "4.59",
+      "source_key": "pvdaq/csv/pvdata/system_id=10083/year=2025/10083_ac_20250101_20250223.csv",
+      "metadata_key": "pvdaq/csv/system_metadata/10083_system_metadata.json",
+      "column": "ac_energy_inv_16504_daily_sum",
+      "rows": 31,
+      "omitted": [],
+      "lineage": [
+        {
+          "date": "2025-01-01",
+          "source_line": 2
+        },
+        {
+          "date": "2025-01-02",
+          "source_line": 3
+        },
+        {
+          "date": "2025-01-03",
+          "source_line": 4
+        },
+        {
+          "date": "2025-01-04",
+          "source_line": 5
+        },
+        {
+          "date": "2025-01-05",
+          "source_line": 6
+        },
+        {
+          "date": "2025-01-06",
+          "source_line": 7
+        },
+        {
+          "date": "2025-01-07",
+          "source_line": 8
+        },
+        {
+          "date": "2025-01-08",
+          "source_line": 9
+        },
+        {
+          "date": "2025-01-09",
+          "source_line": 10
+        },
+        {
+          "date": "2025-01-10",
+          "source_line": 11
+        },
+        {
+          "date": "2025-01-11",
+          "source_line": 12
+        },
+        {
+          "date": "2025-01-12",
+          "source_line": 13
+        },
+        {
+          "date": "2025-01-13",
+          "source_line": 14
+        },
+        {
+          "date": "2025-01-14",
+          "source_line": 15
+        },
+        {
+          "date": "2025-01-15",
+          "source_line": 16
+        },
+        {
+          "date": "2025-01-16",
+          "source_line": 17
+        },
+        {
+          "date": "2025-01-17",
+          "source_line": 18
+        },
+        {
+          "date": "2025-01-18",
+          "source_line": 19
+        },
+        {
+          "date": "2025-01-19",
+          "source_line": 20
+        },
+        {
+          "date": "2025-01-20",
+          "source_line": 21
+        },
+        {
+          "date": "2025-01-21",
+          "source_line": 22
+        },
+        {
+          "date": "2025-01-22",
+          "source_line": 23
+        },
+        {
+          "date": "2025-01-23",
+          "source_line": 24
+        },
+        {
+          "date": "2025-01-24",
+          "source_line": 25
+        },
+        {
+          "date": "2025-01-25",
+          "source_line": 26
+        },
+        {
+          "date": "2025-01-26",
+          "source_line": 27
+        },
+        {
+          "date": "2025-01-27",
+          "source_line": 28
+        },
+        {
+          "date": "2025-01-28",
+          "source_line": 29
+        },
+        {
+          "date": "2025-01-29",
+          "source_line": 30
+        },
+        {
+          "date": "2025-01-30",
+          "source_line": 31
+        },
+        {
+          "date": "2025-01-31",
+          "source_line": 32
+        }
+      ],
+      "total_kwh": 542.995
+    },
+    {
+      "system_id": 10085,
+      "name": "Pvoutput.org Benbrook TX",
+      "timezone": "America/Chicago",
+      "utc_offset_hours": -6.0,
+      "latitude": "32.714084",
+      "longitude": "-97.455784",
+      "capacity_kw": "6.72",
+      "source_key": "pvdaq/csv/pvdata/system_id=10085/year=2025/10085_ac_20250101_20250224.csv",
+      "metadata_key": "pvdaq/csv/system_metadata/10085_system_metadata.json",
+      "column": "ac_energy_inv_16506_daily_sum",
+      "rows": 31,
+      "omitted": [],
+      "lineage": [
+        {
+          "date": "2025-01-01",
+          "source_line": 2
+        },
+        {
+          "date": "2025-01-02",
+          "source_line": 3
+        },
+        {
+          "date": "2025-01-03",
+          "source_line": 4
+        },
+        {
+          "date": "2025-01-04",
+          "source_line": 5
+        },
+        {
+          "date": "2025-01-05",
+          "source_line": 6
+        },
+        {
+          "date": "2025-01-06",
+          "source_line": 7
+        },
+        {
+          "date": "2025-01-07",
+          "source_line": 8
+        },
+        {
+          "date": "2025-01-08",
+          "source_line": 9
+        },
+        {
+          "date": "2025-01-09",
+          "source_line": 10
+        },
+        {
+          "date": "2025-01-10",
+          "source_line": 11
+        },
+        {
+          "date": "2025-01-11",
+          "source_line": 12
+        },
+        {
+          "date": "2025-01-12",
+          "source_line": 13
+        },
+        {
+          "date": "2025-01-13",
+          "source_line": 14
+        },
+        {
+          "date": "2025-01-14",
+          "source_line": 15
+        },
+        {
+          "date": "2025-01-15",
+          "source_line": 16
+        },
+        {
+          "date": "2025-01-16",
+          "source_line": 17
+        },
+        {
+          "date": "2025-01-17",
+          "source_line": 18
+        },
+        {
+          "date": "2025-01-18",
+          "source_line": 19
+        },
+        {
+          "date": "2025-01-19",
+          "source_line": 20
+        },
+        {
+          "date": "2025-01-20",
+          "source_line": 21
+        },
+        {
+          "date": "2025-01-21",
+          "source_line": 22
+        },
+        {
+          "date": "2025-01-22",
+          "source_line": 23
+        },
+        {
+          "date": "2025-01-23",
+          "source_line": 24
+        },
+        {
+          "date": "2025-01-24",
+          "source_line": 25
+        },
+        {
+          "date": "2025-01-25",
+          "source_line": 26
+        },
+        {
+          "date": "2025-01-26",
+          "source_line": 27
+        },
+        {
+          "date": "2025-01-27",
+          "source_line": 28
+        },
+        {
+          "date": "2025-01-28",
+          "source_line": 29
+        },
+        {
+          "date": "2025-01-29",
+          "source_line": 30
+        },
+        {
+          "date": "2025-01-30",
+          "source_line": 31
+        },
+        {
+          "date": "2025-01-31",
+          "source_line": 32
+        }
+      ],
+      "total_kwh": 687.471
+    },
+    {
+      "system_id": 10087,
+      "name": "Pvoutput.org Hawaii Kai",
+      "timezone": "Pacific/Honolulu",
+      "utc_offset_hours": -10.0,
+      "latitude": "21.2946",
+      "longitude": "-157.69721",
+      "capacity_kw": "4.335",
+      "source_key": "pvdaq/csv/pvdata/system_id=10087/year=2025/10087_ac_20250101_20250223.csv",
+      "metadata_key": "pvdaq/csv/system_metadata/10087_system_metadata.json",
+      "column": "ac_energy_inv_16508_daily_sum",
+      "rows": 31,
+      "omitted": [],
+      "lineage": [
+        {
+          "date": "2025-01-01",
+          "source_line": 2
+        },
+        {
+          "date": "2025-01-02",
+          "source_line": 3
+        },
+        {
+          "date": "2025-01-03",
+          "source_line": 4
+        },
+        {
+          "date": "2025-01-04",
+          "source_line": 5
+        },
+        {
+          "date": "2025-01-05",
+          "source_line": 6
+        },
+        {
+          "date": "2025-01-06",
+          "source_line": 7
+        },
+        {
+          "date": "2025-01-07",
+          "source_line": 8
+        },
+        {
+          "date": "2025-01-08",
+          "source_line": 9
+        },
+        {
+          "date": "2025-01-09",
+          "source_line": 10
+        },
+        {
+          "date": "2025-01-10",
+          "source_line": 11
+        },
+        {
+          "date": "2025-01-11",
+          "source_line": 12
+        },
+        {
+          "date": "2025-01-12",
+          "source_line": 13
+        },
+        {
+          "date": "2025-01-13",
+          "source_line": 14
+        },
+        {
+          "date": "2025-01-14",
+          "source_line": 15
+        },
+        {
+          "date": "2025-01-15",
+          "source_line": 16
+        },
+        {
+          "date": "2025-01-16",
+          "source_line": 17
+        },
+        {
+          "date": "2025-01-17",
+          "source_line": 18
+        },
+        {
+          "date": "2025-01-18",
+          "source_line": 19
+        },
+        {
+          "date": "2025-01-19",
+          "source_line": 20
+        },
+        {
+          "date": "2025-01-20",
+          "source_line": 21
+        },
+        {
+          "date": "2025-01-21",
+          "source_line": 22
+        },
+        {
+          "date": "2025-01-22",
+          "source_line": 23
+        },
+        {
+          "date": "2025-01-23",
+          "source_line": 24
+        },
+        {
+          "date": "2025-01-24",
+          "source_line": 25
+        },
+        {
+          "date": "2025-01-25",
+          "source_line": 26
+        },
+        {
+          "date": "2025-01-26",
+          "source_line": 27
+        },
+        {
+          "date": "2025-01-27",
+          "source_line": 28
+        },
+        {
+          "date": "2025-01-28",
+          "source_line": 29
+        },
+        {
+          "date": "2025-01-29",
+          "source_line": 30
+        },
+        {
+          "date": "2025-01-30",
+          "source_line": 31
+        },
+        {
+          "date": "2025-01-31",
+          "source_line": 32
+        }
+      ],
+      "total_kwh": 344.702
+    },
+    {
+      "system_id": 10089,
+      "name": "Pvoutput.org DnS Solar",
+      "timezone": "America/Chicago",
+      "utc_offset_hours": -6.0,
+      "latitude": "44.726517",
+      "longitude": "-92.86147",
+      "capacity_kw": "14.4",
+      "source_key": "pvdaq/csv/pvdata/system_id=10089/year=2025/10089_ac_20250101_20250224.csv",
+      "metadata_key": "pvdaq/csv/system_metadata/10089_system_metadata.json",
+      "column": "ac_energy_inv_16510_daily_sum",
+      "rows": 31,
+      "omitted": [],
+      "lineage": [
+        {
+          "date": "2025-01-01",
+          "source_line": 2
+        },
+        {
+          "date": "2025-01-02",
+          "source_line": 3
+        },
+        {
+          "date": "2025-01-03",
+          "source_line": 4
+        },
+        {
+          "date": "2025-01-04",
+          "source_line": 5
+        },
+        {
+          "date": "2025-01-05",
+          "source_line": 6
+        },
+        {
+          "date": "2025-01-06",
+          "source_line": 7
+        },
+        {
+          "date": "2025-01-07",
+          "source_line": 8
+        },
+        {
+          "date": "2025-01-08",
+          "source_line": 9
+        },
+        {
+          "date": "2025-01-09",
+          "source_line": 10
+        },
+        {
+          "date": "2025-01-10",
+          "source_line": 11
+        },
+        {
+          "date": "2025-01-11",
+          "source_line": 12
+        },
+        {
+          "date": "2025-01-12",
+          "source_line": 13
+        },
+        {
+          "date": "2025-01-13",
+          "source_line": 14
+        },
+        {
+          "date": "2025-01-14",
+          "source_line": 15
+        },
+        {
+          "date": "2025-01-15",
+          "source_line": 16
+        },
+        {
+          "date": "2025-01-16",
+          "source_line": 17
+        },
+        {
+          "date": "2025-01-17",
+          "source_line": 18
+        },
+        {
+          "date": "2025-01-18",
+          "source_line": 19
+        },
+        {
+          "date": "2025-01-19",
+          "source_line": 20
+        },
+        {
+          "date": "2025-01-20",
+          "source_line": 21
+        },
+        {
+          "date": "2025-01-21",
+          "source_line": 22
+        },
+        {
+          "date": "2025-01-22",
+          "source_line": 23
+        },
+        {
+          "date": "2025-01-23",
+          "source_line": 24
+        },
+        {
+          "date": "2025-01-24",
+          "source_line": 25
+        },
+        {
+          "date": "2025-01-25",
+          "source_line": 26
+        },
+        {
+          "date": "2025-01-26",
+          "source_line": 27
+        },
+        {
+          "date": "2025-01-27",
+          "source_line": 28
+        },
+        {
+          "date": "2025-01-28",
+          "source_line": 29
+        },
+        {
+          "date": "2025-01-29",
+          "source_line": 30
+        },
+        {
+          "date": "2025-01-30",
+          "source_line": 31
+        },
+        {
+          "date": "2025-01-31",
+          "source_line": 32
+        }
+      ],
+      "total_kwh": 1539.662
+    },
+    {
+      "system_id": 10094,
+      "name": "Pvoutput.org zimmerman",
+      "timezone": "America/New_York",
+      "utc_offset_hours": -5.0,
+      "latitude": "42.318695",
+      "longitude": "-71.42344",
+      "capacity_kw": "6.37",
+      "source_key": "pvdaq/csv/pvdata/system_id=10094/year=2025/10094_ac_20250101_20250224.csv",
+      "metadata_key": "pvdaq/csv/system_metadata/10094_system_metadata.json",
+      "column": "ac_energy_inv_16515_daily_sum",
+      "rows": 31,
+      "omitted": [],
+      "lineage": [
+        {
+          "date": "2025-01-01",
+          "source_line": 2
+        },
+        {
+          "date": "2025-01-02",
+          "source_line": 3
+        },
+        {
+          "date": "2025-01-03",
+          "source_line": 4
+        },
+        {
+          "date": "2025-01-04",
+          "source_line": 5
+        },
+        {
+          "date": "2025-01-05",
+          "source_line": 6
+        },
+        {
+          "date": "2025-01-06",
+          "source_line": 7
+        },
+        {
+          "date": "2025-01-07",
+          "source_line": 8
+        },
+        {
+          "date": "2025-01-08",
+          "source_line": 9
+        },
+        {
+          "date": "2025-01-09",
+          "source_line": 10
+        },
+        {
+          "date": "2025-01-10",
+          "source_line": 11
+        },
+        {
+          "date": "2025-01-11",
+          "source_line": 12
+        },
+        {
+          "date": "2025-01-12",
+          "source_line": 13
+        },
+        {
+          "date": "2025-01-13",
+          "source_line": 14
+        },
+        {
+          "date": "2025-01-14",
+          "source_line": 15
+        },
+        {
+          "date": "2025-01-15",
+          "source_line": 16
+        },
+        {
+          "date": "2025-01-16",
+          "source_line": 17
+        },
+        {
+          "date": "2025-01-17",
+          "source_line": 18
+        },
+        {
+          "date": "2025-01-18",
+          "source_line": 19
+        },
+        {
+          "date": "2025-01-19",
+          "source_line": 20
+        },
+        {
+          "date": "2025-01-20",
+          "source_line": 21
+        },
+        {
+          "date": "2025-01-21",
+          "source_line": 22
+        },
+        {
+          "date": "2025-01-22",
+          "source_line": 23
+        },
+        {
+          "date": "2025-01-23",
+          "source_line": 24
+        },
+        {
+          "date": "2025-01-24",
+          "source_line": 25
+        },
+        {
+          "date": "2025-01-25",
+          "source_line": 26
+        },
+        {
+          "date": "2025-01-26",
+          "source_line": 27
+        },
+        {
+          "date": "2025-01-27",
+          "source_line": 28
+        },
+        {
+          "date": "2025-01-28",
+          "source_line": 29
+        },
+        {
+          "date": "2025-01-29",
+          "source_line": 30
+        },
+        {
+          "date": "2025-01-30",
+          "source_line": 31
+        },
+        {
+          "date": "2025-01-31",
+          "source_line": 32
+        }
+      ],
+      "total_kwh": 140.489
+    },
+    {
+      "system_id": 10099,
+      "name": "Pvoutput.org PRVA-4 Meetinghouse",
+      "timezone": "America/New_York",
+      "utc_offset_hours": -5.0,
+      "latitude": "42.196144",
+      "longitude": "-71.76272",
+      "capacity_kw": "4.14",
+      "source_key": "pvdaq/csv/pvdata/system_id=10099/year=2025/10099_ac_20250101_20250224.csv",
+      "metadata_key": "pvdaq/csv/system_metadata/10099_system_metadata.json",
+      "column": "ac_energy_inv_16520_daily_sum",
+      "rows": 31,
+      "omitted": [],
+      "lineage": [
+        {
+          "date": "2025-01-01",
+          "source_line": 2
+        },
+        {
+          "date": "2025-01-02",
+          "source_line": 3
+        },
+        {
+          "date": "2025-01-03",
+          "source_line": 4
+        },
+        {
+          "date": "2025-01-04",
+          "source_line": 5
+        },
+        {
+          "date": "2025-01-05",
+          "source_line": 6
+        },
+        {
+          "date": "2025-01-06",
+          "source_line": 7
+        },
+        {
+          "date": "2025-01-07",
+          "source_line": 8
+        },
+        {
+          "date": "2025-01-08",
+          "source_line": 9
+        },
+        {
+          "date": "2025-01-09",
+          "source_line": 10
+        },
+        {
+          "date": "2025-01-10",
+          "source_line": 11
+        },
+        {
+          "date": "2025-01-11",
+          "source_line": 12
+        },
+        {
+          "date": "2025-01-12",
+          "source_line": 13
+        },
+        {
+          "date": "2025-01-13",
+          "source_line": 14
+        },
+        {
+          "date": "2025-01-14",
+          "source_line": 15
+        },
+        {
+          "date": "2025-01-15",
+          "source_line": 16
+        },
+        {
+          "date": "2025-01-16",
+          "source_line": 17
+        },
+        {
+          "date": "2025-01-17",
+          "source_line": 18
+        },
+        {
+          "date": "2025-01-18",
+          "source_line": 19
+        },
+        {
+          "date": "2025-01-19",
+          "source_line": 20
+        },
+        {
+          "date": "2025-01-20",
+          "source_line": 21
+        },
+        {
+          "date": "2025-01-21",
+          "source_line": 22
+        },
+        {
+          "date": "2025-01-22",
+          "source_line": 23
+        },
+        {
+          "date": "2025-01-23",
+          "source_line": 24
+        },
+        {
+          "date": "2025-01-24",
+          "source_line": 25
+        },
+        {
+          "date": "2025-01-25",
+          "source_line": 26
+        },
+        {
+          "date": "2025-01-26",
+          "source_line": 27
+        },
+        {
+          "date": "2025-01-27",
+          "source_line": 28
+        },
+        {
+          "date": "2025-01-28",
+          "source_line": 29
+        },
+        {
+          "date": "2025-01-29",
+          "source_line": 30
+        },
+        {
+          "date": "2025-01-30",
+          "source_line": 31
+        },
+        {
+          "date": "2025-01-31",
+          "source_line": 32
+        }
+      ],
+      "total_kwh": 141.414
+    },
+    {
+      "system_id": 10106,
+      "name": "Pvoutput.org Porter Ranch Power",
+      "timezone": "America/Los_Angeles",
+      "utc_offset_hours": -8.0,
+      "latitude": "34.290657",
+      "longitude": "-118.536841",
+      "capacity_kw": "5.04",
+      "source_key": "pvdaq/csv/pvdata/system_id=10106/year=2025/10106_ac_20250101_20250224.csv",
+      "metadata_key": "pvdaq/csv/system_metadata/10106_system_metadata.json",
+      "column": "ac_energy_inv_16527_daily_sum",
+      "rows": 31,
+      "omitted": [],
+      "lineage": [
+        {
+          "date": "2025-01-01",
+          "source_line": 2
+        },
+        {
+          "date": "2025-01-02",
+          "source_line": 3
+        },
+        {
+          "date": "2025-01-03",
+          "source_line": 4
+        },
+        {
+          "date": "2025-01-04",
+          "source_line": 5
+        },
+        {
+          "date": "2025-01-05",
+          "source_line": 6
+        },
+        {
+          "date": "2025-01-06",
+          "source_line": 7
+        },
+        {
+          "date": "2025-01-07",
+          "source_line": 8
+        },
+        {
+          "date": "2025-01-08",
+          "source_line": 9
+        },
+        {
+          "date": "2025-01-09",
+          "source_line": 10
+        },
+        {
+          "date": "2025-01-10",
+          "source_line": 11
+        },
+        {
+          "date": "2025-01-11",
+          "source_line": 12
+        },
+        {
+          "date": "2025-01-12",
+          "source_line": 13
+        },
+        {
+          "date": "2025-01-13",
+          "source_line": 14
+        },
+        {
+          "date": "2025-01-14",
+          "source_line": 15
+        },
+        {
+          "date": "2025-01-15",
+          "source_line": 16
+        },
+        {
+          "date": "2025-01-16",
+          "source_line": 17
+        },
+        {
+          "date": "2025-01-17",
+          "source_line": 18
+        },
+        {
+          "date": "2025-01-18",
+          "source_line": 19
+        },
+        {
+          "date": "2025-01-19",
+          "source_line": 20
+        },
+        {
+          "date": "2025-01-20",
+          "source_line": 21
+        },
+        {
+          "date": "2025-01-21",
+          "source_line": 22
+        },
+        {
+          "date": "2025-01-22",
+          "source_line": 23
+        },
+        {
+          "date": "2025-01-23",
+          "source_line": 24
+        },
+        {
+          "date": "2025-01-24",
+          "source_line": 25
+        },
+        {
+          "date": "2025-01-25",
+          "source_line": 26
+        },
+        {
+          "date": "2025-01-26",
+          "source_line": 27
+        },
+        {
+          "date": "2025-01-27",
+          "source_line": 28
+        },
+        {
+          "date": "2025-01-28",
+          "source_line": 29
+        },
+        {
+          "date": "2025-01-29",
+          "source_line": 30
+        },
+        {
+          "date": "2025-01-30",
+          "source_line": 31
+        },
+        {
+          "date": "2025-01-31",
+          "source_line": 32
+        }
+      ],
+      "total_kwh": 508.266
+    },
+    {
+      "system_id": 10108,
+      "name": "Pvoutput.org lumahai",
+      "timezone": "Pacific/Honolulu",
+      "utc_offset_hours": -10.0,
+      "latitude": "20.813777",
+      "longitude": "-156.294501",
+      "capacity_kw": "8.16",
+      "source_key": "pvdaq/csv/pvdata/system_id=10108/year=2025/10108_ac_20250101_20250223.csv",
+      "metadata_key": "pvdaq/csv/system_metadata/10108_system_metadata.json",
+      "column": "ac_energy_inv_16529_daily_sum",
+      "rows": 31,
+      "omitted": [],
+      "lineage": [
+        {
+          "date": "2025-01-01",
+          "source_line": 2
+        },
+        {
+          "date": "2025-01-02",
+          "source_line": 3
+        },
+        {
+          "date": "2025-01-03",
+          "source_line": 4
+        },
+        {
+          "date": "2025-01-04",
+          "source_line": 5
+        },
+        {
+          "date": "2025-01-05",
+          "source_line": 6
+        },
+        {
+          "date": "2025-01-06",
+          "source_line": 7
+        },
+        {
+          "date": "2025-01-07",
+          "source_line": 8
+        },
+        {
+          "date": "2025-01-08",
+          "source_line": 9
+        },
+        {
+          "date": "2025-01-09",
+          "source_line": 10
+        },
+        {
+          "date": "2025-01-10",
+          "source_line": 11
+        },
+        {
+          "date": "2025-01-11",
+          "source_line": 12
+        },
+        {
+          "date": "2025-01-12",
+          "source_line": 13
+        },
+        {
+          "date": "2025-01-13",
+          "source_line": 14
+        },
+        {
+          "date": "2025-01-14",
+          "source_line": 15
+        },
+        {
+          "date": "2025-01-15",
+          "source_line": 16
+        },
+        {
+          "date": "2025-01-16",
+          "source_line": 17
+        },
+        {
+          "date": "2025-01-17",
+          "source_line": 18
+        },
+        {
+          "date": "2025-01-18",
+          "source_line": 19
+        },
+        {
+          "date": "2025-01-19",
+          "source_line": 20
+        },
+        {
+          "date": "2025-01-20",
+          "source_line": 21
+        },
+        {
+          "date": "2025-01-21",
+          "source_line": 22
+        },
+        {
+          "date": "2025-01-22",
+          "source_line": 23
+        },
+        {
+          "date": "2025-01-23",
+          "source_line": 24
+        },
+        {
+          "date": "2025-01-24",
+          "source_line": 25
+        },
+        {
+          "date": "2025-01-25",
+          "source_line": 26
+        },
+        {
+          "date": "2025-01-26",
+          "source_line": 27
+        },
+        {
+          "date": "2025-01-27",
+          "source_line": 28
+        },
+        {
+          "date": "2025-01-28",
+          "source_line": 29
+        },
+        {
+          "date": "2025-01-29",
+          "source_line": 30
+        },
+        {
+          "date": "2025-01-30",
+          "source_line": 31
+        },
+        {
+          "date": "2025-01-31",
+          "source_line": 32
+        }
+      ],
+      "total_kwh": 856.354
+    }
+  ],
+  "excluded": [
+    {
+      "system_id": 2,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 3,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 4,
+      "reason": "no unique annual AC CSV in listed 2025 directory"
+    },
+    {
+      "system_id": 10,
+      "reason": "no unique annual AC CSV in listed 2025 directory"
+    },
+    {
+      "system_id": 33,
+      "reason": "no unique annual AC CSV in listed 2025 directory"
+    },
+    {
+      "system_id": 34,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 35,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 36,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 50,
+      "reason": "no unique annual AC CSV in listed 2025 directory"
+    },
+    {
+      "system_id": 51,
+      "reason": "no unique annual AC CSV in listed 2025 directory"
+    },
+    {
+      "system_id": 1199,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1200,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1201,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1202,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1203,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1204,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1207,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1208,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1214,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1216,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1217,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1218,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1219,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1220,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1221,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1222,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1223,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1224,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1225,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1226,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1228,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1229,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1230,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1231,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1239,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1244,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1245,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1246,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1248,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1249,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1250,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1252,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1253,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1254,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1255,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1256,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1257,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1258,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1259,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1260,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1261,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1262,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1263,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1264,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1265,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1266,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1267,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1268,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1269,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1270,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1271,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1272,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1273,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1274,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1275,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1276,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1277,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1278,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1283,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1284,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1289,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1294,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1295,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1296,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1297,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1298,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1299,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1300,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1301,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1302,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1303,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1304,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1305,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1306,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1307,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1308,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1309,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1310,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1311,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1312,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1314,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1315,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1316,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1317,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1318,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1319,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1320,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1321,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1322,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1323,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1324,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1325,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1326,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1328,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1329,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1330,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1331,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1332,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1334,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1335,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1336,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1337,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1338,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1339,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1340,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1342,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1343,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1344,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1345,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1346,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1347,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1348,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1349,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1350,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1351,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1352,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1353,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1354,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1355,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1356,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1357,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1358,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1359,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1360,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1361,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1362,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1363,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1364,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1367,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1368,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1369,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1403,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1416,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1418,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1419,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1420,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1422,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1423,
+      "reason": "no unique annual AC CSV in listed 2025 directory"
+    },
+    {
+      "system_id": 1429,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1430,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1431,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1432,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 1433,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 2105,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 2107,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 4901,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 4902,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 4903,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 7333,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 7334,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 9068,
+      "reason": "no unique annual AC CSV in listed 2025 directory"
+    },
+    {
+      "system_id": 9069,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 10001,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 10003,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 10005,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 10006,
+      "reason": "fewer than 30 January dates with representable daily AC energy",
+      "omitted": []
+    },
+    {
+      "system_id": 10010,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 10012,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 10013,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 10018,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 10019,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 10024,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 10025,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 10026,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 10027,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 10028,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 10029,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 10030,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 10031,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 10032,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 10033,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 10035,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 10036,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 10037,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 10038,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 10039,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 10040,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 10041,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 10042,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 10043,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 10044,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 10045,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 10047,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 10048,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 10049,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 10050,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 10051,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 10054,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 10055,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 10056,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 10059,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 10062,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 10063,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 10064,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 10065,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 10067,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 10068,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 10069,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 10070,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 10071,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 10072,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 10073,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 10074,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 10075,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 10076,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 10077,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 10078,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 10079,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 10080,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 10082,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 10086,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 10088,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 10090,
+      "reason": "fewer than 30 January dates with representable daily AC energy",
+      "omitted": []
+    },
+    {
+      "system_id": 10092,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 10093,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 10095,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 10096,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 10098,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 10100,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 10101,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 10102,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 10103,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 10104,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 10105,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    },
+    {
+      "system_id": 10107,
+      "reason": "index last_timestamp before 2025-01-30 or absent"
+    }
+  ]
+}

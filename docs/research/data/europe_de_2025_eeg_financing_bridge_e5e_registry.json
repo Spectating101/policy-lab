@@ -1,0 +1,174 @@
+{
+  "schema": "policylab.de_2025_eeg_tso_account_federal_financing_e5e.v0.1",
+  "frozen_at": "2026-10-20",
+  "source": {
+    "url": "https://www.netztransparenz.de/cdn/files/a8bfef12-df90-47bd-d485-08dea9a89783/aktuelle_daten_zu_den_einnahmen-_und_ausgabenpositionen_nach_enfg_ivm_%20eeg_dezember_2025.pdf",
+    "sha256": "2430842aab15715fb3378ea0b1cf55fac2df10e6c9a404c009ec007e06662016",
+    "pdf_bytes": 1087371,
+    "publisher": "Four German Transmission System Operators, netztransparenz.de",
+    "as_of": "2025-12-31",
+    "published": "2026-01-12",
+    "notice": "Publisher disclaimer: monthly EEG account data recorded up to each month-end; original report disclaims warranty of substantive correctness"
+  },
+  "reporting_basis": "2025 four-TSO EnFG EEG ACCOUNT CASHFLOW (all supported technologies, cash timing)",
+  "monthly_keys": [
+    "2025-01",
+    "2025-02",
+    "2025-03",
+    "2025-04",
+    "2025-05",
+    "2025-06",
+    "2025-07",
+    "2025-08",
+    "2025-09",
+    "2025-10",
+    "2025-11",
+    "2025-12"
+  ],
+  "lines": {
+    "federal_government_contribution": {
+      "monthly_eur_cents": [
+        153399245139,
+        62318443338,
+        0,
+        123645081111,
+        162706639657,
+        240993883588,
+        202658916531,
+        235009374707,
+        183814612710,
+        134640424721,
+        106453786497,
+        43143537696
+      ],
+      "annual_eur_cents": 1648783945695,
+      "source_row_label": "2. Zahlungen der Bundesrepublik Deutschland an die Übertragungsnetzbetreiber nach § 6 EnFG und § 7 EnFG sowie § 3 Absatz 3 Nummer 3a EEV in der",
+      "source_page_one_based": 1
+    },
+    "eeg_market_sales_revenue": {
+      "monthly_eur_cents": [
+        17622754770,
+        24341758544,
+        22008792771,
+        17883695409,
+        12584389351,
+        12494757081,
+        37412560278,
+        24682930941,
+        9307609131,
+        20000904731,
+        15832132248,
+        10916869905
+      ],
+      "annual_eur_cents": 225089155160,
+      "source_row_label": "1. Erlöse aus der Vermarktung nach § 2 EEV",
+      "source_page_one_based": 1
+    },
+    "all_income_total": {
+      "monthly_eur_cents": [
+        174394477143,
+        89677171127,
+        25449542556,
+        145469350611,
+        177577621463,
+        256555906074,
+        242908109548,
+        264092038048,
+        322254725727,
+        158161011192,
+        124894297981,
+        57794032610
+      ],
+      "annual_eur_cents": 2039228284080,
+      "source_row_label": "Gesamt [€]",
+      "source_page_one_based": 1
+    },
+    "primary_eeg_support_outlays": {
+      "monthly_eur_cents": [
+        82654309996,
+        75367749420,
+        80965098679,
+        159020198794,
+        186959866965,
+        243206083363,
+        257272239737,
+        170263150697,
+        199558871703,
+        168619096338,
+        138080554493,
+        89294175417
+      ],
+      "annual_eur_cents": 1851261395602,
+      "source_row_label": "1. Zahlungen nach § 19 EEG und § 50 EEG und nach den entsprechenden Bestimmungen in früheren Fassungen des EEG, soweit diese Bestimmungen",
+      "source_page_one_based": 1
+    },
+    "all_expense_total": {
+      "monthly_eur_cents": [
+        86881481781,
+        79511818208,
+        84258556073,
+        162733253886,
+        190848054629,
+        247959970836,
+        263549688179,
+        172593690729,
+        259001731851,
+        173808509763,
+        141772456847,
+        93526054810
+      ],
+      "annual_eur_cents": 1956445267592,
+      "source_row_label": "Gesamt [€]",
+      "source_page_one_based": 1
+    },
+    "monthly_net_account_movement": {
+      "monthly_eur_cents": [
+        87512995362,
+        10165352919,
+        -58809013517,
+        -17263903275,
+        -13270433166,
+        8595935238,
+        -20641578631,
+        91498347319,
+        63252993876,
+        -15647498571,
+        -16878158866,
+        -35732022200
+      ],
+      "annual_eur_cents": 82783016488,
+      "source_row_label": "Saldo [€]",
+      "source_page_one_based": 1
+    }
+  },
+  "account_opening_2024_year_end_eur_cents": 71149187906,
+  "account_dec_2025_book_balance_eur_cents": 153932204394,
+  "account_post_correction_balance_eur_cents": 154000299172,
+  "prior_year_account_corrections_eur_cents": {
+    "income_adjustment": 27514826,
+    "expense_adjustment": -40579952,
+    "net_adjustment": 68094778,
+    "not_2025_monthly_operations": true
+  },
+  "e5c_annual_2025_technology_payment_context": {
+    "feed_in_all_renewables_eur_cents": 945942396775,
+    "market_premium_all_renewables_eur_cents": 813231794045,
+    "technology_two_categories_total_eur_cents": 1759174190820,
+    "account_primary_eeg_outlays_minus_annual_two_categories_eur_cents": 92087204782,
+    "interpretation": "UNALLOCATED_SCOPE_AND_TIMING_DIFFERENCE; comparing cash-flow report captured Jan 2026 against later annual 2025 generation/payments release Sept 2026 does NOT establish omitted beneficiary payments"
+  },
+  "federal_finance_ministry_rounding_check": {
+    "reported_official_2025_federal_eeg_outlay_billion_eur": 16.5,
+    "source_url": "https://www.bundesfinanzministerium.de/Monatsberichte/Ausgabe/2026/01/Inhalte/Kapitel-2-Analysen/2-1-abschluss-bundeshaushalt-ktf-svik-2025.html",
+    "precision": "one decimal billion EUR: independently published provisional 2025 budget, consistent to rounding with TSO account annual federal contribution",
+    "not_taxpayer_group_incidence": true
+  },
+  "warnings": [
+    "2025 federal EEG transfer is ALL technology system EEG account finance, not 2025 solar-only fiscal subsidy.",
+    "Income includes federal transfer + own-market electricity proceeds + other receipts and corrections; costs include main EEG generator outlay + ancillary expenses.",
+    "Cash-flow source published in Jan 2026 does not equal annual recipient-category tables published Sept 2026. Unexplained residual is NOT an identified transfer or government saving.",
+    "Opening, closing and prior-year adjustments distinguish accounts from annual surplus; no profit or taxpayer benefit inference.",
+    "No identifiable allocation to income-group taxpayers, retail electricity purchasers or incidence via public borrowing and taxes.",
+    "No social-welfare or causal effects inferred from accounting transfers."
+  ]
+}

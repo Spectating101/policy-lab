@@ -1,0 +1,46 @@
+{
+  "schema": "policylab.smard_snapshot.v0.1",
+  "publisher": "Bundesnetzagentur | SMARD.de",
+  "license": "CC BY 4.0",
+  "retrieved_at_utc": "2026-10-19T12:28:13.312Z",
+  "license_url": "https://www.smard.de/en/datennutzung",
+  "source_api_documentation": "https://github.com/bundesAPI/smard-api/blob/main/openapi.yaml",
+  "market_price_series": {
+    "id": 4169,
+    "region": "DE-LU",
+    "label": "Day-ahead market price (EUR/MWh)"
+  },
+  "pv_generation_series": {
+    "id": 4068,
+    "region": "DE",
+    "label": "Actual photovoltaic generation (MWh per hour)"
+  },
+  "period_start_inclusive_utc": "2025-06-01T00:00:00.000Z",
+  "period_end_exclusive_utc": "2025-07-01T00:00:00.000Z",
+  "resolution": "hour",
+  "interval_energy_unit": "MWh",
+  "price_unit": "EUR/MWh",
+  "row_count": 720,
+  "csv_sha256": "ae6e2e2a6d5d2c6083eea0624f59facd93708eeb422f739ade6548a7ccc6b96b",
+  "sources": {
+    "market": [
+      "https://www.smard.de/app/chart_data/4169/DE-LU/index_hour.json",
+      "https://www.smard.de/app/chart_data/4169/DE-LU/4169_DE-LU_hour_1748210400000.json",
+      "https://www.smard.de/app/chart_data/4169/DE-LU/4169_DE-LU_hour_1748815200000.json",
+      "https://www.smard.de/app/chart_data/4169/DE-LU/4169_DE-LU_hour_1749420000000.json",
+      "https://www.smard.de/app/chart_data/4169/DE-LU/4169_DE-LU_hour_1750024800000.json",
+      "https://www.smard.de/app/chart_data/4169/DE-LU/4169_DE-LU_hour_1750629600000.json",
+      "https://www.smard.de/app/chart_data/4169/DE-LU/4169_DE-LU_hour_1751234400000.json"
+    ],
+    "solar": [
+      "https://www.smard.de/app/chart_data/4068/DE/index_hour.json",
+      "https://www.smard.de/app/chart_data/4068/DE/4068_DE_hour_1748210400000.json",
+      "https://www.smard.de/app/chart_data/4068/DE/4068_DE_hour_1748815200000.json",
+      "https://www.smard.de/app/chart_data/4068/DE/4068_DE_hour_1749420000000.json",
+      "https://www.smard.de/app/chart_data/4068/DE/4068_DE_hour_1750024800000.json",
+      "https://www.smard.de/app/chart_data/4068/DE/4068_DE_hour_1750629600000.json",
+      "https://www.smard.de/app/chart_data/4068/DE/4068_DE_hour_1751234400000.json"
+    ]
+  },
+  "warning": "Joined DE-LU bidding-zone wholesale price with DE aggregate solar generation; system data, not an individual plant; data can be revised by publisher."
+}

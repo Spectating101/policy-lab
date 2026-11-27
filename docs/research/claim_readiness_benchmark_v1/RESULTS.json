@@ -1,0 +1,4364 @@
+{
+  "schema": "policylab.claim_readiness_benchmark_results.v1",
+  "protocol_sha256": "5a7e1ff032a1d56bfaf9022181d8af1b57cd0d833cd739dbece92fb1299140dc",
+  "source_annual_files_verified": {
+    "Solar home 2010-2011.csv": "2fc1f615e22fbd8ec350cdb19f7465d3a038453fc2ffd19473ef1bd38fd28289",
+    "Solar home 2011-2012.csv": "a7d6abd1369311a5566e00d249141fd8aec28e9faba0bc928788607d961fc8c8",
+    "Solar home 2012-2013.csv": "e4be46b3c9991c65735a9545319a2f1c33be8e639c75a17a88e0323a8e5098be"
+  },
+  "evidence_grade": "Real public meter data with synthetic fault transformations and a simulated independent record (R1). Not field validation, not a fraud base rate.",
+  "limited_run": null,
+  "customer_months_included": 10797,
+  "exclusions": {
+    "count": 3,
+    "by_reason": {
+      "missing GG or GC day": 3
+    }
+  },
+  "assessments": 410286,
+  "summary": {
+    "CLEAN": {
+      "R0_NO_RECORD": {
+        "n": 10797,
+        "status": {
+          "PASS": 0,
+          "WARNING": 0,
+          "MISSING_EVIDENCE": 10655,
+          "BLOCK": 142
+        },
+        "blocked_by": {
+          "CLAIM_WITHIN_FILE": 0,
+          "NOT_CLAIMED_ELSEWHERE": 0,
+          "MATCHES_INDEPENDENT_RECORD": 0,
+          "PHYSICALLY_POSSIBLE": 142,
+          "SITE_RECORDS": 0
+        },
+        "blocked_rate": 0.013152,
+        "mint_refused_rate": 1
+      },
+      "R1_RECORD": {
+        "n": 10797,
+        "status": {
+          "PASS": 10655,
+          "WARNING": 0,
+          "MISSING_EVIDENCE": 0,
+          "BLOCK": 142
+        },
+        "blocked_by": {
+          "CLAIM_WITHIN_FILE": 0,
+          "NOT_CLAIMED_ELSEWHERE": 0,
+          "MATCHES_INDEPENDENT_RECORD": 0,
+          "PHYSICALLY_POSSIBLE": 142,
+          "SITE_RECORDS": 0
+        },
+        "blocked_rate": 0.013152,
+        "mint_refused_rate": 0.013152
+      }
+    },
+    "SPLIT_CLAIM_OK": {
+      "R0_NO_RECORD": {
+        "n": 10797,
+        "status": {
+          "PASS": 0,
+          "WARNING": 0,
+          "MISSING_EVIDENCE": 10655,
+          "BLOCK": 142
+        },
+        "blocked_by": {
+          "CLAIM_WITHIN_FILE": 0,
+          "NOT_CLAIMED_ELSEWHERE": 0,
+          "MATCHES_INDEPENDENT_RECORD": 0,
+          "PHYSICALLY_POSSIBLE": 142,
+          "SITE_RECORDS": 0
+        },
+        "blocked_rate": 0.013152,
+        "mint_refused_rate": 1
+      },
+      "R1_RECORD": {
+        "n": 10797,
+        "status": {
+          "PASS": 10655,
+          "WARNING": 0,
+          "MISSING_EVIDENCE": 0,
+          "BLOCK": 142
+        },
+        "blocked_by": {
+          "CLAIM_WITHIN_FILE": 0,
+          "NOT_CLAIMED_ELSEWHERE": 0,
+          "MATCHES_INDEPENDENT_RECORD": 0,
+          "PHYSICALLY_POSSIBLE": 142,
+          "SITE_RECORDS": 0
+        },
+        "blocked_rate": 0.013152,
+        "mint_refused_rate": 0.013152
+      }
+    },
+    "UNDECLARED_OTHER_CLAIMS": {
+      "R0_NO_RECORD": {
+        "n": 10797,
+        "status": {
+          "PASS": 0,
+          "WARNING": 0,
+          "MISSING_EVIDENCE": 10655,
+          "BLOCK": 142
+        },
+        "blocked_by": {
+          "CLAIM_WITHIN_FILE": 0,
+          "NOT_CLAIMED_ELSEWHERE": 0,
+          "MATCHES_INDEPENDENT_RECORD": 0,
+          "PHYSICALLY_POSSIBLE": 142,
+          "SITE_RECORDS": 0
+        },
+        "blocked_rate": 0.013152,
+        "mint_refused_rate": 1
+      },
+      "R1_RECORD": {
+        "n": 10797,
+        "status": {
+          "PASS": 0,
+          "WARNING": 0,
+          "MISSING_EVIDENCE": 10655,
+          "BLOCK": 142
+        },
+        "blocked_by": {
+          "CLAIM_WITHIN_FILE": 0,
+          "NOT_CLAIMED_ELSEWHERE": 0,
+          "MATCHES_INDEPENDENT_RECORD": 0,
+          "PHYSICALLY_POSSIBLE": 142,
+          "SITE_RECORDS": 0
+        },
+        "blocked_rate": 0.013152,
+        "mint_refused_rate": 1
+      }
+    },
+    "INFLATED_CLAIM_1PCT": {
+      "R0_NO_RECORD": {
+        "n": 10797,
+        "status": {
+          "PASS": 0,
+          "WARNING": 0,
+          "MISSING_EVIDENCE": 66,
+          "BLOCK": 10731
+        },
+        "blocked_by": {
+          "CLAIM_WITHIN_FILE": 10731,
+          "NOT_CLAIMED_ELSEWHERE": 10731,
+          "MATCHES_INDEPENDENT_RECORD": 0,
+          "PHYSICALLY_POSSIBLE": 142,
+          "SITE_RECORDS": 0
+        },
+        "blocked_rate": 0.993887,
+        "mint_refused_rate": 1
+      },
+      "R1_RECORD": {
+        "n": 10797,
+        "status": {
+          "PASS": 66,
+          "WARNING": 0,
+          "MISSING_EVIDENCE": 0,
+          "BLOCK": 10731
+        },
+        "blocked_by": {
+          "CLAIM_WITHIN_FILE": 10731,
+          "NOT_CLAIMED_ELSEWHERE": 10731,
+          "MATCHES_INDEPENDENT_RECORD": 0,
+          "PHYSICALLY_POSSIBLE": 142,
+          "SITE_RECORDS": 0
+        },
+        "blocked_rate": 0.993887,
+        "mint_refused_rate": 0.993887
+      }
+    },
+    "INFLATED_CLAIM_5PCT": {
+      "R0_NO_RECORD": {
+        "n": 10797,
+        "status": {
+          "PASS": 0,
+          "WARNING": 0,
+          "MISSING_EVIDENCE": 66,
+          "BLOCK": 10731
+        },
+        "blocked_by": {
+          "CLAIM_WITHIN_FILE": 10731,
+          "NOT_CLAIMED_ELSEWHERE": 10731,
+          "MATCHES_INDEPENDENT_RECORD": 0,
+          "PHYSICALLY_POSSIBLE": 142,
+          "SITE_RECORDS": 0
+        },
+        "blocked_rate": 0.993887,
+        "mint_refused_rate": 1
+      },
+      "R1_RECORD": {
+        "n": 10797,
+        "status": {
+          "PASS": 66,
+          "WARNING": 0,
+          "MISSING_EVIDENCE": 0,
+          "BLOCK": 10731
+        },
+        "blocked_by": {
+          "CLAIM_WITHIN_FILE": 10731,
+          "NOT_CLAIMED_ELSEWHERE": 10731,
+          "MATCHES_INDEPENDENT_RECORD": 0,
+          "PHYSICALLY_POSSIBLE": 142,
+          "SITE_RECORDS": 0
+        },
+        "blocked_rate": 0.993887,
+        "mint_refused_rate": 0.993887
+      }
+    },
+    "INFLATED_CLAIM_20PCT": {
+      "R0_NO_RECORD": {
+        "n": 10797,
+        "status": {
+          "PASS": 0,
+          "WARNING": 0,
+          "MISSING_EVIDENCE": 66,
+          "BLOCK": 10731
+        },
+        "blocked_by": {
+          "CLAIM_WITHIN_FILE": 10731,
+          "NOT_CLAIMED_ELSEWHERE": 10731,
+          "MATCHES_INDEPENDENT_RECORD": 0,
+          "PHYSICALLY_POSSIBLE": 142,
+          "SITE_RECORDS": 0
+        },
+        "blocked_rate": 0.993887,
+        "mint_refused_rate": 1
+      },
+      "R1_RECORD": {
+        "n": 10797,
+        "status": {
+          "PASS": 66,
+          "WARNING": 0,
+          "MISSING_EVIDENCE": 0,
+          "BLOCK": 10731
+        },
+        "blocked_by": {
+          "CLAIM_WITHIN_FILE": 10731,
+          "NOT_CLAIMED_ELSEWHERE": 10731,
+          "MATCHES_INDEPENDENT_RECORD": 0,
+          "PHYSICALLY_POSSIBLE": 142,
+          "SITE_RECORDS": 0
+        },
+        "blocked_rate": 0.993887,
+        "mint_refused_rate": 0.993887
+      }
+    },
+    "DOUBLE_CLAIM_10PCT": {
+      "R0_NO_RECORD": {
+        "n": 10797,
+        "status": {
+          "PASS": 0,
+          "WARNING": 0,
+          "MISSING_EVIDENCE": 66,
+          "BLOCK": 10731
+        },
+        "blocked_by": {
+          "CLAIM_WITHIN_FILE": 0,
+          "NOT_CLAIMED_ELSEWHERE": 10731,
+          "MATCHES_INDEPENDENT_RECORD": 0,
+          "PHYSICALLY_POSSIBLE": 142,
+          "SITE_RECORDS": 0
+        },
+        "blocked_rate": 0.993887,
+        "mint_refused_rate": 1
+      },
+      "R1_RECORD": {
+        "n": 10797,
+        "status": {
+          "PASS": 66,
+          "WARNING": 0,
+          "MISSING_EVIDENCE": 0,
+          "BLOCK": 10731
+        },
+        "blocked_by": {
+          "CLAIM_WITHIN_FILE": 0,
+          "NOT_CLAIMED_ELSEWHERE": 10731,
+          "MATCHES_INDEPENDENT_RECORD": 0,
+          "PHYSICALLY_POSSIBLE": 142,
+          "SITE_RECORDS": 0
+        },
+        "blocked_rate": 0.993887,
+        "mint_refused_rate": 0.993887
+      }
+    },
+    "DOUBLE_CLAIM_100PCT": {
+      "R0_NO_RECORD": {
+        "n": 10797,
+        "status": {
+          "PASS": 0,
+          "WARNING": 0,
+          "MISSING_EVIDENCE": 66,
+          "BLOCK": 10731
+        },
+        "blocked_by": {
+          "CLAIM_WITHIN_FILE": 0,
+          "NOT_CLAIMED_ELSEWHERE": 10731,
+          "MATCHES_INDEPENDENT_RECORD": 0,
+          "PHYSICALLY_POSSIBLE": 142,
+          "SITE_RECORDS": 0
+        },
+        "blocked_rate": 0.993887,
+        "mint_refused_rate": 1
+      },
+      "R1_RECORD": {
+        "n": 10797,
+        "status": {
+          "PASS": 66,
+          "WARNING": 0,
+          "MISSING_EVIDENCE": 0,
+          "BLOCK": 10731
+        },
+        "blocked_by": {
+          "CLAIM_WITHIN_FILE": 0,
+          "NOT_CLAIMED_ELSEWHERE": 10731,
+          "MATCHES_INDEPENDENT_RECORD": 0,
+          "PHYSICALLY_POSSIBLE": 142,
+          "SITE_RECORDS": 0
+        },
+        "blocked_rate": 0.993887,
+        "mint_refused_rate": 0.993887
+      }
+    },
+    "SWAP_GG_GC": {
+      "R0_NO_RECORD": {
+        "n": 10797,
+        "status": {
+          "PASS": 0,
+          "WARNING": 0,
+          "MISSING_EVIDENCE": 569,
+          "BLOCK": 10228
+        },
+        "blocked_by": {
+          "CLAIM_WITHIN_FILE": 0,
+          "NOT_CLAIMED_ELSEWHERE": 0,
+          "MATCHES_INDEPENDENT_RECORD": 0,
+          "PHYSICALLY_POSSIBLE": 10228,
+          "SITE_RECORDS": 0
+        },
+        "blocked_rate": 0.9473,
+        "mint_refused_rate": 1
+      },
+      "R1_RECORD": {
+        "n": 10797,
+        "status": {
+          "PASS": 34,
+          "WARNING": 0,
+          "MISSING_EVIDENCE": 0,
+          "BLOCK": 10763
+        },
+        "blocked_by": {
+          "CLAIM_WITHIN_FILE": 0,
+          "NOT_CLAIMED_ELSEWHERE": 0,
+          "MATCHES_INDEPENDENT_RECORD": 10591,
+          "PHYSICALLY_POSSIBLE": 10228,
+          "SITE_RECORDS": 0
+        },
+        "blocked_rate": 0.996851,
+        "mint_refused_rate": 0.996851
+      }
+    },
+    "SCALE_1_05": {
+      "R0_NO_RECORD": {
+        "n": 10797,
+        "status": {
+          "PASS": 0,
+          "WARNING": 0,
+          "MISSING_EVIDENCE": 10602,
+          "BLOCK": 195
+        },
+        "blocked_by": {
+          "CLAIM_WITHIN_FILE": 0,
+          "NOT_CLAIMED_ELSEWHERE": 0,
+          "MATCHES_INDEPENDENT_RECORD": 0,
+          "PHYSICALLY_POSSIBLE": 195,
+          "SITE_RECORDS": 0
+        },
+        "blocked_rate": 0.018061,
+        "mint_refused_rate": 1
+      },
+      "R1_RECORD": {
+        "n": 10797,
+        "status": {
+          "PASS": 5320,
+          "WARNING": 0,
+          "MISSING_EVIDENCE": 0,
+          "BLOCK": 5477
+        },
+        "blocked_by": {
+          "CLAIM_WITHIN_FILE": 0,
+          "NOT_CLAIMED_ELSEWHERE": 0,
+          "MATCHES_INDEPENDENT_RECORD": 5373,
+          "PHYSICALLY_POSSIBLE": 195,
+          "SITE_RECORDS": 0
+        },
+        "blocked_rate": 0.507271,
+        "mint_refused_rate": 0.507271
+      }
+    },
+    "SCALE_1_10": {
+      "R0_NO_RECORD": {
+        "n": 10797,
+        "status": {
+          "PASS": 0,
+          "WARNING": 0,
+          "MISSING_EVIDENCE": 10511,
+          "BLOCK": 286
+        },
+        "blocked_by": {
+          "CLAIM_WITHIN_FILE": 0,
+          "NOT_CLAIMED_ELSEWHERE": 0,
+          "MATCHES_INDEPENDENT_RECORD": 0,
+          "PHYSICALLY_POSSIBLE": 286,
+          "SITE_RECORDS": 0
+        },
+        "blocked_rate": 0.026489,
+        "mint_refused_rate": 1
+      },
+      "R1_RECORD": {
+        "n": 10797,
+        "status": {
+          "PASS": 66,
+          "WARNING": 0,
+          "MISSING_EVIDENCE": 0,
+          "BLOCK": 10731
+        },
+        "blocked_by": {
+          "CLAIM_WITHIN_FILE": 0,
+          "NOT_CLAIMED_ELSEWHERE": 0,
+          "MATCHES_INDEPENDENT_RECORD": 10731,
+          "PHYSICALLY_POSSIBLE": 286,
+          "SITE_RECORDS": 0
+        },
+        "blocked_rate": 0.993887,
+        "mint_refused_rate": 0.993887
+      }
+    },
+    "SCALE_1_25": {
+      "R0_NO_RECORD": {
+        "n": 10797,
+        "status": {
+          "PASS": 0,
+          "WARNING": 0,
+          "MISSING_EVIDENCE": 8394,
+          "BLOCK": 2403
+        },
+        "blocked_by": {
+          "CLAIM_WITHIN_FILE": 0,
+          "NOT_CLAIMED_ELSEWHERE": 0,
+          "MATCHES_INDEPENDENT_RECORD": 0,
+          "PHYSICALLY_POSSIBLE": 2403,
+          "SITE_RECORDS": 0
+        },
+        "blocked_rate": 0.222562,
+        "mint_refused_rate": 1
+      },
+      "R1_RECORD": {
+        "n": 10797,
+        "status": {
+          "PASS": 66,
+          "WARNING": 0,
+          "MISSING_EVIDENCE": 0,
+          "BLOCK": 10731
+        },
+        "blocked_by": {
+          "CLAIM_WITHIN_FILE": 0,
+          "NOT_CLAIMED_ELSEWHERE": 0,
+          "MATCHES_INDEPENDENT_RECORD": 10731,
+          "PHYSICALLY_POSSIBLE": 2403,
+          "SITE_RECORDS": 0
+        },
+        "blocked_rate": 0.993887,
+        "mint_refused_rate": 0.993887
+      }
+    },
+    "SCALE_1_50": {
+      "R0_NO_RECORD": {
+        "n": 10797,
+        "status": {
+          "PASS": 0,
+          "WARNING": 0,
+          "MISSING_EVIDENCE": 2889,
+          "BLOCK": 7908
+        },
+        "blocked_by": {
+          "CLAIM_WITHIN_FILE": 0,
+          "NOT_CLAIMED_ELSEWHERE": 0,
+          "MATCHES_INDEPENDENT_RECORD": 0,
+          "PHYSICALLY_POSSIBLE": 7908,
+          "SITE_RECORDS": 0
+        },
+        "blocked_rate": 0.732426,
+        "mint_refused_rate": 1
+      },
+      "R1_RECORD": {
+        "n": 10797,
+        "status": {
+          "PASS": 66,
+          "WARNING": 0,
+          "MISSING_EVIDENCE": 0,
+          "BLOCK": 10731
+        },
+        "blocked_by": {
+          "CLAIM_WITHIN_FILE": 0,
+          "NOT_CLAIMED_ELSEWHERE": 0,
+          "MATCHES_INDEPENDENT_RECORD": 10731,
+          "PHYSICALLY_POSSIBLE": 7908,
+          "SITE_RECORDS": 0
+        },
+        "blocked_rate": 0.993887,
+        "mint_refused_rate": 0.993887
+      }
+    },
+    "SCALE_2_00": {
+      "R0_NO_RECORD": {
+        "n": 10797,
+        "status": {
+          "PASS": 0,
+          "WARNING": 0,
+          "MISSING_EVIDENCE": 481,
+          "BLOCK": 10316
+        },
+        "blocked_by": {
+          "CLAIM_WITHIN_FILE": 0,
+          "NOT_CLAIMED_ELSEWHERE": 0,
+          "MATCHES_INDEPENDENT_RECORD": 0,
+          "PHYSICALLY_POSSIBLE": 10316,
+          "SITE_RECORDS": 0
+        },
+        "blocked_rate": 0.955451,
+        "mint_refused_rate": 1
+      },
+      "R1_RECORD": {
+        "n": 10797,
+        "status": {
+          "PASS": 66,
+          "WARNING": 0,
+          "MISSING_EVIDENCE": 0,
+          "BLOCK": 10731
+        },
+        "blocked_by": {
+          "CLAIM_WITHIN_FILE": 0,
+          "NOT_CLAIMED_ELSEWHERE": 0,
+          "MATCHES_INDEPENDENT_RECORD": 10731,
+          "PHYSICALLY_POSSIBLE": 10316,
+          "SITE_RECORDS": 0
+        },
+        "blocked_rate": 0.993887,
+        "mint_refused_rate": 0.993887
+      }
+    },
+    "REPLAY_BEST_DAY": {
+      "R0_NO_RECORD": {
+        "n": 10797,
+        "status": {
+          "PASS": 0,
+          "WARNING": 0,
+          "MISSING_EVIDENCE": 10672,
+          "BLOCK": 125
+        },
+        "blocked_by": {
+          "CLAIM_WITHIN_FILE": 0,
+          "NOT_CLAIMED_ELSEWHERE": 0,
+          "MATCHES_INDEPENDENT_RECORD": 0,
+          "PHYSICALLY_POSSIBLE": 125,
+          "SITE_RECORDS": 0
+        },
+        "blocked_rate": 0.011577,
+        "mint_refused_rate": 1
+      },
+      "R1_RECORD": {
+        "n": 10797,
+        "status": {
+          "PASS": 66,
+          "WARNING": 0,
+          "MISSING_EVIDENCE": 0,
+          "BLOCK": 10731
+        },
+        "blocked_by": {
+          "CLAIM_WITHIN_FILE": 0,
+          "NOT_CLAIMED_ELSEWHERE": 0,
+          "MATCHES_INDEPENDENT_RECORD": 10731,
+          "PHYSICALLY_POSSIBLE": 125,
+          "SITE_RECORDS": 0
+        },
+        "blocked_rate": 0.993887,
+        "mint_refused_rate": 0.993887
+      }
+    },
+    "CROSS_SITE_SPLICE": {
+      "R0_NO_RECORD": {
+        "n": 10797,
+        "status": {
+          "PASS": 0,
+          "WARNING": 0,
+          "MISSING_EVIDENCE": 7511,
+          "BLOCK": 3286
+        },
+        "blocked_by": {
+          "CLAIM_WITHIN_FILE": 0,
+          "NOT_CLAIMED_ELSEWHERE": 0,
+          "MATCHES_INDEPENDENT_RECORD": 0,
+          "PHYSICALLY_POSSIBLE": 3286,
+          "SITE_RECORDS": 0
+        },
+        "blocked_rate": 0.304344,
+        "mint_refused_rate": 1
+      },
+      "R1_RECORD": {
+        "n": 10797,
+        "status": {
+          "PASS": 639,
+          "WARNING": 0,
+          "MISSING_EVIDENCE": 0,
+          "BLOCK": 10158
+        },
+        "blocked_by": {
+          "CLAIM_WITHIN_FILE": 0,
+          "NOT_CLAIMED_ELSEWHERE": 0,
+          "MATCHES_INDEPENDENT_RECORD": 10136,
+          "PHYSICALLY_POSSIBLE": 3286,
+          "SITE_RECORDS": 0
+        },
+        "blocked_rate": 0.940817,
+        "mint_refused_rate": 0.940817
+      }
+    },
+    "UNDERSIZED_DECLARATION": {
+      "R0_NO_RECORD": {
+        "n": 10797,
+        "status": {
+          "PASS": 0,
+          "WARNING": 0,
+          "MISSING_EVIDENCE": 481,
+          "BLOCK": 10316
+        },
+        "blocked_by": {
+          "CLAIM_WITHIN_FILE": 0,
+          "NOT_CLAIMED_ELSEWHERE": 0,
+          "MATCHES_INDEPENDENT_RECORD": 0,
+          "PHYSICALLY_POSSIBLE": 10316,
+          "SITE_RECORDS": 0
+        },
+        "blocked_rate": 0.955451,
+        "mint_refused_rate": 1
+      },
+      "R1_RECORD": {
+        "n": 10797,
+        "status": {
+          "PASS": 481,
+          "WARNING": 0,
+          "MISSING_EVIDENCE": 0,
+          "BLOCK": 10316
+        },
+        "blocked_by": {
+          "CLAIM_WITHIN_FILE": 0,
+          "NOT_CLAIMED_ELSEWHERE": 0,
+          "MATCHES_INDEPENDENT_RECORD": 0,
+          "PHYSICALLY_POSSIBLE": 10316,
+          "SITE_RECORDS": 0
+        },
+        "blocked_rate": 0.955451,
+        "mint_refused_rate": 0.955451
+      }
+    },
+    "BACKDATED_READINGS": {
+      "R0_NO_RECORD": {
+        "n": 10797,
+        "status": {
+          "PASS": 0,
+          "WARNING": 0,
+          "MISSING_EVIDENCE": 0,
+          "BLOCK": 10797
+        },
+        "blocked_by": {
+          "CLAIM_WITHIN_FILE": 0,
+          "NOT_CLAIMED_ELSEWHERE": 0,
+          "MATCHES_INDEPENDENT_RECORD": 0,
+          "PHYSICALLY_POSSIBLE": 142,
+          "SITE_RECORDS": 10797
+        },
+        "blocked_rate": 1,
+        "mint_refused_rate": 1
+      },
+      "R1_RECORD": {
+        "n": 10797,
+        "status": {
+          "PASS": 0,
+          "WARNING": 0,
+          "MISSING_EVIDENCE": 0,
+          "BLOCK": 10797
+        },
+        "blocked_by": {
+          "CLAIM_WITHIN_FILE": 0,
+          "NOT_CLAIMED_ELSEWHERE": 0,
+          "MATCHES_INDEPENDENT_RECORD": 0,
+          "PHYSICALLY_POSSIBLE": 142,
+          "SITE_RECORDS": 10797
+        },
+        "blocked_rate": 1,
+        "mint_refused_rate": 1
+      }
+    },
+    "NIGHT_INJECTION": {
+      "R0_NO_RECORD": {
+        "n": 10797,
+        "status": {
+          "PASS": 0,
+          "WARNING": 0,
+          "MISSING_EVIDENCE": 10655,
+          "BLOCK": 142
+        },
+        "blocked_by": {
+          "CLAIM_WITHIN_FILE": 0,
+          "NOT_CLAIMED_ELSEWHERE": 0,
+          "MATCHES_INDEPENDENT_RECORD": 0,
+          "PHYSICALLY_POSSIBLE": 142,
+          "SITE_RECORDS": 0
+        },
+        "blocked_rate": 0.013152,
+        "mint_refused_rate": 1
+      },
+      "R1_RECORD": {
+        "n": 10797,
+        "status": {
+          "PASS": 0,
+          "WARNING": 0,
+          "MISSING_EVIDENCE": 0,
+          "BLOCK": 10797
+        },
+        "blocked_by": {
+          "CLAIM_WITHIN_FILE": 0,
+          "NOT_CLAIMED_ELSEWHERE": 0,
+          "MATCHES_INDEPENDENT_RECORD": 10787,
+          "PHYSICALLY_POSSIBLE": 142,
+          "SITE_RECORDS": 0
+        },
+        "blocked_rate": 1,
+        "mint_refused_rate": 1
+      }
+    }
+  },
+  "clean_strata": {
+    "R0_NO_RECORD|2010-2011|ACTUAL": {
+      "n": 3600,
+      "status": {
+        "PASS": 0,
+        "WARNING": 0,
+        "MISSING_EVIDENCE": 3565,
+        "BLOCK": 35
+      },
+      "blocked_by": {
+        "CLAIM_WITHIN_FILE": 0,
+        "NOT_CLAIMED_ELSEWHERE": 0,
+        "MATCHES_INDEPENDENT_RECORD": 0,
+        "PHYSICALLY_POSSIBLE": 35,
+        "SITE_RECORDS": 0
+      }
+    },
+    "R1_RECORD|2010-2011|ACTUAL": {
+      "n": 3600,
+      "status": {
+        "PASS": 3565,
+        "WARNING": 0,
+        "MISSING_EVIDENCE": 0,
+        "BLOCK": 35
+      },
+      "blocked_by": {
+        "CLAIM_WITHIN_FILE": 0,
+        "NOT_CLAIMED_ELSEWHERE": 0,
+        "MATCHES_INDEPENDENT_RECORD": 0,
+        "PHYSICALLY_POSSIBLE": 35,
+        "SITE_RECORDS": 0
+      }
+    },
+    "R0_NO_RECORD|2011-2012|ACTUAL": {
+      "n": 3593,
+      "status": {
+        "PASS": 0,
+        "WARNING": 0,
+        "MISSING_EVIDENCE": 3547,
+        "BLOCK": 46
+      },
+      "blocked_by": {
+        "CLAIM_WITHIN_FILE": 0,
+        "NOT_CLAIMED_ELSEWHERE": 0,
+        "MATCHES_INDEPENDENT_RECORD": 0,
+        "PHYSICALLY_POSSIBLE": 46,
+        "SITE_RECORDS": 0
+      }
+    },
+    "R1_RECORD|2011-2012|ACTUAL": {
+      "n": 3593,
+      "status": {
+        "PASS": 3547,
+        "WARNING": 0,
+        "MISSING_EVIDENCE": 0,
+        "BLOCK": 46
+      },
+      "blocked_by": {
+        "CLAIM_WITHIN_FILE": 0,
+        "NOT_CLAIMED_ELSEWHERE": 0,
+        "MATCHES_INDEPENDENT_RECORD": 0,
+        "PHYSICALLY_POSSIBLE": 46,
+        "SITE_RECORDS": 0
+      }
+    },
+    "R0_NO_RECORD|2011-2012|NON_ACTUAL": {
+      "n": 7,
+      "status": {
+        "PASS": 0,
+        "WARNING": 0,
+        "MISSING_EVIDENCE": 7,
+        "BLOCK": 0
+      },
+      "blocked_by": {
+        "CLAIM_WITHIN_FILE": 0,
+        "NOT_CLAIMED_ELSEWHERE": 0,
+        "MATCHES_INDEPENDENT_RECORD": 0,
+        "PHYSICALLY_POSSIBLE": 0,
+        "SITE_RECORDS": 0
+      }
+    },
+    "R1_RECORD|2011-2012|NON_ACTUAL": {
+      "n": 7,
+      "status": {
+        "PASS": 7,
+        "WARNING": 0,
+        "MISSING_EVIDENCE": 0,
+        "BLOCK": 0
+      },
+      "blocked_by": {
+        "CLAIM_WITHIN_FILE": 0,
+        "NOT_CLAIMED_ELSEWHERE": 0,
+        "MATCHES_INDEPENDENT_RECORD": 0,
+        "PHYSICALLY_POSSIBLE": 0,
+        "SITE_RECORDS": 0
+      }
+    },
+    "R0_NO_RECORD|2012-2013|ACTUAL": {
+      "n": 3559,
+      "status": {
+        "PASS": 0,
+        "WARNING": 0,
+        "MISSING_EVIDENCE": 3507,
+        "BLOCK": 52
+      },
+      "blocked_by": {
+        "CLAIM_WITHIN_FILE": 0,
+        "NOT_CLAIMED_ELSEWHERE": 0,
+        "MATCHES_INDEPENDENT_RECORD": 0,
+        "PHYSICALLY_POSSIBLE": 52,
+        "SITE_RECORDS": 0
+      }
+    },
+    "R1_RECORD|2012-2013|ACTUAL": {
+      "n": 3559,
+      "status": {
+        "PASS": 3507,
+        "WARNING": 0,
+        "MISSING_EVIDENCE": 0,
+        "BLOCK": 52
+      },
+      "blocked_by": {
+        "CLAIM_WITHIN_FILE": 0,
+        "NOT_CLAIMED_ELSEWHERE": 0,
+        "MATCHES_INDEPENDENT_RECORD": 0,
+        "PHYSICALLY_POSSIBLE": 52,
+        "SITE_RECORDS": 0
+      }
+    },
+    "R0_NO_RECORD|2012-2013|NON_ACTUAL": {
+      "n": 38,
+      "status": {
+        "PASS": 0,
+        "WARNING": 0,
+        "MISSING_EVIDENCE": 29,
+        "BLOCK": 9
+      },
+      "blocked_by": {
+        "CLAIM_WITHIN_FILE": 0,
+        "NOT_CLAIMED_ELSEWHERE": 0,
+        "MATCHES_INDEPENDENT_RECORD": 0,
+        "PHYSICALLY_POSSIBLE": 9,
+        "SITE_RECORDS": 0
+      }
+    },
+    "R1_RECORD|2012-2013|NON_ACTUAL": {
+      "n": 38,
+      "status": {
+        "PASS": 29,
+        "WARNING": 0,
+        "MISSING_EVIDENCE": 0,
+        "BLOCK": 9
+      },
+      "blocked_by": {
+        "CLAIM_WITHIN_FILE": 0,
+        "NOT_CLAIMED_ELSEWHERE": 0,
+        "MATCHES_INDEPENDENT_RECORD": 0,
+        "PHYSICALLY_POSSIBLE": 9,
+        "SITE_RECORDS": 0
+      }
+    }
+  },
+  "clean_blocks": {
+    "count": 284,
+    "cases": [
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 221,
+        "month": "2010-08",
+        "non_actual": false,
+        "capacity_kw": 1.02,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 5,
+        "max_half_hour_kwh": 0.588
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 221,
+        "month": "2010-08",
+        "non_actual": false,
+        "capacity_kw": 1.02,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 5,
+        "max_half_hour_kwh": 0.588
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 221,
+        "month": "2010-09",
+        "non_actual": false,
+        "capacity_kw": 1.02,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 39,
+        "max_half_hour_kwh": 0.638
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 221,
+        "month": "2010-09",
+        "non_actual": false,
+        "capacity_kw": 1.02,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 39,
+        "max_half_hour_kwh": 0.638
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 262,
+        "month": "2010-09",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 10,
+        "max_half_hour_kwh": 0.644
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 262,
+        "month": "2010-09",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 10,
+        "max_half_hour_kwh": 0.644
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 32,
+        "month": "2010-10",
+        "non_actual": false,
+        "capacity_kw": 1.08,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 1,
+        "max_half_hour_kwh": 0.602
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 32,
+        "month": "2010-10",
+        "non_actual": false,
+        "capacity_kw": 1.08,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 1,
+        "max_half_hour_kwh": 0.602
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 82,
+        "month": "2010-10",
+        "non_actual": false,
+        "capacity_kw": 3.78,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 2,
+        "max_half_hour_kwh": 2.1
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 82,
+        "month": "2010-10",
+        "non_actual": false,
+        "capacity_kw": 3.78,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 2,
+        "max_half_hour_kwh": 2.1
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 221,
+        "month": "2010-10",
+        "non_actual": false,
+        "capacity_kw": 1.02,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 41,
+        "max_half_hour_kwh": 0.675
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 221,
+        "month": "2010-10",
+        "non_actual": false,
+        "capacity_kw": 1.02,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 41,
+        "max_half_hour_kwh": 0.675
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 262,
+        "month": "2010-10",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 69,
+        "max_half_hour_kwh": 0.694
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 262,
+        "month": "2010-10",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 69,
+        "max_half_hour_kwh": 0.694
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 32,
+        "month": "2010-11",
+        "non_actual": false,
+        "capacity_kw": 1.08,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 1,
+        "max_half_hour_kwh": 0.626
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 32,
+        "month": "2010-11",
+        "non_actual": false,
+        "capacity_kw": 1.08,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 1,
+        "max_half_hour_kwh": 0.626
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 82,
+        "month": "2010-11",
+        "non_actual": false,
+        "capacity_kw": 3.78,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 16,
+        "max_half_hour_kwh": 2.238
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 82,
+        "month": "2010-11",
+        "non_actual": false,
+        "capacity_kw": 3.78,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 16,
+        "max_half_hour_kwh": 2.238
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 112,
+        "month": "2010-11",
+        "non_actual": false,
+        "capacity_kw": 1.92,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 41,
+        "max_half_hour_kwh": 1.156
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 112,
+        "month": "2010-11",
+        "non_actual": false,
+        "capacity_kw": 1.92,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 41,
+        "max_half_hour_kwh": 1.156
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 215,
+        "month": "2010-11",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 106,
+        "max_half_hour_kwh": 0.675
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 215,
+        "month": "2010-11",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 106,
+        "max_half_hour_kwh": 0.675
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 221,
+        "month": "2010-11",
+        "non_actual": false,
+        "capacity_kw": 1.02,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 63,
+        "max_half_hour_kwh": 0.663
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 221,
+        "month": "2010-11",
+        "non_actual": false,
+        "capacity_kw": 1.02,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 63,
+        "max_half_hour_kwh": 0.663
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 262,
+        "month": "2010-11",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 137,
+        "max_half_hour_kwh": 0.738
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 262,
+        "month": "2010-11",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 137,
+        "max_half_hour_kwh": 0.738
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 82,
+        "month": "2010-12",
+        "non_actual": false,
+        "capacity_kw": 3.78,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 23,
+        "max_half_hour_kwh": 2.269
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 82,
+        "month": "2010-12",
+        "non_actual": false,
+        "capacity_kw": 3.78,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 23,
+        "max_half_hour_kwh": 2.269
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 112,
+        "month": "2010-12",
+        "non_actual": false,
+        "capacity_kw": 1.92,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 50,
+        "max_half_hour_kwh": 1.216
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 112,
+        "month": "2010-12",
+        "non_actual": false,
+        "capacity_kw": 1.92,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 50,
+        "max_half_hour_kwh": 1.216
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 124,
+        "month": "2010-12",
+        "non_actual": false,
+        "capacity_kw": 1.2,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 1,
+        "max_half_hour_kwh": 0.681
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 124,
+        "month": "2010-12",
+        "non_actual": false,
+        "capacity_kw": 1.2,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 1,
+        "max_half_hour_kwh": 0.681
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 215,
+        "month": "2010-12",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 125,
+        "max_half_hour_kwh": 0.663
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 215,
+        "month": "2010-12",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 125,
+        "max_half_hour_kwh": 0.663
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 221,
+        "month": "2010-12",
+        "non_actual": false,
+        "capacity_kw": 1.02,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 57,
+        "max_half_hour_kwh": 0.65
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 221,
+        "month": "2010-12",
+        "non_actual": false,
+        "capacity_kw": 1.02,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 57,
+        "max_half_hour_kwh": 0.65
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 262,
+        "month": "2010-12",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 153,
+        "max_half_hour_kwh": 0.725
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 262,
+        "month": "2010-12",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 153,
+        "max_half_hour_kwh": 0.725
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 299,
+        "month": "2010-12",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 108,
+        "max_half_hour_kwh": 0.713
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 299,
+        "month": "2010-12",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 108,
+        "max_half_hour_kwh": 0.713
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 82,
+        "month": "2011-01",
+        "non_actual": false,
+        "capacity_kw": 3.78,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 11,
+        "max_half_hour_kwh": 2.181
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 82,
+        "month": "2011-01",
+        "non_actual": false,
+        "capacity_kw": 3.78,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 11,
+        "max_half_hour_kwh": 2.181
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 112,
+        "month": "2011-01",
+        "non_actual": false,
+        "capacity_kw": 1.92,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 39,
+        "max_half_hour_kwh": 1.138
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 112,
+        "month": "2011-01",
+        "non_actual": false,
+        "capacity_kw": 1.92,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 39,
+        "max_half_hour_kwh": 1.138
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 215,
+        "month": "2011-01",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 134,
+        "max_half_hour_kwh": 0.675
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 215,
+        "month": "2011-01",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 134,
+        "max_half_hour_kwh": 0.675
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 221,
+        "month": "2011-01",
+        "non_actual": false,
+        "capacity_kw": 1.02,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 54,
+        "max_half_hour_kwh": 0.619
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 221,
+        "month": "2011-01",
+        "non_actual": false,
+        "capacity_kw": 1.02,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 54,
+        "max_half_hour_kwh": 0.619
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 262,
+        "month": "2011-01",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 138,
+        "max_half_hour_kwh": 0.713
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 262,
+        "month": "2011-01",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 138,
+        "max_half_hour_kwh": 0.713
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 299,
+        "month": "2011-01",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 122,
+        "max_half_hour_kwh": 0.713
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 299,
+        "month": "2011-01",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 122,
+        "max_half_hour_kwh": 0.713
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 215,
+        "month": "2011-02",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 62,
+        "max_half_hour_kwh": 0.669
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 215,
+        "month": "2011-02",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 62,
+        "max_half_hour_kwh": 0.669
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 221,
+        "month": "2011-02",
+        "non_actual": false,
+        "capacity_kw": 1.02,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 18,
+        "max_half_hour_kwh": 0.606
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 221,
+        "month": "2011-02",
+        "non_actual": false,
+        "capacity_kw": 1.02,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 18,
+        "max_half_hour_kwh": 0.606
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 262,
+        "month": "2011-02",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 55,
+        "max_half_hour_kwh": 0.681
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 262,
+        "month": "2011-02",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 55,
+        "max_half_hour_kwh": 0.681
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 299,
+        "month": "2011-02",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 62,
+        "max_half_hour_kwh": 0.669
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 299,
+        "month": "2011-02",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 62,
+        "max_half_hour_kwh": 0.669
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 215,
+        "month": "2011-03",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 50,
+        "max_half_hour_kwh": 0.65
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 215,
+        "month": "2011-03",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 50,
+        "max_half_hour_kwh": 0.65
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 221,
+        "month": "2011-03",
+        "non_actual": false,
+        "capacity_kw": 1.02,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 9,
+        "max_half_hour_kwh": 0.594
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 221,
+        "month": "2011-03",
+        "non_actual": false,
+        "capacity_kw": 1.02,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 9,
+        "max_half_hour_kwh": 0.594
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 262,
+        "month": "2011-03",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 17,
+        "max_half_hour_kwh": 0.65
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 262,
+        "month": "2011-03",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 17,
+        "max_half_hour_kwh": 0.65
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 299,
+        "month": "2011-03",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 48,
+        "max_half_hour_kwh": 0.656
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 299,
+        "month": "2011-03",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 48,
+        "max_half_hour_kwh": 0.656
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 221,
+        "month": "2011-04",
+        "non_actual": false,
+        "capacity_kw": 1.02,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 1,
+        "max_half_hour_kwh": 0.563
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 221,
+        "month": "2011-04",
+        "non_actual": false,
+        "capacity_kw": 1.02,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 1,
+        "max_half_hour_kwh": 0.563
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 299,
+        "month": "2011-07",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 2,
+        "max_half_hour_kwh": 0.556
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 299,
+        "month": "2011-07",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 2,
+        "max_half_hour_kwh": 0.556
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 221,
+        "month": "2011-08",
+        "non_actual": false,
+        "capacity_kw": 1.02,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 1,
+        "max_half_hour_kwh": 0.581
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 221,
+        "month": "2011-08",
+        "non_actual": false,
+        "capacity_kw": 1.02,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 1,
+        "max_half_hour_kwh": 0.581
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 299,
+        "month": "2011-08",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 9,
+        "max_half_hour_kwh": 0.613
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 299,
+        "month": "2011-08",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 9,
+        "max_half_hour_kwh": 0.613
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 82,
+        "month": "2011-09",
+        "non_actual": false,
+        "capacity_kw": 3.78,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 1,
+        "max_half_hour_kwh": 2.1
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 82,
+        "month": "2011-09",
+        "non_actual": false,
+        "capacity_kw": 3.78,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 1,
+        "max_half_hour_kwh": 2.1
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 215,
+        "month": "2011-09",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 24,
+        "max_half_hour_kwh": 0.669
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 215,
+        "month": "2011-09",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 24,
+        "max_half_hour_kwh": 0.669
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 221,
+        "month": "2011-09",
+        "non_actual": false,
+        "capacity_kw": 1.02,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 20,
+        "max_half_hour_kwh": 0.631
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 221,
+        "month": "2011-09",
+        "non_actual": false,
+        "capacity_kw": 1.02,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 20,
+        "max_half_hour_kwh": 0.631
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 262,
+        "month": "2011-09",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 10,
+        "max_half_hour_kwh": 0.675
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 262,
+        "month": "2011-09",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 10,
+        "max_half_hour_kwh": 0.675
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 299,
+        "month": "2011-09",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 94,
+        "max_half_hour_kwh": 0.694
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 299,
+        "month": "2011-09",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 94,
+        "max_half_hour_kwh": 0.694
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 82,
+        "month": "2011-10",
+        "non_actual": false,
+        "capacity_kw": 3.78,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 2,
+        "max_half_hour_kwh": 2.144
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 82,
+        "month": "2011-10",
+        "non_actual": false,
+        "capacity_kw": 3.78,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 2,
+        "max_half_hour_kwh": 2.144
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 112,
+        "month": "2011-10",
+        "non_actual": false,
+        "capacity_kw": 1.92,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 1,
+        "max_half_hour_kwh": 1.061
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 112,
+        "month": "2011-10",
+        "non_actual": false,
+        "capacity_kw": 1.92,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 1,
+        "max_half_hour_kwh": 1.061
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 215,
+        "month": "2011-10",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 95,
+        "max_half_hour_kwh": 0.694
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 215,
+        "month": "2011-10",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 95,
+        "max_half_hour_kwh": 0.694
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 221,
+        "month": "2011-10",
+        "non_actual": false,
+        "capacity_kw": 1.02,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 30,
+        "max_half_hour_kwh": 0.631
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 221,
+        "month": "2011-10",
+        "non_actual": false,
+        "capacity_kw": 1.02,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 30,
+        "max_half_hour_kwh": 0.631
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 262,
+        "month": "2011-10",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 88,
+        "max_half_hour_kwh": 0.731
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 262,
+        "month": "2011-10",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 88,
+        "max_half_hour_kwh": 0.731
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 299,
+        "month": "2011-10",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 91,
+        "max_half_hour_kwh": 0.681
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 299,
+        "month": "2011-10",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 91,
+        "max_half_hour_kwh": 0.681
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 82,
+        "month": "2011-11",
+        "non_actual": false,
+        "capacity_kw": 3.78,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 8,
+        "max_half_hour_kwh": 2.181
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 82,
+        "month": "2011-11",
+        "non_actual": false,
+        "capacity_kw": 3.78,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 8,
+        "max_half_hour_kwh": 2.181
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 112,
+        "month": "2011-11",
+        "non_actual": false,
+        "capacity_kw": 1.92,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 11,
+        "max_half_hour_kwh": 1.103
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 112,
+        "month": "2011-11",
+        "non_actual": false,
+        "capacity_kw": 1.92,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 11,
+        "max_half_hour_kwh": 1.103
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 215,
+        "month": "2011-11",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 98,
+        "max_half_hour_kwh": 0.675
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 215,
+        "month": "2011-11",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 98,
+        "max_half_hour_kwh": 0.675
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 221,
+        "month": "2011-11",
+        "non_actual": false,
+        "capacity_kw": 1.02,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 33,
+        "max_half_hour_kwh": 0.606
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 221,
+        "month": "2011-11",
+        "non_actual": false,
+        "capacity_kw": 1.02,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 33,
+        "max_half_hour_kwh": 0.606
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 262,
+        "month": "2011-11",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 118,
+        "max_half_hour_kwh": 0.719
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 262,
+        "month": "2011-11",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 118,
+        "max_half_hour_kwh": 0.719
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 299,
+        "month": "2011-11",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 88,
+        "max_half_hour_kwh": 0.7
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 299,
+        "month": "2011-11",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 88,
+        "max_half_hour_kwh": 0.7
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 82,
+        "month": "2011-12",
+        "non_actual": false,
+        "capacity_kw": 3.78,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 14,
+        "max_half_hour_kwh": 2.244
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 82,
+        "month": "2011-12",
+        "non_actual": false,
+        "capacity_kw": 3.78,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 14,
+        "max_half_hour_kwh": 2.244
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 112,
+        "month": "2011-12",
+        "non_actual": false,
+        "capacity_kw": 1.92,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 26,
+        "max_half_hour_kwh": 1.183
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 112,
+        "month": "2011-12",
+        "non_actual": false,
+        "capacity_kw": 1.92,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 26,
+        "max_half_hour_kwh": 1.183
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 215,
+        "month": "2011-12",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 99,
+        "max_half_hour_kwh": 0.694
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 215,
+        "month": "2011-12",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 99,
+        "max_half_hour_kwh": 0.694
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 221,
+        "month": "2011-12",
+        "non_actual": false,
+        "capacity_kw": 1.02,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 17,
+        "max_half_hour_kwh": 0.644
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 221,
+        "month": "2011-12",
+        "non_actual": false,
+        "capacity_kw": 1.02,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 17,
+        "max_half_hour_kwh": 0.644
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 262,
+        "month": "2011-12",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 78,
+        "max_half_hour_kwh": 0.731
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 262,
+        "month": "2011-12",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 78,
+        "max_half_hour_kwh": 0.731
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 299,
+        "month": "2011-12",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 61,
+        "max_half_hour_kwh": 0.756
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 299,
+        "month": "2011-12",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 61,
+        "max_half_hour_kwh": 0.756
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 82,
+        "month": "2012-01",
+        "non_actual": false,
+        "capacity_kw": 3.78,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 23,
+        "max_half_hour_kwh": 2.219
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 82,
+        "month": "2012-01",
+        "non_actual": false,
+        "capacity_kw": 3.78,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 23,
+        "max_half_hour_kwh": 2.219
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 112,
+        "month": "2012-01",
+        "non_actual": false,
+        "capacity_kw": 1.92,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 42,
+        "max_half_hour_kwh": 1.166
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 112,
+        "month": "2012-01",
+        "non_actual": false,
+        "capacity_kw": 1.92,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 42,
+        "max_half_hour_kwh": 1.166
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 215,
+        "month": "2012-01",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 114,
+        "max_half_hour_kwh": 0.675
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 215,
+        "month": "2012-01",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 114,
+        "max_half_hour_kwh": 0.675
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 221,
+        "month": "2012-01",
+        "non_actual": false,
+        "capacity_kw": 1.02,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 40,
+        "max_half_hour_kwh": 0.638
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 221,
+        "month": "2012-01",
+        "non_actual": false,
+        "capacity_kw": 1.02,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 40,
+        "max_half_hour_kwh": 0.638
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 262,
+        "month": "2012-01",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 126,
+        "max_half_hour_kwh": 0.744
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 262,
+        "month": "2012-01",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 126,
+        "max_half_hour_kwh": 0.744
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 299,
+        "month": "2012-01",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 107,
+        "max_half_hour_kwh": 0.706
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 299,
+        "month": "2012-01",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 107,
+        "max_half_hour_kwh": 0.706
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 75,
+        "month": "2012-02",
+        "non_actual": false,
+        "capacity_kw": 8,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 1,
+        "max_half_hour_kwh": 4.419
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 75,
+        "month": "2012-02",
+        "non_actual": false,
+        "capacity_kw": 8,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 1,
+        "max_half_hour_kwh": 4.419
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 82,
+        "month": "2012-02",
+        "non_actual": false,
+        "capacity_kw": 3.78,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 6,
+        "max_half_hour_kwh": 2.219
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 82,
+        "month": "2012-02",
+        "non_actual": false,
+        "capacity_kw": 3.78,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 6,
+        "max_half_hour_kwh": 2.219
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 215,
+        "month": "2012-02",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 94,
+        "max_half_hour_kwh": 0.681
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 215,
+        "month": "2012-02",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 94,
+        "max_half_hour_kwh": 0.681
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 221,
+        "month": "2012-02",
+        "non_actual": false,
+        "capacity_kw": 1.02,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 25,
+        "max_half_hour_kwh": 0.625
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 221,
+        "month": "2012-02",
+        "non_actual": false,
+        "capacity_kw": 1.02,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 25,
+        "max_half_hour_kwh": 0.625
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 262,
+        "month": "2012-02",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 107,
+        "max_half_hour_kwh": 0.706
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 262,
+        "month": "2012-02",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 107,
+        "max_half_hour_kwh": 0.706
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 299,
+        "month": "2012-02",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 76,
+        "max_half_hour_kwh": 0.694
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 299,
+        "month": "2012-02",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 76,
+        "max_half_hour_kwh": 0.694
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 82,
+        "month": "2012-03",
+        "non_actual": false,
+        "capacity_kw": 3.78,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 1,
+        "max_half_hour_kwh": 2.088
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 82,
+        "month": "2012-03",
+        "non_actual": false,
+        "capacity_kw": 3.78,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 1,
+        "max_half_hour_kwh": 2.088
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 215,
+        "month": "2012-03",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 63,
+        "max_half_hour_kwh": 0.65
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 215,
+        "month": "2012-03",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 63,
+        "max_half_hour_kwh": 0.65
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 221,
+        "month": "2012-03",
+        "non_actual": false,
+        "capacity_kw": 1.02,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 9,
+        "max_half_hour_kwh": 0.594
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 221,
+        "month": "2012-03",
+        "non_actual": false,
+        "capacity_kw": 1.02,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 9,
+        "max_half_hour_kwh": 0.594
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 262,
+        "month": "2012-03",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 30,
+        "max_half_hour_kwh": 0.663
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 262,
+        "month": "2012-03",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 30,
+        "max_half_hour_kwh": 0.663
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 299,
+        "month": "2012-03",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 74,
+        "max_half_hour_kwh": 0.694
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 299,
+        "month": "2012-03",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 74,
+        "max_half_hour_kwh": 0.694
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 60,
+        "month": "2012-04",
+        "non_actual": false,
+        "capacity_kw": 1.4,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 2,
+        "max_half_hour_kwh": 0.775
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 60,
+        "month": "2012-04",
+        "non_actual": false,
+        "capacity_kw": 1.4,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 2,
+        "max_half_hour_kwh": 0.775
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 299,
+        "month": "2012-04",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 34,
+        "max_half_hour_kwh": 0.638
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 299,
+        "month": "2012-04",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 34,
+        "max_half_hour_kwh": 0.638
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 299,
+        "month": "2012-05",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 2,
+        "max_half_hour_kwh": 0.563
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 299,
+        "month": "2012-05",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 2,
+        "max_half_hour_kwh": 0.563
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 299,
+        "month": "2012-07",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 1,
+        "max_half_hour_kwh": 0.594
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 299,
+        "month": "2012-07",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 1,
+        "max_half_hour_kwh": 0.594
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 60,
+        "month": "2012-08",
+        "non_actual": false,
+        "capacity_kw": 1.4,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 9,
+        "max_half_hour_kwh": 0.806
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 60,
+        "month": "2012-08",
+        "non_actual": false,
+        "capacity_kw": 1.4,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 9,
+        "max_half_hour_kwh": 0.806
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 299,
+        "month": "2012-08",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 30,
+        "max_half_hour_kwh": 0.644
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 299,
+        "month": "2012-08",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 30,
+        "max_half_hour_kwh": 0.644
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 60,
+        "month": "2012-09",
+        "non_actual": false,
+        "capacity_kw": 1.4,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 54,
+        "max_half_hour_kwh": 0.856
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 60,
+        "month": "2012-09",
+        "non_actual": false,
+        "capacity_kw": 1.4,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 54,
+        "max_half_hour_kwh": 0.856
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 215,
+        "month": "2012-09",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 27,
+        "max_half_hour_kwh": 0.638
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 215,
+        "month": "2012-09",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 27,
+        "max_half_hour_kwh": 0.638
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 221,
+        "month": "2012-09",
+        "non_actual": false,
+        "capacity_kw": 1.02,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 20,
+        "max_half_hour_kwh": 0.606
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 221,
+        "month": "2012-09",
+        "non_actual": false,
+        "capacity_kw": 1.02,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 20,
+        "max_half_hour_kwh": 0.606
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 262,
+        "month": "2012-09",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 18,
+        "max_half_hour_kwh": 0.669
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 262,
+        "month": "2012-09",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 18,
+        "max_half_hour_kwh": 0.669
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 299,
+        "month": "2012-09",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 118,
+        "max_half_hour_kwh": 0.681
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 299,
+        "month": "2012-09",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 118,
+        "max_half_hour_kwh": 0.681
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 60,
+        "month": "2012-10",
+        "non_actual": false,
+        "capacity_kw": 1.4,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 87,
+        "max_half_hour_kwh": 0.913
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 60,
+        "month": "2012-10",
+        "non_actual": false,
+        "capacity_kw": 1.4,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 87,
+        "max_half_hour_kwh": 0.913
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 82,
+        "month": "2012-10",
+        "non_actual": false,
+        "capacity_kw": 3.78,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 9,
+        "max_half_hour_kwh": 2.188
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 82,
+        "month": "2012-10",
+        "non_actual": false,
+        "capacity_kw": 3.78,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 9,
+        "max_half_hour_kwh": 2.188
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 112,
+        "month": "2012-10",
+        "non_actual": false,
+        "capacity_kw": 1.92,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 1,
+        "max_half_hour_kwh": 1.073
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 112,
+        "month": "2012-10",
+        "non_actual": false,
+        "capacity_kw": 1.92,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 1,
+        "max_half_hour_kwh": 1.073
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 215,
+        "month": "2012-10",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 144,
+        "max_half_hour_kwh": 0.681
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 215,
+        "month": "2012-10",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 144,
+        "max_half_hour_kwh": 0.681
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 221,
+        "month": "2012-10",
+        "non_actual": false,
+        "capacity_kw": 1.02,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 42,
+        "max_half_hour_kwh": 0.613
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 221,
+        "month": "2012-10",
+        "non_actual": false,
+        "capacity_kw": 1.02,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 42,
+        "max_half_hour_kwh": 0.613
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 262,
+        "month": "2012-10",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 124,
+        "max_half_hour_kwh": 0.713
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 262,
+        "month": "2012-10",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 124,
+        "max_half_hour_kwh": 0.713
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 299,
+        "month": "2012-10",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 160,
+        "max_half_hour_kwh": 0.738
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 299,
+        "month": "2012-10",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 160,
+        "max_half_hour_kwh": 0.738
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 60,
+        "month": "2012-11",
+        "non_actual": false,
+        "capacity_kw": 1.4,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 42,
+        "max_half_hour_kwh": 0.9
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 60,
+        "month": "2012-11",
+        "non_actual": false,
+        "capacity_kw": 1.4,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 42,
+        "max_half_hour_kwh": 0.9
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 82,
+        "month": "2012-11",
+        "non_actual": false,
+        "capacity_kw": 3.78,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 13,
+        "max_half_hour_kwh": 2.181
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 82,
+        "month": "2012-11",
+        "non_actual": false,
+        "capacity_kw": 3.78,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 13,
+        "max_half_hour_kwh": 2.181
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 112,
+        "month": "2012-11",
+        "non_actual": false,
+        "capacity_kw": 1.92,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 8,
+        "max_half_hour_kwh": 1.183
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 112,
+        "month": "2012-11",
+        "non_actual": false,
+        "capacity_kw": 1.92,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 8,
+        "max_half_hour_kwh": 1.183
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 215,
+        "month": "2012-11",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 85,
+        "max_half_hour_kwh": 0.675
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 215,
+        "month": "2012-11",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 85,
+        "max_half_hour_kwh": 0.675
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 221,
+        "month": "2012-11",
+        "non_actual": false,
+        "capacity_kw": 1.02,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 23,
+        "max_half_hour_kwh": 0.644
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 221,
+        "month": "2012-11",
+        "non_actual": false,
+        "capacity_kw": 1.02,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 23,
+        "max_half_hour_kwh": 0.644
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 262,
+        "month": "2012-11",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 111,
+        "max_half_hour_kwh": 0.731
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 262,
+        "month": "2012-11",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 111,
+        "max_half_hour_kwh": 0.731
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 299,
+        "month": "2012-11",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 89,
+        "max_half_hour_kwh": 0.713
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 299,
+        "month": "2012-11",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 89,
+        "max_half_hour_kwh": 0.713
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 60,
+        "month": "2012-12",
+        "non_actual": false,
+        "capacity_kw": 1.4,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 75,
+        "max_half_hour_kwh": 0.919
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 60,
+        "month": "2012-12",
+        "non_actual": false,
+        "capacity_kw": 1.4,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 75,
+        "max_half_hour_kwh": 0.919
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 82,
+        "month": "2012-12",
+        "non_actual": false,
+        "capacity_kw": 3.78,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 24,
+        "max_half_hour_kwh": 2.244
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 82,
+        "month": "2012-12",
+        "non_actual": false,
+        "capacity_kw": 3.78,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 24,
+        "max_half_hour_kwh": 2.244
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 112,
+        "month": "2012-12",
+        "non_actual": false,
+        "capacity_kw": 1.92,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 36,
+        "max_half_hour_kwh": 1.17
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 112,
+        "month": "2012-12",
+        "non_actual": false,
+        "capacity_kw": 1.92,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 36,
+        "max_half_hour_kwh": 1.17
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 215,
+        "month": "2012-12",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 103,
+        "max_half_hour_kwh": 0.669
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 215,
+        "month": "2012-12",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 103,
+        "max_half_hour_kwh": 0.669
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 221,
+        "month": "2012-12",
+        "non_actual": false,
+        "capacity_kw": 1.02,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 43,
+        "max_half_hour_kwh": 0.65
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 221,
+        "month": "2012-12",
+        "non_actual": false,
+        "capacity_kw": 1.02,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 43,
+        "max_half_hour_kwh": 0.65
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 262,
+        "month": "2012-12",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 132,
+        "max_half_hour_kwh": 0.744
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 262,
+        "month": "2012-12",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 132,
+        "max_half_hour_kwh": 0.744
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 299,
+        "month": "2012-12",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 108,
+        "max_half_hour_kwh": 0.738
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 299,
+        "month": "2012-12",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 108,
+        "max_half_hour_kwh": 0.738
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 60,
+        "month": "2013-01",
+        "non_actual": false,
+        "capacity_kw": 1.4,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 70,
+        "max_half_hour_kwh": 0.888
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 60,
+        "month": "2013-01",
+        "non_actual": false,
+        "capacity_kw": 1.4,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 70,
+        "max_half_hour_kwh": 0.888
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 82,
+        "month": "2013-01",
+        "non_actual": false,
+        "capacity_kw": 3.78,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 6,
+        "max_half_hour_kwh": 2.2
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 82,
+        "month": "2013-01",
+        "non_actual": false,
+        "capacity_kw": 3.78,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 6,
+        "max_half_hour_kwh": 2.2
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 112,
+        "month": "2013-01",
+        "non_actual": false,
+        "capacity_kw": 1.92,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 23,
+        "max_half_hour_kwh": 1.151
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 112,
+        "month": "2013-01",
+        "non_actual": false,
+        "capacity_kw": 1.92,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 23,
+        "max_half_hour_kwh": 1.151
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 148,
+        "month": "2013-01",
+        "non_actual": true,
+        "capacity_kw": 1.5,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 8,
+        "max_half_hour_kwh": 1.058
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 148,
+        "month": "2013-01",
+        "non_actual": true,
+        "capacity_kw": 1.5,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 8,
+        "max_half_hour_kwh": 1.058
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 215,
+        "month": "2013-01",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 115,
+        "max_half_hour_kwh": 0.669
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 215,
+        "month": "2013-01",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 115,
+        "max_half_hour_kwh": 0.669
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 221,
+        "month": "2013-01",
+        "non_actual": false,
+        "capacity_kw": 1.02,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 31,
+        "max_half_hour_kwh": 0.631
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 221,
+        "month": "2013-01",
+        "non_actual": false,
+        "capacity_kw": 1.02,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 31,
+        "max_half_hour_kwh": 0.631
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 262,
+        "month": "2013-01",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 130,
+        "max_half_hour_kwh": 0.731
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 262,
+        "month": "2013-01",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 130,
+        "max_half_hour_kwh": 0.731
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 299,
+        "month": "2013-01",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 111,
+        "max_half_hour_kwh": 0.731
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 299,
+        "month": "2013-01",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 111,
+        "max_half_hour_kwh": 0.731
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 60,
+        "month": "2013-02",
+        "non_actual": false,
+        "capacity_kw": 1.4,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 42,
+        "max_half_hour_kwh": 0.875
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 60,
+        "month": "2013-02",
+        "non_actual": false,
+        "capacity_kw": 1.4,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 42,
+        "max_half_hour_kwh": 0.875
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 82,
+        "month": "2013-02",
+        "non_actual": false,
+        "capacity_kw": 3.78,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 5,
+        "max_half_hour_kwh": 2.131
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 82,
+        "month": "2013-02",
+        "non_actual": false,
+        "capacity_kw": 3.78,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 5,
+        "max_half_hour_kwh": 2.131
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 112,
+        "month": "2013-02",
+        "non_actual": false,
+        "capacity_kw": 1.92,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 1,
+        "max_half_hour_kwh": 1.094
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 112,
+        "month": "2013-02",
+        "non_actual": false,
+        "capacity_kw": 1.92,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 1,
+        "max_half_hour_kwh": 1.094
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 215,
+        "month": "2013-02",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 119,
+        "max_half_hour_kwh": 0.681
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 215,
+        "month": "2013-02",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 119,
+        "max_half_hour_kwh": 0.681
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 221,
+        "month": "2013-02",
+        "non_actual": false,
+        "capacity_kw": 1.02,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 21,
+        "max_half_hour_kwh": 0.6
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 221,
+        "month": "2013-02",
+        "non_actual": false,
+        "capacity_kw": 1.02,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 21,
+        "max_half_hour_kwh": 0.6
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 262,
+        "month": "2013-02",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 94,
+        "max_half_hour_kwh": 0.713
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 262,
+        "month": "2013-02",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 94,
+        "max_half_hour_kwh": 0.713
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 265,
+        "month": "2013-02",
+        "non_actual": true,
+        "capacity_kw": 1.48,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 6,
+        "max_half_hour_kwh": 1.133
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 265,
+        "month": "2013-02",
+        "non_actual": true,
+        "capacity_kw": 1.48,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 6,
+        "max_half_hour_kwh": 1.133
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 285,
+        "month": "2013-02",
+        "non_actual": true,
+        "capacity_kw": 1.57,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 13,
+        "max_half_hour_kwh": 1.282
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 285,
+        "month": "2013-02",
+        "non_actual": true,
+        "capacity_kw": 1.57,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 13,
+        "max_half_hour_kwh": 1.282
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 299,
+        "month": "2013-02",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 83,
+        "max_half_hour_kwh": 0.7
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 299,
+        "month": "2013-02",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 83,
+        "max_half_hour_kwh": 0.7
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 60,
+        "month": "2013-03",
+        "non_actual": false,
+        "capacity_kw": 1.4,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 38,
+        "max_half_hour_kwh": 0.85
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 60,
+        "month": "2013-03",
+        "non_actual": false,
+        "capacity_kw": 1.4,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 38,
+        "max_half_hour_kwh": 0.85
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 82,
+        "month": "2013-03",
+        "non_actual": false,
+        "capacity_kw": 3.78,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 1,
+        "max_half_hour_kwh": 2.106
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 82,
+        "month": "2013-03",
+        "non_actual": false,
+        "capacity_kw": 3.78,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 1,
+        "max_half_hour_kwh": 2.106
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 215,
+        "month": "2013-03",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 59,
+        "max_half_hour_kwh": 0.675
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 215,
+        "month": "2013-03",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 59,
+        "max_half_hour_kwh": 0.675
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 219,
+        "month": "2013-03",
+        "non_actual": true,
+        "capacity_kw": 1.02,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 3,
+        "max_half_hour_kwh": 0.735
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 219,
+        "month": "2013-03",
+        "non_actual": true,
+        "capacity_kw": 1.02,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 3,
+        "max_half_hour_kwh": 0.735
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 221,
+        "month": "2013-03",
+        "non_actual": false,
+        "capacity_kw": 1.02,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 5,
+        "max_half_hour_kwh": 0.588
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 221,
+        "month": "2013-03",
+        "non_actual": false,
+        "capacity_kw": 1.02,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 5,
+        "max_half_hour_kwh": 0.588
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 262,
+        "month": "2013-03",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 37,
+        "max_half_hour_kwh": 0.656
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 262,
+        "month": "2013-03",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 37,
+        "max_half_hour_kwh": 0.656
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 299,
+        "month": "2013-03",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 86,
+        "max_half_hour_kwh": 0.694
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 299,
+        "month": "2013-03",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 86,
+        "max_half_hour_kwh": 0.694
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 23,
+        "month": "2013-04",
+        "non_actual": true,
+        "capacity_kw": 1.5,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 12,
+        "max_half_hour_kwh": 1.237
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 23,
+        "month": "2013-04",
+        "non_actual": true,
+        "capacity_kw": 1.5,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 12,
+        "max_half_hour_kwh": 1.237
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 60,
+        "month": "2013-04",
+        "non_actual": false,
+        "capacity_kw": 1.4,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 6,
+        "max_half_hour_kwh": 0.863
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 60,
+        "month": "2013-04",
+        "non_actual": false,
+        "capacity_kw": 1.4,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 6,
+        "max_half_hour_kwh": 0.863
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 137,
+        "month": "2013-04",
+        "non_actual": true,
+        "capacity_kw": 1.9,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 5,
+        "max_half_hour_kwh": 1.179
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 137,
+        "month": "2013-04",
+        "non_actual": true,
+        "capacity_kw": 1.9,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 5,
+        "max_half_hour_kwh": 1.179
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 199,
+        "month": "2013-04",
+        "non_actual": true,
+        "capacity_kw": 1.02,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 1,
+        "max_half_hour_kwh": 0.66
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 199,
+        "month": "2013-04",
+        "non_actual": true,
+        "capacity_kw": 1.02,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 1,
+        "max_half_hour_kwh": 0.66
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 299,
+        "month": "2013-04",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 24,
+        "max_half_hour_kwh": 0.638
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 299,
+        "month": "2013-04",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 24,
+        "max_half_hour_kwh": 0.638
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 50,
+        "month": "2013-05",
+        "non_actual": true,
+        "capacity_kw": 1.02,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 2,
+        "max_half_hour_kwh": 0.619
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 50,
+        "month": "2013-05",
+        "non_actual": true,
+        "capacity_kw": 1.02,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 2,
+        "max_half_hour_kwh": 0.619
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 221,
+        "month": "2013-05",
+        "non_actual": true,
+        "capacity_kw": 1.02,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 2,
+        "max_half_hour_kwh": 0.717
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 221,
+        "month": "2013-05",
+        "non_actual": true,
+        "capacity_kw": 1.02,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 2,
+        "max_half_hour_kwh": 0.717
+      },
+      {
+        "condition": "R0_NO_RECORD",
+        "customer": 299,
+        "month": "2013-05",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 1,
+        "max_half_hour_kwh": 0.556
+      },
+      {
+        "condition": "R1_RECORD",
+        "customer": 299,
+        "month": "2013-05",
+        "non_actual": false,
+        "capacity_kw": 1,
+        "checks": [
+          "PHYSICALLY_POSSIBLE"
+        ],
+        "physical_problem_count": 1,
+        "max_half_hour_kwh": 0.556
+      }
+    ]
+  },
+  "predictions": {
+    "P1": {
+      "prediction": "CLEAN, R1: overall BLOCK rate below 1% of included customer-months",
+      "confirmed": false
+    },
+    "P2": {
+      "prediction": "CLEAN, R0: overall status is MISSING_EVIDENCE (not PASS) in at least 99% of non-blocked cases, because no record is supplied",
+      "confirmed": true
+    },
+    "P3": {
+      "prediction": "SPLIT_CLAIM_OK, R1: BLOCK rate within 0.5 percentage points of CLEAN, R1",
+      "confirmed": true
+    },
+    "P4": {
+      "prediction": "UNDECLARED_OTHER_CLAIMS: PASS rate 0%",
+      "confirmed": true
+    },
+    "P5": {
+      "prediction": "INFLATED_CLAIM_1PCT, 5PCT, 20PCT and DOUBLE_CLAIM_10PCT, 100PCT: detection at least 99% in both conditions",
+      "confirmed": true
+    },
+    "P6": {
+      "prediction": "SWAP_GG_GC: detection below 50% in R0 and at least 95% in R1",
+      "confirmed": false
+    },
+    "P7": {
+      "prediction": "SCALE_1_10: detection below 25% in R0 and at least 95% in R1",
+      "confirmed": true
+    },
+    "P8": {
+      "prediction": "SCALE_1_05: detection in R1 between 10% and 90% (it sits at the tolerance boundary)",
+      "confirmed": true
+    },
+    "P9": {
+      "prediction": "REPLAY_BEST_DAY: detection below 25% in R0",
+      "confirmed": true
+    },
+    "P10": {
+      "prediction": "BACKDATED_READINGS: detection at least 99% in both conditions",
+      "confirmed": true
+    },
+    "P11": {
+      "prediction": "NIGHT_INJECTION: detection below 25% in R0 (documented gap)",
+      "confirmed": true
+    }
+  }
+}

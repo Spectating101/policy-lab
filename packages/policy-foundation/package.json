@@ -1,0 +1,8 @@
+{
+  "name": "@policylab/application-foundation",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.js",
+  "description": "Local application composition over Policy Lab's existing decision and receipt primitives."
+}

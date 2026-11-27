@@ -1,0 +1,169 @@
+{
+  "schema": "policylab.cross_repository_research_freeze.v1",
+  "freeze_id": "HS-PL-PHYSICAL-ECONOMY-2026-11-20",
+  "freeze_date_utc": "2026-11-20",
+  "freeze_type": "RESEARCH_REPRODUCIBILITY_SNAPSHOT_NOT_PRODUCT_RELEASE",
+  "merge_status": "DRAFT_STACKS_UNMERGED",
+  "canonical_project_surface_unchanged": true,
+  "authority": "Fixed Git source refs, original source bytes, executable tests and explicit unverified boundaries; not physical source authenticity",
+  "projects": {
+    "hardware_splicer": {
+      "repo": "Spectating101/hardware-splicer",
+      "research_pr": 369,
+      "commit": "db2bfe41e02943e5c46e8bfa5bca9a64b53c2291",
+      "tag": "research-snapshot-20261120-hs-witness-g0g4",
+      "tag_signed": false,
+      "source_branch": "research/witness-g0-g4-validation-20261120",
+      "parent_pr": 365,
+      "parent_commit": "0be0991e4c3f0d53aceb986a555b697bc1b494fa",
+      "station_original_sha256": "78257576dd6b78c158ed35157ade26d79a10ee9071b9d704758d0c17e29ad016",
+      "file_hashes": [
+        {
+          "path": "hardware/reference_designs/low_voltage_witness_fixture_v0/station-spec-5v.json",
+          "sha256": "78257576dd6b78c158ed35157ade26d79a10ee9071b9d704758d0c17e29ad016"
+        },
+        {
+          "path": "projects/witness-g0-g4/campaign.json",
+          "sha256": "b210ac25c87a57dc33ea848d4a1edeca9f18ee4a7e701876af52fe97ba56e43e"
+        },
+        {
+          "path": "projects/witness-g0-g4/evidence/digital-gate-assessment.v1.json",
+          "sha256": "07fde436a7cfce0108c23b7b1d8ac8c9f86d661697fbf33da9be8793049f3261"
+        },
+        {
+          "path": "projects/witness-g0-g4/assessment.py",
+          "sha256": "664cdc2be5470a0929dee7b08f2766e9efad002fd75aa4df52071058b21c276f"
+        },
+        {
+          "path": "projects/witness-g0-g4/review_g3.py",
+          "sha256": "7882ec84cefa658c217597aaf5b65caf4be389d863a193f988ce6f7a3021acb5"
+        }
+      ],
+      "test_runs": {
+        "g0_g4_focused": 19,
+        "g2_source_reconciliation": 20,
+        "witness_fixture_total": 32,
+        "cross_repository_fixture_pairs": 183,
+        "cross_repository_fixture_evidence_root_sha256": "8207a99b8696bad5640764fc1d33333fa8f5fe0c375174776d5bece7b2bb3f38"
+      },
+      "locked_findings": {
+        "selected_digital_candidate": "13R_1pct_TE355013RFT",
+        "modeled_worst_normal_load_w": 2.14160839,
+        "selected_load_physically_qualified": false,
+        "g0": "DIGITAL_MODEL_PASS_PHYSICAL_BUILD_HOLD",
+        "g1": "HOLD_NO_PHYSICAL_EVIDENCE",
+        "g2": "HOLD_UNCALIBRATED_REFERENCE",
+        "g3": "SOFTWARE_FIXTURE_ONLY",
+        "g4": "NOT_ASSESSED",
+        "build_authorized": false,
+        "power_on_authorized": false,
+        "source_authenticity_established": false,
+        "physical_calibration_established": false,
+        "monetary_claim_authorized": false
+      }
+    },
+    "policy_lab": {
+      "repo": "Spectating101/solarpunk-coin",
+      "research_pr": 187,
+      "commit": "0339ad41c9948f0f0f53894b5f94e34ec9db0ce3",
+      "tag": "research-snapshot-20261120-pl-gb-capture",
+      "tag_signed": false,
+      "source_branch": "research/elexon-physical-output-economic-capture-20261120",
+      "base_commit": "52b3c13d7871de72948a4b396f91073de8ff90db",
+      "case_id": "GB-WIND-CAPTURE-2026-10-ELEXON",
+      "source_authority": "Elexon FUELHH / NESO operational metering aggregate and Elexon APXMIDP market index",
+      "source_assurance": "EXTERNAL_OPERATOR_PUBLISHED_AGGREGATE_NOT_INDEPENDENTLY_CALIBRATED",
+      "copyright": "Contains BMRS data © Elexon Limited copyright and database right 2026",
+      "license_url": "https://www.elexon.co.uk/bsc/data/balancing-mechanism-reporting-agent/copyright-licence-bmrs-data/",
+      "file_hashes": [
+        {
+          "path": "research/pilots/gb-market-capture/evidence-2026-10/source_manifest.json",
+          "sha256": "2b0b73a487d6e48d100b03f7993c383745c65ffefcf78ccec83202b21c48751a"
+        },
+        {
+          "path": "research/pilots/gb-market-capture/observations/output-2026-10/assessment.json",
+          "sha256": "4c20a1cfe95039952e63be8fba1cf2baa7897a49a809d7d9dd9c58972b13b19c"
+        },
+        {
+          "path": "research/pilots/gb-market-capture/observations/output-2026-10/matched_intervals.csv",
+          "sha256": "c367592134d22043963a31cd41ce55beee1d8737d76fce3d6bc58c54c8f39fb7"
+        },
+        {
+          "path": "research/pilots/gb-market-capture/analyze.py",
+          "sha256": "f79d4a39408a81281ce79984d2c6a72f6ec38b1f0293cf6456bc514664dc38a8"
+        }
+      ],
+      "test_runs": {
+        "gb_elexon_source_audit": 15,
+        "settlement_periods": 1490,
+        "original_archived_api_response_chunks": 16,
+        "wind_intervals": 1490,
+        "ccgt_intervals": 1490,
+        "apx_price_intervals": 1490
+      },
+      "locked_findings": {
+        "time_average_apx_gbp_mwh": 151.409557,
+        "wind_output_weighted_apx_gbp_mwh": 138.677208,
+        "ccgt_output_weighted_apx_gbp_mwh": 173.613545,
+        "wind_difference_from_flat_pct": -8.409211,
+        "ccgt_difference_from_flat_pct": 14.664852,
+        "wind_gwh": 7251.727,
+        "ccgt_gwh": 5501.776,
+        "actual_generator_revenue_measured": false,
+        "hypothetical_index_price_proxy_only": true,
+        "hs_hardware_capture_performed": false,
+        "economic_causality_demonstrated": false,
+        "monetary_claim_authorized": false
+      }
+    }
+  },
+  "related_work_not_in_this_frozen_empirical_baseline": [
+    {
+      "repo": "Spectating101/hardware-splicer",
+      "pr": 359,
+      "commit": "eadb7fbc3b9b3064551ab1e6e7dece7e13bc61dd",
+      "classification": "parallel 13 ohm simulation; useful corroboration, not merged"
+    },
+    {
+      "repo": "Spectating101/hardware-splicer",
+      "pr": 360,
+      "commit": "75236e66c3af5b4b80c665ba9ac1b48fc0bee241",
+      "classification": "G2 original screening; #365 integrity fix is its stacked successor"
+    },
+    {
+      "repo": "Spectating101/solarpunk-coin",
+      "pr": 180,
+      "commit": "9f06f669e9252d2ff105581c2aaa6750d007dcd9",
+      "classification": "measured-evidence intake and synthetic engineering investigation; still draft"
+    },
+    {
+      "repo": "Spectating101/solarpunk-coin",
+      "pr": 184,
+      "commit": "3cfaa1b0c843845e49fac673ae19cb2a3a4d0d42",
+      "classification": "synthetic resource-to-task-to-revenue arithmetic model; no observed economics"
+    },
+    {
+      "repo": "Spectating101/solarpunk-coin",
+      "pr": 182,
+      "commit": "da57fd694e7f604f1c4aeea6870e0bee949dba44",
+      "classification": "AI provider-reported L0 energy disclosure boundary audit"
+    }
+  ],
+  "known_repository_ci_issue": {
+    "repo": "Spectating101/solarpunk-coin",
+    "workflow": "Secrets Scan",
+    "symptom": "GitHub API HTTP 403 Resource not accessible by integration in gitleaks-action@v2",
+    "interpretation": "Workflow permission failure, not evidence of a reported secret; unrelated to research arithmetic",
+    "fix_included_in_freeze": false
+  },
+  "boundary_conditions": [
+    "An annotated Git tag is a stable human-facing pointer but is not a cryptographic signature or protected immutable archive.",
+    "Original HS board remains UNBUILT and no independent meter, calibration or authorized physical operator was confirmed.",
+    "Test fixture integrity and deterministic source hashes do not authenticate a physical instrument or owner.",
+    "Elexon reported operational aggregates are genuine published external observations, not independent metrological certification.",
+    "APX MID price-exposure proxy is not realized generator revenue or wholesale market causal attribution.",
+    "Neither repo's main production application, token issuance policy, or current surface changes in this consolidation.",
+    "All linked experimental PR branches remain draft/unmerged until explicit integration review."
+  ],
+  "release_condition": "This is a freeze of research observations and source code, not authority to fabricate, energize, publish as a production package, issue an asset or claim independently verified financial performance."
+}

@@ -1,0 +1,39 @@
+{
+  "automatic_execution": false,
+  "base_revision": 1,
+  "ok": true,
+  "physical_authority_granted": false,
+  "policy_review_sha256": "2676638ca279dfb217614cf5e123e5a0bce4665455463cc4d5ec91d1fad53d89",
+  "policy_review_verification": "supplied review; source binding and HS requirements validated, Policy Lab replay not performed here",
+  "project_changed": false,
+  "project_id": "digital-f3ede6f10821490eb4e00e8178447f08",
+  "requirement_changes": {
+    "minimum_work_runtime_h": {
+      "after": 3.0,
+      "before": 2.5
+    },
+    "pi_work_current_a": {
+      "after": 1.35,
+      "before": 1.0
+    }
+  },
+  "resolved_requirements": {
+    "keyboard_current_a": 0.1,
+    "minimum_supply_margin_a": 0.3,
+    "minimum_work_runtime_h": 3.0,
+    "pi_work_current_a": 1.35
+  },
+  "revision_requirements": {
+    "minimum_work_runtime_h": 3,
+    "pi_work_current_a": 1.35
+  },
+  "run_id": "5beab88db63e486c8f7ed066b59a9fe1",
+  "schema": "hardware_splicer.policy_feedback_proposal.v1",
+  "source_binding": {
+    "evidence_sha256": "4c5f3a8b3dc126be2adbd2ea06859bd277b88cbffba4ebe9750529d0f2df925c",
+    "project_id": "digital-f3ede6f10821490eb4e00e8178447f08",
+    "revision": 1,
+    "run_id": "5beab88db63e486c8f7ed066b59a9fe1"
+  },
+  "status": "validated_proposal"
+}

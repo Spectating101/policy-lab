@@ -1,0 +1,43 @@
+{
+  "name": "@solarpunk/constraint-core",
+  "version": "0.1.0-alpha.1",
+  "description": "Deterministic evidence, policy, claim, provenance, and settlement primitives for constrained real-world financial claims.",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/workbench.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/workbench.d.ts",
+      "browser": "./src/workbench.js",
+      "default": "./src/index.js"
+    },
+    "./full": {
+      "types": "./src/workbench.d.ts",
+      "default": "./src/index.js"
+    },
+    "./workbench": {
+      "types": "./src/workbench.d.ts",
+      "default": "./src/workbench.js"
+    },
+    "./capsule-verifier": {
+      "types": "./src/capsuleVerify.d.ts",
+      "default": "./src/capsuleVerify.js"
+    },
+    "./operator-intake": {
+      "types": "./src/operatorIntake.d.ts",
+      "default": "./src/operatorIntake.js"
+    }
+  },
+  "files": ["src", "README.md"],
+  "scripts": {
+    "operator-intake": "node ../../scripts/prepare_operator_source_intake.mjs",
+    "operator-intake:test": "node --test test/operator-source-intake.test.mjs",
+    "conformance:v1": "node ../../scripts/run_conformance_benchmark_v1.mjs",
+    "conformance:v1:list": "node ../../scripts/run_conformance_benchmark_v1.mjs --list",
+    "conformance:v1:test": "node --test test/conformance-benchmark-v1.test.mjs"
+  },
+  "peerDependencies": {
+    "ethers": ">=6.7.0"
+  },
+  "license": "MIT"
+}

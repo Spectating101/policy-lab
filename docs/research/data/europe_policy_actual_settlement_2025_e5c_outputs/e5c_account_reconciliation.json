@@ -1,0 +1,156 @@
+{
+  "schema": "policylab.europe_e5c_payment_scope_reconciliation.v0.1",
+  "year": 2025,
+  "source_digest_sha256": "8d0610a5ff17c16d3b755d80ee49bce74083a0dad5f6d6c6868d15ca7e49ab8e",
+  "germany_solar_2025": {
+    "feed_in_payment_eur": 8928349025.53,
+    "feed_in_eligible_energy_mwh": 39078150.815,
+    "feed_in_average_remuneration_eur_per_eligible_mwh": 228.47419439,
+    "market_premium_payment_eur": 1776316928.14,
+    "market_premium_eligible_energy_mwh": 23942099.936,
+    "market_premium_average_only_eur_per_eligible_mwh": 74.19219421,
+    "two_reported_categories_solar_total_eur": 10704665953.67,
+    "two_reported_categories_energy_mwh": 63020250.751,
+    "other_renewable_support_categories_excluded_from_solar_sum": true,
+    "gross_support_payment_scope": "All four TSO 2025 EEG solar feed-in and market premium categories, including legacy cohorts; NOT asset profitability nor net federal financing"
+  },
+  "germany_eeg_federal_financing_context": {
+    "approximate_federal_budget_all_EEG_billion_eur": 16.5,
+    "fiscal_source": "https://www.bundesfinanzministerium.de/Monatsberichte/Ausgabe/2026/01/Inhalte/Kapitel-2-Analysen/2-1-abschluss-bundeshaushalt-ktf-svik-2025.html",
+    "funding_year": 2025,
+    "separate_scope": "Rounded federal-budget cash financing of all EEG, not reconciled to EEG 2025 eligible-solar support categories or this report as double entry"
+  },
+  "spain_reer_2025": {
+    "auction_energy_mwh": 26433,
+    "price_exempt_energy_mwh": 3917,
+    "total_settled_energy_mwh": 30350,
+    "producer_reer_income_eur": 1391881,
+    "acquisition_unit_allocated_deficit_eur": 335490,
+    "acquiring_unit_apportionment_energy_mwh": 189443474,
+    "reported_burden_eur_per_acquisition_mwh": 0.001771,
+    "calculated_burden_eur_per_acquisition_mwh": 0.00177092,
+    "monthly_with_acquisition_deficit": 9,
+    "monthly_with_acquisition_surplus": 1,
+    "settlement_operator": "OMIE",
+    "scope": "REER first operating facilities settled from 15 March 2025; NOT Spain all renewable subsidies, state spending or retail customer bills"
+  },
+  "monthly_spain": [
+    {
+      "month": "2025-03",
+      "auction_eligible_energy_mwh": 715,
+      "market_exempt_energy_mwh": 308,
+      "settled_total_energy_mwh": 1024,
+      "generator_receipt_eur": 35922,
+      "acquisition_allocation_eur": -23343,
+      "quoted_demand_burden_eur_mwh": 0.002086,
+      "positive_acquisition_deficit": true
+    },
+    {
+      "month": "2025-04",
+      "auction_eligible_energy_mwh": 1239,
+      "market_exempt_energy_mwh": 568,
+      "settled_total_energy_mwh": 1806,
+      "generator_receipt_eur": 62521,
+      "acquisition_allocation_eur": -42072,
+      "quoted_demand_burden_eur_mwh": 0.002452,
+      "positive_acquisition_deficit": true
+    },
+    {
+      "month": "2025-05",
+      "auction_eligible_energy_mwh": 941,
+      "market_exempt_energy_mwh": 991,
+      "settled_total_energy_mwh": 1932,
+      "generator_receipt_eur": 44663,
+      "acquisition_allocation_eur": -34224,
+      "quoted_demand_burden_eur_mwh": 0.001863,
+      "positive_acquisition_deficit": true
+    },
+    {
+      "month": "2025-06",
+      "auction_eligible_energy_mwh": 4409,
+      "market_exempt_energy_mwh": 575,
+      "settled_total_energy_mwh": 4984,
+      "generator_receipt_eur": 231758,
+      "acquisition_allocation_eur": -13922,
+      "quoted_demand_burden_eur_mwh": 0.000692,
+      "positive_acquisition_deficit": true
+    },
+    {
+      "month": "2025-07",
+      "auction_eligible_energy_mwh": 5223,
+      "market_exempt_energy_mwh": 298,
+      "settled_total_energy_mwh": 5522,
+      "generator_receipt_eur": 288216,
+      "acquisition_allocation_eur": -43468,
+      "quoted_demand_burden_eur_mwh": 0.001951,
+      "positive_acquisition_deficit": true
+    },
+    {
+      "month": "2025-08",
+      "auction_eligible_energy_mwh": 4441,
+      "market_exempt_energy_mwh": 461,
+      "settled_total_energy_mwh": 4902,
+      "generator_receipt_eur": 230576,
+      "acquisition_allocation_eur": -62554,
+      "quoted_demand_burden_eur_mwh": 0.003005,
+      "positive_acquisition_deficit": true
+    },
+    {
+      "month": "2025-09",
+      "auction_eligible_energy_mwh": 3116,
+      "market_exempt_energy_mwh": 425,
+      "settled_total_energy_mwh": 3541,
+      "generator_receipt_eur": 162012,
+      "acquisition_allocation_eur": -71315,
+      "quoted_demand_burden_eur_mwh": 0.003662,
+      "positive_acquisition_deficit": true
+    },
+    {
+      "month": "2025-10",
+      "auction_eligible_energy_mwh": 3023,
+      "market_exempt_energy_mwh": 155,
+      "settled_total_energy_mwh": 3178,
+      "generator_receipt_eur": 159298,
+      "acquisition_allocation_eur": -20656,
+      "quoted_demand_burden_eur_mwh": 0.001078,
+      "positive_acquisition_deficit": true
+    },
+    {
+      "month": "2025-11",
+      "auction_eligible_energy_mwh": 1761,
+      "market_exempt_energy_mwh": 124,
+      "settled_total_energy_mwh": 1886,
+      "generator_receipt_eur": 93018,
+      "acquisition_allocation_eur": -37409,
+      "quoted_demand_burden_eur_mwh": 0.001911,
+      "positive_acquisition_deficit": true
+    },
+    {
+      "month": "2025-12",
+      "auction_eligible_energy_mwh": 1565,
+      "market_exempt_energy_mwh": 12,
+      "settled_total_energy_mwh": 1576,
+      "generator_receipt_eur": 83898,
+      "acquisition_allocation_eur": 13473,
+      "quoted_demand_burden_eur_mwh": -0.000633,
+      "positive_acquisition_deficit": false
+    }
+  ],
+  "comparison_admissibility": {
+    "same_calendar_year": true,
+    "same_energy_cohorts": false,
+    "same_remuneration_mechanism": false,
+    "same_financing_counterparty": false,
+    "observed_individual_customer_bills": false,
+    "matched_eur_per_mwh_policy_efficiency_ranking": false,
+    "primary_evidence_reconciliation_status": "SUPPORTED_WITH_DIFFERENT_EVIDENCE_SCOPES"
+  },
+  "no_claims": [
+    "Same calendar year 2025, but Germany EEG encompasses a mature multi-cohort support stock, while Spain REER reports a newly active, narrow operating cohort from March 2025",
+    "Germany 2025 solar feed-in tariff/payment includes legacy/self-consumption payments; market-premium volumes and remuneration are distinct; combining supported-category totals is not equal to total German solar industry revenue",
+    "Spain REER auction eligible energy and exempt energy have different settlement eligibility; annual rounded values may not sum exactly from 10 monthly rounded rows",
+    "Germany EEG federal budget funding is distinct from gross payment categories; Spain REER deficit charged to domestic acquisition units is not automatically Spain tax-funded expenditure or household bill burden",
+    "Ratio EUR/MWh can be computed only within each accounting category with its own eligible volume; never compare PV 2025 Germany cohort to Spain 2025 REER operating projects as matched technologies",
+    "No final-consumer tax or retail pass-through, levelized cost, investment ROI, causality or policy welfare evidenced"
+  ]
+}

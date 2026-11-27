@@ -1,0 +1,166 @@
+name: External Case 001P - Ausgrid public source
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - case/public-external-001p-ausgrid
+    paths:
+      - scripts/lib/archive_csv_binding.mjs
+      - test-node/archive_csv_binding.test.js
+      - package*.json
+      - frontend/package*.json
+      - scripts/external_case_001p_ausgrid.mjs
+      - scripts/build_constrained_claim_assessment.mjs
+      - scripts/verify_constrained_claim_assessment.mjs
+      - scripts/build_claim_assessment_package.mjs
+      - scripts/verify_claim_assessment_package.mjs
+      - scripts/lib/claim_assessment_package_v0_1.mjs
+      - protocol/schema/claim-assessment-package.v0.1.schema.json
+      - .github/workflows/external-case-001p-ausgrid.yml
+      - packages/constraint-core/**
+      - frontend/src/lib/researchCapsule.js
+      - frontend/src/lib/caseWorkbenchRuntime.js
+      - protocol/policies-v2/**
+  pull_request:
+    branches:
+      - main
+    paths:
+      - scripts/lib/archive_csv_binding.mjs
+      - test-node/archive_csv_binding.test.js
+      - package*.json
+      - frontend/package*.json
+      - scripts/external_case_001p_ausgrid.mjs
+      - scripts/build_constrained_claim_assessment.mjs
+      - scripts/verify_constrained_claim_assessment.mjs
+      - scripts/build_claim_assessment_package.mjs
+      - scripts/verify_claim_assessment_package.mjs
+      - scripts/lib/claim_assessment_package_v0_1.mjs
+      - protocol/schema/claim-assessment-package.v0.1.schema.json
+      - .github/workflows/external-case-001p-ausgrid.yml
+      - packages/constraint-core/**
+      - frontend/src/lib/researchCapsule.js
+      - frontend/src/lib/caseWorkbenchRuntime.js
+      - protocol/policies-v2/**
+
+permissions:
+  contents: read
+
+jobs:
+  execute-public-case:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout exact revision
+        uses: actions/checkout@v4
+
+      - name: Setup Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install root dependencies
+        run: npm ci
+
+      - name: Install frontend dependencies
+        run: npm ci
+        working-directory: frontend
+
+      - name: Test source archive binding
+        run: node --test test-node/archive_csv_binding.test.js
+
+      - name: Download pinned Ausgrid mirror archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/ausgrid/unpacked"
+          URL='https://huggingface.co/SolarSys2026/EnergyTrading/resolve/ddb96f511059a410bfb3ea61c32e7def0d9c88f0/Dataset/Data/Ausgrid_raw_data/Solar%20home%20half-hour%20data%20-%201%20July%202012%20to%2030%20June%202013%20(1).zip?download=true'
+          curl --fail --location --retry 3 --retry-delay 2 "$URL" -o "$RUNNER_TEMP/ausgrid/source.zip"
+          echo '6949ffee7ef8e2260f229f8a7e3b992390187facaaf023bb933b811a11cd1a11  '"$RUNNER_TEMP/ausgrid/source.zip" | sha256sum --check --strict
+          test "$(stat -c '%s' "$RUNNER_TEMP/ausgrid/source.zip")" = '14973763'
+          unzip -q "$RUNNER_TEMP/ausgrid/source.zip" -d "$RUNNER_TEMP/ausgrid/unpacked"
+          CSV_PATH="$RUNNER_TEMP/ausgrid/unpacked/2012-2013 Solar home electricity data v2.csv"
+          test -f "$CSV_PATH"
+          echo "AUSGRID_CSV=$CSV_PATH" >> "$GITHUB_ENV"
+          echo "AUSGRID_ARCHIVE=$RUNNER_TEMP/ausgrid/source.zip" >> "$GITHUB_ENV"
+
+      - name: Execute bounded L0 public-source case
+        shell: bash
+        env:
+          VITE_SOURCE_REVISION: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          cd frontend
+          npx vite-node ../scripts/external_case_001p_ausgrid.mjs \
+            --csv="$AUSGRID_CSV" \
+            --archive="$AUSGRID_ARCHIVE" \
+            --customer=1 \
+            --days=7 \
+            --out=../state/external/public-001p-ausgrid
+
+      - name: Build derived four-boundary assessment
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/build_constrained_claim_assessment.mjs \
+            --case-dir=state/external/public-001p-ausgrid
+
+      - name: Verify derived assessment against closed case artifacts
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/verify_constrained_claim_assessment.mjs \
+            --case-dir=state/external/public-001p-ausgrid
+
+      - name: Build P0.1 energy-profile assessment package
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/build_claim_assessment_package.mjs \
+            --case-dir=state/external/public-001p-ausgrid
+
+      - name: Verify P0.1 package against closed case artifacts
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/verify_claim_assessment_package.mjs \
+            --case-dir=state/external/public-001p-ausgrid
+
+      - name: Rebuild P0.1 package byte-identically
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/build_claim_assessment_package.mjs \
+            --case-dir=state/external/public-001p-ausgrid \
+            --out="$RUNNER_TEMP/claim-assessment-package.json" \
+            --report-out="$RUNNER_TEMP/claim-assessment.md"
+          cmp state/external/public-001p-ausgrid/claim-assessment-package.json "$RUNNER_TEMP/claim-assessment-package.json"
+          cmp state/external/public-001p-ausgrid/claim-assessment.md "$RUNNER_TEMP/claim-assessment.md"
+
+      - name: Preserve exact public mirror bytes with the case artifact
+        if: always()
+        shell: bash
+        run: |
+          if [ -f "$AUSGRID_ARCHIVE" ] && [ -d state/external/public-001p-ausgrid ]; then
+            cp "$AUSGRID_ARCHIVE" state/external/public-001p-ausgrid/source-mirror.zip
+          fi
+
+      - name: Display machine-readable closure summary
+        if: always()
+        shell: bash
+        run: |
+          if [ -f state/external/public-001p-ausgrid/report.json ]; then
+            node -e 'const fs=require("fs"); const r=require("./state/external/public-001p-ausgrid/report.json"); const a=fs.existsSync("state/external/public-001p-ausgrid/constrained-claim-assessment.json") ? require("./state/external/public-001p-ausgrid/constrained-claim-assessment.json") : null; const p=fs.existsSync("state/external/public-001p-ausgrid/claim-assessment-package.json") ? require("./state/external/public-001p-ausgrid/claim-assessment-package.json") : null; console.log(JSON.stringify({status:r.status, source:r.source, evidence:r.evidence, decisions:r.decisions, settlement:r.settlement, capsule:r.capsule, assessment:a ? {assessment_id:a.assessment_id, boundaries:Object.fromEntries(Object.entries(a.research_boundaries).map(([k,v])=>[k,v.status])), r3_components:Object.fromEntries(Object.entries(a.research_boundaries.R3.components||{}).map(([k,v])=>[k,v.status]))} : null, package:p ? {schema:p.schema, profile_id:p.profile.id, assessment_id:p.assessment_id, package_content_id:p.package_content_id, local_period:p.claim.period.local, evidence:{assurance:p.evidence.assurance, eligible_quantity:p.evidence.eligible_quantity, warning_codes:p.evidence.warnings.map(w=>w.code)}, evaluations:p.evaluations.map(e=>({policy_id:e.policy.id, policy_name:e.policy.name, decision:e.decision, external_reading:e.external_reading, supported_quantity:e.supported_quantity, blocking_calculators:e.blocking_calculators, binding_calculators:e.binding_calculators})), research_extension:p.extensions?.research_projection?.assessment_id||null} : null}, null, 2));'
+          fi
+
+      - name: Upload public-case evidence bundle
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: public-external-case-001p-ausgrid-${{ github.sha }}
+          path: state/external/public-001p-ausgrid/
+          if-no-files-found: warn
+          retention-days: 90

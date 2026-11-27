@@ -1,0 +1,2226 @@
+{
+  "schema": "policylab.de_eeg_2025_movement_data_e5g.v0.1",
+  "reporting_year": 2025,
+  "source_release": "2026-09-04",
+  "source_publisher": "Four TSOs via netztransparenz.de",
+  "source_page": "https://www.netztransparenz.de/de-de/Erneuerbare-Energien-und-Umlagen/EEG/EEG-Abrechnungen/EEG-Jahresabrechnungen/EEG-Bewegungsdaten",
+  "original_xlsx_sha256": "3a2375c45c25544ec627f2d3df72316bf7ff09f42f1d7a60a2847eb47c7746ac",
+  "original_pdf_sha256": "a582ff7d91fce66acdf135418e760557a7765ba5a54f51c02c3c8e9ab42ae0e9",
+  "marketing_form_codes": {
+    "1": "Einspeiseverguetung",
+    "2": "Marktpraemie",
+    "3": "Mieterstromzuschlag",
+    "4": "Ausfallverguetung",
+    "5": "Sonstiges"
+  },
+  "monatsfeld_interpretation": "MONTH_OF_ANNUAL_MARKET_PREMIUM_ENTITLEMENT_NOT_CASH_TRANSFER_DATE",
+  "blank_month_treatment": "PRESERVED_AS_SEPARATE_UNASSIGNED_BLANK_NOT_ASSUMED_MONTH_ZERO_OR_PAYMENT_DATE",
+  "data_grain": "Publisher-reported installation/remuneration line but committed outputs AGGREGATED BY TSO AND MARKETING FORM ONLY",
+  "all_four_tso": {
+    "50Hertz": {
+      "row_count": 1400862,
+      "csv_member_count": 2,
+      "extra_undeclared_trailing_data_rows": 0,
+      "unknown_nonzero_extra_rows": 0,
+      "by_marketing_form": {
+        "1": {
+          "label": "Einspeiseverguetung",
+          "row_count": 700855,
+          "electricity_millikwh": 6274331658000,
+          "eeg_payments_microeur": 1253504092140000,
+          "eeg_receipts_microeur": 0,
+          "reference_months": [
+            {
+              "reference_month": 0,
+              "records": 698204,
+              "electricity_millikwh": 6256663154000,
+              "eeg_payments_microeur": 1251453803700000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 1,
+              "records": 57,
+              "electricity_millikwh": 360072000,
+              "eeg_payments_microeur": 73836390000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 2,
+              "records": 56,
+              "electricity_millikwh": 230708000,
+              "eeg_payments_microeur": 43721290000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 3,
+              "records": 57,
+              "electricity_millikwh": 702633000,
+              "eeg_payments_microeur": 128595220000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 4,
+              "records": 70,
+              "electricity_millikwh": 1529765000,
+              "eeg_payments_microeur": 182343770000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 5,
+              "records": 65,
+              "electricity_millikwh": 1698233000,
+              "eeg_payments_microeur": 201497380000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 6,
+              "records": 64,
+              "electricity_millikwh": 1737920000,
+              "eeg_payments_microeur": 184400570000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 7,
+              "records": 70,
+              "electricity_millikwh": 1632837000,
+              "eeg_payments_microeur": 220838440000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 8,
+              "records": 82,
+              "electricity_millikwh": 1509114000,
+              "eeg_payments_microeur": 190193320000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 9,
+              "records": 448,
+              "electricity_millikwh": 1642438000,
+              "eeg_payments_microeur": 156829830000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 10,
+              "records": 541,
+              "electricity_millikwh": 2817286000,
+              "eeg_payments_microeur": 228496770000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 11,
+              "records": 565,
+              "electricity_millikwh": 2124593000,
+              "eeg_payments_microeur": 242783470000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 12,
+              "records": 576,
+              "electricity_millikwh": 1682905000,
+              "eeg_payments_microeur": 196751990000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": "UNASSIGNED_BLANK",
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            }
+          ]
+        },
+        "2": {
+          "label": "Marktpraemie",
+          "row_count": 605588,
+          "electricity_millikwh": 48038246891000,
+          "eeg_payments_microeur": 2230499119130000,
+          "eeg_receipts_microeur": 0,
+          "reference_months": [
+            {
+              "reference_month": 0,
+              "records": 14426,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 103503544470000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 1,
+              "records": 49320,
+              "electricity_millikwh": 4953927480000,
+              "eeg_payments_microeur": 165592787570000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 2,
+              "records": 44440,
+              "electricity_millikwh": 2911808681000,
+              "eeg_payments_microeur": 43767982530000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 3,
+              "records": 50405,
+              "electricity_millikwh": 3474310966000,
+              "eeg_payments_microeur": 174136789710000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 4,
+              "records": 50842,
+              "electricity_millikwh": 3471396158000,
+              "eeg_payments_microeur": 203424382710000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 5,
+              "records": 50991,
+              "electricity_millikwh": 4260196571000,
+              "eeg_payments_microeur": 262260894630000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 6,
+              "records": 51199,
+              "electricity_millikwh": 4671431684000,
+              "eeg_payments_microeur": 293050835540000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 7,
+              "records": 51021,
+              "electricity_millikwh": 3727741795000,
+              "eeg_payments_microeur": 160370854030000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 8,
+              "records": 51466,
+              "electricity_millikwh": 3498356771000,
+              "eeg_payments_microeur": 201453797260000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 9,
+              "records": 51805,
+              "electricity_millikwh": 4164692899000,
+              "eeg_payments_microeur": 201875260600000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 10,
+              "records": 51024,
+              "electricity_millikwh": 5061948346000,
+              "eeg_payments_microeur": 217693453750000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 11,
+              "records": 44559,
+              "electricity_millikwh": 3636517457000,
+              "eeg_payments_microeur": 92389643420000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 12,
+              "records": 44090,
+              "electricity_millikwh": 4205918083000,
+              "eeg_payments_microeur": 110978892910000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": "UNASSIGNED_BLANK",
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            }
+          ]
+        },
+        "3": {
+          "label": "Mieterstromzuschlag",
+          "row_count": 1186,
+          "electricity_millikwh": 6522093000,
+          "eeg_payments_microeur": 149511190000,
+          "eeg_receipts_microeur": 0,
+          "reference_months": [
+            {
+              "reference_month": 0,
+              "records": 1186,
+              "electricity_millikwh": 6522093000,
+              "eeg_payments_microeur": 149511190000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 1,
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 2,
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 3,
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 4,
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 5,
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 6,
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 7,
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 8,
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 9,
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 10,
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 11,
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 12,
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": "UNASSIGNED_BLANK",
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            }
+          ]
+        },
+        "4": {
+          "label": "Ausfallverguetung",
+          "row_count": 1838,
+          "electricity_millikwh": 43298705000,
+          "eeg_payments_microeur": 2320418970000,
+          "eeg_receipts_microeur": 0,
+          "reference_months": [
+            {
+              "reference_month": 0,
+              "records": 1836,
+              "electricity_millikwh": 43286191000,
+              "eeg_payments_microeur": 2320418970000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 1,
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 2,
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 3,
+              "records": 1,
+              "electricity_millikwh": 9493000,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 4,
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 5,
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 6,
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 7,
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 8,
+              "records": 1,
+              "electricity_millikwh": 3021000,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 9,
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 10,
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 11,
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 12,
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": "UNASSIGNED_BLANK",
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            }
+          ]
+        },
+        "5": {
+          "label": "Sonstiges",
+          "row_count": 91395,
+          "electricity_millikwh": 12649525483000,
+          "eeg_payments_microeur": 38706874850000,
+          "eeg_receipts_microeur": 75967866180000,
+          "reference_months": [
+            {
+              "reference_month": 0,
+              "records": 33114,
+              "electricity_millikwh": 1173783185000,
+              "eeg_payments_microeur": 36468261820000,
+              "eeg_receipts_microeur": 75793935480000
+            },
+            {
+              "reference_month": 1,
+              "records": 5273,
+              "electricity_millikwh": 1270702692000,
+              "eeg_payments_microeur": 2238613030000,
+              "eeg_receipts_microeur": 4700000000
+            },
+            {
+              "reference_month": 2,
+              "records": 4855,
+              "electricity_millikwh": 719304269000,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 4700000000
+            },
+            {
+              "reference_month": 3,
+              "records": 4823,
+              "electricity_millikwh": 871798295000,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 4700000000
+            },
+            {
+              "reference_month": 4,
+              "records": 4814,
+              "electricity_millikwh": 813070436000,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 5,
+              "records": 4804,
+              "electricity_millikwh": 985312220000,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 6,
+              "records": 4778,
+              "electricity_millikwh": 1062006268000,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 7,
+              "records": 4767,
+              "electricity_millikwh": 907836812000,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 8,
+              "records": 4750,
+              "electricity_millikwh": 822535831000,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 159830700000
+            },
+            {
+              "reference_month": 9,
+              "records": 4771,
+              "electricity_millikwh": 965002854000,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 10,
+              "records": 4821,
+              "electricity_millikwh": 1212755626000,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 11,
+              "records": 4895,
+              "electricity_millikwh": 820854999000,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 12,
+              "records": 4930,
+              "electricity_millikwh": 1024561996000,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": "UNASSIGNED_BLANK",
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            }
+          ]
+        }
+      },
+      "zip_sha256": "9fa4da2375e1eb2581708ca9e88f0ecfe840fb8edc965560fc695f53f935abdd",
+      "zip_bytes": 18255706,
+      "source_url": "https://www.netztransparenz.de/cdn/files/0687a707-cf7c-45c1-29cf-08defc51206b/50hertz%20transmission%20gmbh%20eeg-zahlungen%20bewegungsdaten%202025.zip",
+      "official_annual_premium_microeur": 2230499119130000,
+      "difference_movement_form2_vs_annual_premium_microeur": 0,
+      "remuneration_month_is_cash_transfer_date": false
+    },
+    "Amprion": {
+      "row_count": 2626635,
+      "csv_member_count": 14,
+      "extra_undeclared_trailing_data_rows": 1,
+      "unknown_nonzero_extra_rows": 0,
+      "by_marketing_form": {
+        "1": {
+          "label": "Einspeiseverguetung",
+          "row_count": 1990529,
+          "electricity_millikwh": 11441787336406,
+          "eeg_payments_microeur": 2495281665550000,
+          "eeg_receipts_microeur": 0,
+          "reference_months": [
+            {
+              "reference_month": 0,
+              "records": 1820308,
+              "electricity_millikwh": 11038455019709,
+              "eeg_payments_microeur": 2422901074240000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 1,
+              "records": 14217,
+              "electricity_millikwh": 36004238548,
+              "eeg_payments_microeur": 7298755500000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 2,
+              "records": 8893,
+              "electricity_millikwh": 8746660285,
+              "eeg_payments_microeur": 1818170490000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 3,
+              "records": 8965,
+              "electricity_millikwh": 13785900040,
+              "eeg_payments_microeur": 3005932430000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 4,
+              "records": 9040,
+              "electricity_millikwh": 16971197270,
+              "eeg_payments_microeur": 3792630800000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 5,
+              "records": 9100,
+              "electricity_millikwh": 17609605414,
+              "eeg_payments_microeur": 3920335720000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 6,
+              "records": 9215,
+              "electricity_millikwh": 18806748361,
+              "eeg_payments_microeur": 4155459620000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 7,
+              "records": 9179,
+              "electricity_millikwh": 15155896831,
+              "eeg_payments_microeur": 3433258080000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 8,
+              "records": 9247,
+              "electricity_millikwh": 15282341009,
+              "eeg_payments_microeur": 3439938110000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 9,
+              "records": 9666,
+              "electricity_millikwh": 12492456310,
+              "eeg_payments_microeur": 2541399650000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 10,
+              "records": 9882,
+              "electricity_millikwh": 10826312696,
+              "eeg_payments_microeur": 2004541370000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 11,
+              "records": 9838,
+              "electricity_millikwh": 8270550991,
+              "eeg_payments_microeur": 1516782290000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 12,
+              "records": 62979,
+              "electricity_millikwh": 229380408942,
+              "eeg_payments_microeur": 35453387250000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": "UNASSIGNED_BLANK",
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            }
+          ]
+        },
+        "2": {
+          "label": "Marktpraemie",
+          "row_count": 470417,
+          "electricity_millikwh": 29415231392059,
+          "eeg_payments_microeur": 1183124686800000,
+          "eeg_receipts_microeur": 0,
+          "reference_months": [
+            {
+              "reference_month": 0,
+              "records": 3596,
+              "electricity_millikwh": 550061413399,
+              "eeg_payments_microeur": 20600730910000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 1,
+              "records": 41801,
+              "electricity_millikwh": 2887254648789,
+              "eeg_payments_microeur": 60777461990000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 2,
+              "records": 41697,
+              "electricity_millikwh": 2079351484959,
+              "eeg_payments_microeur": 43113774540000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 3,
+              "records": 37835,
+              "electricity_millikwh": 1991723536608,
+              "eeg_payments_microeur": 92560089800000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 4,
+              "records": 37898,
+              "electricity_millikwh": 2081421705827,
+              "eeg_payments_microeur": 110792432780000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 5,
+              "records": 37693,
+              "electricity_millikwh": 2447148972675,
+              "eeg_payments_microeur": 140971657130000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 6,
+              "records": 37880,
+              "electricity_millikwh": 2440645612091,
+              "eeg_payments_microeur": 150397557350000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 7,
+              "records": 39154,
+              "electricity_millikwh": 1942273112098,
+              "eeg_payments_microeur": 85442304850000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 8,
+              "records": 38017,
+              "electricity_millikwh": 1854938286489,
+              "eeg_payments_microeur": 105740181390000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 9,
+              "records": 38018,
+              "electricity_millikwh": 2624695074706,
+              "eeg_payments_microeur": 111554056510000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 10,
+              "records": 39382,
+              "electricity_millikwh": 3050089914459,
+              "eeg_payments_microeur": 129670111250000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 11,
+              "records": 39293,
+              "electricity_millikwh": 2439302770778,
+              "eeg_payments_microeur": 60253589150000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 12,
+              "records": 38153,
+              "electricity_millikwh": 3026324859181,
+              "eeg_payments_microeur": 71250739150000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": "UNASSIGNED_BLANK",
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            }
+          ]
+        },
+        "3": {
+          "label": "Mieterstromzuschlag",
+          "row_count": 1757,
+          "electricity_millikwh": 7324088054,
+          "eeg_payments_microeur": 185113740000,
+          "eeg_receipts_microeur": 0,
+          "reference_months": [
+            {
+              "reference_month": 0,
+              "records": 1757,
+              "electricity_millikwh": 7324088054,
+              "eeg_payments_microeur": 185113740000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 1,
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 2,
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 3,
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 4,
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 5,
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 6,
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 7,
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 8,
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 9,
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 10,
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 11,
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 12,
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": "UNASSIGNED_BLANK",
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            }
+          ]
+        },
+        "4": {
+          "label": "Ausfallverguetung",
+          "row_count": 8190,
+          "electricity_millikwh": 50974839140,
+          "eeg_payments_microeur": 2517052170000,
+          "eeg_receipts_microeur": 0,
+          "reference_months": [
+            {
+              "reference_month": 0,
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 1,
+              "records": 908,
+              "electricity_millikwh": 4227867459,
+              "eeg_payments_microeur": 225703660000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 2,
+              "records": 868,
+              "electricity_millikwh": 2707680974,
+              "eeg_payments_microeur": 152071890000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 3,
+              "records": 920,
+              "electricity_millikwh": 4718493665,
+              "eeg_payments_microeur": 284175800000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 4,
+              "records": 725,
+              "electricity_millikwh": 5871716276,
+              "eeg_payments_microeur": 282515340000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 5,
+              "records": 761,
+              "electricity_millikwh": 7653606601,
+              "eeg_payments_microeur": 342314300000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 6,
+              "records": 683,
+              "electricity_millikwh": 7520078656,
+              "eeg_payments_microeur": 344827170000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 7,
+              "records": 741,
+              "electricity_millikwh": 5882366365,
+              "eeg_payments_microeur": 320116510000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 8,
+              "records": 623,
+              "electricity_millikwh": 5334708332,
+              "eeg_payments_microeur": 249336920000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 9,
+              "records": 578,
+              "electricity_millikwh": 2956670835,
+              "eeg_payments_microeur": 133797580000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 10,
+              "records": 472,
+              "electricity_millikwh": 1465318593,
+              "eeg_payments_microeur": 68140120000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 11,
+              "records": 409,
+              "electricity_millikwh": 830947827,
+              "eeg_payments_microeur": 39341750000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 12,
+              "records": 502,
+              "electricity_millikwh": 1805383557,
+              "eeg_payments_microeur": 74711130000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": "UNASSIGNED_BLANK",
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            }
+          ]
+        },
+        "5": {
+          "label": "Sonstiges",
+          "row_count": 155742,
+          "electricity_millikwh": 5069038891601,
+          "eeg_payments_microeur": 47544424430000,
+          "eeg_receipts_microeur": 43304943707650,
+          "reference_months": [
+            {
+              "reference_month": 0,
+              "records": 113588,
+              "electricity_millikwh": 907668836805,
+              "eeg_payments_microeur": 47544670400000,
+              "eeg_receipts_microeur": 36112094297650
+            },
+            {
+              "reference_month": 1,
+              "records": 3259,
+              "electricity_millikwh": 454440690130,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 866073020000
+            },
+            {
+              "reference_month": 2,
+              "records": 3321,
+              "electricity_millikwh": 334128824765,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 404393510000
+            },
+            {
+              "reference_month": 3,
+              "records": 3324,
+              "electricity_millikwh": 313917463670,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 408155680000
+            },
+            {
+              "reference_month": 4,
+              "records": 3330,
+              "electricity_millikwh": 302656863830,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 796265840000
+            },
+            {
+              "reference_month": 5,
+              "records": 3395,
+              "electricity_millikwh": 338545398352,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 1313137080000
+            },
+            {
+              "reference_month": 6,
+              "records": 3515,
+              "electricity_millikwh": 340302631431,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 1309328250000
+            },
+            {
+              "reference_month": 7,
+              "records": 3561,
+              "electricity_millikwh": 299024397284,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 436873220000
+            },
+            {
+              "reference_month": 8,
+              "records": 3527,
+              "electricity_millikwh": 292047303972,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 120223480000
+            },
+            {
+              "reference_month": 9,
+              "records": 3718,
+              "electricity_millikwh": 350517119059,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 353631190000
+            },
+            {
+              "reference_month": 10,
+              "records": 3781,
+              "electricity_millikwh": 374752221923,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 362036750000
+            },
+            {
+              "reference_month": 11,
+              "records": 3578,
+              "electricity_millikwh": 325463958594,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 315442480000
+            },
+            {
+              "reference_month": 12,
+              "records": 3845,
+              "electricity_millikwh": 435573181786,
+              "eeg_payments_microeur": -245970000,
+              "eeg_receipts_microeur": 507288910000
+            },
+            {
+              "reference_month": "UNASSIGNED_BLANK",
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            }
+          ]
+        }
+      },
+      "zip_sha256": "124ddd279f69430b9fd10360caab7a65187bb01fe2ac6b8db92f27b6b853ff44",
+      "zip_bytes": 57410068,
+      "source_url": "https://www.netztransparenz.de/cdn/files/56b98c32-4c16-44ed-29d0-08defc51206b/amprion%20gmbh%20eeg-zahlungen%20bewegungsdaten%202025.zip",
+      "official_annual_premium_microeur": 1183124672810000,
+      "difference_movement_form2_vs_annual_premium_microeur": 13990000,
+      "remuneration_month_is_cash_transfer_date": false
+    },
+    "TenneT": {
+      "row_count": 3791801,
+      "csv_member_count": 5,
+      "extra_undeclared_trailing_data_rows": 0,
+      "unknown_nonzero_extra_rows": 0,
+      "by_marketing_form": {
+        "1": {
+          "label": "Einspeiseverguetung",
+          "row_count": 2650348,
+          "electricity_millikwh": 17580305512459,
+          "eeg_payments_microeur": 4066110680520000,
+          "eeg_receipts_microeur": 0,
+          "reference_months": [
+            {
+              "reference_month": 0,
+              "records": 2638639,
+              "electricity_millikwh": 17570045118875,
+              "eeg_payments_microeur": 4065728190540000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 1,
+              "records": 7023,
+              "electricity_millikwh": 4319921850,
+              "eeg_payments_microeur": 21870000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 2,
+              "records": 234,
+              "electricity_millikwh": 192028357,
+              "eeg_payments_microeur": 79800000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 3,
+              "records": 355,
+              "electricity_millikwh": 229594087,
+              "eeg_payments_microeur": 132360000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 4,
+              "records": 373,
+              "electricity_millikwh": 194760498,
+              "eeg_payments_microeur": 40110000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 5,
+              "records": 369,
+              "electricity_millikwh": 149253188,
+              "eeg_payments_microeur": 31790000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 6,
+              "records": 406,
+              "electricity_millikwh": 206326314,
+              "eeg_payments_microeur": 324230000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 7,
+              "records": 435,
+              "electricity_millikwh": 111701813,
+              "eeg_payments_microeur": 232260000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 8,
+              "records": 440,
+              "electricity_millikwh": 164223339,
+              "eeg_payments_microeur": 3391340000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 9,
+              "records": 561,
+              "electricity_millikwh": 629487214,
+              "eeg_payments_microeur": 31499450000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 10,
+              "records": 592,
+              "electricity_millikwh": 1477120318,
+              "eeg_payments_microeur": 105339160000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 11,
+              "records": 476,
+              "electricity_millikwh": 1044833920,
+              "eeg_payments_microeur": 97351040000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 12,
+              "records": 445,
+              "electricity_millikwh": 1541142686,
+              "eeg_payments_microeur": 144046570000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": "UNASSIGNED_BLANK",
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            }
+          ]
+        },
+        "2": {
+          "label": "Marktpraemie",
+          "row_count": 901631,
+          "electricity_millikwh": 78915616299830,
+          "eeg_payments_microeur": 4163332421170000,
+          "eeg_receipts_microeur": 0,
+          "reference_months": [
+            {
+              "reference_month": 0,
+              "records": 3373,
+              "electricity_millikwh": 497351701757,
+              "eeg_payments_microeur": 30949473160000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 1,
+              "records": 78531,
+              "electricity_millikwh": 7750517134470,
+              "eeg_payments_microeur": 272264217420000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 2,
+              "records": 78020,
+              "electricity_millikwh": 5969072579798,
+              "eeg_payments_microeur": 179496757860000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 3,
+              "records": 72817,
+              "electricity_millikwh": 5791404731781,
+              "eeg_payments_microeur": 332447040680000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 4,
+              "records": 73120,
+              "electricity_millikwh": 4937539872159,
+              "eeg_payments_microeur": 332874853560000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 5,
+              "records": 73092,
+              "electricity_millikwh": 6344420096662,
+              "eeg_payments_microeur": 438796889030000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 6,
+              "records": 72881,
+              "electricity_millikwh": 6428905381846,
+              "eeg_payments_microeur": 458378955370000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 7,
+              "records": 75573,
+              "electricity_millikwh": 5460655555247,
+              "eeg_payments_microeur": 290528140130000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 8,
+              "records": 74200,
+              "electricity_millikwh": 5358385222555,
+              "eeg_payments_microeur": 358089342440000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 9,
+              "records": 74477,
+              "electricity_millikwh": 6900975361648,
+              "eeg_payments_microeur": 398645916550000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 10,
+              "records": 76244,
+              "electricity_millikwh": 8206597015420,
+              "eeg_payments_microeur": 455567237880000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 11,
+              "records": 75685,
+              "electricity_millikwh": 7026744835394,
+              "eeg_payments_microeur": 282007729800000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 12,
+              "records": 73618,
+              "electricity_millikwh": 8243046811093,
+              "eeg_payments_microeur": 333285867290000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": "UNASSIGNED_BLANK",
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            }
+          ]
+        },
+        "3": {
+          "label": "Mieterstromzuschlag",
+          "row_count": 2675,
+          "electricity_millikwh": 12523824486,
+          "eeg_payments_microeur": 306794050000,
+          "eeg_receipts_microeur": 0,
+          "reference_months": [
+            {
+              "reference_month": 0,
+              "records": 2675,
+              "electricity_millikwh": 12523824486,
+              "eeg_payments_microeur": 306794050000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 1,
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 2,
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 3,
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 4,
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 5,
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 6,
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 7,
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 8,
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 9,
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 10,
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 11,
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 12,
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": "UNASSIGNED_BLANK",
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            }
+          ]
+        },
+        "4": {
+          "label": "Ausfallverguetung",
+          "row_count": 4615,
+          "electricity_millikwh": 97377898661,
+          "eeg_payments_microeur": 5087608020000,
+          "eeg_receipts_microeur": 0,
+          "reference_months": [
+            {
+              "reference_month": 0,
+              "records": 3222,
+              "electricity_millikwh": 86539770759,
+              "eeg_payments_microeur": 4952681380000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 1,
+              "records": 144,
+              "electricity_millikwh": 324400308,
+              "eeg_payments_microeur": 11581280000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 2,
+              "records": 109,
+              "electricity_millikwh": 358302053,
+              "eeg_payments_microeur": 19854170000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 3,
+              "records": 125,
+              "electricity_millikwh": 847966941,
+              "eeg_payments_microeur": 9696350000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 4,
+              "records": 161,
+              "electricity_millikwh": 2094125559,
+              "eeg_payments_microeur": 14511550000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 5,
+              "records": 142,
+              "electricity_millikwh": 2201037591,
+              "eeg_payments_microeur": 8358710000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 6,
+              "records": 136,
+              "electricity_millikwh": 1724894093,
+              "eeg_payments_microeur": 7775090000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 7,
+              "records": 130,
+              "electricity_millikwh": 949164337,
+              "eeg_payments_microeur": 21479740000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 8,
+              "records": 128,
+              "electricity_millikwh": 1058312561,
+              "eeg_payments_microeur": 16007980000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 9,
+              "records": 110,
+              "electricity_millikwh": 763436268,
+              "eeg_payments_microeur": 13650670000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 10,
+              "records": 93,
+              "electricity_millikwh": 383512857,
+              "eeg_payments_microeur": 5719150000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 11,
+              "records": 59,
+              "electricity_millikwh": 82899754,
+              "eeg_payments_microeur": 3944820000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 12,
+              "records": 56,
+              "electricity_millikwh": 50075580,
+              "eeg_payments_microeur": 2347130000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": "UNASSIGNED_BLANK",
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            }
+          ]
+        },
+        "5": {
+          "label": "Sonstiges",
+          "row_count": 232532,
+          "electricity_millikwh": 23456472083945,
+          "eeg_payments_microeur": 134503793250000,
+          "eeg_receipts_microeur": 131072408750000,
+          "reference_months": [
+            {
+              "reference_month": 0,
+              "records": 200083,
+              "electricity_millikwh": 23175553661632,
+              "eeg_payments_microeur": 129086772930000,
+              "eeg_receipts_microeur": 115508889370000
+            },
+            {
+              "reference_month": 1,
+              "records": 1235,
+              "electricity_millikwh": 8563819061,
+              "eeg_payments_microeur": 125445970000,
+              "eeg_receipts_microeur": 713630200000
+            },
+            {
+              "reference_month": 2,
+              "records": 1199,
+              "electricity_millikwh": 7809099693,
+              "eeg_payments_microeur": 113884750000,
+              "eeg_receipts_microeur": 739884940000
+            },
+            {
+              "reference_month": 3,
+              "records": 3141,
+              "electricity_millikwh": 7841246857,
+              "eeg_payments_microeur": 144026390000,
+              "eeg_receipts_microeur": 896598210000
+            },
+            {
+              "reference_month": 4,
+              "records": 3059,
+              "electricity_millikwh": 6561926109,
+              "eeg_payments_microeur": 97762540000,
+              "eeg_receipts_microeur": 934366950000
+            },
+            {
+              "reference_month": 5,
+              "records": 2990,
+              "electricity_millikwh": 6508943973,
+              "eeg_payments_microeur": 97280300000,
+              "eeg_receipts_microeur": 823531680000
+            },
+            {
+              "reference_month": 6,
+              "records": 2989,
+              "electricity_millikwh": 6302845414,
+              "eeg_payments_microeur": 99301650000,
+              "eeg_receipts_microeur": 1177671800000
+            },
+            {
+              "reference_month": 7,
+              "records": 3010,
+              "electricity_millikwh": 6278195136,
+              "eeg_payments_microeur": 93709950000,
+              "eeg_receipts_microeur": 1359795100000
+            },
+            {
+              "reference_month": 8,
+              "records": 3104,
+              "electricity_millikwh": 6172880113,
+              "eeg_payments_microeur": 92699920000,
+              "eeg_receipts_microeur": 2043178260000
+            },
+            {
+              "reference_month": 9,
+              "records": 3102,
+              "electricity_millikwh": 6562783924,
+              "eeg_payments_microeur": 102250900000,
+              "eeg_receipts_microeur": 2054941750000
+            },
+            {
+              "reference_month": 10,
+              "records": 2983,
+              "electricity_millikwh": 8053792752,
+              "eeg_payments_microeur": 125692940000,
+              "eeg_receipts_microeur": 1864132580000
+            },
+            {
+              "reference_month": 11,
+              "records": 2817,
+              "electricity_millikwh": 7919977807,
+              "eeg_payments_microeur": 126716460000,
+              "eeg_receipts_microeur": 1512647330000
+            },
+            {
+              "reference_month": 12,
+              "records": 2820,
+              "electricity_millikwh": 202342911474,
+              "eeg_payments_microeur": 4198248550000,
+              "eeg_receipts_microeur": 1443140580000
+            },
+            {
+              "reference_month": "UNASSIGNED_BLANK",
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            }
+          ]
+        }
+      },
+      "zip_sha256": "00f8324c5f44c1a45b890329fdc062d1aa7e4483895df6b8047342a56fa8724f",
+      "zip_bytes": 62315676,
+      "source_url": "https://www.netztransparenz.de/cdn/files/ff4ee575-7857-431e-f919-08def218fc48/tennet%20tso%20gmbh%20eeg-zahlungen%20bewegungsdaten%202025.zip",
+      "official_annual_premium_microeur": 4163332421170000,
+      "difference_movement_form2_vs_annual_premium_microeur": 0,
+      "remuneration_month_is_cash_transfer_date": false
+    },
+    "TransnetBW": {
+      "row_count": 1499225,
+      "csv_member_count": 2,
+      "extra_undeclared_trailing_data_rows": 0,
+      "unknown_nonzero_extra_rows": 0,
+      "by_marketing_form": {
+        "1": {
+          "label": "Einspeiseverguetung",
+          "row_count": 1155605,
+          "electricity_millikwh": 6776972044884,
+          "eeg_payments_microeur": 1612592186340000,
+          "eeg_receipts_microeur": -2554125600000,
+          "reference_months": [
+            {
+              "reference_month": 0,
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 1,
+              "records": 16196,
+              "electricity_millikwh": 16417949539,
+              "eeg_payments_microeur": 4530161800000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 2,
+              "records": 16188,
+              "electricity_millikwh": 21226186698,
+              "eeg_payments_microeur": 5899488000000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 3,
+              "records": 16235,
+              "electricity_millikwh": 47090280069,
+              "eeg_payments_microeur": 13181581300000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 4,
+              "records": 16177,
+              "electricity_millikwh": 66132617637,
+              "eeg_payments_microeur": 18302892930000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 5,
+              "records": 16230,
+              "electricity_millikwh": 74091695096,
+              "eeg_payments_microeur": 20284872110000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 6,
+              "records": 16147,
+              "electricity_millikwh": 77880309656,
+              "eeg_payments_microeur": 21279314260000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 7,
+              "records": 16166,
+              "electricity_millikwh": 63245743145,
+              "eeg_payments_microeur": 17488559190000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 8,
+              "records": 16288,
+              "electricity_millikwh": 67895861030,
+              "eeg_payments_microeur": 18630009640000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 9,
+              "records": 16320,
+              "electricity_millikwh": 39694943595,
+              "eeg_payments_microeur": 11020667850000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 10,
+              "records": 16524,
+              "electricity_millikwh": 29561983450,
+              "eeg_payments_microeur": 8084406150000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 11,
+              "records": 15883,
+              "electricity_millikwh": 18289728839,
+              "eeg_payments_microeur": 4976742610000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 12,
+              "records": 15725,
+              "electricity_millikwh": 13633082861,
+              "eeg_payments_microeur": 3598577950000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": "UNASSIGNED_BLANK",
+              "records": 961526,
+              "electricity_millikwh": 6241811663269,
+              "eeg_payments_microeur": 1465314912550000,
+              "eeg_receipts_microeur": -2554125600000
+            }
+          ]
+        },
+        "2": {
+          "label": "Marktpraemie",
+          "row_count": 265035,
+          "electricity_millikwh": 8550209447316,
+          "eeg_payments_microeur": 555361727340000,
+          "eeg_receipts_microeur": 0,
+          "reference_months": [
+            {
+              "reference_month": 0,
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 1,
+              "records": 23417,
+              "electricity_millikwh": 830409098997,
+              "eeg_payments_microeur": 31730849040000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 2,
+              "records": 22773,
+              "electricity_millikwh": 568430025475,
+              "eeg_payments_microeur": 24825273220000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 3,
+              "records": 21143,
+              "electricity_millikwh": 689230745956,
+              "eeg_payments_microeur": 46913774100000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 4,
+              "records": 21390,
+              "electricity_millikwh": 757218120007,
+              "eeg_payments_microeur": 56849169710000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 5,
+              "records": 21487,
+              "electricity_millikwh": 789894050201,
+              "eeg_payments_microeur": 64348291180000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 6,
+              "records": 21601,
+              "electricity_millikwh": 788989807798,
+              "eeg_payments_microeur": 65826871720000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 7,
+              "records": 22084,
+              "electricity_millikwh": 692526341132,
+              "eeg_payments_microeur": 45650165610000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 8,
+              "records": 21877,
+              "electricity_millikwh": 658313767682,
+              "eeg_payments_microeur": 52698537930000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 9,
+              "records": 22013,
+              "electricity_millikwh": 679587241090,
+              "eeg_payments_microeur": 46056445860000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 10,
+              "records": 22827,
+              "electricity_millikwh": 821345503452,
+              "eeg_payments_microeur": 50015947040000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 11,
+              "records": 22377,
+              "electricity_millikwh": 602576352587,
+              "eeg_payments_microeur": 34043739090000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 12,
+              "records": 22010,
+              "electricity_millikwh": 663737862123,
+              "eeg_payments_microeur": 35882943680000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": "UNASSIGNED_BLANK",
+              "records": 36,
+              "electricity_millikwh": 7950530816,
+              "eeg_payments_microeur": 519719160000,
+              "eeg_receipts_microeur": 0
+            }
+          ]
+        },
+        "3": {
+          "label": "Mieterstromzuschlag",
+          "row_count": 1111,
+          "electricity_millikwh": 5504951202,
+          "eeg_payments_microeur": 129577400000,
+          "eeg_receipts_microeur": 0,
+          "reference_months": [
+            {
+              "reference_month": 0,
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 1,
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 2,
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 3,
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 4,
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 5,
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 6,
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 7,
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 8,
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 9,
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 10,
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 11,
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 12,
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": "UNASSIGNED_BLANK",
+              "records": 1111,
+              "electricity_millikwh": 5504951202,
+              "eeg_payments_microeur": 129577400000,
+              "eeg_receipts_microeur": 0
+            }
+          ]
+        },
+        "4": {
+          "label": "Ausfallverguetung",
+          "row_count": 5544,
+          "electricity_millikwh": 26777466674,
+          "eeg_payments_microeur": 1410856590000,
+          "eeg_receipts_microeur": 0,
+          "reference_months": [
+            {
+              "reference_month": 0,
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 1,
+              "records": 545,
+              "electricity_millikwh": 515257862,
+              "eeg_payments_microeur": 37067820000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 2,
+              "records": 510,
+              "electricity_millikwh": 744297284,
+              "eeg_payments_microeur": 50837390000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 3,
+              "records": 550,
+              "electricity_millikwh": 1922331307,
+              "eeg_payments_microeur": 124465420000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 4,
+              "records": 369,
+              "electricity_millikwh": 2798234718,
+              "eeg_payments_microeur": 122366930000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 5,
+              "records": 566,
+              "electricity_millikwh": 3430941637,
+              "eeg_payments_microeur": 182281740000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 6,
+              "records": 515,
+              "electricity_millikwh": 3677372892,
+              "eeg_payments_microeur": 198859650000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 7,
+              "records": 532,
+              "electricity_millikwh": 2939767136,
+              "eeg_payments_microeur": 177807580000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 8,
+              "records": 381,
+              "electricity_millikwh": 2719486465,
+              "eeg_payments_microeur": 118878040000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 9,
+              "records": 342,
+              "electricity_millikwh": 1360719226,
+              "eeg_payments_microeur": 53711170000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 10,
+              "records": 289,
+              "electricity_millikwh": 681741891,
+              "eeg_payments_microeur": 37506970000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 11,
+              "records": 251,
+              "electricity_millikwh": 318935933,
+              "eeg_payments_microeur": 20442760000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 12,
+              "records": 250,
+              "electricity_millikwh": 290520538,
+              "eeg_payments_microeur": 11783090000,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": "UNASSIGNED_BLANK",
+              "records": 444,
+              "electricity_millikwh": 5377859785,
+              "eeg_payments_microeur": 274848030000,
+              "eeg_receipts_microeur": 0
+            }
+          ]
+        },
+        "5": {
+          "label": "Sonstiges",
+          "row_count": 71930,
+          "electricity_millikwh": 2568768364135,
+          "eeg_payments_microeur": 24729433130000,
+          "eeg_receipts_microeur": 28814041240000,
+          "reference_months": [
+            {
+              "reference_month": 0,
+              "records": 0,
+              "electricity_millikwh": 0,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 1,
+              "records": 1539,
+              "electricity_millikwh": 1677833254,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 2,
+              "records": 1546,
+              "electricity_millikwh": 2178235465,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 3,
+              "records": 1556,
+              "electricity_millikwh": 4252358529,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 4,
+              "records": 1564,
+              "electricity_millikwh": 5312201057,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 5,
+              "records": 1578,
+              "electricity_millikwh": 5783261332,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 6,
+              "records": 1587,
+              "electricity_millikwh": 6100126418,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 7,
+              "records": 1602,
+              "electricity_millikwh": 5860015570,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 8,
+              "records": 1615,
+              "electricity_millikwh": 5284674499,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 9,
+              "records": 1624,
+              "electricity_millikwh": 3626441332,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 10,
+              "records": 1613,
+              "electricity_millikwh": 2855112716,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 11,
+              "records": 1611,
+              "electricity_millikwh": 1899804224,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": 12,
+              "records": 1610,
+              "electricity_millikwh": 1499798399,
+              "eeg_payments_microeur": 0,
+              "eeg_receipts_microeur": 0
+            },
+            {
+              "reference_month": "UNASSIGNED_BLANK",
+              "records": 52885,
+              "electricity_millikwh": 2522438501340,
+              "eeg_payments_microeur": 24729433130000,
+              "eeg_receipts_microeur": 28814041240000
+            }
+          ]
+        }
+      },
+      "zip_sha256": "82540f1a3fc0cea75ca806824163d538048f4e383a63ed92e28b01b3779c49f6",
+      "zip_bytes": 29824290,
+      "source_url": "https://www.netztransparenz.de/cdn/files/a43d4021-c55e-420b-29d2-08defc51206b/transnetbw%20gmbh%20eeg-zahlungen%20bewegungsdaten%202025.zip",
+      "official_annual_premium_microeur": 555361727340000,
+      "difference_movement_form2_vs_annual_premium_microeur": 0,
+      "remuneration_month_is_cash_transfer_date": false
+    }
+  },
+  "privacy_restriction": "No installation, grid operator or MaStR identifiers or payment rows committed",
+  "limitations": [
+    "Published Monat is a support-period reference month (and often 0 for annual), not a dated bank remittance.",
+    "Public movement EEG_Zahlung and EEG_Einnahmen do not reconstruct the 2025 EEG account's transfer-date journal.",
+    "Marketing forms 1-5 must not be silently mapped to the full multiple-account support categories or fiscal tax expenditures.",
+    "A match of the official annual market-premium amount verifies annual recipient claims, not actual month-level cash disbursements.",
+    "2025 annual source published Sep 2026 and December 2025 source bank snapshot published Jan 2026 are different vintages.",
+    "No public installation-level unredacted data are mirrored to this research branch; source license and commercial reuse need external review."
+  ]
+}

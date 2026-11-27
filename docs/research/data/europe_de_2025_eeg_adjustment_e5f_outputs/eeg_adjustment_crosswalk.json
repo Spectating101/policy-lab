@@ -1,0 +1,28 @@
+{
+  "schema": "policylab.de_2025_eeg_adjustment_comparison_summary.e5f.v0.1",
+  "evidence_period": 2025,
+  "report_sources": {
+    "early_cash": "2430842aab15715fb3378ea0b1cf55fac2df10e6c9a404c009ec007e06662016",
+    "annual_pdf": "a582ff7d91fce66acdf135418e760557a7765ba5a54f51c02c3c8e9ab42ae0e9",
+    "annual_xlsx": "3a2375c45c25544ec627f2d3df72316bf7ff09f42f1d7a60a2847eb47c7746ac"
+  },
+  "recipient_annual": {
+    "feed_in_plus_premium_eur_cents": 1759174190820,
+    "other_categories_net_eur_cents": -5350322028,
+    "pre_correction_recipient_total_eur_cents": 1753823868792,
+    "prior_year_adjustment_eur_cents": 25067634971,
+    "final_adjusted_recipient_total_eur_cents": 1778891503763
+  },
+  "cash_account_difference": {
+    "earlier_2025_main_cash_outlay_eur_cents": 1851261395602,
+    "previous_naive_comparison_gap_eur_cents": 92087204782,
+    "additional_amount_visible_using_adjusted_annual_report_eur_cents": 19717312943,
+    "remaining_unmatched_accounting_difference_eur_cents": 72369891839,
+    "fraction_of_naive_gap_narrowed": 0.21411566,
+    "transaction_level_bridge_completed": false,
+    "classification": "UNMATCHED_DIFFERENT_CASH_TIMING_REPORT_VINTAGE_AND_RECIPIENT_COVERAGE"
+  },
+  "recipient_of_remaining_gap_identified": false,
+  "final_taxpayer_incidence_measured": false,
+  "policy_welfare_established": false
+}

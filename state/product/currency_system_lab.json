@@ -1,0 +1,174 @@
+{
+  "generated_at": "2026-06-07T09:14:30.951Z",
+  "title": "SolarPunk Currency System Lab",
+  "thesis": "SPK is network money issued against verified energy surplus: circulation-first settlement with optional energy exit, not a dollar clone or utility coupon.",
+  "monetary_model": {
+    "issuance_anchor": "verified_surplus_kwh",
+    "primary_use": "network_settlement",
+    "secondary_sink": "optional_energy_redemption",
+    "peg_policy": "off_by_default",
+    "unit_mode": "energy_native"
+  },
+  "source_evidence": {
+    "spk_contract": "0x8ceDa149EDE44078bf151b3334513916a84df820",
+    "currency_framework_contract": "contracts/SolarPunkCurrencySystem.sol",
+    "local_spk_loop": "docs/product/FIELD_RECEIPT_LOOP.md",
+    "mint_tx": "0x56fc987417f0d73e27cf29c81ad206bd2658c917eb7e5e67aececc54a732c75d",
+    "source_hash": "0xe3f1d7e10fbe38a0951943415121a25ca8b9e031634422576bb29ef9a576a5c8",
+    "attestation_hash": "0xd3c77958aa6f53cd1a5a8ed52c8898cf1376b8a5751e1598add5ab0c5cea558d",
+    "accepted_surplus_kwh": 2606.7,
+    "minted_spk_sepolia_dollar_translated": 130.1697,
+    "minted_spk_energy_native_model": 2604.0933,
+    "energy_price_usd_per_kwh": 0.05,
+    "reference_quote_only": true,
+    "daily_keeper_runs": 22,
+    "latest_keeper_run": "2026-05-18",
+    "launch_gate": "none"
+  },
+  "layers": [
+    {
+      "id": 1,
+      "name": "Public lab primitive",
+      "status": "real_public_testnet",
+      "claim": "Signed meter fixture data has produced a replay-protected SPK mint on Sepolia with public readback.",
+      "evidence": [
+        "docs/product/SPK_ATTESTED_MINT_PROOF.md",
+        "docs/product/SPK_PUBLIC_READBACK.md"
+      ],
+      "blocker_to_upgrade": null
+    },
+    {
+      "id": 2,
+      "name": "Local SPK settlement loop",
+      "status": "local_spk_settlement_loop",
+      "claim": "The accepted meter bundle now runs through a local end-to-end loop: SPK mint, invoice settlement, redemption burn, owed-kWh claim, and delivery resolution.",
+      "evidence": [
+        "docs/product/FIELD_RECEIPT_LOOP.md",
+        "state/product/field_receipt_loop.json"
+      ],
+      "blocker_to_upgrade": "Replace fixture meter data with one real meter or inverter export."
+    },
+    {
+      "id": 3,
+      "name": "Redeemable SPK framework",
+      "status": "local_contract_tested",
+      "claim": "SPK can be transferred into SolarPunkCurrencySystem, burned through redeemForEnergy, and recorded as an owed-kWh claim with fulfillment/shortfall/dispute states.",
+      "evidence": [
+        "contracts/SolarPunkCurrencySystem.sol",
+        "test/SolarPunkCurrencySystem.test.js"
+      ],
+      "blocker_to_upgrade": "Deploy beside the attested SPK proof stack and bind to one real redemption operator."
+    },
+    {
+      "id": 4,
+      "name": "Networked settlement framework",
+      "status": "local_contract_tested",
+      "claim": "SPK network payments are the primary money path; typed invoice settlement tracks GOODS/SERVICE/LABOR circulation with optional redemption as a secondary sink.",
+      "evidence": [
+        "contracts/SolarPunkCurrencySystem.sol",
+        "state/product/currency_system_lab.json",
+        "docs/product/NETWORK_MONEY.md"
+      ],
+      "blocker_to_upgrade": "Deploy and run one real invoice/counterparty settlement."
+    }
+  ],
+  "ledger": {
+    "actors": [
+      "taoyuan_rooftop_producer",
+      "meter_gateway_operator",
+      "maintenance_provider",
+      "community_energy_buyer",
+      "local_service_merchant"
+    ],
+    "transactions": [
+      {
+        "kind": "mint",
+        "from": null,
+        "to": "taoyuan_rooftop_producer",
+        "amount_units": 2604093300,
+        "amount_spk": 2604.0933,
+        "note": "SPK minted from verified surplus energy (issuance anchor)."
+      },
+      {
+        "kind": "network_payment",
+        "from": "taoyuan_rooftop_producer",
+        "to": "meter_gateway_operator",
+        "amount_units": 12000000,
+        "amount_spk": 12,
+        "note": "Producer pays gateway for attestation service (SERVICE).",
+        "payment_kind": "SERVICE"
+      },
+      {
+        "kind": "network_payment",
+        "from": "taoyuan_rooftop_producer",
+        "to": "maintenance_provider",
+        "amount_units": 40000000,
+        "amount_spk": 40,
+        "note": "Producer pays maintenance in SPK (LABOR).",
+        "payment_kind": "LABOR"
+      },
+      {
+        "kind": "network_payment",
+        "from": "taoyuan_rooftop_producer",
+        "to": "community_energy_buyer",
+        "amount_units": 180000000,
+        "amount_spk": 180,
+        "note": "Producer seeds local network circulation (NETWORK).",
+        "payment_kind": "NETWORK"
+      },
+      {
+        "kind": "network_payment",
+        "from": "community_energy_buyer",
+        "to": "local_service_merchant",
+        "amount_units": 55000000,
+        "amount_spk": 55,
+        "note": "Buyer spends SPK on local goods (GOODS).",
+        "payment_kind": "GOODS"
+      },
+      {
+        "kind": "network_payment",
+        "from": "local_service_merchant",
+        "to": "taoyuan_rooftop_producer",
+        "amount_units": 20000000,
+        "amount_spk": 20,
+        "note": "Merchant settles supply invoice back to producer (GOODS).",
+        "payment_kind": "GOODS"
+      },
+      {
+        "kind": "optional_redemption",
+        "from": "community_energy_buyer",
+        "to": "optional_energy_exit",
+        "amount_units": 15000000,
+        "amount_spk": 15,
+        "note": "Optional energy exit — secondary sink, not the primary money identity.",
+        "energy_kwh_equivalent": 15
+      }
+    ],
+    "balances": {
+      "taoyuan_rooftop_producer": 2392.0933,
+      "meter_gateway_operator": 12,
+      "maintenance_provider": 40,
+      "community_energy_buyer": 110,
+      "local_service_merchant": 35
+    },
+    "accounting": {
+      "minted_spk": 2604.0933,
+      "redeemed_spk": 15,
+      "active_supply_spk": 2589.0933,
+      "settlement_volume_spk": 307,
+      "velocity_ratio": 0.1179,
+      "circulation_share": 0.9534,
+      "redemption_share": 0.0466,
+      "redeemed_energy_kwh_equivalent": 15,
+      "remaining_energy_kwh_equivalent": 2589.0933,
+      "conservation_pass": true
+    }
+  },
+  "claim_boundaries": [
+    "Layer 1 is public Sepolia evidence.",
+    "Layer 2 is a deterministic local SPK loop, not a real external pilot.",
+    "Layers 3-4 now have local contract/test coverage, but no public deployment or real commercial adoption.",
+    "No token sale, mainnet readiness, yield, audit completion, or legal redemption claim is made.",
+    "The purpose is to move from local SPK coherence to a real meter export loop."
+  ]
+}

@@ -1,0 +1,34 @@
+# Needs gitleaks 8.25 or later: older versions ignore [[allowlists]] and its path conditions.
+# The security-secrets workflow pins GITLEAKS_VERSION for that reason.
+# Extends gitleaks' default rules. The generic api-key rule mistakes two value shapes in this
+# repository's evidence files for secrets:
+#   - case labels such as "14200-control" or "2107-stuck-2h" (PVDAQ system id + fault name);
+#   - SHA-256 content digests (64 lowercase hex), used as evidence and event identifiers.
+# The allowlist applies only when BOTH the path is an evidence file AND the value has one of those
+# shapes, so the same shapes anywhere else are still reported.
+title = "Policy Lab gitleaks config"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Evidence case labels and SHA-256 digests, in evidence files only"
+condition = "AND"
+paths = [
+  '''^docs/(?:planted-faults|pvdaq-[a-z0-9-]+|research)/.+\.json$''',
+  '''^applications/hardware-policy/evidence/.+\.json$''',
+  '''^\.gitleaksignore$''',
+]
+regexTarget = "secret"
+regexes = [
+  '''^\d{3,6}-[a-z0-9]+(?:-[a-z0-9]+)*$''',
+  '''^[0-9a-f]{64}$''',
+  '''^unequal_battery_\d{2}_\d{2}$''',
+]
+
+[[allowlists]]
+description = "S3 list-objects continuation tokens (public bucket page cursors) in download manifests"
+condition = "AND"
+paths = ['''^docs/(?:real-pass-check|pvdaq-[a-z0-9-]+)/manifest\.json$''']
+regexTarget = "match"
+regexes = ['''continuation-token=''']

@@ -1,0 +1,595 @@
+{
+  "generated_at": "2026-07-10T08:04:26.454Z",
+  "decision": "Launch the SolarPunk Public Lab; keep closed-pilot and paid/mainnet gates blocked until their missing controls are resolved.",
+  "recommended_current_launch": "public_testnet_product",
+  "next_build_target": "closed_testnet_pilot",
+  "modes": {
+    "public_testnet_product": {
+      "name": "public_testnet_product",
+      "label": "SolarPunk Public Lab",
+      "status": "launchable",
+      "passed_checks": 20,
+      "blocking_checks": 0,
+      "checks": [
+        {
+          "name": "SPK product proof exists",
+          "pass": true,
+          "blocking": true,
+          "message": "Signed meter bundle to SPK mint proof is present.",
+          "evidence": "docs/product/SPK_ATTESTED_MINT_PROOF.md"
+        },
+        {
+          "name": "Sepolia readback passes",
+          "pass": true,
+          "blocking": true,
+          "message": "Public readback confirms tx success, consumed attestation hash, consumed source hash, recipient balance, and cumulative surplus.",
+          "evidence": "docs/product/SPK_PUBLIC_READBACK.md"
+        },
+        {
+          "name": "Source verified proof stack",
+          "pass": true,
+          "blocking": true,
+          "message": "Attested SPK proof contracts are source-verified on Sepolia.",
+          "evidence": "docs/project/ATTESTED_SPK_DEPLOYMENT.md"
+        },
+        {
+          "name": "Daily keeper evidence archive exists",
+          "pass": true,
+          "blocking": true,
+          "message": "Keeper retired for Public Lab v1; archive has 44 successful runs (last 2026-07-06, 4 days ago).",
+          "evidence": "docs/project/LEGACY_AUTOMATION.md"
+        },
+        {
+          "name": "Frontend proof surface exists",
+          "pass": true,
+          "blocking": true,
+          "message": "Frontend has Public Lab landing and SPK v1 console.",
+          "evidence": "frontend/src"
+        },
+        {
+          "name": "Pilot CSV proof exists",
+          "pass": true,
+          "blocking": true,
+          "message": "Pilot CSV proof produces accepted readings, source hash, and SPK mint preview.",
+          "evidence": "docs/product/PILOT_CSV_RECEIPT.md"
+        },
+        {
+          "name": "Inverter/meter adapter output exists",
+          "pass": true,
+          "blocking": true,
+          "message": "Cumulative inverter/meter adapter output feeds the signed-reading verifier and produces an accepted surplus bundle.",
+          "evidence": "docs/product/INVERTER_METER_ADAPTER.md"
+        },
+        {
+          "name": "Hardware provenance model exists",
+          "pass": true,
+          "blocking": true,
+          "message": "Hardware assurance tiers, risk haircuts, issuance caps, and pilot upgrade evidence are explicit.",
+          "evidence": "docs/product/HARDWARE_PROVENANCE_MODEL.md"
+        },
+        {
+          "name": "Closed pilot execution package exists",
+          "pass": true,
+          "blocking": true,
+          "message": "Closed-pilot path is mapped to concrete operator inputs, commands, acceptance criteria, and owners.",
+          "evidence": "docs/product/CLOSED_PILOT_EXECUTION_PACKAGE.md"
+        },
+        {
+          "name": "Public solar data replay exists",
+          "pass": true,
+          "blocking": true,
+          "message": "Public historical rooftop-solar data is replayed through the SPK verifier and mint math without claiming live hardware provenance.",
+          "evidence": "docs/product/PUBLIC_SOLAR_DATA_REPLAY.md"
+        },
+        {
+          "name": "NREL solar training baseline exists",
+          "pass": true,
+          "blocking": true,
+          "message": "NREL/PVWatts baseline creates public modeled daily rows for SPK forecasting, anomaly scoring, and future model training without storing the API key.",
+          "evidence": "docs/product/NREL_SOLAR_TRAINING_LAB.md"
+        },
+        {
+          "name": "NREL solar map scenarios exist",
+          "pass": true,
+          "blocking": true,
+          "message": "NREL/PVWatts compact map scenarios provide frontend-ready modeled solar points without storing hourly or daily traces.",
+          "evidence": "docs/product/NREL_SOLAR_MAP_SCENARIOS.md"
+        },
+        {
+          "name": "Generic operator intake exists",
+          "pass": true,
+          "blocking": true,
+          "message": "A reusable operator CSV intake path validates solar exports, computes eligible surplus, and generates an SPK mint preview/case study.",
+          "evidence": "docs/product/OPERATOR_DATA_INTAKE.md"
+        },
+        {
+          "name": "SPK intelligence layer exists",
+          "pass": true,
+          "blocking": true,
+          "message": "Off-chain intelligence layer scores energy claims, provenance, forecast, finance readiness, and adversarial checks without controlling minting.",
+          "evidence": "docs/product/SPK_INTELLIGENCE_LAYER.md"
+        },
+        {
+          "name": "Pilot-stack currency drill passes",
+          "pass": true,
+          "blocking": true,
+          "message": "Governed-style local SPK stack executes mint, payment, redemption, and delivery accounting as one cryptocurrency system.",
+          "evidence": "docs/product/PILOT_STACK_CURRENCY_DRILL.md"
+        },
+        {
+          "name": "Monetary stress harness passes",
+          "pass": true,
+          "blocking": true,
+          "message": "Redemption-wave and shortfall scenarios preserve accounting conservation and expose reserve gaps.",
+          "evidence": "docs/product/MONETARY_STRESS_HARNESS.md"
+        },
+        {
+          "name": "Energy-money simulation exists",
+          "pass": true,
+          "blocking": true,
+          "message": "Measured keeper resource signals drive a transparent SPK issuance, settlement, redemption, and reserve simulation.",
+          "evidence": "docs/product/ENERGY_MONEY_SIMULATION.md"
+        },
+        {
+          "name": "SPK finance dossier exists",
+          "pass": true,
+          "blocking": true,
+          "message": "Finance dossier exposes income statement, break-even fee-base gap, balance-sheet liability, and closed-pilot finance stack.",
+          "evidence": "docs/product/SPK_FINANCE_DOSSIER.md"
+        },
+        {
+          "name": "Empirical finance backtest exists",
+          "pass": true,
+          "blocking": true,
+          "message": "Historical NASA POWER resource data is converted into project-finance distributions, DSCR, payback, and reserve-at-risk values.",
+          "evidence": "docs/product/EMPIRICAL_FINANCE_BACKTEST.md"
+        },
+        {
+          "name": "Economic launch readiness exists",
+          "pass": true,
+          "blocking": true,
+          "message": "Empirical resource economics are converted into DSCR targets, required realized $/kWh, capex ceilings, support gaps, and launch decisions.",
+          "evidence": "docs/product/ECONOMIC_LAUNCH_READINESS.md"
+        }
+      ]
+    },
+    "closed_testnet_pilot": {
+      "name": "closed_testnet_pilot",
+      "label": "Closed testnet pilot",
+      "status": "blocked",
+      "passed_checks": 21,
+      "blocking_checks": 4,
+      "checks": [
+        {
+          "name": "SPK product proof exists",
+          "pass": true,
+          "blocking": true,
+          "message": "Signed meter bundle to SPK mint proof is present.",
+          "evidence": "docs/product/SPK_ATTESTED_MINT_PROOF.md"
+        },
+        {
+          "name": "Sepolia readback passes",
+          "pass": true,
+          "blocking": true,
+          "message": "Public readback confirms tx success, consumed attestation hash, consumed source hash, recipient balance, and cumulative surplus.",
+          "evidence": "docs/product/SPK_PUBLIC_READBACK.md"
+        },
+        {
+          "name": "Source verified proof stack",
+          "pass": true,
+          "blocking": true,
+          "message": "Attested SPK proof contracts are source-verified on Sepolia.",
+          "evidence": "docs/project/ATTESTED_SPK_DEPLOYMENT.md"
+        },
+        {
+          "name": "Daily keeper evidence archive exists",
+          "pass": true,
+          "blocking": true,
+          "message": "Keeper retired for Public Lab v1; archive has 44 successful runs (last 2026-07-06, 4 days ago).",
+          "evidence": "docs/project/LEGACY_AUTOMATION.md"
+        },
+        {
+          "name": "Frontend proof surface exists",
+          "pass": true,
+          "blocking": true,
+          "message": "Frontend has Public Lab landing and SPK v1 console.",
+          "evidence": "frontend/src"
+        },
+        {
+          "name": "Pilot CSV proof exists",
+          "pass": true,
+          "blocking": true,
+          "message": "Pilot CSV proof produces accepted readings, source hash, and SPK mint preview.",
+          "evidence": "docs/product/PILOT_CSV_RECEIPT.md"
+        },
+        {
+          "name": "Inverter/meter adapter output exists",
+          "pass": true,
+          "blocking": true,
+          "message": "Cumulative inverter/meter adapter output feeds the signed-reading verifier and produces an accepted surplus bundle.",
+          "evidence": "docs/product/INVERTER_METER_ADAPTER.md"
+        },
+        {
+          "name": "Hardware provenance model exists",
+          "pass": true,
+          "blocking": true,
+          "message": "Hardware assurance tiers, risk haircuts, issuance caps, and pilot upgrade evidence are explicit.",
+          "evidence": "docs/product/HARDWARE_PROVENANCE_MODEL.md"
+        },
+        {
+          "name": "Closed pilot execution package exists",
+          "pass": true,
+          "blocking": true,
+          "message": "Closed-pilot path is mapped to concrete operator inputs, commands, acceptance criteria, and owners.",
+          "evidence": "docs/product/CLOSED_PILOT_EXECUTION_PACKAGE.md"
+        },
+        {
+          "name": "Public solar data replay exists",
+          "pass": true,
+          "blocking": true,
+          "message": "Public historical rooftop-solar data is replayed through the SPK verifier and mint math without claiming live hardware provenance.",
+          "evidence": "docs/product/PUBLIC_SOLAR_DATA_REPLAY.md"
+        },
+        {
+          "name": "NREL solar training baseline exists",
+          "pass": true,
+          "blocking": true,
+          "message": "NREL/PVWatts baseline creates public modeled daily rows for SPK forecasting, anomaly scoring, and future model training without storing the API key.",
+          "evidence": "docs/product/NREL_SOLAR_TRAINING_LAB.md"
+        },
+        {
+          "name": "NREL solar map scenarios exist",
+          "pass": true,
+          "blocking": true,
+          "message": "NREL/PVWatts compact map scenarios provide frontend-ready modeled solar points without storing hourly or daily traces.",
+          "evidence": "docs/product/NREL_SOLAR_MAP_SCENARIOS.md"
+        },
+        {
+          "name": "Generic operator intake exists",
+          "pass": true,
+          "blocking": true,
+          "message": "A reusable operator CSV intake path validates solar exports, computes eligible surplus, and generates an SPK mint preview/case study.",
+          "evidence": "docs/product/OPERATOR_DATA_INTAKE.md"
+        },
+        {
+          "name": "SPK intelligence layer exists",
+          "pass": true,
+          "blocking": true,
+          "message": "Off-chain intelligence layer scores energy claims, provenance, forecast, finance readiness, and adversarial checks without controlling minting.",
+          "evidence": "docs/product/SPK_INTELLIGENCE_LAYER.md"
+        },
+        {
+          "name": "Pilot-stack currency drill passes",
+          "pass": true,
+          "blocking": true,
+          "message": "Governed-style local SPK stack executes mint, payment, redemption, and delivery accounting as one cryptocurrency system.",
+          "evidence": "docs/product/PILOT_STACK_CURRENCY_DRILL.md"
+        },
+        {
+          "name": "Monetary stress harness passes",
+          "pass": true,
+          "blocking": true,
+          "message": "Redemption-wave and shortfall scenarios preserve accounting conservation and expose reserve gaps.",
+          "evidence": "docs/product/MONETARY_STRESS_HARNESS.md"
+        },
+        {
+          "name": "Energy-money simulation exists",
+          "pass": true,
+          "blocking": true,
+          "message": "Measured keeper resource signals drive a transparent SPK issuance, settlement, redemption, and reserve simulation.",
+          "evidence": "docs/product/ENERGY_MONEY_SIMULATION.md"
+        },
+        {
+          "name": "SPK finance dossier exists",
+          "pass": true,
+          "blocking": true,
+          "message": "Finance dossier exposes income statement, break-even fee-base gap, balance-sheet liability, and closed-pilot finance stack.",
+          "evidence": "docs/product/SPK_FINANCE_DOSSIER.md"
+        },
+        {
+          "name": "Empirical finance backtest exists",
+          "pass": true,
+          "blocking": true,
+          "message": "Historical NASA POWER resource data is converted into project-finance distributions, DSCR, payback, and reserve-at-risk values.",
+          "evidence": "docs/product/EMPIRICAL_FINANCE_BACKTEST.md"
+        },
+        {
+          "name": "Economic launch readiness exists",
+          "pass": true,
+          "blocking": true,
+          "message": "Empirical resource economics are converted into DSCR targets, required realized $/kWh, capex ceilings, support gaps, and launch decisions.",
+          "evidence": "docs/product/ECONOMIC_LAUNCH_READINESS.md"
+        },
+        {
+          "name": "Governed attested-SPK deployment",
+          "pass": false,
+          "blocking": true,
+          "message": "Current attested deployment scope is public-attested-spk-proof; closed pilot needs governed Safe/admin role separation.",
+          "evidence": "state/deployments/sepolia_attested_spk_deploy.json"
+        },
+        {
+          "name": "Real meter or inverter adapter",
+          "pass": false,
+          "blocking": true,
+          "message": "Current public mint batch batch_2026_02_12_a is fixture/proof data and inverter adapter real_operator_source is false; closed pilot needs one real operator meter or inverter export.",
+          "evidence": "docs/product/INVERTER_METER_ADAPTER.md"
+        },
+        {
+          "name": "Hardware provenance clears pilot tier",
+          "pass": false,
+          "blocking": true,
+          "message": "Current hardware level is L0 (Adapter sample or fixture); closed pilot needs L2 or better real-operator evidence.",
+          "evidence": "docs/product/HARDWARE_PROVENANCE_MODEL.md"
+        },
+        {
+          "name": "Anchor economics or support terms",
+          "pass": false,
+          "blocking": true,
+          "message": "Current economics need anchor tariff/PPA, capex reduction, or support capital; best current p50 DSCR is 0.3764x and the lowest absolute pilot support gap is $2875.48.",
+          "evidence": "docs/product/ECONOMIC_LAUNCH_READINESS.md"
+        },
+        {
+          "name": "Pilot terms are drafted",
+          "pass": true,
+          "blocking": false,
+          "message": "Pilot plan exists; it still needs named counterparty details before execution.",
+          "evidence": "docs/specs/PILOT_PLAN.md"
+        },
+        {
+          "name": "Governance runbook exists",
+          "pass": true,
+          "blocking": true,
+          "message": "Governance status includes operations handbook and role matrix.",
+          "evidence": "docs/project/GOVERNANCE_STATUS.md"
+        },
+        {
+          "name": "Pilot-stack deploy/readback scaffold exists",
+          "pass": true,
+          "blocking": false,
+          "message": "Governed SPK + treasury + currency-system pilot stack has deployment and readback scripts.",
+          "evidence": "docs/project/PILOT_STACK_DEPLOYMENT.md"
+        }
+      ]
+    },
+    "paid_mainnet_product": {
+      "name": "paid_mainnet_product",
+      "label": "Paid/mainnet product",
+      "status": "blocked",
+      "passed_checks": 21,
+      "blocking_checks": 9,
+      "checks": [
+        {
+          "name": "SPK product proof exists",
+          "pass": true,
+          "blocking": true,
+          "message": "Signed meter bundle to SPK mint proof is present.",
+          "evidence": "docs/product/SPK_ATTESTED_MINT_PROOF.md"
+        },
+        {
+          "name": "Sepolia readback passes",
+          "pass": true,
+          "blocking": true,
+          "message": "Public readback confirms tx success, consumed attestation hash, consumed source hash, recipient balance, and cumulative surplus.",
+          "evidence": "docs/product/SPK_PUBLIC_READBACK.md"
+        },
+        {
+          "name": "Source verified proof stack",
+          "pass": true,
+          "blocking": true,
+          "message": "Attested SPK proof contracts are source-verified on Sepolia.",
+          "evidence": "docs/project/ATTESTED_SPK_DEPLOYMENT.md"
+        },
+        {
+          "name": "Daily keeper evidence archive exists",
+          "pass": true,
+          "blocking": true,
+          "message": "Keeper retired for Public Lab v1; archive has 44 successful runs (last 2026-07-06, 4 days ago).",
+          "evidence": "docs/project/LEGACY_AUTOMATION.md"
+        },
+        {
+          "name": "Frontend proof surface exists",
+          "pass": true,
+          "blocking": true,
+          "message": "Frontend has Public Lab landing and SPK v1 console.",
+          "evidence": "frontend/src"
+        },
+        {
+          "name": "Pilot CSV proof exists",
+          "pass": true,
+          "blocking": true,
+          "message": "Pilot CSV proof produces accepted readings, source hash, and SPK mint preview.",
+          "evidence": "docs/product/PILOT_CSV_RECEIPT.md"
+        },
+        {
+          "name": "Inverter/meter adapter output exists",
+          "pass": true,
+          "blocking": true,
+          "message": "Cumulative inverter/meter adapter output feeds the signed-reading verifier and produces an accepted surplus bundle.",
+          "evidence": "docs/product/INVERTER_METER_ADAPTER.md"
+        },
+        {
+          "name": "Hardware provenance model exists",
+          "pass": true,
+          "blocking": true,
+          "message": "Hardware assurance tiers, risk haircuts, issuance caps, and pilot upgrade evidence are explicit.",
+          "evidence": "docs/product/HARDWARE_PROVENANCE_MODEL.md"
+        },
+        {
+          "name": "Closed pilot execution package exists",
+          "pass": true,
+          "blocking": true,
+          "message": "Closed-pilot path is mapped to concrete operator inputs, commands, acceptance criteria, and owners.",
+          "evidence": "docs/product/CLOSED_PILOT_EXECUTION_PACKAGE.md"
+        },
+        {
+          "name": "Public solar data replay exists",
+          "pass": true,
+          "blocking": true,
+          "message": "Public historical rooftop-solar data is replayed through the SPK verifier and mint math without claiming live hardware provenance.",
+          "evidence": "docs/product/PUBLIC_SOLAR_DATA_REPLAY.md"
+        },
+        {
+          "name": "NREL solar training baseline exists",
+          "pass": true,
+          "blocking": true,
+          "message": "NREL/PVWatts baseline creates public modeled daily rows for SPK forecasting, anomaly scoring, and future model training without storing the API key.",
+          "evidence": "docs/product/NREL_SOLAR_TRAINING_LAB.md"
+        },
+        {
+          "name": "NREL solar map scenarios exist",
+          "pass": true,
+          "blocking": true,
+          "message": "NREL/PVWatts compact map scenarios provide frontend-ready modeled solar points without storing hourly or daily traces.",
+          "evidence": "docs/product/NREL_SOLAR_MAP_SCENARIOS.md"
+        },
+        {
+          "name": "Generic operator intake exists",
+          "pass": true,
+          "blocking": true,
+          "message": "A reusable operator CSV intake path validates solar exports, computes eligible surplus, and generates an SPK mint preview/case study.",
+          "evidence": "docs/product/OPERATOR_DATA_INTAKE.md"
+        },
+        {
+          "name": "SPK intelligence layer exists",
+          "pass": true,
+          "blocking": true,
+          "message": "Off-chain intelligence layer scores energy claims, provenance, forecast, finance readiness, and adversarial checks without controlling minting.",
+          "evidence": "docs/product/SPK_INTELLIGENCE_LAYER.md"
+        },
+        {
+          "name": "Pilot-stack currency drill passes",
+          "pass": true,
+          "blocking": true,
+          "message": "Governed-style local SPK stack executes mint, payment, redemption, and delivery accounting as one cryptocurrency system.",
+          "evidence": "docs/product/PILOT_STACK_CURRENCY_DRILL.md"
+        },
+        {
+          "name": "Monetary stress harness passes",
+          "pass": true,
+          "blocking": true,
+          "message": "Redemption-wave and shortfall scenarios preserve accounting conservation and expose reserve gaps.",
+          "evidence": "docs/product/MONETARY_STRESS_HARNESS.md"
+        },
+        {
+          "name": "Energy-money simulation exists",
+          "pass": true,
+          "blocking": true,
+          "message": "Measured keeper resource signals drive a transparent SPK issuance, settlement, redemption, and reserve simulation.",
+          "evidence": "docs/product/ENERGY_MONEY_SIMULATION.md"
+        },
+        {
+          "name": "SPK finance dossier exists",
+          "pass": true,
+          "blocking": true,
+          "message": "Finance dossier exposes income statement, break-even fee-base gap, balance-sheet liability, and closed-pilot finance stack.",
+          "evidence": "docs/product/SPK_FINANCE_DOSSIER.md"
+        },
+        {
+          "name": "Empirical finance backtest exists",
+          "pass": true,
+          "blocking": true,
+          "message": "Historical NASA POWER resource data is converted into project-finance distributions, DSCR, payback, and reserve-at-risk values.",
+          "evidence": "docs/product/EMPIRICAL_FINANCE_BACKTEST.md"
+        },
+        {
+          "name": "Economic launch readiness exists",
+          "pass": true,
+          "blocking": true,
+          "message": "Empirical resource economics are converted into DSCR targets, required realized $/kWh, capex ceilings, support gaps, and launch decisions.",
+          "evidence": "docs/product/ECONOMIC_LAUNCH_READINESS.md"
+        },
+        {
+          "name": "Governed attested-SPK deployment",
+          "pass": false,
+          "blocking": true,
+          "message": "Current attested deployment scope is public-attested-spk-proof; closed pilot needs governed Safe/admin role separation.",
+          "evidence": "state/deployments/sepolia_attested_spk_deploy.json"
+        },
+        {
+          "name": "Real meter or inverter adapter",
+          "pass": false,
+          "blocking": true,
+          "message": "Current public mint batch batch_2026_02_12_a is fixture/proof data and inverter adapter real_operator_source is false; closed pilot needs one real operator meter or inverter export.",
+          "evidence": "docs/product/INVERTER_METER_ADAPTER.md"
+        },
+        {
+          "name": "Hardware provenance clears pilot tier",
+          "pass": false,
+          "blocking": true,
+          "message": "Current hardware level is L0 (Adapter sample or fixture); closed pilot needs L2 or better real-operator evidence.",
+          "evidence": "docs/product/HARDWARE_PROVENANCE_MODEL.md"
+        },
+        {
+          "name": "Anchor economics or support terms",
+          "pass": false,
+          "blocking": true,
+          "message": "Current economics need anchor tariff/PPA, capex reduction, or support capital; best current p50 DSCR is 0.3764x and the lowest absolute pilot support gap is $2875.48.",
+          "evidence": "docs/product/ECONOMIC_LAUNCH_READINESS.md"
+        },
+        {
+          "name": "Pilot terms are drafted",
+          "pass": true,
+          "blocking": false,
+          "message": "Pilot plan exists; it still needs named counterparty details before execution.",
+          "evidence": "docs/specs/PILOT_PLAN.md"
+        },
+        {
+          "name": "Governance runbook exists",
+          "pass": true,
+          "blocking": true,
+          "message": "Governance status includes operations handbook and role matrix.",
+          "evidence": "docs/project/GOVERNANCE_STATUS.md"
+        },
+        {
+          "name": "Pilot-stack deploy/readback scaffold exists",
+          "pass": true,
+          "blocking": false,
+          "message": "Governed SPK + treasury + currency-system pilot stack has deployment and readback scripts.",
+          "evidence": "docs/project/PILOT_STACK_DEPLOYMENT.md"
+        },
+        {
+          "name": "External audit complete",
+          "pass": false,
+          "blocking": true,
+          "message": "External audit status is NOT_STARTED; paid/mainnet launch remains blocked.",
+          "evidence": "docs/project/SECURITY_AUDIT_STATUS.json"
+        },
+        {
+          "name": "Paid launch economics ready",
+          "pass": false,
+          "blocking": true,
+          "message": "Paid launch economics status is blocked_by_unit_economics_and_protocol_revenue.",
+          "evidence": "docs/product/ECONOMIC_LAUNCH_READINESS.md"
+        },
+        {
+          "name": "Legal and commercial scope complete",
+          "pass": false,
+          "blocking": true,
+          "message": "No launch terms file exists for token classification, redemption obligations, user eligibility, and jurisdictional limits.",
+          "evidence": "docs/product/LEGAL_AND_COMMERCIAL_SCOPE.md"
+        },
+        {
+          "name": "Production redemption policy complete",
+          "pass": false,
+          "blocking": true,
+          "message": "No production redemption policy exists for what SPK holders can redeem, from whom, and under which caps.",
+          "evidence": "docs/product/REDEMPTION_POLICY.md"
+        },
+        {
+          "name": "Mainnet or L2 production deployment recorded",
+          "pass": false,
+          "blocking": true,
+          "message": "No production deployment proof exists.",
+          "evidence": "state/deployments/production_spk_deploy.json"
+        }
+      ]
+    }
+  },
+  "next_actions": [
+    "Launch the SolarPunk Public Lab now: demo, docs, Sepolia proof, meter CSV onboarding, operator data intake, inverter adapter sample, public solar replay, NREL/PVWatts training/map baselines, hardware provenance model, and closed-pilot execution package.",
+    "Next build target: governed attested-SPK redeploy, one real operator meter/inverter export through the adapter, and anchor economics that clear the launch-readiness thresholds.",
+    "Use the economic launch-readiness gate to size required realized $/kWh, max capex, support capital, and service-revenue terms before promising a pilot.",
+    "Use the monetary stress harness to size any named reserve before promising redemption.",
+    "Keep paid/mainnet launch blocked until audit, legal scope, redemption policy, economic terms, and shortfall policy are resolved."
+  ]
+}

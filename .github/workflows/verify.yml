@@ -1,0 +1,46 @@
+name: Verify
+
+# One job, one command: the same `npm run verify` that runs locally and in repo-check.
+# It covers contracts, the decision core, the toolkit, the foundation and applications, the SolarPunk
+# pipeline, the MCP server, the research pilots, every script and study, the frontend and its build,
+# Python, the product standard, the current surface, the preflight and public governance.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.21.1'
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install
+        run: |
+          npm ci
+          npm --prefix frontend ci
+          npm --prefix packages/policy-lab-mcp ci
+          python -m pip install --upgrade pip
+          pip install pytest pytest-timeout numpy pandas scipy requests
+      - name: Verify everything
+        run: node scripts/verify_repo.mjs --tier full --json verify-report.json
+      - name: Keep the report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verify-report
+          path: verify-report.json

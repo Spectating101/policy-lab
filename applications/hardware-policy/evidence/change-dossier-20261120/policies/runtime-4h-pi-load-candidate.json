@@ -1,0 +1,33 @@
+{
+  "schema": "policylab.hardware_policy.v1",
+  "id": "portable-runtime-4h-pi-load-candidate",
+  "version": "1.0.0",
+  "scope": "digital_design",
+  "enabled": true,
+  "constraints": [
+    {
+      "id": "work-runtime",
+      "fact": "metric.work_runtime_lower_h",
+      "operator": ">=",
+      "value": 4,
+      "unit": "h"
+    }
+  ],
+  "revision_requirements": {
+    "minimum_work_runtime_h": 4.0
+  },
+  "design_candidates": [
+    {
+      "id": "pi-work-load-budget",
+      "target": "work-runtime",
+      "model": "runtime_inverse_to_work_power",
+      "power_fact": "metric.work_system_power_w",
+      "adjust": "requirement.pi_work_current_a",
+      "supply_voltage_v": 5,
+      "export_resolution": 0.001,
+      "step": 0.001,
+      "minimum": 0.4,
+      "basis": "HS models Fielddeck work power as supply_voltage_v x (Pi + keyboard + fan current) + display power with supply_voltage_v = 5 V (design.json engineering_assumptions), and runtime as usable bank energy / work power. pi_work_current_a is the only HS-adjustable input with room to move runtime (keyboard_current_a is 0.1 A with a 0.02 A floor); bank capacity is fixed in the design and is not an HS revision input. The minimum is HS's registered lower bound for pi_work_current_a."
+    }
+  ]
+}

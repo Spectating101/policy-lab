@@ -1,0 +1,16 @@
+{
+  "baseline_commit": "9b952e6f4f068370e845003b7a12afae391cb2b6",
+  "selection_commit": "defe39b519cc2d9201f19cb09bd6eebfc1f86fd5",
+  "cohort_lock_commit": "d7c18d28763af570ac1bd1365fa22fec8f1c6592",
+  "node": "v24.18.0",
+  "npm": "11.16.0",
+  "sha256": {
+    "docs/TRY_IT.md": "388f642ba4ed5e181f22e75b30b224857dc20a6cf00dec09bb628ae5e716bb9c",
+    "packages/constraint-core/src/fleetScreen.js": "9828731771339459d1d332815e4773d5c42c044e30a069bf16efa2ee212faaea",
+    "packages/constraint-core/src/contextChecks.js": "061ff27e26a8d79ec31c4ad064527ebe4f2f51cf9c70d332a3c49cd72580b2c7",
+    "packages/constraint-core/src/screenCsv.js": "9784d0ce4fd112fe01efc0ffcaac719a713dd3e2d7a781921e6b301129a1ba9a",
+    "packages/policy-lab/bin/screen.mjs": "a54472d00852d18d2041c298b7665b21642a3a4850343347cd89d431471c8209",
+    "downloads/pvdaq-subdaily/policy-lab-verification-0.1.0-rc.1.tgz": "5a5fa71703d8f7dc0d72bcfc223c46910ecf85075b743b7e128638fe979e011a"
+  },
+  "planted_data_created": false
+}

@@ -1,0 +1,160 @@
+{
+  "data_rights": "Open-Meteo historical ERA5 free API for noncommercial uses; public PVDAQ source licensing to be separately checked",
+  "external_era5": {
+    "june_seen_2020": {
+      "ac_extract_gzip_sha256": "e6194084f705981617a87376f803a84add032a4c15490e4f3be1f05e06e9ad0a",
+      "ac_extract_records": 9653,
+      "ac_extract_source_sha256": "264833ecaebb5f884f3102deb167732b9ace675cb1781fce4ace8315ad2aa235",
+      "bytes": 11083,
+      "hours": 240,
+      "model": "ERA5, historical reanalysis not an operational weather forecast",
+      "original_sha256": "883f26921ba7e0b823406a263efae2805d28546971469be9607659a81f0441e6",
+      "relative_path": "docs/research/data/external_engines/e6f_pvdaq_weather_inputs/june_seen_2020_era5_original.json",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=39.7406&longitude=-105.1774&start_date=2020-06-09&end_date=2020-06-18&hourly=shortwave_radiation%2Cdirect_normal_irradiance%2Cdiffuse_radiation%2Ctemperature_2m%2Cwind_speed_10m&timezone=GMT&models=era5&wind_speed_unit=ms"
+    },
+    "september_unseen_2020": {
+      "ac_extract_gzip_sha256": "2775c4b65f6eef625eb9d2eef22c500c23d0d500573ab1083266304d94aa57cf",
+      "ac_extract_records": 10080,
+      "ac_extract_source_sha256": "61fc710725194de4822980feb3e726a22b33d4fdc822c52a26e2e6a1fde54cf0",
+      "bytes": 10883,
+      "hours": 240,
+      "model": "ERA5, historical reanalysis not an operational weather forecast",
+      "original_sha256": "ded0d4480b64aab4338eef91c7da50ca63c335e86c91184d1eecfc1048692c7a",
+      "relative_path": "docs/research/data/external_engines/e6f_pvdaq_weather_inputs/september_unseen_2020_era5_original.json",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=39.7406&longitude=-105.1774&start_date=2020-09-09&end_date=2020-09-18&hourly=shortwave_radiation%2Cdirect_normal_irradiance%2Cdiffuse_radiation%2Ctemperature_2m%2Cwind_speed_10m&timezone=GMT&models=era5&wind_speed_unit=ms"
+    }
+  },
+  "measured_site_sensor_inputs_used_for_weather_only_model": false,
+  "original_pvdaq": [
+    {
+      "ac_channel_records": 1379,
+      "all_original_rows": 20685,
+      "date": "2020-06-10",
+      "object_key": "pvdaq/parquet/pvdata/system_id=4/year=2020/month=6/day=10/system_4__date_2020_06_10.snappy.000.parquet",
+      "original_bytes": 248455,
+      "original_sha256": "2274d96b1a9d0d1be9e95860ca6f12dc50f49ea4ce21c5c8dda04877b94f06a8",
+      "period": "june_seen_2020"
+    },
+    {
+      "ac_channel_records": 1379,
+      "all_original_rows": 20685,
+      "date": "2020-06-11",
+      "object_key": "pvdaq/parquet/pvdata/system_id=4/year=2020/month=6/day=11/system_4__date_2020_06_11.snappy.000.parquet",
+      "original_bytes": 247650,
+      "original_sha256": "5ff30692345d6bf045eed1c071f18d08260528f258edeafb2c0c8f9589ce103c",
+      "period": "june_seen_2020"
+    },
+    {
+      "ac_channel_records": 1379,
+      "all_original_rows": 20685,
+      "date": "2020-06-12",
+      "object_key": "pvdaq/parquet/pvdata/system_id=4/year=2020/month=6/day=12/system_4__date_2020_06_12.snappy.000.parquet",
+      "original_bytes": 248030,
+      "original_sha256": "fe79f6933cd0859189e86494938f118cd5ccf7efce01b6ce5b87dcfcea59a907",
+      "period": "june_seen_2020"
+    },
+    {
+      "ac_channel_records": 1379,
+      "all_original_rows": 20685,
+      "date": "2020-06-13",
+      "object_key": "pvdaq/parquet/pvdata/system_id=4/year=2020/month=6/day=13/system_4__date_2020_06_13.snappy.000.parquet",
+      "original_bytes": 247592,
+      "original_sha256": "42e72ddb93cc147fb279484a86c6b886b23e3a874a9ee134f3c718eb05773db2",
+      "period": "june_seen_2020"
+    },
+    {
+      "ac_channel_records": 1379,
+      "all_original_rows": 20685,
+      "date": "2020-06-14",
+      "object_key": "pvdaq/parquet/pvdata/system_id=4/year=2020/month=6/day=14/system_4__date_2020_06_14.snappy.000.parquet",
+      "original_bytes": 250844,
+      "original_sha256": "d37410fec18ddabad2dcdf155931fff7d86d8a56944ae97711627202849d73dc",
+      "period": "june_seen_2020"
+    },
+    {
+      "ac_channel_records": 1379,
+      "all_original_rows": 20685,
+      "date": "2020-06-15",
+      "object_key": "pvdaq/parquet/pvdata/system_id=4/year=2020/month=6/day=15/system_4__date_2020_06_15.snappy.000.parquet",
+      "original_bytes": 249851,
+      "original_sha256": "e30dd4ff871b44230ba27d50375c2ac6c7515845994ac131344590dd3eb357fb",
+      "period": "june_seen_2020"
+    },
+    {
+      "ac_channel_records": 1379,
+      "all_original_rows": 20685,
+      "date": "2020-06-16",
+      "object_key": "pvdaq/parquet/pvdata/system_id=4/year=2020/month=6/day=16/system_4__date_2020_06_16.snappy.000.parquet",
+      "original_bytes": 247277,
+      "original_sha256": "40963e7c0b72f50ca9084ff7f2957b295afa1d57f17b09c46de279bf75f9f976",
+      "period": "june_seen_2020"
+    },
+    {
+      "ac_channel_records": 1440,
+      "all_original_rows": 21594,
+      "date": "2020-09-10",
+      "object_key": "pvdaq/parquet/pvdata/system_id=4/year=2020/month=9/day=10/system_4__date_2020_09_10.snappy.000.parquet",
+      "original_bytes": 255664,
+      "original_sha256": "ee33381a1a5bd6fe818d887b693da7496b255ce6532a4bfe26f9b55e0b14239f",
+      "period": "september_unseen_2020"
+    },
+    {
+      "ac_channel_records": 1440,
+      "all_original_rows": 21599,
+      "date": "2020-09-11",
+      "object_key": "pvdaq/parquet/pvdata/system_id=4/year=2020/month=9/day=11/system_4__date_2020_09_11.snappy.000.parquet",
+      "original_bytes": 256911,
+      "original_sha256": "6e9aadf09cb9650b61ea773e03a13aa2ee68014a1e2e5281f77e40ea583f8efc",
+      "period": "september_unseen_2020"
+    },
+    {
+      "ac_channel_records": 1440,
+      "all_original_rows": 21552,
+      "date": "2020-09-12",
+      "object_key": "pvdaq/parquet/pvdata/system_id=4/year=2020/month=9/day=12/system_4__date_2020_09_12.snappy.000.parquet",
+      "original_bytes": 254990,
+      "original_sha256": "618093412b1708473d07bb80599951b59c16174c0904891a0d2e590ce8dcbbf4",
+      "period": "september_unseen_2020"
+    },
+    {
+      "ac_channel_records": 1440,
+      "all_original_rows": 21544,
+      "date": "2020-09-13",
+      "object_key": "pvdaq/parquet/pvdata/system_id=4/year=2020/month=9/day=13/system_4__date_2020_09_13.snappy.000.parquet",
+      "original_bytes": 253732,
+      "original_sha256": "12996810aa17adb1cc984b4b1747b8d2d9062e7f027e0a9b8c3522d28067e982",
+      "period": "september_unseen_2020"
+    },
+    {
+      "ac_channel_records": 1440,
+      "all_original_rows": 21551,
+      "date": "2020-09-14",
+      "object_key": "pvdaq/parquet/pvdata/system_id=4/year=2020/month=9/day=14/system_4__date_2020_09_14.snappy.000.parquet",
+      "original_bytes": 257643,
+      "original_sha256": "26fc76a738c524946b4d0245233b39f112dc9946af8a81d5afb4d92a755afefb",
+      "period": "september_unseen_2020"
+    },
+    {
+      "ac_channel_records": 1440,
+      "all_original_rows": 21318,
+      "date": "2020-09-15",
+      "object_key": "pvdaq/parquet/pvdata/system_id=4/year=2020/month=9/day=15/system_4__date_2020_09_15.snappy.000.parquet",
+      "original_bytes": 252119,
+      "original_sha256": "ff12bbe81c2760afe06bd5d73db9492a780c5048ee58b7d3eaa279939292f272",
+      "period": "september_unseen_2020"
+    },
+    {
+      "ac_channel_records": 1440,
+      "all_original_rows": 21253,
+      "date": "2020-09-16",
+      "object_key": "pvdaq/parquet/pvdata/system_id=4/year=2020/month=9/day=16/system_4__date_2020_09_16.snappy.000.parquet",
+      "original_bytes": 249319,
+      "original_sha256": "5d24af49a29f9538ce936c7f6d9b7dc5eeaf7763c24fbb3af58d820dac1dccc6",
+      "period": "september_unseen_2020"
+    }
+  ],
+  "protocol": "docs/research/PVDAQ_SYSTEM4_WEATHER_ONLY_PROTOCOL_E6F.md",
+  "schema": "policylab.e6f_era5_weather_only_sources.v1",
+  "site": 4,
+  "source": "Original publicly retrievable DOE/OEDI PVDAQ daily partitions"
+}

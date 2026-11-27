@@ -1,0 +1,178 @@
+{
+  "generated_at": "2026-07-06T05:01:36.910125+00:00",
+  "network": "sepolia",
+  "total_successful_runs": 71,
+  "first_successful_run": "2026-04-20",
+  "last_successful_run": "2026-07-06",
+  "current_success_streak_days": 69,
+  "max_missing_gap_days": 7,
+  "peg_stable_rate": 1.0,
+  "index_summary": {
+    "min": 0.2392528735632184,
+    "max": 2.0586206896551724,
+    "avg": 1.0858916095963074
+  },
+  "reserve_ratio_summary_pct": {
+    "min": 10.1,
+    "max": 10.1,
+    "avg": 10.1
+  },
+  "latest_run": {
+    "date": "2026-07-06",
+    "run_at": "2026-07-06T05:01:36.833Z",
+    "keeper": "0x0b90e3a05D794643e1CB0d37Ff6FD9245Bf09f54",
+    "nasa_date": "2026-06-30",
+    "location": "Taoyuan, Taiwan",
+    "normalised_index": 1.7161256544502619,
+    "scaled_6dec": "1716126",
+    "protocol_state": {
+      "total_supply_spk": 29700.300000000003,
+      "oracle_price_usd": 1,
+      "usdc_reserve_usd": 300000,
+      "reserve_ratio_pct": 10.1,
+      "peg_stable": true,
+      "grid_stressed": false,
+      "energy_price_per_kwh": 0.05,
+      "cumulative_surplus_kwh": 30000,
+      "option_index": 1.716126
+    },
+    "transactions": {
+      "updateIndex": "0xed8bf41081d856a9996d3114bc180251a1d039aea10cd98f13de5f8cf6ced64f",
+      "updateEnergyPrice": "0x9d5b9ca71d47b4a193554d7e04676dbbca33c54cc963bff2c9eac601c8de57b7",
+      "updateOraclePriceAndAdjust": "0x63a107921c559802df4c9b21a1b09d9617fa360882e9330ee3267596d110ecdc"
+    },
+    "transaction_urls": {
+      "updateIndex": "https://sepolia.etherscan.io/tx/0xed8bf41081d856a9996d3114bc180251a1d039aea10cd98f13de5f8cf6ced64f",
+      "updateEnergyPrice": "https://sepolia.etherscan.io/tx/0x9d5b9ca71d47b4a193554d7e04676dbbca33c54cc963bff2c9eac601c8de57b7",
+      "updateOraclePriceAndAdjust": "https://sepolia.etherscan.io/tx/0x63a107921c559802df4c9b21a1b09d9617fa360882e9330ee3267596d110ecdc"
+    }
+  },
+  "recent_runs": [
+    {
+      "date": "2026-06-23",
+      "nasa_date": "2026-06-15",
+      "normalised_index": 0.3192931937172775,
+      "option_index": 0.319293,
+      "reserve_ratio_pct": 10.1,
+      "peg_stable": true,
+      "updateIndex_tx": "0xcbaf58dcaefcf01c92d822e08ce9b27342a6eae8e162c1858624e30873a1ab59"
+    },
+    {
+      "date": "2026-06-24",
+      "nasa_date": "2026-06-19",
+      "normalised_index": 1.8590052356020943,
+      "option_index": 1.859005,
+      "reserve_ratio_pct": 10.1,
+      "peg_stable": true,
+      "updateIndex_tx": "0xc4655cfe797be188db79bfc3820aa4a206c6f96ac8baf8426436cab759ae48ec"
+    },
+    {
+      "date": "2026-06-25",
+      "nasa_date": "2026-06-19",
+      "normalised_index": 1.8590052356020943,
+      "option_index": 1.859005,
+      "reserve_ratio_pct": 10.1,
+      "peg_stable": true,
+      "updateIndex_tx": "0x1df3ac28a9a3bdb73bc36a59bc03b4955e47f7453dc9dfbb536e24745cb084bb"
+    },
+    {
+      "date": "2026-06-26",
+      "nasa_date": "2026-06-20",
+      "normalised_index": 1.9196335078534033,
+      "option_index": 1.919634,
+      "reserve_ratio_pct": 10.1,
+      "peg_stable": true,
+      "updateIndex_tx": "0x959710cdd893f8077ea80d276b4c78f4af23fba0efcce3720366a5e7880b1604"
+    },
+    {
+      "date": "2026-06-27",
+      "nasa_date": "2026-06-22",
+      "normalised_index": 1.7996858638743456,
+      "option_index": 1.799686,
+      "reserve_ratio_pct": 10.1,
+      "peg_stable": true,
+      "updateIndex_tx": "0x3fb803377bc6dc678da68926ce680085be176727c5314cab02bb619fcbbe6d41"
+    },
+    {
+      "date": "2026-06-28",
+      "nasa_date": "2026-06-23",
+      "normalised_index": 1.7731675392670159,
+      "option_index": 1.773168,
+      "reserve_ratio_pct": 10.1,
+      "peg_stable": true,
+      "updateIndex_tx": "0xeafdf8d2dd3b5c1491d78a04f830a20e934f2a78a9d00c764a45afd0556ab8a5"
+    },
+    {
+      "date": "2026-06-29",
+      "nasa_date": "2026-06-24",
+      "normalised_index": 1.7980628272251309,
+      "option_index": 1.798063,
+      "reserve_ratio_pct": 10.1,
+      "peg_stable": true,
+      "updateIndex_tx": "0x2ad3d105bb54e5bcd45f45dd3993c57d4b3f594fb0d0ca3b292dd87befb7380e"
+    },
+    {
+      "date": "2026-06-30",
+      "nasa_date": "2026-06-25",
+      "normalised_index": 0.42075916230366495,
+      "option_index": 0.420759,
+      "reserve_ratio_pct": 10.1,
+      "peg_stable": true,
+      "updateIndex_tx": "0x838eed86d47382977cc97f163122795e693a9c38967ad0bf69e0d6cfc99ac5ec"
+    },
+    {
+      "date": "2026-07-01",
+      "nasa_date": "2026-06-26",
+      "normalised_index": 0.5146858638743456,
+      "option_index": 0.514686,
+      "reserve_ratio_pct": 10.1,
+      "peg_stable": true,
+      "updateIndex_tx": "0x69bfe37231e0d50a4d4e12b5aeb038171afc4565e13be28d8fac1b5f748c58f9"
+    },
+    {
+      "date": "2026-07-02",
+      "nasa_date": "2026-06-27",
+      "normalised_index": 0.8032984293193718,
+      "option_index": 0.803298,
+      "reserve_ratio_pct": 10.1,
+      "peg_stable": true,
+      "updateIndex_tx": "0x5b03250bf77045781cda6892268f94aacffc703fa09e0bb7021ad57c200a3b38"
+    },
+    {
+      "date": "2026-07-03",
+      "nasa_date": "2026-06-28",
+      "normalised_index": 0.6891623036649215,
+      "option_index": 0.689162,
+      "reserve_ratio_pct": 10.1,
+      "peg_stable": true,
+      "updateIndex_tx": "0x2da8c0cdef76179ab642178b96af164dd7c550a25b7477a1f19344133934c0d7"
+    },
+    {
+      "date": "2026-07-04",
+      "nasa_date": "2026-06-29",
+      "normalised_index": 1.3884293193717279,
+      "option_index": 1.388429,
+      "reserve_ratio_pct": 10.1,
+      "peg_stable": true,
+      "updateIndex_tx": "0x7608611322b06d02841972f54e23cd2107ba7da7028da538440c4ba28dca34c1"
+    },
+    {
+      "date": "2026-07-05",
+      "nasa_date": "2026-06-30",
+      "normalised_index": 1.7161256544502619,
+      "option_index": 1.716126,
+      "reserve_ratio_pct": 10.1,
+      "peg_stable": true,
+      "updateIndex_tx": "0x3a043e8a39e6b055d72693d74d8619d101c6553476e0d9304edf985e43b3c506"
+    },
+    {
+      "date": "2026-07-06",
+      "nasa_date": "2026-06-30",
+      "normalised_index": 1.7161256544502619,
+      "option_index": 1.716126,
+      "reserve_ratio_pct": 10.1,
+      "peg_stable": true,
+      "updateIndex_tx": "0xed8bf41081d856a9996d3114bc180251a1d039aea10cd98f13de5f8cf6ced64f"
+    }
+  ]
+}
