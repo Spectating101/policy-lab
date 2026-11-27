@@ -48,6 +48,7 @@ page is the human map of everything else.
 | Pilots: the energy cost of AI, GB market capture, the physical-economy ledger | `research/pilots/` |
 | European renewables economics | `research/renewables/`, `docs/research/` |
 | Frozen HS × Policy Lab research baseline | `docs/research/freezes/hs-pl-physical-economy-2026-11-20/` |
+| **Paper outline:** what each verification step buys, priced into issuance | [`docs/research/PAPER_OUTLINE_VERIFICATION_GATED_ISSUANCE.md`](research/PAPER_OUTLINE_VERIFICATION_GATED_ISSUANCE.md) |
 
 ## How the pieces connect: one command runs all of it
 
