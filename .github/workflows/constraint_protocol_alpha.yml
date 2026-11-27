@@ -57,12 +57,18 @@ jobs:
         run: node scripts/protocol_alpha_demo.mjs
 
       - name: Test protocol contracts
+        # The public release leaves the contracts out; these steps run where they exist.
+        if: hashFiles('hardhat.config.js') != ''
         run: npx hardhat test test/ConstraintProtocol.test.js
 
       - name: Deploy local protocol smoke stack
+        # The public release leaves the contracts out; these steps run where they exist.
+        if: hashFiles('hardhat.config.js') != ''
         run: npx hardhat run scripts/deploy_constraint_protocol_alpha.js
 
       - name: Test complete contract suite
+        # The public release leaves the contracts out; these steps run where they exist.
+        if: hashFiles('hardhat.config.js') != ''
         run: npx hardhat test
 
       - name: Install frontend dependencies

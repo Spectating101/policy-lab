@@ -7,7 +7,7 @@ This is a **release candidate**, not a commercial certification service. It does
 authenticate electricity meters, verify certificate ownership, provide regulatory
 approval, issue cryptocurrency, adjudicate contracts or authorize payments.
 
-For a 15-minute start, see the bundled Try Policy Lab
+For a 15-minute start, see the bundled [Try Policy Lab](./dist/docs/TRY_IT.md)
 (source checkout: `docs/TRY_IT.md`). The `npx --no-install policy-lab screen my.csv`
 command accepts long or wide CSVs and writes `my.csv.screen.json` with per-site
 PASS/HOLD reasons. Use `npx --no-install policy-lab screen --help` for context and unit options.
@@ -188,7 +188,7 @@ independently of claimant artifacts. Use only with authorized review data and
 never promote records to certified physical evidence based solely on signatures.
 
 See the bundled
-`SIGNED_REVIEWER_RECORD_GATE.md`
+[`SIGNED_REVIEWER_RECORD_GATE.md`](./dist/docs/SIGNED_REVIEWER_RECORD_GATE.md)
 for schema, signing instructions and trust boundaries.
 
 Signed mode additionally requires the reviewed record to cover the claim's
