@@ -1,0 +1,15 @@
+{
+  "schema": "policylab.operator_source_attestation_attack_probe.v1",
+  "source_kind": "CONTROLLED_SOFTWARE_FIXTURE",
+  "all_assertion_flags_declared_true": true,
+  "referenced_artifact_filenames_fabricated": true,
+  "receipt_id": "e4f6c9be6017b0031ef4a4d7fab21143c0344ccd915d5ab6b476fbf3644358af",
+  "fixture_source_sha256": "3c04b17371cf52d038e264244d44117b47a80eb7145acaa86b924fcc6e0c7f9b",
+  "file_and_manifest_integrity_verified": true,
+  "real_source_truth_verified": false,
+  "real_meter_verified": false,
+  "resulting_assurance": "PROVENANCE-L0-BASE",
+  "automatic_promotion_allowed": false,
+  "original_rows_in_receipt": false,
+  "interpretation": "The existing custody intake correctly protects L0 even if a self-authored manifest claims every high-assurance feature."
+}

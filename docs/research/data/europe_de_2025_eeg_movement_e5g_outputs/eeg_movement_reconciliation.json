@@ -1,0 +1,60 @@
+{
+  "schema": "policylab.de_2025_eeg_annual_movement_primary_source_audit_e5g.v0.1",
+  "reporting_year": 2025,
+  "downloaded_official_zip_archives": 4,
+  "total_original_annual_source_rows": 9318523,
+  "by_tso": [
+    {
+      "operator": "50Hertz",
+      "annual_2025_reference_premium_eur": 2230499119.13,
+      "movement_2025_market_premium_eur": 2230499119.13,
+      "difference_eur": 0,
+      "matching_to_cent": true,
+      "records": 1400862,
+      "extra_source_fields_rows": 0,
+      "unknown_nonzero_source_extra_rows": 0,
+      "source_sha256": "9fa4da2375e1eb2581708ca9e88f0ecfe840fb8edc965560fc695f53f935abdd"
+    },
+    {
+      "operator": "Amprion",
+      "annual_2025_reference_premium_eur": 1183124672.81,
+      "movement_2025_market_premium_eur": 1183124686.8,
+      "difference_eur": 13.99,
+      "matching_to_cent": false,
+      "records": 2626635,
+      "extra_source_fields_rows": 1,
+      "unknown_nonzero_source_extra_rows": 0,
+      "source_sha256": "124ddd279f69430b9fd10360caab7a65187bb01fe2ac6b8db92f27b6b853ff44"
+    },
+    {
+      "operator": "TenneT",
+      "annual_2025_reference_premium_eur": 4163332421.17,
+      "movement_2025_market_premium_eur": 4163332421.17,
+      "difference_eur": 0,
+      "matching_to_cent": true,
+      "records": 3791801,
+      "extra_source_fields_rows": 0,
+      "unknown_nonzero_source_extra_rows": 0,
+      "source_sha256": "00f8324c5f44c1a45b890329fdc062d1aa7e4483895df6b8047342a56fa8724f"
+    },
+    {
+      "operator": "TransnetBW",
+      "annual_2025_reference_premium_eur": 555361727.34,
+      "movement_2025_market_premium_eur": 555361727.34,
+      "difference_eur": 0,
+      "matching_to_cent": true,
+      "records": 1499225,
+      "extra_source_fields_rows": 0,
+      "unknown_nonzero_source_extra_rows": 0,
+      "source_sha256": "82540f1a3fc0cea75ca806824163d538048f4e383a63ed92e28b01b3779c49f6"
+    }
+  ],
+  "source_relation": "MOVEMENT_ENTITLEMENT_ROWS_CHECKED_AGAINST_ANNUAL_TSO_2025_PAYMENT_CATEGORIES",
+  "payment_posting_date_available": false,
+  "exact_bank_cash_reconciliation_supported": false,
+  "previous_adjusted_cash_vs_entitlement_difference_eur": 723698918.39,
+  "remaining_unmatched_actual_cash_transfer_eur": 723698918.39,
+  "interpretation": "2025 source movement rows explain recipient-year entitlements; no value on individual bank transfer date, no allocation of cross-vintage gap is established",
+  "individual_installation_identifiers_published": false,
+  "approved_for_policy_effect_claims": false
+}

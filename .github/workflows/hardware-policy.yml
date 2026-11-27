@@ -1,0 +1,43 @@
+name: Hardware Policy Layer
+
+on:
+  pull_request:
+    paths:
+      - 'applications/hardware-policy/**'
+      - 'applications/energy-claims/**'
+      - 'products/**'
+      - 'scripts/check_product.mjs'
+      - 'applications/owned-jobs/store.mjs'
+      - 'applications/crypto-lab/modules.js'
+      - 'packages/policy-foundation/**'
+      - 'packages/constraint-core/src/**'
+      - '.github/workflows/hardware-policy.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'applications/hardware-policy/**'
+      - 'applications/energy-claims/**'
+      - 'products/**'
+      - 'scripts/check_product.mjs'
+      - 'applications/owned-jobs/store.mjs'
+      - 'applications/crypto-lab/modules.js'
+      - 'packages/policy-foundation/**'
+      - 'packages/constraint-core/src/**'
+      - '.github/workflows/hardware-policy.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  source-bound-hardware-review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.21.1'
+      - name: Exercise existing foundation and hardware application
+        run: node --test packages/policy-foundation/test/application.test.mjs applications/hardware-policy/test/*.test.mjs applications/energy-claims/test/*.test.mjs packages/policy-foundation/test/product-standard.test.mjs && node scripts/check_product.mjs
+      - name: Check surface and existing release preflight
+        run: node scripts/policy_lab_preflight.mjs

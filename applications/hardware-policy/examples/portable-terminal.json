@@ -1,0 +1,13 @@
+{
+  "schema": "policylab.hardware_policy.v1",
+  "id": "portable-terminal-digital-v1",
+  "version": "1.0.0",
+  "scope": "digital_design",
+  "enabled": true,
+  "constraints": [
+    {"id": "work-runtime", "fact": "metric.work_runtime_lower_h", "operator": ">=", "value": 3, "unit": "h"},
+    {"id": "source-margin", "fact": "metric.ordinary_source_margin_a", "operator": ">=", "value": 0.3, "unit": "A"},
+    {"id": "work-power", "fact": "metric.work_system_power_w", "operator": "<=", "value": 8, "unit": "W"}
+  ],
+  "revision_requirements": {"minimum_work_runtime_h": 3}
+}

@@ -1,0 +1,19 @@
+{
+  "schema": "policylab.hardware_policy.v1",
+  "id": "portable-runtime-4h",
+  "version": "1.0.0",
+  "scope": "digital_design",
+  "enabled": true,
+  "constraints": [
+    {
+      "id": "work-runtime",
+      "fact": "metric.work_runtime_lower_h",
+      "operator": ">=",
+      "value": 4,
+      "unit": "h"
+    }
+  ],
+  "revision_requirements": {
+    "minimum_work_runtime_h": 4.0
+  }
+}

@@ -1,0 +1,1872 @@
+[
+  {
+    "family": "nist",
+    "scope": "fleet",
+    "input": "downloads/real-pass-check/prepared/2017-09/nist-fleet.csv",
+    "output": "downloads/real-pass-check/reports/nist-fleet.json",
+    "exit": 2,
+    "command": [
+      "npx",
+      "--no-install",
+      "policy-lab",
+      "screen",
+      "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-real-pass-check/downloads/real-pass-check/prepared/2017-09/nist-fleet.csv",
+      "--out",
+      "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-real-pass-check/downloads/real-pass-check/reports/nist-fleet.json"
+    ],
+    "output_sha256": "072a02ce34d4cb84eeb5e2e4cdd43676d8e7deec7a39ccd401a7e518c5e4c4f7",
+    "results": [
+      {
+        "site_id": "PVDAQ-4901",
+        "status": "HOLD",
+        "reasons": [
+          "The file is incomplete: 51 internal interval readings are missing. Checks on missing readings cannot clear them.",
+          "Evidence unavailable: PEER_YIELD could not be checked, so it cannot clear this site. Only 2 neighbouring sites to compare with (at least 10 needed)."
+        ],
+        "findings": [
+          "DATA_COMPLETENESS: The file is incomplete: 51 internal interval readings are missing. Checks on missing readings cannot clear them."
+        ],
+        "total_kwh": 26938.183,
+        "whole_days": 11,
+        "partial_days": 19,
+        "not_checked": [
+          "PEER_YIELD: Only 2 neighbouring sites to compare with (at least 10 needed)."
+        ],
+        "not_run": [
+          "WEATHER_YIELD: no calibrated weather_ratio and no sunshine data were supplied."
+        ],
+        "checks": [
+          {
+            "id": "DATA_COMPLETENESS",
+            "status": "HOLD",
+            "metric": 0.9988194444444445,
+            "threshold": 0.95
+          },
+          {
+            "id": "DAYLIGHT_FLATLINE",
+            "status": "PASS",
+            "metric": 4,
+            "threshold": 6
+          },
+          {
+            "id": "REPEATED_DAYS",
+            "status": "PASS",
+            "metric": 0,
+            "threshold": 0
+          },
+          {
+            "id": "NIGHT_OUTPUT",
+            "status": "PASS",
+            "metric": 0,
+            "threshold": 0.19713541666666667
+          },
+          {
+            "id": "PEER_YIELD",
+            "status": "HOLD",
+            "metric": null,
+            "threshold": 1.397,
+            "could_not_check": true
+          },
+          {
+            "id": "COPIED_SERIES",
+            "status": "PASS",
+            "metric": 0,
+            "threshold": 0
+          }
+        ]
+      },
+      {
+        "site_id": "PVDAQ-4902",
+        "status": "HOLD",
+        "reasons": [
+          "DATA_READINGS: 5 readings were not usable: negative or placeholder values, blank or non-numeric cells; rows 69473-69477. These intervals are missing for this site; no energy or zero readings were substituted.",
+          "The file is incomplete: 27 internal interval readings are missing. Checks on missing readings cannot clear them.",
+          "Evidence unavailable: PEER_YIELD could not be checked, so it cannot clear this site. Only 2 neighbouring sites to compare with (at least 10 needed)."
+        ],
+        "findings": [
+          "DATA_READINGS: 5 readings were not usable: negative or placeholder values, blank or non-numeric cells; rows 69473-69477. These intervals are missing for this site; no energy or zero readings were substituted.",
+          "DATA_COMPLETENESS: The file is incomplete: 27 internal interval readings are missing. Checks on missing readings cannot clear them."
+        ],
+        "total_kwh": 34706.743,
+        "whole_days": 14,
+        "partial_days": 16,
+        "not_checked": [
+          "PEER_YIELD: Only 2 neighbouring sites to compare with (at least 10 needed)."
+        ],
+        "not_run": [
+          "WEATHER_YIELD: no calibrated weather_ratio and no sunshine data were supplied."
+        ],
+        "checks": [
+          {
+            "id": "DATA_COMPLETENESS",
+            "status": "HOLD",
+            "metric": 0.999375,
+            "threshold": 0.95
+          },
+          {
+            "id": "DAYLIGHT_FLATLINE",
+            "status": "PASS",
+            "metric": 4,
+            "threshold": 6
+          },
+          {
+            "id": "REPEATED_DAYS",
+            "status": "PASS",
+            "metric": 0,
+            "threshold": 0
+          },
+          {
+            "id": "NIGHT_OUTPUT",
+            "status": "PASS",
+            "metric": 0,
+            "threshold": 0.1972450657894737
+          },
+          {
+            "id": "PEER_YIELD",
+            "status": "HOLD",
+            "metric": null,
+            "threshold": 1.397,
+            "could_not_check": true
+          },
+          {
+            "id": "COPIED_SERIES",
+            "status": "PASS",
+            "metric": 0,
+            "threshold": 0
+          }
+        ]
+      },
+      {
+        "site_id": "PVDAQ-4903",
+        "status": "HOLD",
+        "reasons": [
+          "DATA_READINGS: 21704 readings were not usable: negative or placeholder values, blank or non-numeric cells; rows 86329-86676, 87406-88127, 88836-89547, 90290-90969, 91719-92410, 93000-93071, 93079-93844, 94560-94562, 94566-95251, 95995-96672, 97409-98087, 98302-98317, 98576-98610, 98795-99490, 100227-100920, 101643-102360, 103070-103791, 104487-105178, 105891-106618, 107342-108046, 108760-109487, 110200-110924, 111625-112353, 113050-113747, 114453-115186, 115879-116596, 116598-116607, 117296-118037, 118737-119471, 120168-120904, 121595-122330, 123012-123761, 124421-125153, 125190-125212, 125816-126549, 127230-127983, 128669-129042. These intervals are missing for this site; no energy or zero readings were substituted. Small negative readings (possible inverter standby, up to 0.05 kW magnitude): 52, rows 87406, 90290, 91719, 93000, 93079, 93844, 94560, 94562, 94566, 95251, 95995-95996, 97409, 98795, 99480, 100227, 101643, 102360, 103070, 103790-103791, 104487, 105178, 105891, 106608, 108760, 109477, 110200, 110914, 111625-111626, 112353, 113050, 114453, 115879, 116596, 117296, 118737-118738, 120168, 121595, 123012-123013, 123740-123741, 124421, 125153, 125816, 127230-127231, 128669-128670; also treated as missing, not measured zero generation.",
+          "The file is incomplete: 21457 internal interval readings are missing; 733 interval readings are absent from the fleet's common period on this site's interval lattice; only 48.6% of the screening period's readings are present. Checks on missing readings cannot clear them.",
+          "10 consecutive productive daytime readings have unchanged energy at 0.001 kWh precision. Check for a frozen sensor, export truncation or legitimate inverter clipping before relying on the file; this is not proof of fraud.",
+          "Evidence unavailable: REPEATED_DAYS could not be checked, so it cannot clear this site. No productive days to compare.",
+          "Evidence unavailable: NIGHT_OUTPUT could not be checked, so it cannot clear this site. No night interval was examined: no reading lies wholly in the dark at the site (readings too coarse, or a period with no full night).",
+          "Evidence unavailable: PEER_YIELD could not be checked, so it cannot clear this site. Only 2 neighbouring sites to compare with (at least 10 needed)."
+        ],
+        "findings": [
+          "DATA_READINGS: 21704 readings were not usable: negative or placeholder values, blank or non-numeric cells; rows 86329-86676, 87406-88127, 88836-89547, 90290-90969, 91719-92410, 93000-93071, 93079-93844, 94560-94562, 94566-95251, 95995-96672, 97409-98087, 98302-98317, 98576-98610, 98795-99490, 100227-100920, 101643-102360, 103070-103791, 104487-105178, 105891-106618, 107342-108046, 108760-109487, 110200-110924, 111625-112353, 113050-113747, 114453-115186, 115879-116596, 116598-116607, 117296-118037, 118737-119471, 120168-120904, 121595-122330, 123012-123761, 124421-125153, 125190-125212, 125816-126549, 127230-127983, 128669-129042. These intervals are missing for this site; no energy or zero readings were substituted. Small negative readings (possible inverter standby, up to 0.05 kW magnitude): 52, rows 87406, 90290, 91719, 93000, 93079, 93844, 94560, 94562, 94566, 95251, 95995-95996, 97409, 98795, 99480, 100227, 101643, 102360, 103070, 103790-103791, 104487, 105178, 105891, 106608, 108760, 109477, 110200, 110914, 111625-111626, 112353, 113050, 114453, 115879, 116596, 117296, 118737-118738, 120168, 121595, 123012-123013, 123740-123741, 124421, 125153, 125816, 127230-127231, 128669-128670; also treated as missing, not measured zero generation.",
+          "DATA_COMPLETENESS: The file is incomplete: 21457 internal interval readings are missing; 733 interval readings are absent from the fleet's common period on this site's interval lattice; only 48.6% of the screening period's readings are present. Checks on missing readings cannot clear them.",
+          "DAYLIGHT_FLATLINE: 10 consecutive productive daytime readings have unchanged energy at 0.001 kWh precision. Check for a frozen sensor, export truncation or legitimate inverter clipping before relying on the file; this is not proof of fraud."
+        ],
+        "total_kwh": 8011.806,
+        "whole_days": 0,
+        "partial_days": 30,
+        "not_checked": [
+          "REPEATED_DAYS: No productive days to compare.",
+          "NIGHT_OUTPUT: No night interval was examined: no reading lies wholly in the dark at the site (readings too coarse, or a period with no full night).",
+          "PEER_YIELD: Only 2 neighbouring sites to compare with (at least 10 needed)."
+        ],
+        "not_run": [
+          "WEATHER_YIELD: no calibrated weather_ratio and no sunshine data were supplied."
+        ],
+        "checks": [
+          {
+            "id": "DATA_COMPLETENESS",
+            "status": "HOLD",
+            "metric": 0.4863425925925926,
+            "threshold": 0.95
+          },
+          {
+            "id": "DAYLIGHT_FLATLINE",
+            "status": "HOLD",
+            "metric": 10,
+            "threshold": 6
+          },
+          {
+            "id": "REPEATED_DAYS",
+            "status": "HOLD",
+            "metric": 0,
+            "threshold": 0,
+            "could_not_check": true
+          },
+          {
+            "id": "NIGHT_OUTPUT",
+            "status": "HOLD",
+            "metric": null,
+            "threshold": 0.09598866959064328,
+            "could_not_check": true
+          },
+          {
+            "id": "PEER_YIELD",
+            "status": "HOLD",
+            "metric": null,
+            "threshold": 1.397,
+            "could_not_check": true
+          },
+          {
+            "id": "COPIED_SERIES",
+            "status": "PASS",
+            "metric": 0,
+            "threshold": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "family": "nist",
+    "scope": "4901",
+    "input": "downloads/real-pass-check/prepared/2017-09/4901.csv",
+    "output": "downloads/real-pass-check/reports/nist-4901.json",
+    "exit": 2,
+    "command": [
+      "npx",
+      "--no-install",
+      "policy-lab",
+      "screen",
+      "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-real-pass-check/downloads/real-pass-check/prepared/2017-09/4901.csv",
+      "--out",
+      "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-real-pass-check/downloads/real-pass-check/reports/nist-4901.json"
+    ],
+    "output_sha256": "29431eac53de8d351116a2c82467ce0e2ac2c86cbeb299efa5a683d6d6eed420",
+    "results": [
+      {
+        "site_id": "PVDAQ-4901",
+        "status": "HOLD",
+        "reasons": [
+          "The file is incomplete: 51 internal interval readings are missing. Checks on missing readings cannot clear them.",
+          "Evidence unavailable: PEER_YIELD could not be checked, so it cannot clear this site. Only 0 neighbouring sites to compare with (at least 10 needed).",
+          "Evidence unavailable: COPIED_SERIES could not be checked, so it cannot clear this site. No other sites to compare with."
+        ],
+        "findings": [
+          "DATA_COMPLETENESS: The file is incomplete: 51 internal interval readings are missing. Checks on missing readings cannot clear them."
+        ],
+        "total_kwh": 26938.183,
+        "whole_days": 11,
+        "partial_days": 19,
+        "not_checked": [
+          "PEER_YIELD: Only 0 neighbouring sites to compare with (at least 10 needed).",
+          "COPIED_SERIES: No other sites to compare with."
+        ],
+        "not_run": [
+          "WEATHER_YIELD: no calibrated weather_ratio and no sunshine data were supplied."
+        ],
+        "checks": [
+          {
+            "id": "DATA_COMPLETENESS",
+            "status": "HOLD",
+            "metric": 0.9988194444444445,
+            "threshold": 0.95
+          },
+          {
+            "id": "DAYLIGHT_FLATLINE",
+            "status": "PASS",
+            "metric": 4,
+            "threshold": 6
+          },
+          {
+            "id": "REPEATED_DAYS",
+            "status": "PASS",
+            "metric": 0,
+            "threshold": 0
+          },
+          {
+            "id": "NIGHT_OUTPUT",
+            "status": "PASS",
+            "metric": 0,
+            "threshold": 0.19713541666666667
+          },
+          {
+            "id": "PEER_YIELD",
+            "status": "HOLD",
+            "metric": null,
+            "threshold": 1.397,
+            "could_not_check": true
+          },
+          {
+            "id": "COPIED_SERIES",
+            "status": "HOLD",
+            "metric": 0,
+            "threshold": 0,
+            "could_not_check": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "family": "nist",
+    "scope": "4902",
+    "input": "downloads/real-pass-check/prepared/2017-09/4902.csv",
+    "output": "downloads/real-pass-check/reports/nist-4902.json",
+    "exit": 2,
+    "command": [
+      "npx",
+      "--no-install",
+      "policy-lab",
+      "screen",
+      "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-real-pass-check/downloads/real-pass-check/prepared/2017-09/4902.csv",
+      "--out",
+      "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-real-pass-check/downloads/real-pass-check/reports/nist-4902.json"
+    ],
+    "output_sha256": "e02abf5f30d10b31fe1e99735b093046bee5295b773f620a5a92f1f321f76586",
+    "results": [
+      {
+        "site_id": "PVDAQ-4902",
+        "status": "HOLD",
+        "reasons": [
+          "DATA_READINGS: 5 readings were not usable: negative or placeholder values, blank or non-numeric cells; rows 26324-26328. These intervals are missing for this site; no energy or zero readings were substituted.",
+          "The file is incomplete: 27 internal interval readings are missing. Checks on missing readings cannot clear them.",
+          "Evidence unavailable: PEER_YIELD could not be checked, so it cannot clear this site. Only 0 neighbouring sites to compare with (at least 10 needed).",
+          "Evidence unavailable: COPIED_SERIES could not be checked, so it cannot clear this site. No other sites to compare with."
+        ],
+        "findings": [
+          "DATA_READINGS: 5 readings were not usable: negative or placeholder values, blank or non-numeric cells; rows 26324-26328. These intervals are missing for this site; no energy or zero readings were substituted.",
+          "DATA_COMPLETENESS: The file is incomplete: 27 internal interval readings are missing. Checks on missing readings cannot clear them."
+        ],
+        "total_kwh": 34706.743,
+        "whole_days": 14,
+        "partial_days": 16,
+        "not_checked": [
+          "PEER_YIELD: Only 0 neighbouring sites to compare with (at least 10 needed).",
+          "COPIED_SERIES: No other sites to compare with."
+        ],
+        "not_run": [
+          "WEATHER_YIELD: no calibrated weather_ratio and no sunshine data were supplied."
+        ],
+        "checks": [
+          {
+            "id": "DATA_COMPLETENESS",
+            "status": "HOLD",
+            "metric": 0.999375,
+            "threshold": 0.95
+          },
+          {
+            "id": "DAYLIGHT_FLATLINE",
+            "status": "PASS",
+            "metric": 4,
+            "threshold": 6
+          },
+          {
+            "id": "REPEATED_DAYS",
+            "status": "PASS",
+            "metric": 0,
+            "threshold": 0
+          },
+          {
+            "id": "NIGHT_OUTPUT",
+            "status": "PASS",
+            "metric": 0,
+            "threshold": 0.1972450657894737
+          },
+          {
+            "id": "PEER_YIELD",
+            "status": "HOLD",
+            "metric": null,
+            "threshold": 1.397,
+            "could_not_check": true
+          },
+          {
+            "id": "COPIED_SERIES",
+            "status": "HOLD",
+            "metric": 0,
+            "threshold": 0,
+            "could_not_check": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "family": "nist",
+    "scope": "4903",
+    "input": "downloads/real-pass-check/prepared/2017-09/4903.csv",
+    "output": "downloads/real-pass-check/reports/nist-4903.json",
+    "exit": 2,
+    "command": [
+      "npx",
+      "--no-install",
+      "policy-lab",
+      "screen",
+      "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-real-pass-check/downloads/real-pass-check/prepared/2017-09/4903.csv",
+      "--out",
+      "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-real-pass-check/downloads/real-pass-check/reports/nist-4903.json"
+    ],
+    "output_sha256": "89bf34b2af7a399057a8307daaa71cfb1ce7df2468dd849a8a98e027017fcd57",
+    "results": [
+      {
+        "site_id": "PVDAQ-4903",
+        "status": "HOLD",
+        "reasons": [
+          "DATA_READINGS: 21704 readings were not usable: negative or placeholder values, blank or non-numeric cells; rows 2-349, 1079-1800, 2509-3220, 3963-4642, 5392-6083, 6673-6744, 6752-7517, 8233-8235, 8239-8924, 9668-10345, 11082-11760, 11975-11990, 12249-12283, 12468-13163, 13900-14593, 15316-16033, 16743-17464, 18160-18851, 19564-20291, 21015-21719, 22433-23160, 23873-24597, 25298-26026, 26723-27420, 28126-28859, 29552-30269, 30271-30280, 30969-31710, 32410-33144, 33841-34577, 35268-36003, 36685-37434, 38094-38826, 38863-38885, 39489-40222, 40903-41656, 42342-42715. These intervals are missing for this site; no energy or zero readings were substituted. Small negative readings (possible inverter standby, up to 0.05 kW magnitude): 52, rows 1079, 3963, 5392, 6673, 6752, 7517, 8233, 8235, 8239, 8924, 9668-9669, 11082, 12468, 13153, 13900, 15316, 16033, 16743, 17463-17464, 18160, 18851, 19564, 20281, 22433, 23150, 23873, 24587, 25298-25299, 26026, 26723, 28126, 29552, 30269, 30969, 32410-32411, 33841, 35268, 36685-36686, 37413-37414, 38094, 38826, 39489, 40903-40904, 42342-42343; also treated as missing, not measured zero generation.",
+          "The file is incomplete: 21457 internal interval readings are missing; 733 interval readings are absent from the fleet's common period on this site's interval lattice; only 48.6% of the screening period's readings are present. Checks on missing readings cannot clear them.",
+          "10 consecutive productive daytime readings have unchanged energy at 0.001 kWh precision. Check for a frozen sensor, export truncation or legitimate inverter clipping before relying on the file; this is not proof of fraud.",
+          "Evidence unavailable: REPEATED_DAYS could not be checked, so it cannot clear this site. No productive days to compare.",
+          "Evidence unavailable: NIGHT_OUTPUT could not be checked, so it cannot clear this site. No night interval was examined: no reading lies wholly in the dark at the site (readings too coarse, or a period with no full night).",
+          "Evidence unavailable: PEER_YIELD could not be checked, so it cannot clear this site. Only 0 neighbouring sites to compare with (at least 10 needed).",
+          "Evidence unavailable: COPIED_SERIES could not be checked, so it cannot clear this site. No other sites to compare with."
+        ],
+        "findings": [
+          "DATA_READINGS: 21704 readings were not usable: negative or placeholder values, blank or non-numeric cells; rows 2-349, 1079-1800, 2509-3220, 3963-4642, 5392-6083, 6673-6744, 6752-7517, 8233-8235, 8239-8924, 9668-10345, 11082-11760, 11975-11990, 12249-12283, 12468-13163, 13900-14593, 15316-16033, 16743-17464, 18160-18851, 19564-20291, 21015-21719, 22433-23160, 23873-24597, 25298-26026, 26723-27420, 28126-28859, 29552-30269, 30271-30280, 30969-31710, 32410-33144, 33841-34577, 35268-36003, 36685-37434, 38094-38826, 38863-38885, 39489-40222, 40903-41656, 42342-42715. These intervals are missing for this site; no energy or zero readings were substituted. Small negative readings (possible inverter standby, up to 0.05 kW magnitude): 52, rows 1079, 3963, 5392, 6673, 6752, 7517, 8233, 8235, 8239, 8924, 9668-9669, 11082, 12468, 13153, 13900, 15316, 16033, 16743, 17463-17464, 18160, 18851, 19564, 20281, 22433, 23150, 23873, 24587, 25298-25299, 26026, 26723, 28126, 29552, 30269, 30969, 32410-32411, 33841, 35268, 36685-36686, 37413-37414, 38094, 38826, 39489, 40903-40904, 42342-42343; also treated as missing, not measured zero generation.",
+          "DATA_COMPLETENESS: The file is incomplete: 21457 internal interval readings are missing; 733 interval readings are absent from the fleet's common period on this site's interval lattice; only 48.6% of the screening period's readings are present. Checks on missing readings cannot clear them.",
+          "DAYLIGHT_FLATLINE: 10 consecutive productive daytime readings have unchanged energy at 0.001 kWh precision. Check for a frozen sensor, export truncation or legitimate inverter clipping before relying on the file; this is not proof of fraud."
+        ],
+        "total_kwh": 8011.806,
+        "whole_days": 0,
+        "partial_days": 30,
+        "not_checked": [
+          "REPEATED_DAYS: No productive days to compare.",
+          "NIGHT_OUTPUT: No night interval was examined: no reading lies wholly in the dark at the site (readings too coarse, or a period with no full night).",
+          "PEER_YIELD: Only 0 neighbouring sites to compare with (at least 10 needed).",
+          "COPIED_SERIES: No other sites to compare with."
+        ],
+        "not_run": [
+          "WEATHER_YIELD: no calibrated weather_ratio and no sunshine data were supplied."
+        ],
+        "checks": [
+          {
+            "id": "DATA_COMPLETENESS",
+            "status": "HOLD",
+            "metric": 0.4863425925925926,
+            "threshold": 0.95
+          },
+          {
+            "id": "DAYLIGHT_FLATLINE",
+            "status": "HOLD",
+            "metric": 10,
+            "threshold": 6
+          },
+          {
+            "id": "REPEATED_DAYS",
+            "status": "HOLD",
+            "metric": 0,
+            "threshold": 0,
+            "could_not_check": true
+          },
+          {
+            "id": "NIGHT_OUTPUT",
+            "status": "HOLD",
+            "metric": null,
+            "threshold": 0.09598866959064328,
+            "could_not_check": true
+          },
+          {
+            "id": "PEER_YIELD",
+            "status": "HOLD",
+            "metric": null,
+            "threshold": 1.397,
+            "could_not_check": true
+          },
+          {
+            "id": "COPIED_SERIES",
+            "status": "HOLD",
+            "metric": 0,
+            "threshold": 0,
+            "could_not_check": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "family": "bounty",
+    "scope": "fleet",
+    "input": "downloads/real-pass-check/prepared/2023-10/bounty-fleet.csv",
+    "output": "downloads/real-pass-check/reports/bounty-fleet.json",
+    "exit": 2,
+    "command": [
+      "npx",
+      "--no-install",
+      "policy-lab",
+      "screen",
+      "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-real-pass-check/downloads/real-pass-check/prepared/2023-10/bounty-fleet.csv",
+      "--out",
+      "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-real-pass-check/downloads/real-pass-check/reports/bounty-fleet.json"
+    ],
+    "output_sha256": "ac797f6f3cae1fe2afdaf7586189b052a979e27cf289e73eebeadeb1199e1e50",
+    "results": [
+      {
+        "site_id": "PVDAQ-2107",
+        "status": "HOLD",
+        "reasons": [
+          "Evidence unavailable: PEER_YIELD could not be checked, so it cannot clear this site. Only 0 neighbouring sites to compare with (at least 10 needed)."
+        ],
+        "findings": [],
+        "total_kwh": 118036.96,
+        "whole_days": 31,
+        "partial_days": 0,
+        "not_checked": [
+          "PEER_YIELD: Only 0 neighbouring sites to compare with (at least 10 needed)."
+        ],
+        "not_run": [
+          "WEATHER_YIELD: no calibrated weather_ratio and no sunshine data were supplied."
+        ],
+        "checks": [
+          {
+            "id": "DATA_COMPLETENESS",
+            "status": "PASS",
+            "metric": 1,
+            "threshold": 0.95
+          },
+          {
+            "id": "DAYLIGHT_FLATLINE",
+            "status": "PASS",
+            "metric": 3,
+            "threshold": 6
+          },
+          {
+            "id": "REPEATED_DAYS",
+            "status": "PASS",
+            "metric": 0,
+            "threshold": 0
+          },
+          {
+            "id": "NIGHT_OUTPUT",
+            "status": "PASS",
+            "metric": 0.001433370660694289,
+            "threshold": 0.20394736842105265
+          },
+          {
+            "id": "PEER_YIELD",
+            "status": "HOLD",
+            "metric": null,
+            "threshold": 1.397,
+            "could_not_check": true
+          },
+          {
+            "id": "COPIED_SERIES",
+            "status": "PASS",
+            "metric": 0,
+            "threshold": 0
+          }
+        ]
+      },
+      {
+        "site_id": "PVDAQ-9068",
+        "status": "HOLD",
+        "reasons": [
+          "DATA_READINGS: 4841 readings were not usable: negative or placeholder values, blank or non-numeric cells; rows 2978-3064, 3200-3351, 3484-3639, 3775-3926, 3928, 4064-4217, 4352-4507, 4638-4792, 4927-5079, 5214-5368, 5502-5656, 5787-5944, 6059-6065, 6070-6071, 6076-6241, 6357-6521, 6653-6808, 6940-7096, 7229-7384, 7516-7672, 7796, 7799, 7801, 7961-7962, 8091-8249, 8379-8537, 8667-8826, 8954-9114, 9242-9402, 9528-9595, 9597-9690, 9816-9988, 10104-10272, 10275-10277, 10393-10561, 10680-10848, 10947, 10957-10969, 10982-11150, 11152-11154, 11156-11159, 11258-11420, 11545-11708, 11832-11905. These intervals are missing for this site; no energy or zero readings were substituted.",
+          "The file is incomplete: 4680 internal interval readings are missing; 161 interval readings are absent from the fleet's common period on this site's interval lattice; only 45.8% of the screening period's readings are present. Checks on missing readings cannot clear them.",
+          "Evidence unavailable: REPEATED_DAYS could not be checked, so it cannot clear this site. No productive days to compare.",
+          "1583.667 kWh was recorded while the sun was below the horizon at the site (268 night intervals checked). Solar panels cannot produce in the dark.",
+          "Evidence unavailable: PEER_YIELD could not be checked, so it cannot clear this site. Only 0 neighbouring sites to compare with (at least 10 needed)."
+        ],
+        "findings": [
+          "DATA_READINGS: 4841 readings were not usable: negative or placeholder values, blank or non-numeric cells; rows 2978-3064, 3200-3351, 3484-3639, 3775-3926, 3928, 4064-4217, 4352-4507, 4638-4792, 4927-5079, 5214-5368, 5502-5656, 5787-5944, 6059-6065, 6070-6071, 6076-6241, 6357-6521, 6653-6808, 6940-7096, 7229-7384, 7516-7672, 7796, 7799, 7801, 7961-7962, 8091-8249, 8379-8537, 8667-8826, 8954-9114, 9242-9402, 9528-9595, 9597-9690, 9816-9988, 10104-10272, 10275-10277, 10393-10561, 10680-10848, 10947, 10957-10969, 10982-11150, 11152-11154, 11156-11159, 11258-11420, 11545-11708, 11832-11905. These intervals are missing for this site; no energy or zero readings were substituted.",
+          "DATA_COMPLETENESS: The file is incomplete: 4680 internal interval readings are missing; 161 interval readings are absent from the fleet's common period on this site's interval lattice; only 45.8% of the screening period's readings are present. Checks on missing readings cannot clear them.",
+          "NIGHT_OUTPUT: 1583.667 kWh was recorded while the sun was below the horizon at the site (268 night intervals checked). Solar panels cannot produce in the dark."
+        ],
+        "total_kwh": 521681.333,
+        "whole_days": 0,
+        "partial_days": 31,
+        "not_checked": [
+          "REPEATED_DAYS: No productive days to compare.",
+          "PEER_YIELD: Only 0 neighbouring sites to compare with (at least 10 needed)."
+        ],
+        "not_run": [
+          "WEATHER_YIELD: no calibrated weather_ratio and no sunshine data were supplied."
+        ],
+        "checks": [
+          {
+            "id": "DATA_COMPLETENESS",
+            "status": "HOLD",
+            "metric": 0.4577732974910394,
+            "threshold": 0.95
+          },
+          {
+            "id": "DAYLIGHT_FLATLINE",
+            "status": "PASS",
+            "metric": 2,
+            "threshold": 6
+          },
+          {
+            "id": "REPEATED_DAYS",
+            "status": "HOLD",
+            "metric": 0,
+            "threshold": 0,
+            "could_not_check": true
+          },
+          {
+            "id": "NIGHT_OUTPUT",
+            "status": "HOLD",
+            "metric": 0.3342479245813986,
+            "threshold": 0.09336165935672515
+          },
+          {
+            "id": "PEER_YIELD",
+            "status": "HOLD",
+            "metric": null,
+            "threshold": 1.397,
+            "could_not_check": true
+          },
+          {
+            "id": "COPIED_SERIES",
+            "status": "PASS",
+            "metric": 0,
+            "threshold": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "family": "bounty",
+    "scope": "2107",
+    "input": "downloads/real-pass-check/prepared/2023-10/2107.csv",
+    "output": "downloads/real-pass-check/reports/bounty-2107.json",
+    "exit": 2,
+    "command": [
+      "npx",
+      "--no-install",
+      "policy-lab",
+      "screen",
+      "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-real-pass-check/downloads/real-pass-check/prepared/2023-10/2107.csv",
+      "--out",
+      "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-real-pass-check/downloads/real-pass-check/reports/bounty-2107.json"
+    ],
+    "output_sha256": "efc9779f4fe2d3838f320bd835f2361afba4f3e8de16b1cc361b6be035a80e67",
+    "results": [
+      {
+        "site_id": "PVDAQ-2107",
+        "status": "HOLD",
+        "reasons": [
+          "Evidence unavailable: PEER_YIELD could not be checked, so it cannot clear this site. Only 0 neighbouring sites to compare with (at least 10 needed).",
+          "Evidence unavailable: COPIED_SERIES could not be checked, so it cannot clear this site. No other sites to compare with."
+        ],
+        "findings": [],
+        "total_kwh": 118036.96,
+        "whole_days": 31,
+        "partial_days": 0,
+        "not_checked": [
+          "PEER_YIELD: Only 0 neighbouring sites to compare with (at least 10 needed).",
+          "COPIED_SERIES: No other sites to compare with."
+        ],
+        "not_run": [
+          "WEATHER_YIELD: no calibrated weather_ratio and no sunshine data were supplied."
+        ],
+        "checks": [
+          {
+            "id": "DATA_COMPLETENESS",
+            "status": "PASS",
+            "metric": 1,
+            "threshold": 0.95
+          },
+          {
+            "id": "DAYLIGHT_FLATLINE",
+            "status": "PASS",
+            "metric": 3,
+            "threshold": 6
+          },
+          {
+            "id": "REPEATED_DAYS",
+            "status": "PASS",
+            "metric": 0,
+            "threshold": 0
+          },
+          {
+            "id": "NIGHT_OUTPUT",
+            "status": "PASS",
+            "metric": 0.001433370660694289,
+            "threshold": 0.20394736842105265
+          },
+          {
+            "id": "PEER_YIELD",
+            "status": "HOLD",
+            "metric": null,
+            "threshold": 1.397,
+            "could_not_check": true
+          },
+          {
+            "id": "COPIED_SERIES",
+            "status": "HOLD",
+            "metric": 0,
+            "threshold": 0,
+            "could_not_check": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "family": "bounty",
+    "scope": "9068",
+    "input": "downloads/real-pass-check/prepared/2023-10/9068.csv",
+    "output": "downloads/real-pass-check/reports/bounty-9068.json",
+    "exit": 2,
+    "command": [
+      "npx",
+      "--no-install",
+      "policy-lab",
+      "screen",
+      "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-real-pass-check/downloads/real-pass-check/prepared/2023-10/9068.csv",
+      "--out",
+      "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-real-pass-check/downloads/real-pass-check/reports/bounty-9068.json"
+    ],
+    "output_sha256": "1ef87a08b622c3e99c27e17df98a3ebd65a90d05fed8263b8983ecb7a56784a4",
+    "results": [
+      {
+        "site_id": "PVDAQ-9068",
+        "status": "HOLD",
+        "reasons": [
+          "DATA_READINGS: 4841 readings were not usable: negative or placeholder values, blank or non-numeric cells; rows 2-88, 224-375, 508-663, 799-950, 952, 1088-1241, 1376-1531, 1662-1816, 1951-2103, 2238-2392, 2526-2680, 2811-2968, 3083-3089, 3094-3095, 3100-3265, 3381-3545, 3677-3832, 3964-4120, 4253-4408, 4540-4696, 4820, 4823, 4825, 4985-4986, 5115-5273, 5403-5561, 5691-5850, 5978-6138, 6266-6426, 6552-6619, 6621-6714, 6840-7012, 7128-7296, 7299-7301, 7417-7585, 7704-7872, 7971, 7981-7993, 8006-8174, 8176-8178, 8180-8183, 8282-8444, 8569-8732, 8856-8929. These intervals are missing for this site; no energy or zero readings were substituted.",
+          "The file is incomplete: 4680 internal interval readings are missing; 161 interval readings are absent from the fleet's common period on this site's interval lattice; only 45.8% of the screening period's readings are present. Checks on missing readings cannot clear them.",
+          "Evidence unavailable: REPEATED_DAYS could not be checked, so it cannot clear this site. No productive days to compare.",
+          "1583.667 kWh was recorded while the sun was below the horizon at the site (268 night intervals checked). Solar panels cannot produce in the dark.",
+          "Evidence unavailable: PEER_YIELD could not be checked, so it cannot clear this site. Only 0 neighbouring sites to compare with (at least 10 needed).",
+          "Evidence unavailable: COPIED_SERIES could not be checked, so it cannot clear this site. No other sites to compare with."
+        ],
+        "findings": [
+          "DATA_READINGS: 4841 readings were not usable: negative or placeholder values, blank or non-numeric cells; rows 2-88, 224-375, 508-663, 799-950, 952, 1088-1241, 1376-1531, 1662-1816, 1951-2103, 2238-2392, 2526-2680, 2811-2968, 3083-3089, 3094-3095, 3100-3265, 3381-3545, 3677-3832, 3964-4120, 4253-4408, 4540-4696, 4820, 4823, 4825, 4985-4986, 5115-5273, 5403-5561, 5691-5850, 5978-6138, 6266-6426, 6552-6619, 6621-6714, 6840-7012, 7128-7296, 7299-7301, 7417-7585, 7704-7872, 7971, 7981-7993, 8006-8174, 8176-8178, 8180-8183, 8282-8444, 8569-8732, 8856-8929. These intervals are missing for this site; no energy or zero readings were substituted.",
+          "DATA_COMPLETENESS: The file is incomplete: 4680 internal interval readings are missing; 161 interval readings are absent from the fleet's common period on this site's interval lattice; only 45.8% of the screening period's readings are present. Checks on missing readings cannot clear them.",
+          "NIGHT_OUTPUT: 1583.667 kWh was recorded while the sun was below the horizon at the site (268 night intervals checked). Solar panels cannot produce in the dark."
+        ],
+        "total_kwh": 521681.333,
+        "whole_days": 0,
+        "partial_days": 31,
+        "not_checked": [
+          "REPEATED_DAYS: No productive days to compare.",
+          "PEER_YIELD: Only 0 neighbouring sites to compare with (at least 10 needed).",
+          "COPIED_SERIES: No other sites to compare with."
+        ],
+        "not_run": [
+          "WEATHER_YIELD: no calibrated weather_ratio and no sunshine data were supplied."
+        ],
+        "checks": [
+          {
+            "id": "DATA_COMPLETENESS",
+            "status": "HOLD",
+            "metric": 0.4577732974910394,
+            "threshold": 0.95
+          },
+          {
+            "id": "DAYLIGHT_FLATLINE",
+            "status": "PASS",
+            "metric": 2,
+            "threshold": 6
+          },
+          {
+            "id": "REPEATED_DAYS",
+            "status": "HOLD",
+            "metric": 0,
+            "threshold": 0,
+            "could_not_check": true
+          },
+          {
+            "id": "NIGHT_OUTPUT",
+            "status": "HOLD",
+            "metric": 0.3342479245813986,
+            "threshold": 0.09336165935672515
+          },
+          {
+            "id": "PEER_YIELD",
+            "status": "HOLD",
+            "metric": null,
+            "threshold": 1.397,
+            "could_not_check": true
+          },
+          {
+            "id": "COPIED_SERIES",
+            "status": "HOLD",
+            "metric": 0,
+            "threshold": 0,
+            "could_not_check": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "family": "sas",
+    "scope": "fleet",
+    "input": "downloads/real-pass-check/prepared/2022-10/sas-fleet.csv",
+    "output": "downloads/real-pass-check/reports/sas-fleet.json",
+    "exit": 2,
+    "command": [
+      "npx",
+      "--no-install",
+      "policy-lab",
+      "screen",
+      "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-real-pass-check/downloads/real-pass-check/prepared/2022-10/sas-fleet.csv",
+      "--out",
+      "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-real-pass-check/downloads/real-pass-check/reports/sas-fleet.json"
+    ],
+    "output_sha256": "797750fb8b6a0dc7df902d3402fb8b5f34134b88a3284731d32b3af309c29c69",
+    "results": [
+      {
+        "site_id": "PVDAQ-14200",
+        "status": "HOLD",
+        "reasons": [
+          "DATA_READINGS: 5025 readings were not usable: negative or placeholder values, blank or non-numeric cells; rows 2-95, 203, 221-381, 494-495, 499-672, 800-958, 1089-1246, 1377-1534, 1666-1821, 1954-2107, 2240-2397, 2528-2686, 2816-2974, 3103-3260, 3388-3554, 3680-3836, 3967-4126, 4254-4413, 4541-4701, 4704-4705, 4822-4824, 4828, 4830-4990, 5117-5278, 5405-5566, 5693-5854, 5981-6143, 6269-6430, 6557-6719, 6844-7008, 7132-7295, 7419-7583, 7708-7865, 7984-8152, 8272-8440, 8562-8727, 8850-8921. These intervals are missing for this site; no energy or zero readings were substituted. Small negative readings (possible inverter standby, up to 0.05 kW magnitude): 1, rows 7419; also treated as missing, not measured zero generation.",
+          "The file is incomplete: 4867 internal interval readings are missing; 166 interval readings are absent from the fleet's common period on this site's interval lattice; only 43.6% of the screening period's readings are present. Checks on missing readings cannot clear them.",
+          "Evidence unavailable: REPEATED_DAYS could not be checked, so it cannot clear this site. No productive days to compare.",
+          "Evidence unavailable: NIGHT_OUTPUT could not be checked, so it cannot clear this site. No night interval was examined: no reading lies wholly in the dark at the site (readings too coarse, or a period with no full night).",
+          "Evidence unavailable: PEER_YIELD could not be checked, so it cannot clear this site. Only 1 neighbouring sites to compare with (at least 10 needed)."
+        ],
+        "findings": [
+          "DATA_READINGS: 5025 readings were not usable: negative or placeholder values, blank or non-numeric cells; rows 2-95, 203, 221-381, 494-495, 499-672, 800-958, 1089-1246, 1377-1534, 1666-1821, 1954-2107, 2240-2397, 2528-2686, 2816-2974, 3103-3260, 3388-3554, 3680-3836, 3967-4126, 4254-4413, 4541-4701, 4704-4705, 4822-4824, 4828, 4830-4990, 5117-5278, 5405-5566, 5693-5854, 5981-6143, 6269-6430, 6557-6719, 6844-7008, 7132-7295, 7419-7583, 7708-7865, 7984-8152, 8272-8440, 8562-8727, 8850-8921. These intervals are missing for this site; no energy or zero readings were substituted. Small negative readings (possible inverter standby, up to 0.05 kW magnitude): 1, rows 7419; also treated as missing, not measured zero generation.",
+          "DATA_COMPLETENESS: The file is incomplete: 4867 internal interval readings are missing; 166 interval readings are absent from the fleet's common period on this site's interval lattice; only 43.6% of the screening period's readings are present. Checks on missing readings cannot clear them."
+        ],
+        "total_kwh": 58970.401,
+        "whole_days": 0,
+        "partial_days": 31,
+        "not_checked": [
+          "REPEATED_DAYS: No productive days to compare.",
+          "NIGHT_OUTPUT: No night interval was examined: no reading lies wholly in the dark at the site (readings too coarse, or a period with no full night).",
+          "PEER_YIELD: Only 1 neighbouring sites to compare with (at least 10 needed)."
+        ],
+        "not_run": [
+          "WEATHER_YIELD: no calibrated weather_ratio and no sunshine data were supplied."
+        ],
+        "checks": [
+          {
+            "id": "DATA_COMPLETENESS",
+            "status": "HOLD",
+            "metric": 0.4362679211469534,
+            "threshold": 0.95
+          },
+          {
+            "id": "DAYLIGHT_FLATLINE",
+            "status": "PASS",
+            "metric": 2,
+            "threshold": 6
+          },
+          {
+            "id": "REPEATED_DAYS",
+            "status": "HOLD",
+            "metric": 0,
+            "threshold": 0,
+            "could_not_check": true
+          },
+          {
+            "id": "NIGHT_OUTPUT",
+            "status": "HOLD",
+            "metric": null,
+            "threshold": 0.08897569444444445,
+            "could_not_check": true
+          },
+          {
+            "id": "PEER_YIELD",
+            "status": "HOLD",
+            "metric": null,
+            "threshold": 1.397,
+            "could_not_check": true
+          },
+          {
+            "id": "COPIED_SERIES",
+            "status": "PASS",
+            "metric": 0,
+            "threshold": 0
+          }
+        ]
+      },
+      {
+        "site_id": "PVDAQ-14201",
+        "status": "HOLD",
+        "reasons": [
+          "DATA_READINGS: 4917 readings were not usable: negative or placeholder values, blank or non-numeric cells; rows 8922-9012, 9142-9298, 9422, 9424-9590, 9722-9874, 10010-10162, 10298-10450, 10586-10738, 10875-11025, 11162-11314, 11449-11605, 11737-11890, 12024-12178, 12309-12472, 12601-12755, 12887-13043, 13175-13331, 13462-13621, 13743, 13751-13907, 14039-14196, 14327-14484, 14614-14772, 14902-15061, 15189-15348, 15477-15637, 15765-15926, 16053-16214, 16340-16502, 16629-16783, 16907-17072, 17193-17359, 17483-17647, 17770-17841. These intervals are missing for this site; no energy or zero readings were substituted. Small negative readings (possible inverter standby, up to 0.05 kW magnitude): 2, rows 12887, 13175; also treated as missing, not measured zero generation.",
+          "The file is incomplete: 4762 internal interval readings are missing; 163 interval readings are absent from the fleet's common period on this site's interval lattice; only 44.8% of the screening period's readings are present. Checks on missing readings cannot clear them.",
+          "Evidence unavailable: REPEATED_DAYS could not be checked, so it cannot clear this site. No productive days to compare.",
+          "Evidence unavailable: NIGHT_OUTPUT could not be checked, so it cannot clear this site. No night interval was examined: no reading lies wholly in the dark at the site (readings too coarse, or a period with no full night).",
+          "Evidence unavailable: PEER_YIELD could not be checked, so it cannot clear this site. Only 1 neighbouring sites to compare with (at least 10 needed)."
+        ],
+        "findings": [
+          "DATA_READINGS: 4917 readings were not usable: negative or placeholder values, blank or non-numeric cells; rows 8922-9012, 9142-9298, 9422, 9424-9590, 9722-9874, 10010-10162, 10298-10450, 10586-10738, 10875-11025, 11162-11314, 11449-11605, 11737-11890, 12024-12178, 12309-12472, 12601-12755, 12887-13043, 13175-13331, 13462-13621, 13743, 13751-13907, 14039-14196, 14327-14484, 14614-14772, 14902-15061, 15189-15348, 15477-15637, 15765-15926, 16053-16214, 16340-16502, 16629-16783, 16907-17072, 17193-17359, 17483-17647, 17770-17841. These intervals are missing for this site; no energy or zero readings were substituted. Small negative readings (possible inverter standby, up to 0.05 kW magnitude): 2, rows 12887, 13175; also treated as missing, not measured zero generation.",
+          "DATA_COMPLETENESS: The file is incomplete: 4762 internal interval readings are missing; 163 interval readings are absent from the fleet's common period on this site's interval lattice; only 44.8% of the screening period's readings are present. Checks on missing readings cannot clear them."
+        ],
+        "total_kwh": 154676.081,
+        "whole_days": 0,
+        "partial_days": 31,
+        "not_checked": [
+          "REPEATED_DAYS: No productive days to compare.",
+          "NIGHT_OUTPUT: No night interval was examined: no reading lies wholly in the dark at the site (readings too coarse, or a period with no full night).",
+          "PEER_YIELD: Only 1 neighbouring sites to compare with (at least 10 needed)."
+        ],
+        "not_run": [
+          "WEATHER_YIELD: no calibrated weather_ratio and no sunshine data were supplied."
+        ],
+        "checks": [
+          {
+            "id": "DATA_COMPLETENESS",
+            "status": "HOLD",
+            "metric": 0.4483646953405018,
+            "threshold": 0.95
+          },
+          {
+            "id": "DAYLIGHT_FLATLINE",
+            "status": "PASS",
+            "metric": 2,
+            "threshold": 6
+          },
+          {
+            "id": "REPEATED_DAYS",
+            "status": "HOLD",
+            "metric": 0,
+            "threshold": 0,
+            "could_not_check": true
+          },
+          {
+            "id": "NIGHT_OUTPUT",
+            "status": "HOLD",
+            "metric": null,
+            "threshold": 0.09144279970760234,
+            "could_not_check": true
+          },
+          {
+            "id": "PEER_YIELD",
+            "status": "HOLD",
+            "metric": null,
+            "threshold": 1.397,
+            "could_not_check": true
+          },
+          {
+            "id": "COPIED_SERIES",
+            "status": "PASS",
+            "metric": 0,
+            "threshold": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "family": "sas",
+    "scope": "14200",
+    "input": "downloads/real-pass-check/prepared/2022-10/14200.csv",
+    "output": "downloads/real-pass-check/reports/sas-14200.json",
+    "exit": 2,
+    "command": [
+      "npx",
+      "--no-install",
+      "policy-lab",
+      "screen",
+      "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-real-pass-check/downloads/real-pass-check/prepared/2022-10/14200.csv",
+      "--out",
+      "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-real-pass-check/downloads/real-pass-check/reports/sas-14200.json"
+    ],
+    "output_sha256": "9316c0b07d7ade0a8f58858e5802cde607783a2ef77f579d3007b192aa73f0a7",
+    "results": [
+      {
+        "site_id": "PVDAQ-14200",
+        "status": "HOLD",
+        "reasons": [
+          "DATA_READINGS: 5025 readings were not usable: negative or placeholder values, blank or non-numeric cells; rows 2-95, 203, 221-381, 494-495, 499-672, 800-958, 1089-1246, 1377-1534, 1666-1821, 1954-2107, 2240-2397, 2528-2686, 2816-2974, 3103-3260, 3388-3554, 3680-3836, 3967-4126, 4254-4413, 4541-4701, 4704-4705, 4822-4824, 4828, 4830-4990, 5117-5278, 5405-5566, 5693-5854, 5981-6143, 6269-6430, 6557-6719, 6844-7008, 7132-7295, 7419-7583, 7708-7865, 7984-8152, 8272-8440, 8562-8727, 8850-8921. These intervals are missing for this site; no energy or zero readings were substituted. Small negative readings (possible inverter standby, up to 0.05 kW magnitude): 1, rows 7419; also treated as missing, not measured zero generation.",
+          "The file is incomplete: 4867 internal interval readings are missing; 166 interval readings are absent from the fleet's common period on this site's interval lattice; only 43.6% of the screening period's readings are present. Checks on missing readings cannot clear them.",
+          "Evidence unavailable: REPEATED_DAYS could not be checked, so it cannot clear this site. No productive days to compare.",
+          "Evidence unavailable: NIGHT_OUTPUT could not be checked, so it cannot clear this site. No night interval was examined: no reading lies wholly in the dark at the site (readings too coarse, or a period with no full night).",
+          "Evidence unavailable: PEER_YIELD could not be checked, so it cannot clear this site. Only 0 neighbouring sites to compare with (at least 10 needed).",
+          "Evidence unavailable: COPIED_SERIES could not be checked, so it cannot clear this site. No other sites to compare with."
+        ],
+        "findings": [
+          "DATA_READINGS: 5025 readings were not usable: negative or placeholder values, blank or non-numeric cells; rows 2-95, 203, 221-381, 494-495, 499-672, 800-958, 1089-1246, 1377-1534, 1666-1821, 1954-2107, 2240-2397, 2528-2686, 2816-2974, 3103-3260, 3388-3554, 3680-3836, 3967-4126, 4254-4413, 4541-4701, 4704-4705, 4822-4824, 4828, 4830-4990, 5117-5278, 5405-5566, 5693-5854, 5981-6143, 6269-6430, 6557-6719, 6844-7008, 7132-7295, 7419-7583, 7708-7865, 7984-8152, 8272-8440, 8562-8727, 8850-8921. These intervals are missing for this site; no energy or zero readings were substituted. Small negative readings (possible inverter standby, up to 0.05 kW magnitude): 1, rows 7419; also treated as missing, not measured zero generation.",
+          "DATA_COMPLETENESS: The file is incomplete: 4867 internal interval readings are missing; 166 interval readings are absent from the fleet's common period on this site's interval lattice; only 43.6% of the screening period's readings are present. Checks on missing readings cannot clear them."
+        ],
+        "total_kwh": 58970.401,
+        "whole_days": 0,
+        "partial_days": 31,
+        "not_checked": [
+          "REPEATED_DAYS: No productive days to compare.",
+          "NIGHT_OUTPUT: No night interval was examined: no reading lies wholly in the dark at the site (readings too coarse, or a period with no full night).",
+          "PEER_YIELD: Only 0 neighbouring sites to compare with (at least 10 needed).",
+          "COPIED_SERIES: No other sites to compare with."
+        ],
+        "not_run": [
+          "WEATHER_YIELD: no calibrated weather_ratio and no sunshine data were supplied."
+        ],
+        "checks": [
+          {
+            "id": "DATA_COMPLETENESS",
+            "status": "HOLD",
+            "metric": 0.4362679211469534,
+            "threshold": 0.95
+          },
+          {
+            "id": "DAYLIGHT_FLATLINE",
+            "status": "PASS",
+            "metric": 2,
+            "threshold": 6
+          },
+          {
+            "id": "REPEATED_DAYS",
+            "status": "HOLD",
+            "metric": 0,
+            "threshold": 0,
+            "could_not_check": true
+          },
+          {
+            "id": "NIGHT_OUTPUT",
+            "status": "HOLD",
+            "metric": null,
+            "threshold": 0.08897569444444445,
+            "could_not_check": true
+          },
+          {
+            "id": "PEER_YIELD",
+            "status": "HOLD",
+            "metric": null,
+            "threshold": 1.397,
+            "could_not_check": true
+          },
+          {
+            "id": "COPIED_SERIES",
+            "status": "HOLD",
+            "metric": 0,
+            "threshold": 0,
+            "could_not_check": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "family": "sas",
+    "scope": "14201",
+    "input": "downloads/real-pass-check/prepared/2022-10/14201.csv",
+    "output": "downloads/real-pass-check/reports/sas-14201.json",
+    "exit": 2,
+    "command": [
+      "npx",
+      "--no-install",
+      "policy-lab",
+      "screen",
+      "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-real-pass-check/downloads/real-pass-check/prepared/2022-10/14201.csv",
+      "--out",
+      "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-real-pass-check/downloads/real-pass-check/reports/sas-14201.json"
+    ],
+    "output_sha256": "7dadc0a87f97dbb1531e451a13717c52ae60b5762197961672bd6b684d7e0fea",
+    "results": [
+      {
+        "site_id": "PVDAQ-14201",
+        "status": "HOLD",
+        "reasons": [
+          "DATA_READINGS: 4917 readings were not usable: negative or placeholder values, blank or non-numeric cells; rows 2-92, 222-378, 502, 504-670, 802-954, 1090-1242, 1378-1530, 1666-1818, 1955-2105, 2242-2394, 2529-2685, 2817-2970, 3104-3258, 3389-3552, 3681-3835, 3967-4123, 4255-4411, 4542-4701, 4823, 4831-4987, 5119-5276, 5407-5564, 5694-5852, 5982-6141, 6269-6428, 6557-6717, 6845-7006, 7133-7294, 7420-7582, 7709-7863, 7987-8152, 8273-8439, 8563-8727, 8850-8921. These intervals are missing for this site; no energy or zero readings were substituted. Small negative readings (possible inverter standby, up to 0.05 kW magnitude): 2, rows 3967, 4255; also treated as missing, not measured zero generation.",
+          "The file is incomplete: 4762 internal interval readings are missing; 163 interval readings are absent from the fleet's common period on this site's interval lattice; only 44.8% of the screening period's readings are present. Checks on missing readings cannot clear them.",
+          "Evidence unavailable: REPEATED_DAYS could not be checked, so it cannot clear this site. No productive days to compare.",
+          "Evidence unavailable: NIGHT_OUTPUT could not be checked, so it cannot clear this site. No night interval was examined: no reading lies wholly in the dark at the site (readings too coarse, or a period with no full night).",
+          "Evidence unavailable: PEER_YIELD could not be checked, so it cannot clear this site. Only 0 neighbouring sites to compare with (at least 10 needed).",
+          "Evidence unavailable: COPIED_SERIES could not be checked, so it cannot clear this site. No other sites to compare with."
+        ],
+        "findings": [
+          "DATA_READINGS: 4917 readings were not usable: negative or placeholder values, blank or non-numeric cells; rows 2-92, 222-378, 502, 504-670, 802-954, 1090-1242, 1378-1530, 1666-1818, 1955-2105, 2242-2394, 2529-2685, 2817-2970, 3104-3258, 3389-3552, 3681-3835, 3967-4123, 4255-4411, 4542-4701, 4823, 4831-4987, 5119-5276, 5407-5564, 5694-5852, 5982-6141, 6269-6428, 6557-6717, 6845-7006, 7133-7294, 7420-7582, 7709-7863, 7987-8152, 8273-8439, 8563-8727, 8850-8921. These intervals are missing for this site; no energy or zero readings were substituted. Small negative readings (possible inverter standby, up to 0.05 kW magnitude): 2, rows 3967, 4255; also treated as missing, not measured zero generation.",
+          "DATA_COMPLETENESS: The file is incomplete: 4762 internal interval readings are missing; 163 interval readings are absent from the fleet's common period on this site's interval lattice; only 44.8% of the screening period's readings are present. Checks on missing readings cannot clear them."
+        ],
+        "total_kwh": 154676.081,
+        "whole_days": 0,
+        "partial_days": 31,
+        "not_checked": [
+          "REPEATED_DAYS: No productive days to compare.",
+          "NIGHT_OUTPUT: No night interval was examined: no reading lies wholly in the dark at the site (readings too coarse, or a period with no full night).",
+          "PEER_YIELD: Only 0 neighbouring sites to compare with (at least 10 needed).",
+          "COPIED_SERIES: No other sites to compare with."
+        ],
+        "not_run": [
+          "WEATHER_YIELD: no calibrated weather_ratio and no sunshine data were supplied."
+        ],
+        "checks": [
+          {
+            "id": "DATA_COMPLETENESS",
+            "status": "HOLD",
+            "metric": 0.4483646953405018,
+            "threshold": 0.95
+          },
+          {
+            "id": "DAYLIGHT_FLATLINE",
+            "status": "PASS",
+            "metric": 2,
+            "threshold": 6
+          },
+          {
+            "id": "REPEATED_DAYS",
+            "status": "HOLD",
+            "metric": 0,
+            "threshold": 0,
+            "could_not_check": true
+          },
+          {
+            "id": "NIGHT_OUTPUT",
+            "status": "HOLD",
+            "metric": null,
+            "threshold": 0.09144279970760234,
+            "could_not_check": true
+          },
+          {
+            "id": "PEER_YIELD",
+            "status": "HOLD",
+            "metric": null,
+            "threshold": 1.397,
+            "could_not_check": true
+          },
+          {
+            "id": "COPIED_SERIES",
+            "status": "HOLD",
+            "metric": 0,
+            "threshold": 0,
+            "could_not_check": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "family": "pvdb",
+    "scope": "fleet",
+    "input": "downloads/real-pass-check/prepared/2017-05/pvdb-fleet.csv",
+    "output": "downloads/real-pass-check/reports/pvdb-fleet.json",
+    "exit": 2,
+    "command": [
+      "npx",
+      "--no-install",
+      "policy-lab",
+      "screen",
+      "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-real-pass-check/downloads/real-pass-check/prepared/2017-05/pvdb-fleet.csv",
+      "--out",
+      "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-real-pass-check/downloads/real-pass-check/reports/pvdb-fleet.json"
+    ],
+    "output_sha256": "b9bed850be8ff4d69da9bd480f711241cf12072137e2f725f9447e9de69888a9",
+    "results": [
+      {
+        "site_id": "PVDAQ-14596",
+        "status": "HOLD",
+        "reasons": [
+          "The file is incomplete: 163 internal interval readings are missing. Checks on missing readings cannot clear them.",
+          "8807.014 kWh was recorded while the sun was below the horizon at the site (3286 night intervals checked). Solar panels cannot produce in the dark.",
+          "Evidence unavailable: PEER_YIELD could not be checked, so it cannot clear this site. Only 4 neighbouring sites to compare with (at least 10 needed)."
+        ],
+        "findings": [
+          "DATA_COMPLETENESS: The file is incomplete: 163 internal interval readings are missing. Checks on missing readings cannot clear them.",
+          "NIGHT_OUTPUT: 8807.014 kWh was recorded while the sun was below the horizon at the site (3286 night intervals checked). Solar panels cannot produce in the dark."
+        ],
+        "total_kwh": 17666.681,
+        "whole_days": 26,
+        "partial_days": 5,
+        "not_checked": [
+          "PEER_YIELD: Only 4 neighbouring sites to compare with (at least 10 needed)."
+        ],
+        "not_run": [
+          "WEATHER_YIELD: no calibrated weather_ratio and no sunshine data were supplied."
+        ],
+        "checks": [
+          {
+            "id": "DATA_COMPLETENESS",
+            "status": "HOLD",
+            "metric": 0.9817428315412187,
+            "threshold": 0.95
+          },
+          {
+            "id": "DAYLIGHT_FLATLINE",
+            "status": "PASS",
+            "metric": 2,
+            "threshold": 6
+          },
+          {
+            "id": "REPEATED_DAYS",
+            "status": "PASS",
+            "metric": 0,
+            "threshold": 0
+          },
+          {
+            "id": "NIGHT_OUTPUT",
+            "status": "HOLD",
+            "metric": 89.30251267491374,
+            "threshold": 0.20022386695906436
+          },
+          {
+            "id": "PEER_YIELD",
+            "status": "HOLD",
+            "metric": null,
+            "threshold": 1.397,
+            "could_not_check": true
+          },
+          {
+            "id": "COPIED_SERIES",
+            "status": "PASS",
+            "metric": 0,
+            "threshold": 0
+          }
+        ]
+      },
+      {
+        "site_id": "PVDAQ-14598",
+        "status": "HOLD",
+        "reasons": [
+          "DATA_READINGS: 4008 readings were not usable: negative or placeholder values, blank or non-numeric cells; rows 8797-8926, 9085-9214, 9373-9503, 9661-9792, 9949-10086, 10235-10367, 10524-10657, 10814-10940, 11102-11234, 11388-11520, 11677-11804, 11967-12096, 12254-12381, 12497-12623, 12784-12913, 13073-13198, 13360-13487, 13649-13773, 13937-14061, 14225-14349, 14450-14574, 14738-14866, 15027-15152, 15314-15444, 15603-15733, 15889-16015, 16179-16302, 16452-16574, 16741-16869, 16991-17123, 17275-17411. These intervals are missing for this site; no energy or zero readings were substituted. Small negative readings (possible inverter standby, up to 0.05 kW magnitude): 2, rows 11388, 13937; also treated as missing, not measured zero generation.",
+          "The file is incomplete: 4170 internal interval readings are missing; only 53.3% of the screening period's readings are present. Checks on missing readings cannot clear them.",
+          "Evidence unavailable: REPEATED_DAYS could not be checked, so it cannot clear this site. No productive days to compare.",
+          "20826.532 kWh was recorded while the sun was below the horizon at the site (2280 night intervals checked). Solar panels cannot produce in the dark.",
+          "Evidence unavailable: PEER_YIELD could not be checked, so it cannot clear this site. Only 4 neighbouring sites to compare with (at least 10 needed)."
+        ],
+        "findings": [
+          "DATA_READINGS: 4008 readings were not usable: negative or placeholder values, blank or non-numeric cells; rows 8797-8926, 9085-9214, 9373-9503, 9661-9792, 9949-10086, 10235-10367, 10524-10657, 10814-10940, 11102-11234, 11388-11520, 11677-11804, 11967-12096, 12254-12381, 12497-12623, 12784-12913, 13073-13198, 13360-13487, 13649-13773, 13937-14061, 14225-14349, 14450-14574, 14738-14866, 15027-15152, 15314-15444, 15603-15733, 15889-16015, 16179-16302, 16452-16574, 16741-16869, 16991-17123, 17275-17411. These intervals are missing for this site; no energy or zero readings were substituted. Small negative readings (possible inverter standby, up to 0.05 kW magnitude): 2, rows 11388, 13937; also treated as missing, not measured zero generation.",
+          "DATA_COMPLETENESS: The file is incomplete: 4170 internal interval readings are missing; only 53.3% of the screening period's readings are present. Checks on missing readings cannot clear them.",
+          "NIGHT_OUTPUT: 20826.532 kWh was recorded while the sun was below the horizon at the site (2280 night intervals checked). Solar panels cannot produce in the dark."
+        ],
+        "total_kwh": 43780.005,
+        "whole_days": 0,
+        "partial_days": 31,
+        "not_checked": [
+          "REPEATED_DAYS: No productive days to compare.",
+          "PEER_YIELD: Only 4 neighbouring sites to compare with (at least 10 needed)."
+        ],
+        "not_run": [
+          "WEATHER_YIELD: no calibrated weather_ratio and no sunshine data were supplied."
+        ],
+        "checks": [
+          {
+            "id": "DATA_COMPLETENESS",
+            "status": "HOLD",
+            "metric": 0.5329301075268817,
+            "threshold": 0.95
+          },
+          {
+            "id": "DAYLIGHT_FLATLINE",
+            "status": "PASS",
+            "metric": 1,
+            "threshold": 6
+          },
+          {
+            "id": "REPEATED_DAYS",
+            "status": "HOLD",
+            "metric": 0,
+            "threshold": 0,
+            "could_not_check": true
+          },
+          {
+            "id": "NIGHT_OUTPUT",
+            "status": "HOLD",
+            "metric": 82.88507252159033,
+            "threshold": 0.10868969298245613
+          },
+          {
+            "id": "PEER_YIELD",
+            "status": "HOLD",
+            "metric": null,
+            "threshold": 1.397,
+            "could_not_check": true
+          },
+          {
+            "id": "COPIED_SERIES",
+            "status": "PASS",
+            "metric": 0,
+            "threshold": 0
+          }
+        ]
+      },
+      {
+        "site_id": "PVDAQ-14602",
+        "status": "HOLD",
+        "reasons": [
+          "The file is incomplete: 178 internal interval readings are missing. Checks on missing readings cannot clear them.",
+          "7809.676 kWh was recorded while the sun was below the horizon at the site (3291 night intervals checked). Solar panels cannot produce in the dark.",
+          "Evidence unavailable: PEER_YIELD could not be checked, so it cannot clear this site. Only 4 neighbouring sites to compare with (at least 10 needed)."
+        ],
+        "findings": [
+          "DATA_COMPLETENESS: The file is incomplete: 178 internal interval readings are missing. Checks on missing readings cannot clear them.",
+          "NIGHT_OUTPUT: 7809.676 kWh was recorded while the sun was below the horizon at the site (3291 night intervals checked). Solar panels cannot produce in the dark."
+        ],
+        "total_kwh": 16458.304,
+        "whole_days": 26,
+        "partial_days": 5,
+        "not_checked": [
+          "PEER_YIELD: Only 4 neighbouring sites to compare with (at least 10 needed)."
+        ],
+        "not_run": [
+          "WEATHER_YIELD: no calibrated weather_ratio and no sunshine data were supplied."
+        ],
+        "checks": [
+          {
+            "id": "DATA_COMPLETENESS",
+            "status": "HOLD",
+            "metric": 0.9800627240143369,
+            "threshold": 0.95
+          },
+          {
+            "id": "DAYLIGHT_FLATLINE",
+            "status": "PASS",
+            "metric": 1,
+            "threshold": 6
+          },
+          {
+            "id": "REPEATED_DAYS",
+            "status": "PASS",
+            "metric": 0,
+            "threshold": 0
+          },
+          {
+            "id": "NIGHT_OUTPUT",
+            "status": "HOLD",
+            "metric": 80.52872293256364,
+            "threshold": 0.1998812134502924
+          },
+          {
+            "id": "PEER_YIELD",
+            "status": "HOLD",
+            "metric": null,
+            "threshold": 1.397,
+            "could_not_check": true
+          },
+          {
+            "id": "COPIED_SERIES",
+            "status": "PASS",
+            "metric": 0,
+            "threshold": 0
+          }
+        ]
+      },
+      {
+        "site_id": "PVDAQ-14694",
+        "status": "HOLD",
+        "reasons": [
+          "DATA_READINGS: 194 readings were not usable: negative or placeholder values, blank or non-numeric cells; rows 26312-26317, 26600-26605, 26888-26893, 27176-27181, 27464-27469, 27750-27756, 28040-28045, 28169-28171, 28329-28334, 28617-28622, 28902-28909, 29192-29197, 29482-29487, 29770-29775, 30015-30020, 30303-30308, 30591-30596, 30879-30883, 31167-31173, 31456-31461, 31743-31748, 31971-31976, 32259-32265, 32548-32553, 32835-32840, 33124-33129, 33410-33415, 33700-33705, 33971-33976, 34260-34265, 34511-34516, 34795-34801. These intervals are missing for this site; no energy or zero readings were substituted. Small negative readings (possible inverter standby, up to 0.05 kW magnitude): 2, rows 28902, 31167; also treated as missing, not measured zero generation.",
+          "The file is incomplete: 353 internal interval readings are missing. Checks on missing readings cannot clear them.",
+          "Evidence unavailable: REPEATED_DAYS could not be checked, so it cannot clear this site. No productive days to compare.",
+          "32425.994 kWh was recorded while the sun was below the horizon at the site (3108 night intervals checked). Solar panels cannot produce in the dark.",
+          "Evidence unavailable: PEER_YIELD could not be checked, so it cannot clear this site. Only 4 neighbouring sites to compare with (at least 10 needed)."
+        ],
+        "findings": [
+          "DATA_READINGS: 194 readings were not usable: negative or placeholder values, blank or non-numeric cells; rows 26312-26317, 26600-26605, 26888-26893, 27176-27181, 27464-27469, 27750-27756, 28040-28045, 28169-28171, 28329-28334, 28617-28622, 28902-28909, 29192-29197, 29482-29487, 29770-29775, 30015-30020, 30303-30308, 30591-30596, 30879-30883, 31167-31173, 31456-31461, 31743-31748, 31971-31976, 32259-32265, 32548-32553, 32835-32840, 33124-33129, 33410-33415, 33700-33705, 33971-33976, 34260-34265, 34511-34516, 34795-34801. These intervals are missing for this site; no energy or zero readings were substituted. Small negative readings (possible inverter standby, up to 0.05 kW magnitude): 2, rows 28902, 31167; also treated as missing, not measured zero generation.",
+          "DATA_COMPLETENESS: The file is incomplete: 353 internal interval readings are missing. Checks on missing readings cannot clear them.",
+          "NIGHT_OUTPUT: 32425.994 kWh was recorded while the sun was below the horizon at the site (3108 night intervals checked). Solar panels cannot produce in the dark."
+        ],
+        "total_kwh": 67897.266,
+        "whole_days": 0,
+        "partial_days": 31,
+        "not_checked": [
+          "REPEATED_DAYS: No productive days to compare.",
+          "PEER_YIELD: Only 4 neighbouring sites to compare with (at least 10 needed)."
+        ],
+        "not_run": [
+          "WEATHER_YIELD: no calibrated weather_ratio and no sunshine data were supplied."
+        ],
+        "checks": [
+          {
+            "id": "DATA_COMPLETENESS",
+            "status": "HOLD",
+            "metric": 0.9604614695340502,
+            "threshold": 0.95
+          },
+          {
+            "id": "DAYLIGHT_FLATLINE",
+            "status": "PASS",
+            "metric": 2,
+            "threshold": 6
+          },
+          {
+            "id": "REPEATED_DAYS",
+            "status": "HOLD",
+            "metric": 0,
+            "threshold": 0,
+            "could_not_check": true
+          },
+          {
+            "id": "NIGHT_OUTPUT",
+            "status": "HOLD",
+            "metric": 91.8687493932268,
+            "threshold": 0.19588358918128657
+          },
+          {
+            "id": "PEER_YIELD",
+            "status": "HOLD",
+            "metric": null,
+            "threshold": 1.397,
+            "could_not_check": true
+          },
+          {
+            "id": "COPIED_SERIES",
+            "status": "PASS",
+            "metric": 0,
+            "threshold": 0
+          }
+        ]
+      },
+      {
+        "site_id": "PVDAQ-14697",
+        "status": "HOLD",
+        "reasons": [
+          "DATA_READINGS: 172 readings were not usable: negative or placeholder values, blank or non-numeric cells; rows 35081-35086, 35369-35374, 35658-35662, 35946-35950, 36233-36238, 36521-36525, 36810-36814, 37098-37103, 37386-37391, 37673-37678, 37961-37966, 38251-38256, 38539-38544, 38781-38786, 39069-39073, 39357-39362, 39645-39649, 39934-39938, 40222-40226, 40510-40514, 40633, 40735-40739, 41023-41027, 41311-41316, 41599-41603, 41888-41892, 42174-42179, 42464-42468, 42736-42740, 43024-43029, 43274-43279, 43559-43564. These intervals are missing for this site; no energy or zero readings were substituted. Small negative readings (possible inverter standby, up to 0.05 kW magnitude): 1, rows 41311; also treated as missing, not measured zero generation.",
+          "The file is incomplete: 335 internal interval readings are missing. Checks on missing readings cannot clear them.",
+          "Evidence unavailable: REPEATED_DAYS could not be checked, so it cannot clear this site. No productive days to compare.",
+          "38443.105 kWh was recorded while the sun was below the horizon at the site (3123 night intervals checked). Solar panels cannot produce in the dark.",
+          "Evidence unavailable: PEER_YIELD could not be checked, so it cannot clear this site. Only 4 neighbouring sites to compare with (at least 10 needed)."
+        ],
+        "findings": [
+          "DATA_READINGS: 172 readings were not usable: negative or placeholder values, blank or non-numeric cells; rows 35081-35086, 35369-35374, 35658-35662, 35946-35950, 36233-36238, 36521-36525, 36810-36814, 37098-37103, 37386-37391, 37673-37678, 37961-37966, 38251-38256, 38539-38544, 38781-38786, 39069-39073, 39357-39362, 39645-39649, 39934-39938, 40222-40226, 40510-40514, 40633, 40735-40739, 41023-41027, 41311-41316, 41599-41603, 41888-41892, 42174-42179, 42464-42468, 42736-42740, 43024-43029, 43274-43279, 43559-43564. These intervals are missing for this site; no energy or zero readings were substituted. Small negative readings (possible inverter standby, up to 0.05 kW magnitude): 1, rows 41311; also treated as missing, not measured zero generation.",
+          "DATA_COMPLETENESS: The file is incomplete: 335 internal interval readings are missing. Checks on missing readings cannot clear them.",
+          "NIGHT_OUTPUT: 38443.105 kWh was recorded while the sun was below the horizon at the site (3123 night intervals checked). Solar panels cannot produce in the dark."
+        ],
+        "total_kwh": 79748.297,
+        "whole_days": 0,
+        "partial_days": 31,
+        "not_checked": [
+          "REPEATED_DAYS: No productive days to compare.",
+          "PEER_YIELD: Only 4 neighbouring sites to compare with (at least 10 needed)."
+        ],
+        "not_run": [
+          "WEATHER_YIELD: no calibrated weather_ratio and no sunshine data were supplied."
+        ],
+        "checks": [
+          {
+            "id": "DATA_COMPLETENESS",
+            "status": "HOLD",
+            "metric": 0.9624775985663082,
+            "threshold": 0.95
+          },
+          {
+            "id": "DAYLIGHT_FLATLINE",
+            "status": "PASS",
+            "metric": 1,
+            "threshold": 6
+          },
+          {
+            "id": "REPEATED_DAYS",
+            "status": "HOLD",
+            "metric": 0,
+            "threshold": 0,
+            "could_not_check": true
+          },
+          {
+            "id": "NIGHT_OUTPUT",
+            "status": "HOLD",
+            "metric": 84.44023347683816,
+            "threshold": 0.1962947733918129
+          },
+          {
+            "id": "PEER_YIELD",
+            "status": "HOLD",
+            "metric": null,
+            "threshold": 1.397,
+            "could_not_check": true
+          },
+          {
+            "id": "COPIED_SERIES",
+            "status": "PASS",
+            "metric": 0,
+            "threshold": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "family": "pvdb",
+    "scope": "14596",
+    "input": "downloads/real-pass-check/prepared/2017-05/14596.csv",
+    "output": "downloads/real-pass-check/reports/pvdb-14596.json",
+    "exit": 2,
+    "command": [
+      "npx",
+      "--no-install",
+      "policy-lab",
+      "screen",
+      "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-real-pass-check/downloads/real-pass-check/prepared/2017-05/14596.csv",
+      "--out",
+      "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-real-pass-check/downloads/real-pass-check/reports/pvdb-14596.json"
+    ],
+    "output_sha256": "1aaf15feea1adb949ac7f79a8da517ee2ee6e034a0538a209f9b3925c36813d4",
+    "results": [
+      {
+        "site_id": "PVDAQ-14596",
+        "status": "HOLD",
+        "reasons": [
+          "The file is incomplete: 163 internal interval readings are missing. Checks on missing readings cannot clear them.",
+          "8807.014 kWh was recorded while the sun was below the horizon at the site (3286 night intervals checked). Solar panels cannot produce in the dark.",
+          "Evidence unavailable: PEER_YIELD could not be checked, so it cannot clear this site. Only 0 neighbouring sites to compare with (at least 10 needed).",
+          "Evidence unavailable: COPIED_SERIES could not be checked, so it cannot clear this site. No other sites to compare with."
+        ],
+        "findings": [
+          "DATA_COMPLETENESS: The file is incomplete: 163 internal interval readings are missing. Checks on missing readings cannot clear them.",
+          "NIGHT_OUTPUT: 8807.014 kWh was recorded while the sun was below the horizon at the site (3286 night intervals checked). Solar panels cannot produce in the dark."
+        ],
+        "total_kwh": 17666.681,
+        "whole_days": 26,
+        "partial_days": 5,
+        "not_checked": [
+          "PEER_YIELD: Only 0 neighbouring sites to compare with (at least 10 needed).",
+          "COPIED_SERIES: No other sites to compare with."
+        ],
+        "not_run": [
+          "WEATHER_YIELD: no calibrated weather_ratio and no sunshine data were supplied."
+        ],
+        "checks": [
+          {
+            "id": "DATA_COMPLETENESS",
+            "status": "HOLD",
+            "metric": 0.9817428315412187,
+            "threshold": 0.95
+          },
+          {
+            "id": "DAYLIGHT_FLATLINE",
+            "status": "PASS",
+            "metric": 2,
+            "threshold": 6
+          },
+          {
+            "id": "REPEATED_DAYS",
+            "status": "PASS",
+            "metric": 0,
+            "threshold": 0
+          },
+          {
+            "id": "NIGHT_OUTPUT",
+            "status": "HOLD",
+            "metric": 89.30251267491374,
+            "threshold": 0.20022386695906436
+          },
+          {
+            "id": "PEER_YIELD",
+            "status": "HOLD",
+            "metric": null,
+            "threshold": 1.397,
+            "could_not_check": true
+          },
+          {
+            "id": "COPIED_SERIES",
+            "status": "HOLD",
+            "metric": 0,
+            "threshold": 0,
+            "could_not_check": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "family": "pvdb",
+    "scope": "14598",
+    "input": "downloads/real-pass-check/prepared/2017-05/14598.csv",
+    "output": "downloads/real-pass-check/reports/pvdb-14598.json",
+    "exit": 2,
+    "command": [
+      "npx",
+      "--no-install",
+      "policy-lab",
+      "screen",
+      "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-real-pass-check/downloads/real-pass-check/prepared/2017-05/14598.csv",
+      "--out",
+      "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-real-pass-check/downloads/real-pass-check/reports/pvdb-14598.json"
+    ],
+    "output_sha256": "9a5904ff3b01b43554e3811db46c27df54f996d2f0784661be4b1a5fac08dd9b",
+    "results": [
+      {
+        "site_id": "PVDAQ-14598",
+        "status": "HOLD",
+        "reasons": [
+          "DATA_READINGS: 4008 readings were not usable: negative or placeholder values, blank or non-numeric cells; rows 32-161, 320-449, 608-738, 896-1027, 1184-1321, 1470-1602, 1759-1892, 2049-2175, 2337-2469, 2623-2755, 2912-3039, 3202-3331, 3489-3616, 3732-3858, 4019-4148, 4308-4433, 4595-4722, 4884-5008, 5172-5296, 5460-5584, 5685-5809, 5973-6101, 6262-6387, 6549-6679, 6838-6968, 7124-7250, 7414-7537, 7687-7809, 7976-8104, 8226-8358, 8510-8646. These intervals are missing for this site; no energy or zero readings were substituted. Small negative readings (possible inverter standby, up to 0.05 kW magnitude): 2, rows 2623, 5172; also treated as missing, not measured zero generation.",
+          "The file is incomplete: 4170 internal interval readings are missing; only 53.3% of the screening period's readings are present. Checks on missing readings cannot clear them.",
+          "Evidence unavailable: REPEATED_DAYS could not be checked, so it cannot clear this site. No productive days to compare.",
+          "20826.532 kWh was recorded while the sun was below the horizon at the site (2280 night intervals checked). Solar panels cannot produce in the dark.",
+          "Evidence unavailable: PEER_YIELD could not be checked, so it cannot clear this site. Only 0 neighbouring sites to compare with (at least 10 needed).",
+          "Evidence unavailable: COPIED_SERIES could not be checked, so it cannot clear this site. No other sites to compare with."
+        ],
+        "findings": [
+          "DATA_READINGS: 4008 readings were not usable: negative or placeholder values, blank or non-numeric cells; rows 32-161, 320-449, 608-738, 896-1027, 1184-1321, 1470-1602, 1759-1892, 2049-2175, 2337-2469, 2623-2755, 2912-3039, 3202-3331, 3489-3616, 3732-3858, 4019-4148, 4308-4433, 4595-4722, 4884-5008, 5172-5296, 5460-5584, 5685-5809, 5973-6101, 6262-6387, 6549-6679, 6838-6968, 7124-7250, 7414-7537, 7687-7809, 7976-8104, 8226-8358, 8510-8646. These intervals are missing for this site; no energy or zero readings were substituted. Small negative readings (possible inverter standby, up to 0.05 kW magnitude): 2, rows 2623, 5172; also treated as missing, not measured zero generation.",
+          "DATA_COMPLETENESS: The file is incomplete: 4170 internal interval readings are missing; only 53.3% of the screening period's readings are present. Checks on missing readings cannot clear them.",
+          "NIGHT_OUTPUT: 20826.532 kWh was recorded while the sun was below the horizon at the site (2280 night intervals checked). Solar panels cannot produce in the dark."
+        ],
+        "total_kwh": 43780.005,
+        "whole_days": 0,
+        "partial_days": 31,
+        "not_checked": [
+          "REPEATED_DAYS: No productive days to compare.",
+          "PEER_YIELD: Only 0 neighbouring sites to compare with (at least 10 needed).",
+          "COPIED_SERIES: No other sites to compare with."
+        ],
+        "not_run": [
+          "WEATHER_YIELD: no calibrated weather_ratio and no sunshine data were supplied."
+        ],
+        "checks": [
+          {
+            "id": "DATA_COMPLETENESS",
+            "status": "HOLD",
+            "metric": 0.5329301075268817,
+            "threshold": 0.95
+          },
+          {
+            "id": "DAYLIGHT_FLATLINE",
+            "status": "PASS",
+            "metric": 1,
+            "threshold": 6
+          },
+          {
+            "id": "REPEATED_DAYS",
+            "status": "HOLD",
+            "metric": 0,
+            "threshold": 0,
+            "could_not_check": true
+          },
+          {
+            "id": "NIGHT_OUTPUT",
+            "status": "HOLD",
+            "metric": 82.88507252159033,
+            "threshold": 0.10868969298245613
+          },
+          {
+            "id": "PEER_YIELD",
+            "status": "HOLD",
+            "metric": null,
+            "threshold": 1.397,
+            "could_not_check": true
+          },
+          {
+            "id": "COPIED_SERIES",
+            "status": "HOLD",
+            "metric": 0,
+            "threshold": 0,
+            "could_not_check": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "family": "pvdb",
+    "scope": "14602",
+    "input": "downloads/real-pass-check/prepared/2017-05/14602.csv",
+    "output": "downloads/real-pass-check/reports/pvdb-14602.json",
+    "exit": 2,
+    "command": [
+      "npx",
+      "--no-install",
+      "policy-lab",
+      "screen",
+      "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-real-pass-check/downloads/real-pass-check/prepared/2017-05/14602.csv",
+      "--out",
+      "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-real-pass-check/downloads/real-pass-check/reports/pvdb-14602.json"
+    ],
+    "output_sha256": "f1532f4ee9a71e6dcf8a54624aa6cbc4ec0dad1494798ab7168033476dd3c86a",
+    "results": [
+      {
+        "site_id": "PVDAQ-14602",
+        "status": "HOLD",
+        "reasons": [
+          "The file is incomplete: 178 internal interval readings are missing. Checks on missing readings cannot clear them.",
+          "7809.676 kWh was recorded while the sun was below the horizon at the site (3291 night intervals checked). Solar panels cannot produce in the dark.",
+          "Evidence unavailable: PEER_YIELD could not be checked, so it cannot clear this site. Only 0 neighbouring sites to compare with (at least 10 needed).",
+          "Evidence unavailable: COPIED_SERIES could not be checked, so it cannot clear this site. No other sites to compare with."
+        ],
+        "findings": [
+          "DATA_COMPLETENESS: The file is incomplete: 178 internal interval readings are missing. Checks on missing readings cannot clear them.",
+          "NIGHT_OUTPUT: 7809.676 kWh was recorded while the sun was below the horizon at the site (3291 night intervals checked). Solar panels cannot produce in the dark."
+        ],
+        "total_kwh": 16458.304,
+        "whole_days": 26,
+        "partial_days": 5,
+        "not_checked": [
+          "PEER_YIELD: Only 0 neighbouring sites to compare with (at least 10 needed).",
+          "COPIED_SERIES: No other sites to compare with."
+        ],
+        "not_run": [
+          "WEATHER_YIELD: no calibrated weather_ratio and no sunshine data were supplied."
+        ],
+        "checks": [
+          {
+            "id": "DATA_COMPLETENESS",
+            "status": "HOLD",
+            "metric": 0.9800627240143369,
+            "threshold": 0.95
+          },
+          {
+            "id": "DAYLIGHT_FLATLINE",
+            "status": "PASS",
+            "metric": 1,
+            "threshold": 6
+          },
+          {
+            "id": "REPEATED_DAYS",
+            "status": "PASS",
+            "metric": 0,
+            "threshold": 0
+          },
+          {
+            "id": "NIGHT_OUTPUT",
+            "status": "HOLD",
+            "metric": 80.52872293256364,
+            "threshold": 0.1998812134502924
+          },
+          {
+            "id": "PEER_YIELD",
+            "status": "HOLD",
+            "metric": null,
+            "threshold": 1.397,
+            "could_not_check": true
+          },
+          {
+            "id": "COPIED_SERIES",
+            "status": "HOLD",
+            "metric": 0,
+            "threshold": 0,
+            "could_not_check": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "family": "pvdb",
+    "scope": "14694",
+    "input": "downloads/real-pass-check/prepared/2017-05/14694.csv",
+    "output": "downloads/real-pass-check/reports/pvdb-14694.json",
+    "exit": 2,
+    "command": [
+      "npx",
+      "--no-install",
+      "policy-lab",
+      "screen",
+      "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-real-pass-check/downloads/real-pass-check/prepared/2017-05/14694.csv",
+      "--out",
+      "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-real-pass-check/downloads/real-pass-check/reports/pvdb-14694.json"
+    ],
+    "output_sha256": "690d630137df13d657cbf8b732c36c7d44c18c9034717b445613f4732e02fea7",
+    "results": [
+      {
+        "site_id": "PVDAQ-14694",
+        "status": "HOLD",
+        "reasons": [
+          "DATA_READINGS: 194 readings were not usable: negative or placeholder values, blank or non-numeric cells; rows 31-36, 319-324, 607-612, 895-900, 1183-1188, 1469-1475, 1759-1764, 1888-1890, 2048-2053, 2336-2341, 2621-2628, 2911-2916, 3201-3206, 3489-3494, 3734-3739, 4022-4027, 4310-4315, 4598-4602, 4886-4892, 5175-5180, 5462-5467, 5690-5695, 5978-5984, 6267-6272, 6554-6559, 6843-6848, 7129-7134, 7419-7424, 7690-7695, 7979-7984, 8230-8235, 8514-8520. These intervals are missing for this site; no energy or zero readings were substituted. Small negative readings (possible inverter standby, up to 0.05 kW magnitude): 2, rows 2621, 4886; also treated as missing, not measured zero generation.",
+          "The file is incomplete: 353 internal interval readings are missing. Checks on missing readings cannot clear them.",
+          "Evidence unavailable: REPEATED_DAYS could not be checked, so it cannot clear this site. No productive days to compare.",
+          "32425.994 kWh was recorded while the sun was below the horizon at the site (3108 night intervals checked). Solar panels cannot produce in the dark.",
+          "Evidence unavailable: PEER_YIELD could not be checked, so it cannot clear this site. Only 0 neighbouring sites to compare with (at least 10 needed).",
+          "Evidence unavailable: COPIED_SERIES could not be checked, so it cannot clear this site. No other sites to compare with."
+        ],
+        "findings": [
+          "DATA_READINGS: 194 readings were not usable: negative or placeholder values, blank or non-numeric cells; rows 31-36, 319-324, 607-612, 895-900, 1183-1188, 1469-1475, 1759-1764, 1888-1890, 2048-2053, 2336-2341, 2621-2628, 2911-2916, 3201-3206, 3489-3494, 3734-3739, 4022-4027, 4310-4315, 4598-4602, 4886-4892, 5175-5180, 5462-5467, 5690-5695, 5978-5984, 6267-6272, 6554-6559, 6843-6848, 7129-7134, 7419-7424, 7690-7695, 7979-7984, 8230-8235, 8514-8520. These intervals are missing for this site; no energy or zero readings were substituted. Small negative readings (possible inverter standby, up to 0.05 kW magnitude): 2, rows 2621, 4886; also treated as missing, not measured zero generation.",
+          "DATA_COMPLETENESS: The file is incomplete: 353 internal interval readings are missing. Checks on missing readings cannot clear them.",
+          "NIGHT_OUTPUT: 32425.994 kWh was recorded while the sun was below the horizon at the site (3108 night intervals checked). Solar panels cannot produce in the dark."
+        ],
+        "total_kwh": 67897.266,
+        "whole_days": 0,
+        "partial_days": 31,
+        "not_checked": [
+          "REPEATED_DAYS: No productive days to compare.",
+          "PEER_YIELD: Only 0 neighbouring sites to compare with (at least 10 needed).",
+          "COPIED_SERIES: No other sites to compare with."
+        ],
+        "not_run": [
+          "WEATHER_YIELD: no calibrated weather_ratio and no sunshine data were supplied."
+        ],
+        "checks": [
+          {
+            "id": "DATA_COMPLETENESS",
+            "status": "HOLD",
+            "metric": 0.9604614695340502,
+            "threshold": 0.95
+          },
+          {
+            "id": "DAYLIGHT_FLATLINE",
+            "status": "PASS",
+            "metric": 2,
+            "threshold": 6
+          },
+          {
+            "id": "REPEATED_DAYS",
+            "status": "HOLD",
+            "metric": 0,
+            "threshold": 0,
+            "could_not_check": true
+          },
+          {
+            "id": "NIGHT_OUTPUT",
+            "status": "HOLD",
+            "metric": 91.8687493932268,
+            "threshold": 0.19588358918128657
+          },
+          {
+            "id": "PEER_YIELD",
+            "status": "HOLD",
+            "metric": null,
+            "threshold": 1.397,
+            "could_not_check": true
+          },
+          {
+            "id": "COPIED_SERIES",
+            "status": "HOLD",
+            "metric": 0,
+            "threshold": 0,
+            "could_not_check": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "family": "pvdb",
+    "scope": "14697",
+    "input": "downloads/real-pass-check/prepared/2017-05/14697.csv",
+    "output": "downloads/real-pass-check/reports/pvdb-14697.json",
+    "exit": 2,
+    "command": [
+      "npx",
+      "--no-install",
+      "policy-lab",
+      "screen",
+      "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-real-pass-check/downloads/real-pass-check/prepared/2017-05/14697.csv",
+      "--out",
+      "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-real-pass-check/downloads/real-pass-check/reports/pvdb-14697.json"
+    ],
+    "output_sha256": "567369bca2e9ce1d750fc1edb849f45287827ff7d8dfcdb37ce1801bee9902cb",
+    "results": [
+      {
+        "site_id": "PVDAQ-14697",
+        "status": "HOLD",
+        "reasons": [
+          "DATA_READINGS: 172 readings were not usable: negative or placeholder values, blank or non-numeric cells; rows 31-36, 319-324, 608-612, 896-900, 1183-1188, 1471-1475, 1760-1764, 2048-2053, 2336-2341, 2623-2628, 2911-2916, 3201-3206, 3489-3494, 3731-3736, 4019-4023, 4307-4312, 4595-4599, 4884-4888, 5172-5176, 5460-5464, 5583, 5685-5689, 5973-5977, 6261-6266, 6549-6553, 6838-6842, 7124-7129, 7414-7418, 7686-7690, 7974-7979, 8224-8229, 8509-8514. These intervals are missing for this site; no energy or zero readings were substituted. Small negative readings (possible inverter standby, up to 0.05 kW magnitude): 1, rows 6261; also treated as missing, not measured zero generation.",
+          "The file is incomplete: 335 internal interval readings are missing. Checks on missing readings cannot clear them.",
+          "Evidence unavailable: REPEATED_DAYS could not be checked, so it cannot clear this site. No productive days to compare.",
+          "38443.105 kWh was recorded while the sun was below the horizon at the site (3123 night intervals checked). Solar panels cannot produce in the dark.",
+          "Evidence unavailable: PEER_YIELD could not be checked, so it cannot clear this site. Only 0 neighbouring sites to compare with (at least 10 needed).",
+          "Evidence unavailable: COPIED_SERIES could not be checked, so it cannot clear this site. No other sites to compare with."
+        ],
+        "findings": [
+          "DATA_READINGS: 172 readings were not usable: negative or placeholder values, blank or non-numeric cells; rows 31-36, 319-324, 608-612, 896-900, 1183-1188, 1471-1475, 1760-1764, 2048-2053, 2336-2341, 2623-2628, 2911-2916, 3201-3206, 3489-3494, 3731-3736, 4019-4023, 4307-4312, 4595-4599, 4884-4888, 5172-5176, 5460-5464, 5583, 5685-5689, 5973-5977, 6261-6266, 6549-6553, 6838-6842, 7124-7129, 7414-7418, 7686-7690, 7974-7979, 8224-8229, 8509-8514. These intervals are missing for this site; no energy or zero readings were substituted. Small negative readings (possible inverter standby, up to 0.05 kW magnitude): 1, rows 6261; also treated as missing, not measured zero generation.",
+          "DATA_COMPLETENESS: The file is incomplete: 335 internal interval readings are missing. Checks on missing readings cannot clear them.",
+          "NIGHT_OUTPUT: 38443.105 kWh was recorded while the sun was below the horizon at the site (3123 night intervals checked). Solar panels cannot produce in the dark."
+        ],
+        "total_kwh": 79748.297,
+        "whole_days": 0,
+        "partial_days": 31,
+        "not_checked": [
+          "REPEATED_DAYS: No productive days to compare.",
+          "PEER_YIELD: Only 0 neighbouring sites to compare with (at least 10 needed).",
+          "COPIED_SERIES: No other sites to compare with."
+        ],
+        "not_run": [
+          "WEATHER_YIELD: no calibrated weather_ratio and no sunshine data were supplied."
+        ],
+        "checks": [
+          {
+            "id": "DATA_COMPLETENESS",
+            "status": "HOLD",
+            "metric": 0.9624775985663082,
+            "threshold": 0.95
+          },
+          {
+            "id": "DAYLIGHT_FLATLINE",
+            "status": "PASS",
+            "metric": 1,
+            "threshold": 6
+          },
+          {
+            "id": "REPEATED_DAYS",
+            "status": "HOLD",
+            "metric": 0,
+            "threshold": 0,
+            "could_not_check": true
+          },
+          {
+            "id": "NIGHT_OUTPUT",
+            "status": "HOLD",
+            "metric": 84.44023347683816,
+            "threshold": 0.1962947733918129
+          },
+          {
+            "id": "PEER_YIELD",
+            "status": "HOLD",
+            "metric": null,
+            "threshold": 1.397,
+            "could_not_check": true
+          },
+          {
+            "id": "COPIED_SERIES",
+            "status": "HOLD",
+            "metric": 0,
+            "threshold": 0,
+            "could_not_check": true
+          }
+        ]
+      }
+    ]
+  }
+]

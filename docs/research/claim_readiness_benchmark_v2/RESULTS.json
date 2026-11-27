@@ -1,0 +1,1081 @@
+{
+  "schema": "policylab.claim_readiness_benchmark_results.v2",
+  "protocol_sha256": "e2057b5884de35edb6d4b3ef07af31d8ab4c3ea26246e069cf075788d56922c4",
+  "context_json_sha256": "aa23d05b382a26d4e050b6702239d19d4cedf3855646a551f569abd84a88cd6f",
+  "evidence_grade": "Real public meter data with synthetic fault transformations, a simulated independent record, postcode-level locations and 1-degree daily weather. Not field validation, not a fraud base rate.",
+  "limited_run": null,
+  "customer_months": {
+    "calibration": 3600,
+    "test": 7197
+  },
+  "exclusions": {
+    "count": 3,
+    "by_reason": {
+      "missing GG or GC day": 3
+    }
+  },
+  "thresholds": {
+    "night": 0.2000000000000001,
+    "weather": {
+      "DJF": 1.052407738708181,
+      "MAM": 1.2586541388223236,
+      "JJA": 1.3246656298042823,
+      "SON": 1.0103395273526503
+    },
+    "peer": 1.3970214706459152,
+    "calibration_counts": {
+      "night": 3600,
+      "weather": {
+        "DJF": 900,
+        "MAM": 900,
+        "JJA": 900,
+        "SON": 900
+      },
+      "peer": 3576,
+      "peer_not_applicable": 24
+    }
+  },
+  "test_summary": {
+    "CLEAN": {
+      "n": 7197,
+      "detection": {
+        "F0": 0.014867,
+        "F1": 0.022231,
+        "F1P": 0.022231,
+        "R": 0.014867,
+        "F1PR": 0.022231
+      },
+      "flag_rate": {
+        "REPEATED_DAYS": 0,
+        "NIGHT_OUTPUT": 0.002084,
+        "WEATHER_YIELD": 0.008059,
+        "PEER_YIELD": 0.010143,
+        "COPIED_SERIES": 0
+      },
+      "not_applicable": {
+        "REPEATED_DAYS": 88,
+        "NIGHT_OUTPUT": 0,
+        "WEATHER_YIELD": 0,
+        "PEER_YIELD": 48,
+        "COPIED_SERIES": 0
+      }
+    },
+    "SPLIT_CLAIM_OK": {
+      "n": 7197,
+      "detection": {
+        "F0": 0.014867,
+        "F1": 0.022231,
+        "F1P": 0.022231,
+        "R": 0.014867,
+        "F1PR": 0.022231
+      },
+      "flag_rate": {
+        "REPEATED_DAYS": 0,
+        "NIGHT_OUTPUT": 0.002084,
+        "WEATHER_YIELD": 0.008059,
+        "PEER_YIELD": 0.010143,
+        "COPIED_SERIES": 0
+      },
+      "not_applicable": {
+        "REPEATED_DAYS": 88,
+        "NIGHT_OUTPUT": 0,
+        "WEATHER_YIELD": 0,
+        "PEER_YIELD": 48,
+        "COPIED_SERIES": 0
+      }
+    },
+    "UNDECLARED_OTHER_CLAIMS": {
+      "n": 7197,
+      "detection": {
+        "F0": 0.014867,
+        "F1": 0.022231,
+        "F1P": 0.022231,
+        "R": 0.014867,
+        "F1PR": 0.022231
+      },
+      "flag_rate": {
+        "REPEATED_DAYS": 0,
+        "NIGHT_OUTPUT": 0.002084,
+        "WEATHER_YIELD": 0.008059,
+        "PEER_YIELD": 0.010143,
+        "COPIED_SERIES": 0
+      },
+      "not_applicable": {
+        "REPEATED_DAYS": 88,
+        "NIGHT_OUTPUT": 0,
+        "WEATHER_YIELD": 0,
+        "PEER_YIELD": 48,
+        "COPIED_SERIES": 0
+      }
+    },
+    "INFLATED_CLAIM_1PCT": {
+      "n": 7197,
+      "detection": {
+        "F0": 0.992497,
+        "F1": 0.992497,
+        "F1P": 0.992497,
+        "R": 0.992497,
+        "F1PR": 0.992497
+      },
+      "flag_rate": {
+        "REPEATED_DAYS": 0,
+        "NIGHT_OUTPUT": 0.002084,
+        "WEATHER_YIELD": 0.008059,
+        "PEER_YIELD": 0.010143,
+        "COPIED_SERIES": 0
+      },
+      "not_applicable": {
+        "REPEATED_DAYS": 88,
+        "NIGHT_OUTPUT": 0,
+        "WEATHER_YIELD": 0,
+        "PEER_YIELD": 48,
+        "COPIED_SERIES": 0
+      }
+    },
+    "INFLATED_CLAIM_5PCT": {
+      "n": 7197,
+      "detection": {
+        "F0": 0.992497,
+        "F1": 0.992497,
+        "F1P": 0.992497,
+        "R": 0.992497,
+        "F1PR": 0.992497
+      },
+      "flag_rate": {
+        "REPEATED_DAYS": 0,
+        "NIGHT_OUTPUT": 0.002084,
+        "WEATHER_YIELD": 0.008059,
+        "PEER_YIELD": 0.010143,
+        "COPIED_SERIES": 0
+      },
+      "not_applicable": {
+        "REPEATED_DAYS": 88,
+        "NIGHT_OUTPUT": 0,
+        "WEATHER_YIELD": 0,
+        "PEER_YIELD": 48,
+        "COPIED_SERIES": 0
+      }
+    },
+    "INFLATED_CLAIM_20PCT": {
+      "n": 7197,
+      "detection": {
+        "F0": 0.992497,
+        "F1": 0.992497,
+        "F1P": 0.992497,
+        "R": 0.992497,
+        "F1PR": 0.992497
+      },
+      "flag_rate": {
+        "REPEATED_DAYS": 0,
+        "NIGHT_OUTPUT": 0.002084,
+        "WEATHER_YIELD": 0.008059,
+        "PEER_YIELD": 0.010143,
+        "COPIED_SERIES": 0
+      },
+      "not_applicable": {
+        "REPEATED_DAYS": 88,
+        "NIGHT_OUTPUT": 0,
+        "WEATHER_YIELD": 0,
+        "PEER_YIELD": 48,
+        "COPIED_SERIES": 0
+      }
+    },
+    "DOUBLE_CLAIM_10PCT": {
+      "n": 7197,
+      "detection": {
+        "F0": 0.992497,
+        "F1": 0.992497,
+        "F1P": 0.992497,
+        "R": 0.992497,
+        "F1PR": 0.992497
+      },
+      "flag_rate": {
+        "REPEATED_DAYS": 0,
+        "NIGHT_OUTPUT": 0.002084,
+        "WEATHER_YIELD": 0.008059,
+        "PEER_YIELD": 0.010143,
+        "COPIED_SERIES": 0
+      },
+      "not_applicable": {
+        "REPEATED_DAYS": 88,
+        "NIGHT_OUTPUT": 0,
+        "WEATHER_YIELD": 0,
+        "PEER_YIELD": 48,
+        "COPIED_SERIES": 0
+      }
+    },
+    "DOUBLE_CLAIM_100PCT": {
+      "n": 7197,
+      "detection": {
+        "F0": 0.992497,
+        "F1": 0.992497,
+        "F1P": 0.992497,
+        "R": 0.992497,
+        "F1PR": 0.992497
+      },
+      "flag_rate": {
+        "REPEATED_DAYS": 0,
+        "NIGHT_OUTPUT": 0.002084,
+        "WEATHER_YIELD": 0.008059,
+        "PEER_YIELD": 0.010143,
+        "COPIED_SERIES": 0
+      },
+      "not_applicable": {
+        "REPEATED_DAYS": 88,
+        "NIGHT_OUTPUT": 0,
+        "WEATHER_YIELD": 0,
+        "PEER_YIELD": 48,
+        "COPIED_SERIES": 0
+      }
+    },
+    "SWAP_GG_GC": {
+      "n": 7197,
+      "detection": {
+        "F0": 0.94595,
+        "F1": 0.999583,
+        "F1P": 0.999583,
+        "R": 0.996248,
+        "F1PR": 1
+      },
+      "flag_rate": {
+        "REPEATED_DAYS": 0.000695,
+        "NIGHT_OUTPUT": 0.999583,
+        "WEATHER_YIELD": 0.817007,
+        "PEER_YIELD": 0.829512,
+        "COPIED_SERIES": 0
+      },
+      "not_applicable": {
+        "REPEATED_DAYS": 3,
+        "NIGHT_OUTPUT": 0,
+        "WEATHER_YIELD": 0,
+        "PEER_YIELD": 48,
+        "COPIED_SERIES": 0
+      }
+    },
+    "SCALE_1_05": {
+      "n": 7197,
+      "detection": {
+        "F0": 0.01973,
+        "F1": 0.03821,
+        "F1P": 0.03821,
+        "R": 0.505905,
+        "F1PR": 0.513825
+      },
+      "flag_rate": {
+        "REPEATED_DAYS": 0,
+        "NIGHT_OUTPUT": 0.00264,
+        "WEATHER_YIELD": 0.020425,
+        "PEER_YIELD": 0.016257,
+        "COPIED_SERIES": 0
+      },
+      "not_applicable": {
+        "REPEATED_DAYS": 88,
+        "NIGHT_OUTPUT": 0,
+        "WEATHER_YIELD": 0,
+        "PEER_YIELD": 48,
+        "COPIED_SERIES": 0
+      }
+    },
+    "SCALE_1_10": {
+      "n": 7197,
+      "detection": {
+        "F0": 0.027511,
+        "F1": 0.074059,
+        "F1P": 0.074059,
+        "R": 0.992497,
+        "F1PR": 0.992497
+      },
+      "flag_rate": {
+        "REPEATED_DAYS": 0,
+        "NIGHT_OUTPUT": 0.003196,
+        "WEATHER_YIELD": 0.045436,
+        "PEER_YIELD": 0.03432,
+        "COPIED_SERIES": 0
+      },
+      "not_applicable": {
+        "REPEATED_DAYS": 88,
+        "NIGHT_OUTPUT": 0,
+        "WEATHER_YIELD": 0,
+        "PEER_YIELD": 48,
+        "COPIED_SERIES": 0
+      }
+    },
+    "SCALE_1_25": {
+      "n": 7197,
+      "detection": {
+        "F0": 0.214673,
+        "F1": 0.380019,
+        "F1P": 0.380019,
+        "R": 0.992497,
+        "F1PR": 0.992497
+      },
+      "flag_rate": {
+        "REPEATED_DAYS": 0,
+        "NIGHT_OUTPUT": 0.006808,
+        "WEATHER_YIELD": 0.183549,
+        "PEER_YIELD": 0.185772,
+        "COPIED_SERIES": 0
+      },
+      "not_applicable": {
+        "REPEATED_DAYS": 88,
+        "NIGHT_OUTPUT": 0,
+        "WEATHER_YIELD": 0,
+        "PEER_YIELD": 48,
+        "COPIED_SERIES": 0
+      }
+    },
+    "SCALE_1_50": {
+      "n": 7197,
+      "detection": {
+        "F0": 0.723635,
+        "F1": 0.83771,
+        "F1P": 0.83771,
+        "R": 0.992497,
+        "F1PR": 0.992497
+      },
+      "flag_rate": {
+        "REPEATED_DAYS": 0,
+        "NIGHT_OUTPUT": 0.013339,
+        "WEATHER_YIELD": 0.585105,
+        "PEER_YIELD": 0.674031,
+        "COPIED_SERIES": 0
+      },
+      "not_applicable": {
+        "REPEATED_DAYS": 88,
+        "NIGHT_OUTPUT": 0,
+        "WEATHER_YIELD": 0,
+        "PEER_YIELD": 48,
+        "COPIED_SERIES": 0
+      }
+    },
+    "SCALE_2_00": {
+      "n": 7197,
+      "detection": {
+        "F0": 0.951508,
+        "F1": 0.968737,
+        "F1P": 0.968737,
+        "R": 0.992497,
+        "F1PR": 0.992497
+      },
+      "flag_rate": {
+        "REPEATED_DAYS": 0,
+        "NIGHT_OUTPUT": 0.037932,
+        "WEATHER_YIELD": 0.915937,
+        "PEER_YIELD": 0.921495,
+        "COPIED_SERIES": 0
+      },
+      "not_applicable": {
+        "REPEATED_DAYS": 88,
+        "NIGHT_OUTPUT": 0,
+        "WEATHER_YIELD": 0,
+        "PEER_YIELD": 48,
+        "COPIED_SERIES": 0
+      }
+    },
+    "REPLAY_BEST_DAY": {
+      "n": 7197,
+      "detection": {
+        "F0": 0.012922,
+        "F1": 0.98819,
+        "F1P": 0.98819,
+        "R": 0.992497,
+        "F1PR": 0.992497
+      },
+      "flag_rate": {
+        "REPEATED_DAYS": 0.987773,
+        "NIGHT_OUTPUT": 0.020703,
+        "WEATHER_YIELD": 0.548145,
+        "PEER_YIELD": 0.615673,
+        "COPIED_SERIES": 0
+      },
+      "not_applicable": {
+        "REPEATED_DAYS": 88,
+        "NIGHT_OUTPUT": 0,
+        "WEATHER_YIELD": 0,
+        "PEER_YIELD": 48,
+        "COPIED_SERIES": 0
+      }
+    },
+    "CROSS_SITE_SPLICE": {
+      "n": 7197,
+      "detection": {
+        "F0": 0.301931,
+        "F1": 0.340698,
+        "F1P": 0.986661,
+        "R": 0.943171,
+        "F1PR": 1
+      },
+      "flag_rate": {
+        "REPEATED_DAYS": 0,
+        "NIGHT_OUTPUT": 0.007225,
+        "WEATHER_YIELD": 0.263443,
+        "PEER_YIELD": 0.282896,
+        "COPIED_SERIES": 0.986244
+      },
+      "not_applicable": {
+        "REPEATED_DAYS": 95,
+        "NIGHT_OUTPUT": 0,
+        "WEATHER_YIELD": 0,
+        "PEER_YIELD": 48,
+        "COPIED_SERIES": 0
+      }
+    },
+    "UNDERSIZED_DECLARATION": {
+      "n": 7197,
+      "detection": {
+        "F0": 0.951508,
+        "F1": 0.968737,
+        "F1P": 0.968737,
+        "R": 0.951508,
+        "F1PR": 0.968737
+      },
+      "flag_rate": {
+        "REPEATED_DAYS": 0,
+        "NIGHT_OUTPUT": 0.037932,
+        "WEATHER_YIELD": 0.915937,
+        "PEER_YIELD": 0.921495,
+        "COPIED_SERIES": 0
+      },
+      "not_applicable": {
+        "REPEATED_DAYS": 88,
+        "NIGHT_OUTPUT": 0,
+        "WEATHER_YIELD": 0,
+        "PEER_YIELD": 48,
+        "COPIED_SERIES": 0
+      }
+    },
+    "BACKDATED_READINGS": {
+      "n": 7197,
+      "detection": {
+        "F0": 1,
+        "F1": 1,
+        "F1P": 1,
+        "R": 1,
+        "F1PR": 1
+      },
+      "flag_rate": {
+        "REPEATED_DAYS": 0,
+        "NIGHT_OUTPUT": 0.002084,
+        "WEATHER_YIELD": 0.008059,
+        "PEER_YIELD": 0.010143,
+        "COPIED_SERIES": 0
+      },
+      "not_applicable": {
+        "REPEATED_DAYS": 88,
+        "NIGHT_OUTPUT": 0,
+        "WEATHER_YIELD": 0,
+        "PEER_YIELD": 48,
+        "COPIED_SERIES": 0
+      }
+    },
+    "NIGHT_INJECTION": {
+      "n": 7197,
+      "detection": {
+        "F0": 0.014867,
+        "F1": 1,
+        "F1P": 1,
+        "R": 1,
+        "F1PR": 1
+      },
+      "flag_rate": {
+        "REPEATED_DAYS": 0.025983,
+        "NIGHT_OUTPUT": 1,
+        "WEATHER_YIELD": 0.054467,
+        "PEER_YIELD": 0.04613,
+        "COPIED_SERIES": 0
+      },
+      "not_applicable": {
+        "REPEATED_DAYS": 0,
+        "NIGHT_OUTPUT": 0,
+        "WEATHER_YIELD": 0,
+        "PEER_YIELD": 48,
+        "COPIED_SERIES": 0
+      }
+    },
+    "REPLAY_JITTERED": {
+      "n": 7197,
+      "detection": {
+        "F0": 0.014867,
+        "F1": 0.680006,
+        "F1P": 0.680006,
+        "R": 0.992497,
+        "F1PR": 0.992497
+      },
+      "flag_rate": {
+        "REPEATED_DAYS": 0,
+        "NIGHT_OUTPUT": 0.020703,
+        "WEATHER_YIELD": 0.547589,
+        "PEER_YIELD": 0.615812,
+        "COPIED_SERIES": 0
+      },
+      "not_applicable": {
+        "REPEATED_DAYS": 88,
+        "NIGHT_OUTPUT": 0,
+        "WEATHER_YIELD": 0,
+        "PEER_YIELD": 48,
+        "COPIED_SERIES": 0
+      }
+    }
+  },
+  "calibration_summary": {
+    "CLEAN": {
+      "n": 3600,
+      "detection": {
+        "F0": 0.009722,
+        "F1": 0.017222,
+        "F1P": 0.017222,
+        "R": 0.009722,
+        "F1PR": 0.017222
+      },
+      "flag_rate": {
+        "REPEATED_DAYS": 0,
+        "NIGHT_OUTPUT": 0.004722,
+        "WEATHER_YIELD": 0.005278,
+        "PEER_YIELD": 0.005,
+        "COPIED_SERIES": 0
+      },
+      "not_applicable": {
+        "REPEATED_DAYS": 15,
+        "NIGHT_OUTPUT": 0,
+        "WEATHER_YIELD": 0,
+        "PEER_YIELD": 24,
+        "COPIED_SERIES": 0
+      }
+    },
+    "SPLIT_CLAIM_OK": {
+      "n": 3600,
+      "detection": {
+        "F0": 0.009722,
+        "F1": 0.017222,
+        "F1P": 0.017222,
+        "R": 0.009722,
+        "F1PR": 0.017222
+      },
+      "flag_rate": {
+        "REPEATED_DAYS": 0,
+        "NIGHT_OUTPUT": 0.004722,
+        "WEATHER_YIELD": 0.005278,
+        "PEER_YIELD": 0.005,
+        "COPIED_SERIES": 0
+      },
+      "not_applicable": {
+        "REPEATED_DAYS": 15,
+        "NIGHT_OUTPUT": 0,
+        "WEATHER_YIELD": 0,
+        "PEER_YIELD": 24,
+        "COPIED_SERIES": 0
+      }
+    },
+    "UNDECLARED_OTHER_CLAIMS": {
+      "n": 3600,
+      "detection": {
+        "F0": 0.009722,
+        "F1": 0.017222,
+        "F1P": 0.017222,
+        "R": 0.009722,
+        "F1PR": 0.017222
+      },
+      "flag_rate": {
+        "REPEATED_DAYS": 0,
+        "NIGHT_OUTPUT": 0.004722,
+        "WEATHER_YIELD": 0.005278,
+        "PEER_YIELD": 0.005,
+        "COPIED_SERIES": 0
+      },
+      "not_applicable": {
+        "REPEATED_DAYS": 15,
+        "NIGHT_OUTPUT": 0,
+        "WEATHER_YIELD": 0,
+        "PEER_YIELD": 24,
+        "COPIED_SERIES": 0
+      }
+    },
+    "INFLATED_CLAIM_1PCT": {
+      "n": 3600,
+      "detection": {
+        "F0": 0.996667,
+        "F1": 0.996667,
+        "F1P": 0.996667,
+        "R": 0.996667,
+        "F1PR": 0.996667
+      },
+      "flag_rate": {
+        "REPEATED_DAYS": 0,
+        "NIGHT_OUTPUT": 0.004722,
+        "WEATHER_YIELD": 0.005278,
+        "PEER_YIELD": 0.005,
+        "COPIED_SERIES": 0
+      },
+      "not_applicable": {
+        "REPEATED_DAYS": 15,
+        "NIGHT_OUTPUT": 0,
+        "WEATHER_YIELD": 0,
+        "PEER_YIELD": 24,
+        "COPIED_SERIES": 0
+      }
+    },
+    "INFLATED_CLAIM_5PCT": {
+      "n": 3600,
+      "detection": {
+        "F0": 0.996667,
+        "F1": 0.996667,
+        "F1P": 0.996667,
+        "R": 0.996667,
+        "F1PR": 0.996667
+      },
+      "flag_rate": {
+        "REPEATED_DAYS": 0,
+        "NIGHT_OUTPUT": 0.004722,
+        "WEATHER_YIELD": 0.005278,
+        "PEER_YIELD": 0.005,
+        "COPIED_SERIES": 0
+      },
+      "not_applicable": {
+        "REPEATED_DAYS": 15,
+        "NIGHT_OUTPUT": 0,
+        "WEATHER_YIELD": 0,
+        "PEER_YIELD": 24,
+        "COPIED_SERIES": 0
+      }
+    },
+    "INFLATED_CLAIM_20PCT": {
+      "n": 3600,
+      "detection": {
+        "F0": 0.996667,
+        "F1": 0.996667,
+        "F1P": 0.996667,
+        "R": 0.996667,
+        "F1PR": 0.996667
+      },
+      "flag_rate": {
+        "REPEATED_DAYS": 0,
+        "NIGHT_OUTPUT": 0.004722,
+        "WEATHER_YIELD": 0.005278,
+        "PEER_YIELD": 0.005,
+        "COPIED_SERIES": 0
+      },
+      "not_applicable": {
+        "REPEATED_DAYS": 15,
+        "NIGHT_OUTPUT": 0,
+        "WEATHER_YIELD": 0,
+        "PEER_YIELD": 24,
+        "COPIED_SERIES": 0
+      }
+    },
+    "DOUBLE_CLAIM_10PCT": {
+      "n": 3600,
+      "detection": {
+        "F0": 0.996667,
+        "F1": 0.996667,
+        "F1P": 0.996667,
+        "R": 0.996667,
+        "F1PR": 0.996667
+      },
+      "flag_rate": {
+        "REPEATED_DAYS": 0,
+        "NIGHT_OUTPUT": 0.004722,
+        "WEATHER_YIELD": 0.005278,
+        "PEER_YIELD": 0.005,
+        "COPIED_SERIES": 0
+      },
+      "not_applicable": {
+        "REPEATED_DAYS": 15,
+        "NIGHT_OUTPUT": 0,
+        "WEATHER_YIELD": 0,
+        "PEER_YIELD": 24,
+        "COPIED_SERIES": 0
+      }
+    },
+    "DOUBLE_CLAIM_100PCT": {
+      "n": 3600,
+      "detection": {
+        "F0": 0.996667,
+        "F1": 0.996667,
+        "F1P": 0.996667,
+        "R": 0.996667,
+        "F1PR": 0.996667
+      },
+      "flag_rate": {
+        "REPEATED_DAYS": 0,
+        "NIGHT_OUTPUT": 0.004722,
+        "WEATHER_YIELD": 0.005278,
+        "PEER_YIELD": 0.005,
+        "COPIED_SERIES": 0
+      },
+      "not_applicable": {
+        "REPEATED_DAYS": 15,
+        "NIGHT_OUTPUT": 0,
+        "WEATHER_YIELD": 0,
+        "PEER_YIELD": 24,
+        "COPIED_SERIES": 0
+      }
+    },
+    "SWAP_GG_GC": {
+      "n": 3600,
+      "detection": {
+        "F0": 0.95,
+        "F1": 1,
+        "F1P": 1,
+        "R": 0.998056,
+        "F1PR": 1
+      },
+      "flag_rate": {
+        "REPEATED_DAYS": 0.000556,
+        "NIGHT_OUTPUT": 1,
+        "WEATHER_YIELD": 0.856111,
+        "PEER_YIELD": 0.859167,
+        "COPIED_SERIES": 0
+      },
+      "not_applicable": {
+        "REPEATED_DAYS": 1,
+        "NIGHT_OUTPUT": 0,
+        "WEATHER_YIELD": 0,
+        "PEER_YIELD": 24,
+        "COPIED_SERIES": 0
+      }
+    },
+    "SCALE_1_05": {
+      "n": 3600,
+      "detection": {
+        "F0": 0.014722,
+        "F1": 0.030833,
+        "F1P": 0.030833,
+        "R": 0.51,
+        "F1PR": 0.517222
+      },
+      "flag_rate": {
+        "REPEATED_DAYS": 0,
+        "NIGHT_OUTPUT": 0.005833,
+        "WEATHER_YIELD": 0.013889,
+        "PEER_YIELD": 0.012778,
+        "COPIED_SERIES": 0
+      },
+      "not_applicable": {
+        "REPEATED_DAYS": 15,
+        "NIGHT_OUTPUT": 0,
+        "WEATHER_YIELD": 0,
+        "PEER_YIELD": 24,
+        "COPIED_SERIES": 0
+      }
+    },
+    "SCALE_1_10": {
+      "n": 3600,
+      "detection": {
+        "F0": 0.024444,
+        "F1": 0.072222,
+        "F1P": 0.072222,
+        "R": 0.996667,
+        "F1PR": 0.996667
+      },
+      "flag_rate": {
+        "REPEATED_DAYS": 0,
+        "NIGHT_OUTPUT": 0.007222,
+        "WEATHER_YIELD": 0.045,
+        "PEER_YIELD": 0.027778,
+        "COPIED_SERIES": 0
+      },
+      "not_applicable": {
+        "REPEATED_DAYS": 15,
+        "NIGHT_OUTPUT": 0,
+        "WEATHER_YIELD": 0,
+        "PEER_YIELD": 24,
+        "COPIED_SERIES": 0
+      }
+    },
+    "SCALE_1_25": {
+      "n": 3600,
+      "detection": {
+        "F0": 0.238333,
+        "F1": 0.398889,
+        "F1P": 0.398889,
+        "R": 0.996667,
+        "F1PR": 0.996667
+      },
+      "flag_rate": {
+        "REPEATED_DAYS": 0,
+        "NIGHT_OUTPUT": 0.013056,
+        "WEATHER_YIELD": 0.195278,
+        "PEER_YIELD": 0.180556,
+        "COPIED_SERIES": 0
+      },
+      "not_applicable": {
+        "REPEATED_DAYS": 15,
+        "NIGHT_OUTPUT": 0,
+        "WEATHER_YIELD": 0,
+        "PEER_YIELD": 24,
+        "COPIED_SERIES": 0
+      }
+    },
+    "SCALE_1_50": {
+      "n": 3600,
+      "detection": {
+        "F0": 0.75,
+        "F1": 0.852222,
+        "F1P": 0.852222,
+        "R": 0.996667,
+        "F1PR": 0.996667
+      },
+      "flag_rate": {
+        "REPEATED_DAYS": 0,
+        "NIGHT_OUTPUT": 0.0225,
+        "WEATHER_YIELD": 0.616944,
+        "PEER_YIELD": 0.691944,
+        "COPIED_SERIES": 0
+      },
+      "not_applicable": {
+        "REPEATED_DAYS": 15,
+        "NIGHT_OUTPUT": 0,
+        "WEATHER_YIELD": 0,
+        "PEER_YIELD": 24,
+        "COPIED_SERIES": 0
+      }
+    },
+    "SCALE_2_00": {
+      "n": 3600,
+      "detection": {
+        "F0": 0.963333,
+        "F1": 0.977222,
+        "F1P": 0.977222,
+        "R": 0.996667,
+        "F1PR": 0.996667
+      },
+      "flag_rate": {
+        "REPEATED_DAYS": 0,
+        "NIGHT_OUTPUT": 0.058889,
+        "WEATHER_YIELD": 0.921944,
+        "PEER_YIELD": 0.9325,
+        "COPIED_SERIES": 0
+      },
+      "not_applicable": {
+        "REPEATED_DAYS": 15,
+        "NIGHT_OUTPUT": 0,
+        "WEATHER_YIELD": 0,
+        "PEER_YIELD": 24,
+        "COPIED_SERIES": 0
+      }
+    },
+    "REPLAY_BEST_DAY": {
+      "n": 3600,
+      "detection": {
+        "F0": 0.008889,
+        "F1": 0.996111,
+        "F1P": 0.996111,
+        "R": 0.996667,
+        "F1PR": 0.996667
+      },
+      "flag_rate": {
+        "REPEATED_DAYS": 0.995833,
+        "NIGHT_OUTPUT": 0.025833,
+        "WEATHER_YIELD": 0.611389,
+        "PEER_YIELD": 0.658611,
+        "COPIED_SERIES": 0
+      },
+      "not_applicable": {
+        "REPEATED_DAYS": 15,
+        "NIGHT_OUTPUT": 0,
+        "WEATHER_YIELD": 0,
+        "PEER_YIELD": 24,
+        "COPIED_SERIES": 0
+      }
+    },
+    "CROSS_SITE_SPLICE": {
+      "n": 3600,
+      "detection": {
+        "F0": 0.309167,
+        "F1": 0.344444,
+        "F1P": 0.996667,
+        "R": 0.936111,
+        "F1PR": 1
+      },
+      "flag_rate": {
+        "REPEATED_DAYS": 0,
+        "NIGHT_OUTPUT": 0.011111,
+        "WEATHER_YIELD": 0.273333,
+        "PEER_YIELD": 0.288056,
+        "COPIED_SERIES": 0.996667
+      },
+      "not_applicable": {
+        "REPEATED_DAYS": 11,
+        "NIGHT_OUTPUT": 0,
+        "WEATHER_YIELD": 0,
+        "PEER_YIELD": 24,
+        "COPIED_SERIES": 0
+      }
+    },
+    "UNDERSIZED_DECLARATION": {
+      "n": 3600,
+      "detection": {
+        "F0": 0.963333,
+        "F1": 0.977222,
+        "F1P": 0.977222,
+        "R": 0.963333,
+        "F1PR": 0.977222
+      },
+      "flag_rate": {
+        "REPEATED_DAYS": 0,
+        "NIGHT_OUTPUT": 0.058889,
+        "WEATHER_YIELD": 0.921944,
+        "PEER_YIELD": 0.9325,
+        "COPIED_SERIES": 0
+      },
+      "not_applicable": {
+        "REPEATED_DAYS": 15,
+        "NIGHT_OUTPUT": 0,
+        "WEATHER_YIELD": 0,
+        "PEER_YIELD": 24,
+        "COPIED_SERIES": 0
+      }
+    },
+    "BACKDATED_READINGS": {
+      "n": 3600,
+      "detection": {
+        "F0": 1,
+        "F1": 1,
+        "F1P": 1,
+        "R": 1,
+        "F1PR": 1
+      },
+      "flag_rate": {
+        "REPEATED_DAYS": 0,
+        "NIGHT_OUTPUT": 0.004722,
+        "WEATHER_YIELD": 0.005278,
+        "PEER_YIELD": 0.005,
+        "COPIED_SERIES": 0
+      },
+      "not_applicable": {
+        "REPEATED_DAYS": 15,
+        "NIGHT_OUTPUT": 0,
+        "WEATHER_YIELD": 0,
+        "PEER_YIELD": 24,
+        "COPIED_SERIES": 0
+      }
+    },
+    "NIGHT_INJECTION": {
+      "n": 3600,
+      "detection": {
+        "F0": 0.009722,
+        "F1": 1,
+        "F1P": 1,
+        "R": 1,
+        "F1PR": 1
+      },
+      "flag_rate": {
+        "REPEATED_DAYS": 0.014722,
+        "NIGHT_OUTPUT": 1,
+        "WEATHER_YIELD": 0.055556,
+        "PEER_YIELD": 0.038611,
+        "COPIED_SERIES": 0
+      },
+      "not_applicable": {
+        "REPEATED_DAYS": 0,
+        "NIGHT_OUTPUT": 0,
+        "WEATHER_YIELD": 0,
+        "PEER_YIELD": 24,
+        "COPIED_SERIES": 0
+      }
+    },
+    "REPLAY_JITTERED": {
+      "n": 3600,
+      "detection": {
+        "F0": 0.01,
+        "F1": 0.708333,
+        "F1P": 0.708333,
+        "R": 0.996667,
+        "F1PR": 0.996667
+      },
+      "flag_rate": {
+        "REPEATED_DAYS": 0,
+        "NIGHT_OUTPUT": 0.025833,
+        "WEATHER_YIELD": 0.610833,
+        "PEER_YIELD": 0.658056,
+        "COPIED_SERIES": 0
+      },
+      "not_applicable": {
+        "REPEATED_DAYS": 15,
+        "NIGHT_OUTPUT": 0,
+        "WEATHER_YIELD": 0,
+        "PEER_YIELD": 24,
+        "COPIED_SERIES": 0
+      }
+    }
+  },
+  "value": {
+    "F0": {
+      "honest_hold_rate": 0.014867,
+      "undetected_inflation_margin": 1.25,
+      "detection_at_margin": 0.214673,
+      "excess_kwh_per_100_honest": 19.633175
+    },
+    "F1": {
+      "honest_hold_rate": 0.022231,
+      "undetected_inflation_margin": 1.25,
+      "detection_at_margin": 0.380019,
+      "excess_kwh_per_100_honest": 15.499525
+    },
+    "F1P": {
+      "honest_hold_rate": 0.022231,
+      "undetected_inflation_margin": 1.25,
+      "detection_at_margin": 0.380019,
+      "excess_kwh_per_100_honest": 15.499525
+    },
+    "R": {
+      "honest_hold_rate": 0.014867,
+      "undetected_inflation_margin": 1,
+      "detection_at_margin": null,
+      "excess_kwh_per_100_honest": 0
+    },
+    "F1PR": {
+      "honest_hold_rate": 0.022231,
+      "undetected_inflation_margin": 1,
+      "detection_at_margin": null,
+      "excess_kwh_per_100_honest": 0
+    }
+  },
+  "predictions": {
+    "V1": {
+      "prediction": "X1 flags at most 0.1% of CLEAN test cases",
+      "confirmed": true
+    },
+    "V2": {
+      "prediction": "X2 flags at most 1% of CLEAN test cases",
+      "confirmed": true
+    },
+    "V3": {
+      "prediction": "Tier F1 detects (holds) at most 3.0% of CLEAN test cases",
+      "confirmed": true
+    },
+    "V4": {
+      "prediction": "REPLAY_BEST_DAY: tier F1 detection at least 98% (v1 R0 was 1.2%)",
+      "confirmed": true
+    },
+    "V5": {
+      "prediction": "NIGHT_INJECTION: tier F1 detection at least 98% (v1 R0 was 1.3%)",
+      "confirmed": true
+    },
+    "V6": {
+      "prediction": "SCALE_1_10: tier F1 detection below 25%. Free public data cannot see a 10% uniform inflation",
+      "confirmed": true
+    },
+    "V7": {
+      "prediction": "SCALE_1_50: tier F1 detection at least 90%",
+      "confirmed": false
+    },
+    "V8": {
+      "prediction": "REPLAY_JITTERED: tier F1 detection at least 50%",
+      "confirmed": true
+    },
+    "V9": {
+      "prediction": "CROSS_SITE_SPLICE: tier F1P detection at least 98%, and tier F1 detection below 60%",
+      "confirmed": true
+    },
+    "V10": {
+      "prediction": "SCALE_1_25: X4 alone detects a larger share of test cases than X3 alone",
+      "confirmed": true
+    },
+    "V11": {
+      "prediction": "Undetected inflation margin: F0 = 1.25, F1 = 1.10, R = 1.05",
+      "confirmed": false
+    }
+  },
+  "generated_at": "2026-11-06T18:10:28.672Z"
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "policylab.e11_external_grid_context.v1",
+  "kind": "PUBLIC_GRID_AGGREGATE_CONTEXT_NOT_SITE_EVIDENCE",
+  "publisher": "Open Power System Data (primary generation source ENTSO-E Transparency)",
+  "dataset": "Time series version 2020-10-06",
+  "doi": "10.25832/time_series/2020-10-06",
+  "source_url": "https://data.open-power-system-data.org/time_series/2020-10-06/time_series_60min_singleindex.csv",
+  "source_file_bytes": 130339665,
+  "source_sha256": "6a7f2bc571314cbf9c321cc03437691cd4be95c3a6f075e60ff99e8035c704c8",
+  "source_sha_pinned": true,
+  "excerpt_file": "opsd_de_solar_2018_07_01_02.csv",
+  "excerpt_sha256": "1b7f535396c742bedf87d4f15544dc0d2192f0e67a62350e7d57c87c60c540bc",
+  "start_utc": "2018-07-01T00:00:00Z",
+  "end_exclusive_utc": "2018-07-03T00:00:00Z",
+  "hours": 48,
+  "columns": [
+    "utc_timestamp",
+    "DE_solar_generation_actual_MW",
+    "DE_solar_capacity_MW"
+  ],
+  "source_measurement": "DE_solar_generation_actual is national aggregate MW as published via ENTSO-E",
+  "derived_energy_mwh": 513117.0,
+  "peak_generation_mw": 28955.0,
+  "capacity_at_start_mw": 44513.0,
+  "capacity_is_country_aggregate": true,
+  "site_output_attested": false,
+  "site_nameplate_known": false,
+  "allow_e7_single_site_csv": false,
+  "legal_energy_issuance": false,
+  "license": "CC BY 4.0 per dataset package and publisher attribution; original data from ENTSO-E",
+  "attribution": "Open Power System Data (2020), Time series version 2020-10-06, https://doi.org/10.25832/time_series/2020-10-06. Original primary solar generation series from ENTSO-E.",
+  "notes": "No site meter identity, load, owner, export path, project PPA, or cashflow. Do not rescale to a fictitious plant; keep this contextual comparison separate from E7 local single-site admissions."
+}

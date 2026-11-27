@@ -1,0 +1,55 @@
+name: GB physical energy and market-index capture (research)
+
+on:
+  pull_request:
+    paths:
+      - 'research/pilots/gb-market-capture/**'
+      - '.github/workflows/gb-energy-capture-research.yml'
+  push:
+    branches: [research/elexon-physical-output-economic-capture-20261120]
+    paths:
+      - 'research/pilots/gb-market-capture/**'
+      - '.github/workflows/gb-energy-capture-research.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  archival-economic-replay:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.12', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Verify source snapshot manifest digest
+        run: |
+          cd research/pilots/gb-market-capture
+          sha256sum -c SOURCE_MANIFEST.sha256
+      - name: Source quality and adversarial empirical-audit checks
+        run: |
+          cd research/pilots/gb-market-capture
+          python -m unittest -v test_analyze.py
+      - name: Exact offline calculation/reproduction from operator original bytes
+        run: |
+          cd research/pilots/gb-market-capture
+          SOURCE_DIGEST=$(cut -d' ' -f1 SOURCE_MANIFEST.sha256)
+          python analyze.py --verify observations/output-2026-10 \
+            --expect-source-manifest-sha256 "$SOURCE_DIGEST"
+      - name: Assert real source vs actual financial-receipt boundary
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path('research/pilots/gb-market-capture/observations/output-2026-10/assessment.json').read_text())
+          assert r['coverage']['price_liquid_matched_periods']==1490
+          assert r['observation_status']=='EXTERNAL_GRID_OPERATOR_PUBLISHED_OPERATING_OUTTURN_AND_MARKET_INDEX'
+          assert r['physical_capture_by_hardware_splicer']=='NOT_PERFORMED'
+          assert r['financial_value_and_issuance_authorized'] is False
+          print('REAL PUBLISHED OPERATOR DATA; NO CALIBRATION, ACTUAL CASH RECEIPTS OR FINANCIAL AUTHORITY')
+          PY

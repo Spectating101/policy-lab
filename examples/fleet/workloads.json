@@ -1,0 +1,10 @@
+{
+  "_note": "Fictional. Metered energy of an AI inference cluster near the fleet (UTC+10), by UTC hour: four midday hours on 2 June 2026 (10:00-13:00 local) and one night hour (22:00 local) with no solar to match.",
+  "workloads": [
+    { "facility": "demo-ai-cluster-nsw", "hour": "2026-06-02T00", "energy_wh": 9000, "record_id": "demo-ai-cluster-nsw:2026-06-02T00" },
+    { "facility": "demo-ai-cluster-nsw", "hour": "2026-06-02T01", "energy_wh": 9000, "record_id": "demo-ai-cluster-nsw:2026-06-02T01" },
+    { "facility": "demo-ai-cluster-nsw", "hour": "2026-06-02T02", "energy_wh": 9000, "record_id": "demo-ai-cluster-nsw:2026-06-02T02" },
+    { "facility": "demo-ai-cluster-nsw", "hour": "2026-06-02T03", "energy_wh": 9000, "record_id": "demo-ai-cluster-nsw:2026-06-02T03" },
+    { "facility": "demo-ai-cluster-nsw", "hour": "2026-06-02T12", "energy_wh": 9000, "record_id": "demo-ai-cluster-nsw:2026-06-02T12" }
+  ]
+}

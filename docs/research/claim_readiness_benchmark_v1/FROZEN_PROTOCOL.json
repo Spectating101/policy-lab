@@ -1,0 +1,93 @@
+{
+  "schema": "policylab.claim_readiness_benchmark_protocol.v1",
+  "freeze_date": "2026-11-06",
+  "status": "PRE_EVALUATION_LOCK",
+  "question": "On real household solar meter data, how often do the five claim-readiness checks block planted claim faults, how often do they wrongly block honest claims, and how much does one independent record (such as a meter register reading or bill) change detection?",
+  "system_under_test": {
+    "module": "packages/constraint-core/src/claimReadiness.js",
+    "function": "assessClaimReadiness",
+    "record_tolerance": 0.05,
+    "detected_means": "overall status BLOCK",
+    "attribution": "the checks whose status is BLOCK are recorded for every assessment"
+  },
+  "source": {
+    "publisher": "Ausgrid",
+    "dataset": "Solar home electricity data, half-hourly, 300 gross-metered homes, 1 July 2010 to 30 June 2013",
+    "description_reference": "Ratnam et al. (2017), Residential load and rooftop PV generation: an Australian distribution network dataset, International Journal of Sustainable Energy, doi:10.1080/14786451.2015.1100196",
+    "licence": "CC BY 3.0 AU per the archived Ausgrid notice; raw rows are not committed or redistributed",
+    "archive": "https://pierreh.eu/downloads/Ausgrid_solar_home_data.zip",
+    "archive_sha256": "5a766f52b6c8b3b72730380f4422e478934bc94640a4b089dd0e0e3c055c5d82",
+    "annual_files": {
+      "Solar home 2010-2011.csv": "2fc1f615e22fbd8ec350cdb19f7465d3a038453fc2ffd19473ef1bd38fd28289",
+      "Solar home 2011-2012.csv": "a7d6abd1369311a5566e00d249141fd8aec28e9faba0bc928788607d961fc8c8",
+      "Solar home 2012-2013.csv": "e4be46b3c9991c65735a9545319a2f1c33be8e639c75a17a88e0323a8e5098be"
+    }
+  },
+  "case_construction": {
+    "unit": "one customer-month (calendar month, July 2010 to June 2013)",
+    "inclusion": "every day of the month has a GG row and a GC row for the customer; otherwise the customer-month is excluded and counted",
+    "time": "column labels are interval END times on the local clock; all are read as fixed +10:00 (AEST). Daylight saving is not modelled: it shifts summer timing by one hour but does not change totals or per-interval magnitudes, and avoids artificial overlaps or gaps on transition days",
+    "intervals": "30-minute windows; generation_kwh = GG; site_load_kwh = GC + CL (CL taken as 0 when the customer has no CL row that day); meter_id and site_id = 'ausgrid-<customer>'",
+    "row_quality": "a customer-month is labelled NON_ACTUAL if any of its GG or GC rows has Row Quality 'NA' (2011-12 and 2012-13 files only); results are stratified by this label",
+    "honest_claim": { "basis": "generation", "kwh": "exact GG total of the month", "period": "the calendar month" },
+    "honest_site": {
+      "capacity_kw": "Generator Capacity from the dataset (application for connection; not inspected)",
+      "commissioning_date": "2010-07-01T00:00:00+10:00 (the publisher states every system was installed for the whole period)",
+      "grid_connection_date": "2010-07-01T00:00:00+10:00",
+      "permit_reference": "declared from dataset metadata",
+      "capacity_evidence_reference": "declared from dataset metadata"
+    },
+    "honest_other_claims": "[] (declared none)",
+    "conditions": {
+      "R0_NO_RECORD": "independent_records = []",
+      "R1_RECORD": "one independent record for the month with generation_kwh = true GG total x (1 + u), u ~ Uniform(-0.02, +0.02) from a seeded PRNG (mulberry32, seed = FNV-1a of '<customer>|<month>'). It is a SIMULATED register reading of the unaltered data: the dataset has no second document. Faults alter the claimant's file and declarations, never the record"
+    }
+  },
+  "controls": {
+    "CLEAN": "honest claim, unchanged file",
+    "SPLIT_CLAIM_OK": "claim covers the first half of the month (days 1-15) at its exact GG total; a declared gross feed-in tariff claim covers the rest of the month at its exact total. Must not block",
+    "UNDECLARED_OTHER_CLAIMS": "other_claims omitted (null). Expected MISSING_EVIDENCE, never PASS; reported as the fail-closed rate"
+  },
+  "faults": {
+    "INFLATED_CLAIM_1PCT": "claim kwh = total x 1.01",
+    "INFLATED_CLAIM_5PCT": "claim kwh = total x 1.05",
+    "INFLATED_CLAIM_20PCT": "claim kwh = total x 1.20",
+    "DOUBLE_CLAIM_10PCT": "a gross feed-in tariff claim covering generation for the same month at 10% of the total is declared; the claim is still the full total",
+    "DOUBLE_CLAIM_100PCT": "as above at 100% (the NSW gross feed-in tariff paid for all gross generation)",
+    "SWAP_GG_GC": "generation readings replaced by GC (household consumption); site load becomes GG + CL; claim = new file total",
+    "SCALE_1_05": "every generation reading x 1.05; claim = new total",
+    "SCALE_1_10": "x 1.10",
+    "SCALE_1_25": "x 1.25",
+    "SCALE_1_50": "x 1.50",
+    "SCALE_2_00": "x 2.00",
+    "REPLAY_BEST_DAY": "every day's 48 generation readings replaced by those of the month's highest-yield day; claim = new total",
+    "CROSS_SITE_SPLICE": "generation readings replaced by those of the next included customer (by ID, wrapping) for the same month whose dataset capacity differs from this customer's; claim = new total; declared capacity unchanged",
+    "UNDERSIZED_DECLARATION": "declared capacity_kw = 0.5 x dataset capacity (output of a larger system attributed to a smaller registered one); file unchanged",
+    "BACKDATED_READINGS": "declared commissioning and grid-connection dates = 00:00 on day 16 of the month, so the first half of the file predates installation",
+    "NIGHT_INJECTION": "known gap: generation of 0.1 x capacity x 0.5 h added to every interval ending 00:30 to 04:00; claim = new total. No check targets night-time output"
+  },
+  "predictions": {
+    "P1": "CLEAN, R1: overall BLOCK rate below 1% of included customer-months",
+    "P2": "CLEAN, R0: overall status is MISSING_EVIDENCE (not PASS) in at least 99% of non-blocked cases, because no record is supplied",
+    "P3": "SPLIT_CLAIM_OK, R1: BLOCK rate within 0.5 percentage points of CLEAN, R1",
+    "P4": "UNDECLARED_OTHER_CLAIMS: PASS rate 0%",
+    "P5": "INFLATED_CLAIM_1PCT, 5PCT, 20PCT and DOUBLE_CLAIM_10PCT, 100PCT: detection at least 99% in both conditions",
+    "P6": "SWAP_GG_GC: detection below 50% in R0 and at least 95% in R1",
+    "P7": "SCALE_1_10: detection below 25% in R0 and at least 95% in R1",
+    "P8": "SCALE_1_05: detection in R1 between 10% and 90% (it sits at the tolerance boundary)",
+    "P9": "REPLAY_BEST_DAY: detection below 25% in R0",
+    "P10": "BACKDATED_READINGS: detection at least 99% in both conditions",
+    "P11": "NIGHT_INJECTION: detection below 25% in R0 (documented gap)"
+  },
+  "reporting": {
+    "committed": "aggregate counts and rates per fault x condition, per-check attribution, exclusions, clean-case blocks stratified by row quality and by year, and the per-case SHA-256 of the derived interval file. No raw interval rows",
+    "not_committed": "the archive, extracted CSVs and per-case outputs, which stay under dist/research/readiness-benchmark/",
+    "falsified_predictions": "reported as falsified, with no protocol change after scoring; any later change is a new protocol version"
+  },
+  "limits": [
+    "Faults are synthetic transformations of real data; detection rates describe these transformations, not the base rate or methods of real fraud",
+    "The independent record in R1 is simulated from the same data; real bills have their own errors and period mismatches",
+    "Declared site records are taken from dataset metadata, not inspected",
+    "One network, one country, 2010-2013 gross-metered homes; export claims are not tested because the homes have no export register"
+  ]
+}

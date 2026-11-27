@@ -1,0 +1,102 @@
+{
+  "schema": "policylab.renewables_economics_case.v0.1",
+  "classification": {
+    "market_inputs": "PUBLISHED_SMARD_SNAPSHOT_WITH_MATCHING_LOCAL_MANIFEST",
+    "battery_dispatch": "MODELED_COUNTERFACTUAL",
+    "cost_assumptions": "DECLARED",
+    "results": "DERIVED"
+  },
+  "data_source": {
+    "snapshot_manifest_attached": true,
+    "publisher": "Bundesnetzagentur | SMARD.de",
+    "price": "SMARD 4169 DE-LU hourly",
+    "solar": "SMARD 4068 DE hourly",
+    "license": "CC BY 4.0",
+    "geography_caveat": "DE-LU bidding-zone price joined to DE solar aggregate; non-identical geography"
+  },
+  "source_sha256": "ae6e2e2a6d5d2c6083eea0624f59facd93708eeb422f739ade6548a7ccc6b96b",
+  "snapshot_manifest": {
+    "csv_sha256": "ae6e2e2a6d5d2c6083eea0624f59facd93708eeb422f739ade6548a7ccc6b96b",
+    "period_start_inclusive_utc": "2025-06-01T00:00:00.000Z",
+    "period_end_exclusive_utc": "2025-07-01T00:00:00.000Z",
+    "source_urls": {
+      "market": [
+        "https://www.smard.de/app/chart_data/4169/DE-LU/index_hour.json",
+        "https://www.smard.de/app/chart_data/4169/DE-LU/4169_DE-LU_hour_1748210400000.json",
+        "https://www.smard.de/app/chart_data/4169/DE-LU/4169_DE-LU_hour_1748815200000.json",
+        "https://www.smard.de/app/chart_data/4169/DE-LU/4169_DE-LU_hour_1749420000000.json",
+        "https://www.smard.de/app/chart_data/4169/DE-LU/4169_DE-LU_hour_1750024800000.json",
+        "https://www.smard.de/app/chart_data/4169/DE-LU/4169_DE-LU_hour_1750629600000.json",
+        "https://www.smard.de/app/chart_data/4169/DE-LU/4169_DE-LU_hour_1751234400000.json"
+      ],
+      "solar": [
+        "https://www.smard.de/app/chart_data/4068/DE/index_hour.json",
+        "https://www.smard.de/app/chart_data/4068/DE/4068_DE_hour_1748210400000.json",
+        "https://www.smard.de/app/chart_data/4068/DE/4068_DE_hour_1748815200000.json",
+        "https://www.smard.de/app/chart_data/4068/DE/4068_DE_hour_1749420000000.json",
+        "https://www.smard.de/app/chart_data/4068/DE/4068_DE_hour_1750024800000.json",
+        "https://www.smard.de/app/chart_data/4068/DE/4068_DE_hour_1750629600000.json",
+        "https://www.smard.de/app/chart_data/4068/DE/4068_DE_hour_1751234400000.json"
+      ]
+    }
+  },
+  "market": {
+    "hours": 720,
+    "start_utc": "2025-06-01T00:00:00.000Z",
+    "end_exclusive_utc": "2025-07-01T00:00:00.000Z",
+    "negative_price_hours": 141,
+    "negative_price_hour_share": 0.19583333,
+    "negative_price_hours_with_solar": 141,
+    "average_day_ahead_eur_mwh": 64.02752778,
+    "generation_weighted_solar_capture_eur_mwh": 20.06969366,
+    "solar_capture_to_average_ratio": 0.31345414,
+    "solar_generation_total_mwh": 10536192.99,
+    "solar_generation_share_in_negative_hours": 0.46940624
+  },
+  "modeled_scenario": {
+    "scenario_assumptions": {
+      "solar_nameplate_mw": 1,
+      "storage_capacity_mwh": 2,
+      "storage_power_mw": 1,
+      "grid_export_limit_mw": 2,
+      "round_trip_efficiency": 0.88,
+      "charge_below_eur_mwh": 35,
+      "discharge_above_eur_mwh": 95,
+      "curtail_below_eur_mwh": 0,
+      "discharge_variable_cost_eur_mwh": 0
+    },
+    "source_profile": "German system-level hourly photovoltaic generation, divided by observed-window maximum; stylized 1 MW equivalent; not plant data",
+    "dispatch_rule": "charge solar below threshold, discharge above threshold, curtail below threshold; deterministic rule, not optimal dispatch",
+    "baseline_solar_energy_mwh": 202.10508831,
+    "baseline_curtailed_mwh": 94.86938987,
+    "baseline_revenue_eur": 5241.35827673,
+    "storage_charge_input_mwh": 57.64756699,
+    "storage_discharge_output_mwh": 50.72985895,
+    "storage_charge_hours": 107,
+    "storage_discharge_hours": 55,
+    "discharge_export_constrained_hours": 0,
+    "storage_terminal_soc_mwh": 0,
+    "hybrid_export_mwh": 124.2532618,
+    "hybrid_gross_revenue_eur": 10979.53310414,
+    "gross_revenue_difference_eur": 5738.17482741,
+    "modeled_variable_cycling_cost_eur": 0,
+    "incremental_window_margin_before_fixed_costs_eur": 5738.17482741,
+    "excluded_costs": [
+      "PV and battery CAPEX",
+      "fixed OPEX",
+      "grid tariffs",
+      "taxes",
+      "financing",
+      "insurance",
+      "replacement",
+      "balancing and ancillary services",
+      "degradation except optional per-MWh variable cycling cost"
+    ]
+  },
+  "non_claims": [
+    "No observed plant-level revenue or meter verification",
+    "No project investment valuation or bankability assessment",
+    "No forecast or dispatch optimization",
+    "No R4 monetary performance, SPK issuance, or legal claim assessment"
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "schema": "policylab.claim_readiness_benchmark_exploratory.v1",
+  "pre_registered": false,
+  "note": "Post-hoc analysis of the frozen run's source data. Explains results; does not change them.",
+  "customer_months_included": 10797,
+  "clean_physically_possible_blocks": {
+    "customer_months": 142,
+    "customers": 18,
+    "customers_in_dataset": 300,
+    "top_customers_share": 0.9437,
+    "customers_with_12_or_more_blocked_months": 6,
+    "peak_half_hour_over_recorded_capacity": {
+      "min": 1.104,
+      "median": 1.276,
+      "max": 1.649
+    },
+    "blocked_months_per_customer": {
+      "299": 26,
+      "221": 25,
+      "262": 21,
+      "215": 19,
+      "82": 17,
+      "112": 12,
+      "60": 10,
+      "32": 2,
+      "124": 1,
+      "75": 1,
+      "23": 1,
+      "50": 1,
+      "137": 1,
+      "148": 1,
+      "199": 1,
+      "219": 1,
+      "265": 1,
+      "285": 1
+    }
+  },
+  "zero_generation_customer_months": {
+    "count": 66,
+    "customers": 21
+  },
+  "swap_detection_without_record_by_capacity": [
+    {
+      "capacity_kwp": "[0, 1.0)",
+      "customer_months": 0,
+      "swap_blocked_without_record": 0,
+      "rate": null
+    },
+    {
+      "capacity_kwp": "[1.0, 1.5)",
+      "customer_months": 5040,
+      "swap_blocked_without_record": 4998,
+      "rate": 0.9917
+    },
+    {
+      "capacity_kwp": "[1.5, 2.0)",
+      "customer_months": 2913,
+      "swap_blocked_without_record": 2865,
+      "rate": 0.9835
+    },
+    {
+      "capacity_kwp": "[2.0, 3.0)",
+      "customer_months": 1980,
+      "swap_blocked_without_record": 1827,
+      "rate": 0.9227
+    },
+    {
+      "capacity_kwp": "[3.0, 100)",
+      "customer_months": 864,
+      "swap_blocked_without_record": 538,
+      "rate": 0.6227
+    }
+  ]
+}

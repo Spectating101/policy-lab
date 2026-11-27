@@ -1,0 +1,1074 @@
+{
+  "schema": "policylab.pvdaq_trial.audit.v1",
+  "period": "2025-01-01/2025-02-01 local, fixed offset",
+  "method": "Raw date membership, numeric totals, equal-total pairs with unused power summaries, all-pair near-equality; no synthetic labels or data repair",
+  "fleet_period_utc": [
+    "2025-01-01T07:00:00+00:00",
+    "2025-02-01T07:00:00+00:00"
+  ],
+  "status_counts": {
+    "HOLD": 20
+  },
+  "hold_check_counts": {
+    "REPEATED_DAYS": 20,
+    "NIGHT_OUTPUT": 20,
+    "PEER_YIELD": 20,
+    "COPIED_SERIES": 20,
+    "DATA_COMPLETENESS": 1
+  },
+  "finding_check_counts": {
+    "DATA_COMPLETENESS": 1
+  },
+  "unavailable_check_counts": {
+    "REPEATED_DAYS": 20,
+    "NIGHT_OUTPUT": 20,
+    "PEER_YIELD": 20,
+    "COPIED_SERIES": 20
+  },
+  "sites": [
+    {
+      "system_id": 10000,
+      "source_key": "pvdaq/csv/pvdata/system_id=10000/year=2025/10000_ac_20250101_20250223.csv",
+      "source_column": "ac_energy_inv_16421_daily_sum",
+      "source_lines_january": [
+        2,
+        32
+      ],
+      "present_dates": 31,
+      "absent_dates": [],
+      "negative_count": 0,
+      "zero_dates": [],
+      "min_kwh": 0.002,
+      "max_kwh": 14.051,
+      "equal_daily_total_pairs": [],
+      "holds": [
+        {
+          "id": "REPEATED_DAYS",
+          "status": "HOLD",
+          "metric": null,
+          "threshold": 0,
+          "could_not_check": true
+        },
+        {
+          "id": "NIGHT_OUTPUT",
+          "status": "HOLD",
+          "metric": null,
+          "threshold": 0.20394736842105265,
+          "could_not_check": true
+        },
+        {
+          "id": "PEER_YIELD",
+          "status": "HOLD",
+          "metric": null,
+          "threshold": 1.397,
+          "could_not_check": true
+        },
+        {
+          "id": "COPIED_SERIES",
+          "status": "HOLD",
+          "metric": 0,
+          "threshold": 0,
+          "could_not_check": true
+        }
+      ]
+    },
+    {
+      "system_id": 10014,
+      "source_key": "pvdaq/csv/pvdata/system_id=10014/year=2025/10014_ac_20250101_20250223.csv",
+      "source_column": "ac_energy_inv_16435_daily_sum",
+      "source_lines_january": [
+        2,
+        32
+      ],
+      "present_dates": 31,
+      "absent_dates": [],
+      "negative_count": 0,
+      "zero_dates": [],
+      "min_kwh": 8.809,
+      "max_kwh": 33.385,
+      "equal_daily_total_pairs": [],
+      "holds": [
+        {
+          "id": "REPEATED_DAYS",
+          "status": "HOLD",
+          "metric": null,
+          "threshold": 0,
+          "could_not_check": true
+        },
+        {
+          "id": "NIGHT_OUTPUT",
+          "status": "HOLD",
+          "metric": null,
+          "threshold": 0.20394736842105265,
+          "could_not_check": true
+        },
+        {
+          "id": "PEER_YIELD",
+          "status": "HOLD",
+          "metric": null,
+          "threshold": 1.397,
+          "could_not_check": true
+        },
+        {
+          "id": "COPIED_SERIES",
+          "status": "HOLD",
+          "metric": 0,
+          "threshold": 0,
+          "could_not_check": true
+        }
+      ]
+    },
+    {
+      "system_id": 10017,
+      "source_key": "pvdaq/csv/pvdata/system_id=10017/year=2025/10017_ac_20250101_20250224.csv",
+      "source_column": "ac_energy_inv_16438_daily_sum",
+      "source_lines_january": [
+        2,
+        32
+      ],
+      "present_dates": 31,
+      "absent_dates": [],
+      "negative_count": 0,
+      "zero_dates": [],
+      "min_kwh": 0.124,
+      "max_kwh": 21.073,
+      "equal_daily_total_pairs": [],
+      "holds": [
+        {
+          "id": "REPEATED_DAYS",
+          "status": "HOLD",
+          "metric": null,
+          "threshold": 0,
+          "could_not_check": true
+        },
+        {
+          "id": "NIGHT_OUTPUT",
+          "status": "HOLD",
+          "metric": null,
+          "threshold": 0.20394736842105265,
+          "could_not_check": true
+        },
+        {
+          "id": "PEER_YIELD",
+          "status": "HOLD",
+          "metric": null,
+          "threshold": 1.397,
+          "could_not_check": true
+        },
+        {
+          "id": "COPIED_SERIES",
+          "status": "HOLD",
+          "metric": 0,
+          "threshold": 0,
+          "could_not_check": true
+        }
+      ]
+    },
+    {
+      "system_id": 10020,
+      "source_key": "pvdaq/csv/pvdata/system_id=10020/year=2025/10020_ac_20250101_20250224.csv",
+      "source_column": "ac_energy_inv_16441_daily_sum",
+      "source_lines_january": [
+        2,
+        32
+      ],
+      "present_dates": 31,
+      "absent_dates": [],
+      "negative_count": 0,
+      "zero_dates": [],
+      "min_kwh": 5.187,
+      "max_kwh": 18.722,
+      "equal_daily_total_pairs": [],
+      "holds": [
+        {
+          "id": "REPEATED_DAYS",
+          "status": "HOLD",
+          "metric": null,
+          "threshold": 0,
+          "could_not_check": true
+        },
+        {
+          "id": "NIGHT_OUTPUT",
+          "status": "HOLD",
+          "metric": null,
+          "threshold": 0.20394736842105265,
+          "could_not_check": true
+        },
+        {
+          "id": "PEER_YIELD",
+          "status": "HOLD",
+          "metric": null,
+          "threshold": 1.397,
+          "could_not_check": true
+        },
+        {
+          "id": "COPIED_SERIES",
+          "status": "HOLD",
+          "metric": 0,
+          "threshold": 0,
+          "could_not_check": true
+        }
+      ]
+    },
+    {
+      "system_id": 10021,
+      "source_key": "pvdaq/csv/pvdata/system_id=10021/year=2025/10021_ac_20250101_20250224.csv",
+      "source_column": "ac_energy_inv_16442_daily_sum",
+      "source_lines_january": [
+        2,
+        32
+      ],
+      "present_dates": 31,
+      "absent_dates": [],
+      "negative_count": 0,
+      "zero_dates": [],
+      "min_kwh": 0.5859999999999999,
+      "max_kwh": 32.72,
+      "equal_daily_total_pairs": [],
+      "holds": [
+        {
+          "id": "REPEATED_DAYS",
+          "status": "HOLD",
+          "metric": null,
+          "threshold": 0,
+          "could_not_check": true
+        },
+        {
+          "id": "NIGHT_OUTPUT",
+          "status": "HOLD",
+          "metric": null,
+          "threshold": 0.20394736842105265,
+          "could_not_check": true
+        },
+        {
+          "id": "PEER_YIELD",
+          "status": "HOLD",
+          "metric": null,
+          "threshold": 1.397,
+          "could_not_check": true
+        },
+        {
+          "id": "COPIED_SERIES",
+          "status": "HOLD",
+          "metric": 0,
+          "threshold": 0,
+          "could_not_check": true
+        }
+      ]
+    },
+    {
+      "system_id": 10022,
+      "source_key": "pvdaq/csv/pvdata/system_id=10022/year=2025/10022_ac_20250101_20250224.csv",
+      "source_column": "ac_energy_inv_16443_daily_sum",
+      "source_lines_january": [
+        2,
+        32
+      ],
+      "present_dates": 31,
+      "absent_dates": [],
+      "negative_count": 0,
+      "zero_dates": [],
+      "min_kwh": 5.187,
+      "max_kwh": 18.722,
+      "equal_daily_total_pairs": [],
+      "holds": [
+        {
+          "id": "REPEATED_DAYS",
+          "status": "HOLD",
+          "metric": null,
+          "threshold": 0,
+          "could_not_check": true
+        },
+        {
+          "id": "NIGHT_OUTPUT",
+          "status": "HOLD",
+          "metric": null,
+          "threshold": 0.20394736842105265,
+          "could_not_check": true
+        },
+        {
+          "id": "PEER_YIELD",
+          "status": "HOLD",
+          "metric": null,
+          "threshold": 1.397,
+          "could_not_check": true
+        },
+        {
+          "id": "COPIED_SERIES",
+          "status": "HOLD",
+          "metric": 0,
+          "threshold": 0,
+          "could_not_check": true
+        }
+      ]
+    },
+    {
+      "system_id": 10034,
+      "source_key": "pvdaq/csv/pvdata/system_id=10034/year=2025/10034_ac_20250101_20250224.csv",
+      "source_column": "ac_energy_inv_16455_daily_sum",
+      "source_lines_january": [
+        2,
+        32
+      ],
+      "present_dates": 31,
+      "absent_dates": [],
+      "negative_count": 0,
+      "zero_dates": [],
+      "min_kwh": 0.1179999999999999,
+      "max_kwh": 14.198,
+      "equal_daily_total_pairs": [],
+      "holds": [
+        {
+          "id": "REPEATED_DAYS",
+          "status": "HOLD",
+          "metric": null,
+          "threshold": 0,
+          "could_not_check": true
+        },
+        {
+          "id": "NIGHT_OUTPUT",
+          "status": "HOLD",
+          "metric": null,
+          "threshold": 0.20394736842105265,
+          "could_not_check": true
+        },
+        {
+          "id": "PEER_YIELD",
+          "status": "HOLD",
+          "metric": null,
+          "threshold": 1.397,
+          "could_not_check": true
+        },
+        {
+          "id": "COPIED_SERIES",
+          "status": "HOLD",
+          "metric": 0,
+          "threshold": 0,
+          "could_not_check": true
+        }
+      ]
+    },
+    {
+      "system_id": 10046,
+      "source_key": "pvdaq/csv/pvdata/system_id=10046/year=2025/10046_ac_20250101_20250224.csv",
+      "source_column": "ac_energy_inv_16467_daily_sum",
+      "source_lines_january": [
+        2,
+        32
+      ],
+      "present_dates": 31,
+      "absent_dates": [],
+      "negative_count": 0,
+      "zero_dates": [],
+      "min_kwh": 0.632,
+      "max_kwh": 36.368,
+      "equal_daily_total_pairs": [],
+      "holds": [
+        {
+          "id": "REPEATED_DAYS",
+          "status": "HOLD",
+          "metric": null,
+          "threshold": 0,
+          "could_not_check": true
+        },
+        {
+          "id": "NIGHT_OUTPUT",
+          "status": "HOLD",
+          "metric": null,
+          "threshold": 0.20394736842105265,
+          "could_not_check": true
+        },
+        {
+          "id": "PEER_YIELD",
+          "status": "HOLD",
+          "metric": null,
+          "threshold": 1.397,
+          "could_not_check": true
+        },
+        {
+          "id": "COPIED_SERIES",
+          "status": "HOLD",
+          "metric": 0,
+          "threshold": 0,
+          "could_not_check": true
+        }
+      ]
+    },
+    {
+      "system_id": 10053,
+      "source_key": "pvdaq/csv/pvdata/system_id=10053/year=2025/10053_ac_20250101_20250223.csv",
+      "source_column": "ac_energy_inv_16474_daily_sum",
+      "source_lines_january": [
+        2,
+        32
+      ],
+      "present_dates": 31,
+      "absent_dates": [],
+      "negative_count": 0,
+      "zero_dates": [],
+      "min_kwh": 0.929,
+      "max_kwh": 22.886,
+      "equal_daily_total_pairs": [],
+      "holds": [
+        {
+          "id": "REPEATED_DAYS",
+          "status": "HOLD",
+          "metric": null,
+          "threshold": 0,
+          "could_not_check": true
+        },
+        {
+          "id": "NIGHT_OUTPUT",
+          "status": "HOLD",
+          "metric": null,
+          "threshold": 0.20394736842105265,
+          "could_not_check": true
+        },
+        {
+          "id": "PEER_YIELD",
+          "status": "HOLD",
+          "metric": null,
+          "threshold": 1.397,
+          "could_not_check": true
+        },
+        {
+          "id": "COPIED_SERIES",
+          "status": "HOLD",
+          "metric": 0,
+          "threshold": 0,
+          "could_not_check": true
+        }
+      ]
+    },
+    {
+      "system_id": 10058,
+      "source_key": "pvdaq/csv/pvdata/system_id=10058/year=2025/10058_ac_20250101_20250224.csv",
+      "source_column": "ac_energy_inv_16479_daily_sum",
+      "source_lines_january": [
+        2,
+        32
+      ],
+      "present_dates": 31,
+      "absent_dates": [],
+      "negative_count": 0,
+      "zero_dates": [],
+      "min_kwh": 0.632,
+      "max_kwh": 36.368,
+      "equal_daily_total_pairs": [],
+      "holds": [
+        {
+          "id": "REPEATED_DAYS",
+          "status": "HOLD",
+          "metric": null,
+          "threshold": 0,
+          "could_not_check": true
+        },
+        {
+          "id": "NIGHT_OUTPUT",
+          "status": "HOLD",
+          "metric": null,
+          "threshold": 0.20394736842105265,
+          "could_not_check": true
+        },
+        {
+          "id": "PEER_YIELD",
+          "status": "HOLD",
+          "metric": null,
+          "threshold": 1.397,
+          "could_not_check": true
+        },
+        {
+          "id": "COPIED_SERIES",
+          "status": "HOLD",
+          "metric": 0,
+          "threshold": 0,
+          "could_not_check": true
+        }
+      ]
+    },
+    {
+      "system_id": 10060,
+      "source_key": "pvdaq/csv/pvdata/system_id=10060/year=2025/10060_ac_20250101_20250224.csv",
+      "source_column": "ac_energy_inv_16481_daily_sum",
+      "source_lines_january": [
+        2,
+        32
+      ],
+      "present_dates": 31,
+      "absent_dates": [],
+      "negative_count": 0,
+      "zero_dates": [],
+      "min_kwh": 1.051,
+      "max_kwh": 10.052,
+      "equal_daily_total_pairs": [],
+      "holds": [
+        {
+          "id": "REPEATED_DAYS",
+          "status": "HOLD",
+          "metric": null,
+          "threshold": 0,
+          "could_not_check": true
+        },
+        {
+          "id": "NIGHT_OUTPUT",
+          "status": "HOLD",
+          "metric": null,
+          "threshold": 0.20394736842105265,
+          "could_not_check": true
+        },
+        {
+          "id": "PEER_YIELD",
+          "status": "HOLD",
+          "metric": null,
+          "threshold": 1.397,
+          "could_not_check": true
+        },
+        {
+          "id": "COPIED_SERIES",
+          "status": "HOLD",
+          "metric": 0,
+          "threshold": 0,
+          "could_not_check": true
+        }
+      ]
+    },
+    {
+      "system_id": 10081,
+      "source_key": "pvdaq/csv/pvdata/system_id=10081/year=2025/10081_ac_20250101_20250224.csv",
+      "source_column": "ac_energy_inv_16502_daily_sum",
+      "source_lines_january": [
+        2,
+        31
+      ],
+      "present_dates": 30,
+      "absent_dates": [
+        "2025-01-06"
+      ],
+      "negative_count": 0,
+      "zero_dates": [],
+      "min_kwh": 0.133,
+      "max_kwh": 20.375,
+      "equal_daily_total_pairs": [],
+      "holds": [
+        {
+          "id": "DATA_COMPLETENESS",
+          "status": "HOLD",
+          "metric": 0.967741935483871,
+          "threshold": 0.95
+        },
+        {
+          "id": "REPEATED_DAYS",
+          "status": "HOLD",
+          "metric": null,
+          "threshold": 0,
+          "could_not_check": true
+        },
+        {
+          "id": "NIGHT_OUTPUT",
+          "status": "HOLD",
+          "metric": null,
+          "threshold": 0.19736842105263158,
+          "could_not_check": true
+        },
+        {
+          "id": "PEER_YIELD",
+          "status": "HOLD",
+          "metric": null,
+          "threshold": 1.397,
+          "could_not_check": true
+        },
+        {
+          "id": "COPIED_SERIES",
+          "status": "HOLD",
+          "metric": 0,
+          "threshold": 0,
+          "could_not_check": true
+        }
+      ]
+    },
+    {
+      "system_id": 10083,
+      "source_key": "pvdaq/csv/pvdata/system_id=10083/year=2025/10083_ac_20250101_20250223.csv",
+      "source_column": "ac_energy_inv_16504_daily_sum",
+      "source_lines_january": [
+        2,
+        32
+      ],
+      "present_dates": 31,
+      "absent_dates": [],
+      "negative_count": 0,
+      "zero_dates": [],
+      "min_kwh": 2.22,
+      "max_kwh": 21.995,
+      "equal_daily_total_pairs": [
+        {
+          "dates": [
+            "2025-01-09",
+            "2025-01-11"
+          ],
+          "source_lines": [
+            10,
+            12
+          ],
+          "energy_kwh": [
+            17.199,
+            17.199
+          ],
+          "power_summaries": {
+            "ac_power_inv_16504_daily_max": [
+              "3.18",
+              "3.108"
+            ],
+            "ac_power_inv_16504_daily_mean": [
+              "1.5517894736842106",
+              "1.5635454545454546"
+            ]
+          }
+        }
+      ],
+      "holds": [
+        {
+          "id": "REPEATED_DAYS",
+          "status": "HOLD",
+          "metric": null,
+          "threshold": 0,
+          "could_not_check": true
+        },
+        {
+          "id": "NIGHT_OUTPUT",
+          "status": "HOLD",
+          "metric": null,
+          "threshold": 0.20394736842105265,
+          "could_not_check": true
+        },
+        {
+          "id": "PEER_YIELD",
+          "status": "HOLD",
+          "metric": null,
+          "threshold": 1.397,
+          "could_not_check": true
+        },
+        {
+          "id": "COPIED_SERIES",
+          "status": "HOLD",
+          "metric": 0,
+          "threshold": 0,
+          "could_not_check": true
+        }
+      ]
+    },
+    {
+      "system_id": 10085,
+      "source_key": "pvdaq/csv/pvdata/system_id=10085/year=2025/10085_ac_20250101_20250224.csv",
+      "source_column": "ac_energy_inv_16506_daily_sum",
+      "source_lines_january": [
+        2,
+        32
+      ],
+      "present_dates": 31,
+      "absent_dates": [],
+      "negative_count": 0,
+      "zero_dates": [],
+      "min_kwh": 0.321,
+      "max_kwh": 31.966,
+      "equal_daily_total_pairs": [],
+      "holds": [
+        {
+          "id": "REPEATED_DAYS",
+          "status": "HOLD",
+          "metric": null,
+          "threshold": 0,
+          "could_not_check": true
+        },
+        {
+          "id": "NIGHT_OUTPUT",
+          "status": "HOLD",
+          "metric": null,
+          "threshold": 0.20394736842105265,
+          "could_not_check": true
+        },
+        {
+          "id": "PEER_YIELD",
+          "status": "HOLD",
+          "metric": null,
+          "threshold": 1.397,
+          "could_not_check": true
+        },
+        {
+          "id": "COPIED_SERIES",
+          "status": "HOLD",
+          "metric": 0,
+          "threshold": 0,
+          "could_not_check": true
+        }
+      ]
+    },
+    {
+      "system_id": 10087,
+      "source_key": "pvdaq/csv/pvdata/system_id=10087/year=2025/10087_ac_20250101_20250223.csv",
+      "source_column": "ac_energy_inv_16508_daily_sum",
+      "source_lines_january": [
+        2,
+        32
+      ],
+      "present_dates": 31,
+      "absent_dates": [],
+      "negative_count": 0,
+      "zero_dates": [],
+      "min_kwh": 1.132,
+      "max_kwh": 15.786,
+      "equal_daily_total_pairs": [],
+      "holds": [
+        {
+          "id": "REPEATED_DAYS",
+          "status": "HOLD",
+          "metric": null,
+          "threshold": 0,
+          "could_not_check": true
+        },
+        {
+          "id": "NIGHT_OUTPUT",
+          "status": "HOLD",
+          "metric": null,
+          "threshold": 0.20394736842105265,
+          "could_not_check": true
+        },
+        {
+          "id": "PEER_YIELD",
+          "status": "HOLD",
+          "metric": null,
+          "threshold": 1.397,
+          "could_not_check": true
+        },
+        {
+          "id": "COPIED_SERIES",
+          "status": "HOLD",
+          "metric": 0,
+          "threshold": 0,
+          "could_not_check": true
+        }
+      ]
+    },
+    {
+      "system_id": 10089,
+      "source_key": "pvdaq/csv/pvdata/system_id=10089/year=2025/10089_ac_20250101_20250224.csv",
+      "source_column": "ac_energy_inv_16510_daily_sum",
+      "source_lines_january": [
+        2,
+        32
+      ],
+      "present_dates": 31,
+      "absent_dates": [],
+      "negative_count": 0,
+      "zero_dates": [],
+      "min_kwh": 4.455,
+      "max_kwh": 86.308,
+      "equal_daily_total_pairs": [],
+      "holds": [
+        {
+          "id": "REPEATED_DAYS",
+          "status": "HOLD",
+          "metric": null,
+          "threshold": 0,
+          "could_not_check": true
+        },
+        {
+          "id": "NIGHT_OUTPUT",
+          "status": "HOLD",
+          "metric": null,
+          "threshold": 0.20394736842105265,
+          "could_not_check": true
+        },
+        {
+          "id": "PEER_YIELD",
+          "status": "HOLD",
+          "metric": null,
+          "threshold": 1.397,
+          "could_not_check": true
+        },
+        {
+          "id": "COPIED_SERIES",
+          "status": "HOLD",
+          "metric": 0,
+          "threshold": 0,
+          "could_not_check": true
+        }
+      ]
+    },
+    {
+      "system_id": 10094,
+      "source_key": "pvdaq/csv/pvdata/system_id=10094/year=2025/10094_ac_20250101_20250224.csv",
+      "source_column": "ac_energy_inv_16515_daily_sum",
+      "source_lines_january": [
+        2,
+        32
+      ],
+      "present_dates": 31,
+      "absent_dates": [],
+      "negative_count": 0,
+      "zero_dates": [],
+      "min_kwh": 0.05,
+      "max_kwh": 13.574,
+      "equal_daily_total_pairs": [],
+      "holds": [
+        {
+          "id": "REPEATED_DAYS",
+          "status": "HOLD",
+          "metric": null,
+          "threshold": 0,
+          "could_not_check": true
+        },
+        {
+          "id": "NIGHT_OUTPUT",
+          "status": "HOLD",
+          "metric": null,
+          "threshold": 0.20394736842105265,
+          "could_not_check": true
+        },
+        {
+          "id": "PEER_YIELD",
+          "status": "HOLD",
+          "metric": null,
+          "threshold": 1.397,
+          "could_not_check": true
+        },
+        {
+          "id": "COPIED_SERIES",
+          "status": "HOLD",
+          "metric": 0,
+          "threshold": 0,
+          "could_not_check": true
+        }
+      ]
+    },
+    {
+      "system_id": 10099,
+      "source_key": "pvdaq/csv/pvdata/system_id=10099/year=2025/10099_ac_20250101_20250224.csv",
+      "source_column": "ac_energy_inv_16520_daily_sum",
+      "source_lines_january": [
+        2,
+        32
+      ],
+      "present_dates": 31,
+      "absent_dates": [],
+      "negative_count": 0,
+      "zero_dates": [],
+      "min_kwh": 0.0089999999999999,
+      "max_kwh": 10.096,
+      "equal_daily_total_pairs": [],
+      "holds": [
+        {
+          "id": "REPEATED_DAYS",
+          "status": "HOLD",
+          "metric": null,
+          "threshold": 0,
+          "could_not_check": true
+        },
+        {
+          "id": "NIGHT_OUTPUT",
+          "status": "HOLD",
+          "metric": null,
+          "threshold": 0.20394736842105265,
+          "could_not_check": true
+        },
+        {
+          "id": "PEER_YIELD",
+          "status": "HOLD",
+          "metric": null,
+          "threshold": 1.397,
+          "could_not_check": true
+        },
+        {
+          "id": "COPIED_SERIES",
+          "status": "HOLD",
+          "metric": 0,
+          "threshold": 0,
+          "could_not_check": true
+        }
+      ]
+    },
+    {
+      "system_id": 10106,
+      "source_key": "pvdaq/csv/pvdata/system_id=10106/year=2025/10106_ac_20250101_20250224.csv",
+      "source_column": "ac_energy_inv_16527_daily_sum",
+      "source_lines_january": [
+        2,
+        32
+      ],
+      "present_dates": 31,
+      "absent_dates": [],
+      "negative_count": 0,
+      "zero_dates": [],
+      "min_kwh": 2.625,
+      "max_kwh": 20.04,
+      "equal_daily_total_pairs": [],
+      "holds": [
+        {
+          "id": "REPEATED_DAYS",
+          "status": "HOLD",
+          "metric": null,
+          "threshold": 0,
+          "could_not_check": true
+        },
+        {
+          "id": "NIGHT_OUTPUT",
+          "status": "HOLD",
+          "metric": null,
+          "threshold": 0.20394736842105265,
+          "could_not_check": true
+        },
+        {
+          "id": "PEER_YIELD",
+          "status": "HOLD",
+          "metric": null,
+          "threshold": 1.397,
+          "could_not_check": true
+        },
+        {
+          "id": "COPIED_SERIES",
+          "status": "HOLD",
+          "metric": 0,
+          "threshold": 0,
+          "could_not_check": true
+        }
+      ]
+    },
+    {
+      "system_id": 10108,
+      "source_key": "pvdaq/csv/pvdata/system_id=10108/year=2025/10108_ac_20250101_20250223.csv",
+      "source_column": "ac_energy_inv_16529_daily_sum",
+      "source_lines_january": [
+        2,
+        32
+      ],
+      "present_dates": 31,
+      "absent_dates": [],
+      "negative_count": 0,
+      "zero_dates": [],
+      "min_kwh": 13.996,
+      "max_kwh": 38.369,
+      "equal_daily_total_pairs": [],
+      "holds": [
+        {
+          "id": "REPEATED_DAYS",
+          "status": "HOLD",
+          "metric": null,
+          "threshold": 0,
+          "could_not_check": true
+        },
+        {
+          "id": "NIGHT_OUTPUT",
+          "status": "HOLD",
+          "metric": null,
+          "threshold": 0.20394736842105265,
+          "could_not_check": true
+        },
+        {
+          "id": "PEER_YIELD",
+          "status": "HOLD",
+          "metric": null,
+          "threshold": 1.397,
+          "could_not_check": true
+        },
+        {
+          "id": "COPIED_SERIES",
+          "status": "HOLD",
+          "metric": 0,
+          "threshold": 0,
+          "could_not_check": true
+        }
+      ]
+    }
+  ],
+  "near_equal_series": [
+    {
+      "systems": [
+        10020,
+        10022
+      ],
+      "shared_dates": 31,
+      "exact_numeric_equal_dates": 24,
+      "equal_daily_max_power_dates": 30,
+      "equal_daily_mean_power_dates": 22,
+      "max_absolute_difference_kwh": 0.002000000000000668,
+      "differing_dates": [
+        {
+          "date": "2025-01-01",
+          "difference_kwh": 0.0010000000000012221
+        },
+        {
+          "date": "2025-01-04",
+          "difference_kwh": 0.0010000000000012221
+        },
+        {
+          "date": "2025-01-11",
+          "difference_kwh": 0.0010000000000012221
+        },
+        {
+          "date": "2025-01-12",
+          "difference_kwh": 0.0009999999999976694
+        },
+        {
+          "date": "2025-01-18",
+          "difference_kwh": 0.0009999999999976694
+        },
+        {
+          "date": "2025-01-19",
+          "difference_kwh": 0.001000000000000334
+        },
+        {
+          "date": "2025-01-30",
+          "difference_kwh": 0.002000000000000668
+        }
+      ],
+      "source_names": [
+        "Pvoutput.org Schaffer",
+        "Pvoutput.org Schaffer 2 (Auto Updates)"
+      ],
+      "capacities_kw": [
+        "6.525",
+        "6.525"
+      ],
+      "coordinates": [
+        [
+          "33.754828",
+          "-117.769851"
+        ],
+        [
+          "33.739571",
+          "-117.78618"
+        ]
+      ]
+    },
+    {
+      "systems": [
+        10046,
+        10058
+      ],
+      "shared_dates": 31,
+      "exact_numeric_equal_dates": 31,
+      "equal_daily_max_power_dates": 31,
+      "equal_daily_mean_power_dates": 14,
+      "max_absolute_difference_kwh": 0.0,
+      "differing_dates": [],
+      "source_names": [
+        "Pvoutput.org IMANsNYPower4MyVOLTmaxPanel",
+        "Pvoutput.org IMANsNYPower4MyVOLTmaxInverter"
+      ],
+      "capacities_kw": [
+        "8.82",
+        "8.1"
+      ],
+      "coordinates": [
+        [
+          "41.823502",
+          "-73.773153"
+        ],
+        [
+          "41.823502",
+          "-73.773165"
+        ]
+      ]
+    }
+  ]
+}

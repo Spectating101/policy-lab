@@ -1,0 +1,25 @@
+{
+  "comparison_baseline": "eca4e5180ad5cb30cf559ff5a9a18d6c1feab21e",
+  "node": "v24.18.0",
+  "npm": "11.16.0",
+  "sha256": {
+    "docs/TRY_IT.md": "34be2442812b1e89f918f6a06a4b8a2e39baba3d00406ffefb79c88ba292ecf3",
+    "packages/constraint-core/src/fleetScreen.js": "756ea3a6b6794f26192a6b516903e7ed246f2d49599af48adc726435bca8ec68",
+    "packages/constraint-core/src/contextChecks.js": "061ff27e26a8d79ec31c4ad064527ebe4f2f51cf9c70d332a3c49cd72580b2c7",
+    "packages/constraint-core/src/screenCsv.js": "24d31d45fd2bc58ff3fd9371961da9d35d00596dacfc24e51c2ccaffc25f69fb",
+    "packages/policy-lab/bin/screen.mjs": "a54472d00852d18d2041c298b7665b21642a3a4850343347cd89d431471c8209",
+    "downloads/pvdaq-subdaily/policy-lab-verification-0.1.0-rc.1.tgz": "5201d9bc5f763b85f00be041e5ab6ba365ebdf3801ce7e275287261f9aabccdf",
+    "docs/pvdaq-subdaily/manifest.json": "fba6f2058626eb5bba4574a45e9fb829363072764c148ad6c3ff58e2cc852dc0",
+    "docs/pvdaq-subdaily/preparation.json": "40724390852393fbca9ae79d77f2c4913dcf552dd1252743e159d8d7e4528b3c",
+    "packages/policy-lab/scripts/build.mjs": "e7198dcd96b36f7439dcae68a3f35d826073517c32dc3d430410367062566fbd",
+    "scripts/pvdaq_subdaily_trial.py": "fb970e16f9ec6b5b20d7868feafbe270e26f764c2b9d7d6028788898315098d0",
+    "scripts/pvdaq_subdaily_audit.mjs": "24631df00dc3e69c5e1bc1b4fa3db3472bda43a5590e08723ba6ff90105f2cc1"
+  },
+  "cohort_verification": {
+    "scope": "cohort source CSVs and metadata",
+    "requests": 40,
+    "verified_responses": 40,
+    "verified_diagnostic_inputs": 21
+  },
+  "planted_data_created": false
+}

@@ -1,0 +1,220 @@
+{
+  "schema": "policylab.eeg_2025_public_dso_annual_entitlement_source_inventory_e5i.v0.1",
+  "source": "Four German transmission operators, original published EEG-Jahresabrechnung 2025, Anlage 1h",
+  "original_xlsx_sha256": "3a2375c45c25544ec627f2d3df72316bf7ff09f42f1d7a60a2847eb47c7746ac",
+  "original_sheet": "Anlage 1h",
+  "reporting_year": 2025,
+  "source_grain": "Public DSO/TSO identifier annual support-category entitlements; no bank transaction date or payment posting reference",
+  "dso_rows": 850,
+  "unique_dso_entities_claimed": false,
+  "published_regional_groups": [
+    {
+      "tso": "50Hertz",
+      "original_annual_parent_row": 5,
+      "original_annual_dso_row_count": 158,
+      "intermediate_tso_subtotal_included_in_child_sum": false,
+      "support_categories": {
+        "feed_in_remuneration_eur": {
+          "regional_total_eur_cents": 125637675463,
+          "sum_published_dso_rows_eur_cents": 125637675463,
+          "source_child_rows_minus_region_eur_cents": 0
+        },
+        "market_premium_eur": {
+          "regional_total_eur_cents": 223049911913,
+          "sum_published_dso_rows_eur_cents": 223049911913,
+          "source_child_rows_minus_region_eur_cents": 0
+        },
+        "tenant_solar_eur": {
+          "regional_total_eur_cents": 14951119,
+          "sum_published_dso_rows_eur_cents": 14951119,
+          "source_child_rows_minus_region_eur_cents": 0
+        },
+        "flexibility_eur": {
+          "regional_total_eur_cents": 2624047797,
+          "sum_published_dso_rows_eur_cents": 2624047797,
+          "source_child_rows_minus_region_eur_cents": 0
+        },
+        "municipal_participation_eur": {
+          "regional_total_eur_cents": 993753218,
+          "sum_published_dso_rows_eur_cents": 993753218,
+          "source_child_rows_minus_region_eur_cents": 0
+        },
+        "project_security_eur": {
+          "regional_total_eur_cents": 197662118,
+          "sum_published_dso_rows_eur_cents": 197662118,
+          "source_child_rows_minus_region_eur_cents": 0
+        },
+        "penalty_claims_eur": {
+          "regional_total_eur_cents": 569634516,
+          "sum_published_dso_rows_eur_cents": 569634516,
+          "source_child_rows_minus_region_eur_cents": 0
+        },
+        "avoided_grid_fees_eur": {
+          "regional_total_eur_cents": 7027152102,
+          "sum_published_dso_rows_eur_cents": 7027152102,
+          "source_child_rows_minus_region_eur_cents": 0
+        }
+      },
+      "contains_bank_posting_dates": false
+    },
+    {
+      "tso": "Amprion",
+      "original_annual_parent_row": 165,
+      "original_annual_dso_row_count": 215,
+      "intermediate_tso_subtotal_included_in_child_sum": false,
+      "support_categories": {
+        "feed_in_remuneration_eur": {
+          "regional_total_eur_cents": 250257494273,
+          "sum_published_dso_rows_eur_cents": 250257494270,
+          "source_child_rows_minus_region_eur_cents": -3
+        },
+        "market_premium_eur": {
+          "regional_total_eur_cents": 118312467281,
+          "sum_published_dso_rows_eur_cents": 118312467290,
+          "source_child_rows_minus_region_eur_cents": 9
+        },
+        "tenant_solar_eur": {
+          "regional_total_eur_cents": 18511362,
+          "sum_published_dso_rows_eur_cents": 18511362,
+          "source_child_rows_minus_region_eur_cents": 0
+        },
+        "flexibility_eur": {
+          "regional_total_eur_cents": 3264656560,
+          "sum_published_dso_rows_eur_cents": 3264656561,
+          "source_child_rows_minus_region_eur_cents": 1
+        },
+        "municipal_participation_eur": {
+          "regional_total_eur_cents": 713047385,
+          "sum_published_dso_rows_eur_cents": 713047385,
+          "source_child_rows_minus_region_eur_cents": 0
+        },
+        "project_security_eur": {
+          "regional_total_eur_cents": 299108513,
+          "sum_published_dso_rows_eur_cents": 299108513,
+          "source_child_rows_minus_region_eur_cents": 0
+        },
+        "penalty_claims_eur": {
+          "regional_total_eur_cents": 1143605273,
+          "sum_published_dso_rows_eur_cents": 1143605273,
+          "source_child_rows_minus_region_eur_cents": 0
+        },
+        "avoided_grid_fees_eur": {
+          "regional_total_eur_cents": 3186889101,
+          "sum_published_dso_rows_eur_cents": 3186889101,
+          "source_child_rows_minus_region_eur_cents": 0
+        }
+      },
+      "contains_bank_posting_dates": false
+    },
+    {
+      "tso": "TenneT",
+      "original_annual_parent_row": 383,
+      "original_annual_dso_row_count": 350,
+      "intermediate_tso_subtotal_included_in_child_sum": false,
+      "support_categories": {
+        "feed_in_remuneration_eur": {
+          "regional_total_eur_cents": 408153043357,
+          "sum_published_dso_rows_eur_cents": 408153043357,
+          "source_child_rows_minus_region_eur_cents": 0
+        },
+        "market_premium_eur": {
+          "regional_total_eur_cents": 416333242117,
+          "sum_published_dso_rows_eur_cents": 416333242117,
+          "source_child_rows_minus_region_eur_cents": 0
+        },
+        "tenant_solar_eur": {
+          "regional_total_eur_cents": 30679405,
+          "sum_published_dso_rows_eur_cents": 30679405,
+          "source_child_rows_minus_region_eur_cents": 0
+        },
+        "flexibility_eur": {
+          "regional_total_eur_cents": 10365560789,
+          "sum_published_dso_rows_eur_cents": 10365560789,
+          "source_child_rows_minus_region_eur_cents": 0
+        },
+        "municipal_participation_eur": {
+          "regional_total_eur_cents": 1832929668,
+          "sum_published_dso_rows_eur_cents": 1832929668,
+          "source_child_rows_minus_region_eur_cents": 0
+        },
+        "project_security_eur": {
+          "regional_total_eur_cents": 218674365,
+          "sum_published_dso_rows_eur_cents": 218674365,
+          "source_child_rows_minus_region_eur_cents": 0
+        },
+        "penalty_claims_eur": {
+          "regional_total_eur_cents": 1253700722,
+          "sum_published_dso_rows_eur_cents": 1253700722,
+          "source_child_rows_minus_region_eur_cents": 0
+        },
+        "avoided_grid_fees_eur": {
+          "regional_total_eur_cents": 11853540153,
+          "sum_published_dso_rows_eur_cents": 11853540153,
+          "source_child_rows_minus_region_eur_cents": 0
+        }
+      },
+      "contains_bank_posting_dates": false
+    },
+    {
+      "tso": "TransnetBW",
+      "original_annual_parent_row": 735,
+      "original_annual_dso_row_count": 127,
+      "intermediate_tso_subtotal_included_in_child_sum": false,
+      "support_categories": {
+        "feed_in_remuneration_eur": {
+          "regional_total_eur_cents": 161894183682,
+          "sum_published_dso_rows_eur_cents": 161894183682,
+          "source_child_rows_minus_region_eur_cents": 0
+        },
+        "market_premium_eur": {
+          "regional_total_eur_cents": 55536172734,
+          "sum_published_dso_rows_eur_cents": 55536172734,
+          "source_child_rows_minus_region_eur_cents": 0
+        },
+        "tenant_solar_eur": {
+          "regional_total_eur_cents": 12957740,
+          "sum_published_dso_rows_eur_cents": 12957740,
+          "source_child_rows_minus_region_eur_cents": 0
+        },
+        "flexibility_eur": {
+          "regional_total_eur_cents": 1826305667,
+          "sum_published_dso_rows_eur_cents": 1826305667,
+          "source_child_rows_minus_region_eur_cents": 0
+        },
+        "municipal_participation_eur": {
+          "regional_total_eur_cents": 43557837,
+          "sum_published_dso_rows_eur_cents": 43557837,
+          "source_child_rows_minus_region_eur_cents": 0
+        },
+        "project_security_eur": {
+          "regional_total_eur_cents": 109200420,
+          "sum_published_dso_rows_eur_cents": 109200420,
+          "source_child_rows_minus_region_eur_cents": 0
+        },
+        "penalty_claims_eur": {
+          "regional_total_eur_cents": 422808046,
+          "sum_published_dso_rows_eur_cents": 422808046,
+          "source_child_rows_minus_region_eur_cents": 0
+        },
+        "avoided_grid_fees_eur": {
+          "regional_total_eur_cents": 2458596078,
+          "sum_published_dso_rows_eur_cents": 2458596078,
+          "source_child_rows_minus_region_eur_cents": 0
+        }
+      },
+      "contains_bank_posting_dates": false
+    }
+  ],
+  "original_national_source_row": 864,
+  "amprion_minor_discrepancies_preserved": true,
+  "no_double_count_ubnb_subtotal": true,
+  "statute": "EnFG §51(1)(2)(c) requires annual settlement disclosures summarized per distribution-network operator",
+  "research_limits": [
+    "The DSO and TSO intermediate published subgroups overlap; add DSO rows only once and do not add an (ÜNB) subtotal again.",
+    "850 source DSO rows are not 850 unique network companies; a DSO may appear in more than one TSO region.",
+    "Original workbook's Amprion DSO-row sum differs by nine cents in the market premium and by three cents in the feed-in category from the published regional total; differences remain visible.",
+    "Annual support entitlements by DSO do not identify bank posting timestamps, payment/recipient journal references, September 2026 statutory year-end true-up batches, or the E5f remaining cross-period €723.70m residual.",
+    "Raw DSO source IDs are not included in the derived audit artifact; original publisher document is not republished.",
+    "Public disclosure under §51 does not itself establish commercial content rights for all independently collected third-party primary records."
+  ]
+}

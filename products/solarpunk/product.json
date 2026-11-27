@@ -1,0 +1,84 @@
+{
+  "schema": "policylab.product_manifest.v1",
+  "id": "solarpunk-spk-v2",
+  "name": "SolarPunk (SPK)",
+  "summary": "An energy-standard currency: producers are rewarded in SPK for verified clean generation, and SPK leaves circulation when it is retired against energy use, starting with AI compute.",
+  "unit": {
+    "symbol": "SPK",
+    "anchor": {
+      "quantity": "kWh",
+      "per_unit": 1,
+      "of": "verified clean generation"
+    },
+    "stable_in": "energy",
+    "fiat_linked": false,
+    "fiat_translation": "A USD-per-kWh reference is informational only; SPK is not redeemable for or pegged to any fiat currency.",
+    "price_stability": "Stable in quantity (1 SPK always covers 1 kWh). Price stability comes from retirement demand and, for a par anchor, licensed retailers redeeming 1 SPK for 1 delivered kWh up to the SPK backed by energy delivered through them (retailer-redemption); the redeemable share is published with every run. No real retailer has signed on."
+  },
+  "issuance": {
+    "module": "spk-issuance",
+    "proof_module": "generation-proof",
+    "requires_proof": true,
+    "basis": "anchored_production",
+    "factor_max_ppm": 952380,
+    "rounding": "down",
+    "over_request": "block",
+    "reward": "Minting is the producer's reward: proven kWh times the evidence-level factor, so supply grows only with verified clean energy, with no work race and no fixed-scarcity schedule."
+  },
+  "measurement": {
+    "artifacts": [
+      "docs/research/claim_readiness_benchmark_v2/RESULTS.json",
+      "docs/research/spk_mint_leakage_v1/RESULTS.json"
+    ],
+    "summary": "Mint factors are the reciprocal of the inflation that still passes at each evidence level (at most 0.952 SPK per proven kWh); across every tested fault the worst case was 0.93 SPK per kWh that really happened."
+  },
+  "layers": {
+    "writes": [
+      "proof",
+      "value"
+    ],
+    "conflict_rule": "policylab.claim_layers.v1",
+    "attribute": "not_carried",
+    "attribute_note": "SPK never carries the environmental claim (decided 2026-11-28). Where a certificate scheme (T-REC in Taiwan) holds the attribute, it stays there, and SPK coexists with it on chain (EnergyClaimRegistry attribute layer)."
+  },
+  "sinks": [
+    {
+      "kind": "retirement",
+      "module": "clean-compute-retirement",
+      "description": "An AI or other compute workload's metered energy for an hour is covered by burning SPK against the hourly pools of SPK-backed generation in the matching window (hour by default); pools never cover more than their hours' generation, and a consumption record is never covered beyond the energy it recorded."
+    },
+    {
+      "kind": "redemption",
+      "module": "retailer-redemption",
+      "description": "A licensed renewable retailer redeems SPK for kWh it delivers, up to the SPK minted from energy delivered through it under contract; redeemed SPK is burned. Self-consumed energy is delivered nowhere, so its SPK never counts. The redeemable share of circulating SPK is published like a reserve ratio."
+    }
+  ],
+  "limits": {
+    "epoch_cap": true,
+    "attestor_threshold": 2,
+    "pause": true,
+    "timelock": true,
+    "source": "contracts/mint/MintController.sol (mint v4)"
+  },
+  "gates": {
+    "deploy": "human",
+    "distribution": "legal_signoff",
+    "source": "scripts/deploy_spk_sale.js refuses to deploy without deploy/LEGAL_SIGNOFF.json"
+  },
+  "regulatory": {
+    "jurisdictions": [
+      {
+        "code": "TW",
+        "classification": "Energy-referenced virtual asset; not a stablecoin under the Virtual Asset Service Act, which defines stablecoins by a link to fiat currency. Counsel to confirm.",
+        "licence": "None for research or testnet operation; exchange, custody or distribution needs a licensed virtual asset service provider.",
+        "status": "testnet only; not distributed"
+      }
+    ]
+  },
+  "non_claims": [
+    "Declared facts (meter files, other claims, certificate holdings) are recorded as declared, not authenticated.",
+    "A proof or a receipt shows lineage and replay, not physical meter truth.",
+    "SPK carries no environmental attribute unless a certificate registry cooperates.",
+    "SPK is not legal tender, a deposit, a security offering or a fiat stablecoin, and nothing is offered for sale."
+  ]
+}

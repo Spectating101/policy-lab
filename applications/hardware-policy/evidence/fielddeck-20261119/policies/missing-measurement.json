@@ -1,0 +1,17 @@
+{
+  "constraints": [
+    {
+      "fact": "metric.measured_energy_wh",
+      "id": "measured-energy",
+      "operator": ">=",
+      "unit": "Wh",
+      "value": 1
+    }
+  ],
+  "enabled": true,
+  "id": "missing-measurement",
+  "revision_requirements": {},
+  "schema": "policylab.hardware_policy.v1",
+  "scope": "digital_design",
+  "version": "1.0.0"
+}

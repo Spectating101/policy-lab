@@ -1,0 +1,304 @@
+{
+ "schema_version": "hardware_splicer.netlist.v1",
+ "source": "experiment:solar-witness-gateway-s0",
+ "components": [
+  {
+   "ref": "U1",
+   "value": "USB 5V power input",
+   "footprint": "usb-power-5v",
+   "module_id": "usb-power-5v",
+   "metadata": {
+    "graph_node_id": "n1"
+   }
+  },
+  {
+   "ref": "U2",
+   "value": "ESP32 DevKit",
+   "footprint": "esp32-devkit",
+   "module_id": "esp32-devkit",
+   "metadata": {
+    "graph_node_id": "n2"
+   }
+  },
+  {
+   "ref": "U3",
+   "value": "DS3231 Precision RTC",
+   "footprint": "ds3231_rtc",
+   "module_id": "ds3231_rtc",
+   "metadata": {
+    "graph_node_id": "n3"
+   }
+  },
+  {
+   "ref": "U4",
+   "value": "NEO-6M GPS Module",
+   "footprint": "neo6m_gps",
+   "module_id": "neo6m_gps",
+   "metadata": {
+    "graph_node_id": "n4"
+   }
+  },
+  {
+   "ref": "U5",
+   "value": "4N35 optocoupler (S0 pulse input)",
+   "footprint": "4n35-optocoupler",
+   "module_id": "4n35-optocoupler",
+   "metadata": {
+    "graph_node_id": "n5"
+   }
+  },
+  {
+   "ref": "U6",
+   "value": "Micro SD Card Module",
+   "footprint": "sd_card_module",
+   "module_id": "sd_card_module",
+   "metadata": {
+    "graph_node_id": "n6"
+   }
+  },
+  {
+   "ref": "U7",
+   "value": "S0 loop terminal: LED anode (1), cathode (2); meter S0 contact, supply and series resistor are wired off-board",
+   "footprint": "terminal-block-2p",
+   "module_id": "terminal-block-2p",
+   "metadata": {
+    "graph_node_id": "n7"
+   }
+  }
+ ],
+ "nets": [
+  {
+   "name": "N1_GND",
+   "pins": [
+    {
+     "component_ref": "U1",
+     "pin": "GND"
+    },
+    {
+     "component_ref": "U2",
+     "pin": "GND"
+    },
+    {
+     "component_ref": "U3",
+     "pin": "GND"
+    },
+    {
+     "component_ref": "U4",
+     "pin": "GND"
+    },
+    {
+     "component_ref": "U5",
+     "pin": "EMITTER"
+    },
+    {
+     "component_ref": "U6",
+     "pin": "GND"
+    }
+   ]
+  },
+  {
+   "name": "N2_5V",
+   "pins": [
+    {
+     "component_ref": "U1",
+     "pin": "V+"
+    },
+    {
+     "component_ref": "U2",
+     "pin": "VIN"
+    }
+   ]
+  },
+  {
+   "name": "N3_3V3",
+   "pins": [
+    {
+     "component_ref": "U2",
+     "pin": "3V3"
+    },
+    {
+     "component_ref": "U3",
+     "pin": "VCC"
+    },
+    {
+     "component_ref": "U4",
+     "pin": "VCC"
+    },
+    {
+     "component_ref": "U6",
+     "pin": "VCC"
+    }
+   ]
+  },
+  {
+   "name": "N4_I2C_SDA",
+   "pins": [
+    {
+     "component_ref": "U2",
+     "pin": "GPIO21"
+    },
+    {
+     "component_ref": "U3",
+     "pin": "SDA"
+    }
+   ]
+  },
+  {
+   "name": "N5_I2C_SCL",
+   "pins": [
+    {
+     "component_ref": "U2",
+     "pin": "GPIO22"
+    },
+    {
+     "component_ref": "U3",
+     "pin": "SCL"
+    }
+   ]
+  },
+  {
+   "name": "N6_GPS_TX_TO_ESP_RX",
+   "pins": [
+    {
+     "component_ref": "U4",
+     "pin": "TX"
+    },
+    {
+     "component_ref": "U2",
+     "pin": "GPIO16"
+    }
+   ]
+  },
+  {
+   "name": "N7_ESP_TX_TO_GPS_RX",
+   "pins": [
+    {
+     "component_ref": "U2",
+     "pin": "GPIO17"
+    },
+    {
+     "component_ref": "U4",
+     "pin": "RX"
+    }
+   ]
+  },
+  {
+   "name": "N8_S0_PULSE",
+   "pins": [
+    {
+     "component_ref": "U5",
+     "pin": "COLLECTOR"
+    },
+    {
+     "component_ref": "U2",
+     "pin": "GPIO15"
+    }
+   ]
+  },
+  {
+   "name": "N9_SPI_SCK",
+   "pins": [
+    {
+     "component_ref": "U2",
+     "pin": "GPIO18"
+    },
+    {
+     "component_ref": "U6",
+     "pin": "SCK"
+    }
+   ]
+  },
+  {
+   "name": "N10_SPI_MOSI",
+   "pins": [
+    {
+     "component_ref": "U2",
+     "pin": "GPIO23"
+    },
+    {
+     "component_ref": "U6",
+     "pin": "MOSI"
+    }
+   ]
+  },
+  {
+   "name": "N11_SPI_MISO",
+   "pins": [
+    {
+     "component_ref": "U2",
+     "pin": "GPIO4"
+    },
+    {
+     "component_ref": "U6",
+     "pin": "MISO"
+    }
+   ]
+  },
+  {
+   "name": "N12_SD_CS",
+   "pins": [
+    {
+     "component_ref": "U2",
+     "pin": "GPIO5"
+    },
+    {
+     "component_ref": "U6",
+     "pin": "CS"
+    }
+   ]
+  },
+  {
+   "name": "N_RTC_SQW_1HZ",
+   "pins": [
+    {
+     "component_ref": "U3",
+     "pin": "SQW"
+    },
+    {
+     "component_ref": "U2",
+     "pin": "GPIO2"
+    }
+   ]
+  },
+  {
+   "name": "N_RTC_32K_REF",
+   "pins": [
+    {
+     "component_ref": "U3",
+     "pin": "32K"
+    },
+    {
+     "component_ref": "U2",
+     "pin": "GPIO34"
+    }
+   ]
+  },
+  {
+   "name": "N_S0_LOOP_A",
+   "pins": [
+    {
+     "component_ref": "U7",
+     "pin": "1"
+    },
+    {
+     "component_ref": "U5",
+     "pin": "ANODE"
+    }
+   ]
+  },
+  {
+   "name": "N_S0_LOOP_K",
+   "pins": [
+    {
+     "component_ref": "U7",
+     "pin": "2"
+    },
+    {
+     "component_ref": "U5",
+     "pin": "CATHODE"
+    }
+   ]
+  }
+ ],
+ "metadata": {}
+}

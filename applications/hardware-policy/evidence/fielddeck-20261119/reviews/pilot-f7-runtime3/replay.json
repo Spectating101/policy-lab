@@ -1,0 +1,12 @@
+{
+  "decision": "BLOCKED",
+  "physical_authority_granted": false,
+  "schema": "policylab.hardware_policy_verification.v1",
+  "source_binding": {
+    "evidence_sha256": "87ae6e217e8401348d81eddd5af1505e2a18fc5ed8e01e2cc02842e69dd8208c",
+    "project_id": "digital-728227cbd60046c5a4ab8ade7986d413",
+    "revision": 1,
+    "run_id": "0b431bae57ec44b0b2d254732b41aaa6"
+  },
+  "verified": true
+}

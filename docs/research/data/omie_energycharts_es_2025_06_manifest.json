@@ -1,0 +1,218 @@
+{
+  "schema": "policylab.spain_market_snapshot.v0.1",
+  "retrieval_utc": "2026-10-19T12:39:37.864Z",
+  "period_start_inclusive_utc": "2025-06-01T00:00:00.000Z",
+  "period_end_exclusive_utc": "2025-07-01T00:00:00.000Z",
+  "row_count": 720,
+  "csv_sha256": "b00f483ac23cf0dedab82836bd5c363ea8fc2a70816c054123908afc9bff0225",
+  "price": {
+    "publisher": "OMIE (Operador del Mercado Ibérico de Energía)",
+    "market": "ES day-ahead, local Europe/Madrid, 24 1-based market-hour periods per non-DST day",
+    "unit": "EUR/MWh",
+    "column": "sixth semicolon-delimited field (Spain, following Portuguese price)",
+    "urls_and_raw_sha256": [
+      {
+        "local_date": "2025-06-01",
+        "url": "https://www.omie.es/en/file-download?parents=marginalpdbc&filename=marginalpdbc_20250601.1",
+        "sha256": "12b0ae82df92c246326abd189f472f42f02e6ad878dc0b5a496d715f8271c159",
+        "bytes": 643
+      },
+      {
+        "local_date": "2025-06-02",
+        "url": "https://www.omie.es/en/file-download?parents=marginalpdbc&filename=marginalpdbc_20250602.1",
+        "sha256": "2b1da0be3d72f6c8f8cd3a08243017a2bbcdba6042b0522060d2835cb07b0318",
+        "bytes": 647
+      },
+      {
+        "local_date": "2025-06-03",
+        "url": "https://www.omie.es/en/file-download?parents=marginalpdbc&filename=marginalpdbc_20250603.1",
+        "sha256": "207dad7222f14bd5712dfa37f8b59a89ba8ff3efa89075c73041728917b9c516",
+        "bytes": 639
+      },
+      {
+        "local_date": "2025-06-04",
+        "url": "https://www.omie.es/en/file-download?parents=marginalpdbc&filename=marginalpdbc_20250604.1",
+        "sha256": "5daffae11f3c9eb2862e9efbd49738ab1b0665e83dbc29a4ef431af6167def94",
+        "bytes": 650
+      },
+      {
+        "local_date": "2025-06-05",
+        "url": "https://www.omie.es/en/file-download?parents=marginalpdbc&filename=marginalpdbc_20250605.1",
+        "sha256": "041b2e783929a5e736094db4ab4f9c0cf1765ef53a829b78bb277d8491f3a5c3",
+        "bytes": 666
+      },
+      {
+        "local_date": "2025-06-06",
+        "url": "https://www.omie.es/en/file-download?parents=marginalpdbc&filename=marginalpdbc_20250606.1",
+        "sha256": "eeb0e3b5820d11119761de6e8712f5e6363d7764f8b671c1a23274495f8a7f72",
+        "bytes": 674
+      },
+      {
+        "local_date": "2025-06-07",
+        "url": "https://www.omie.es/en/file-download?parents=marginalpdbc&filename=marginalpdbc_20250607.1",
+        "sha256": "ffe7598375cc17d00814f9f6b7de3becfe11eba42e956d57fb7bb54a65048b78",
+        "bytes": 636
+      },
+      {
+        "local_date": "2025-06-08",
+        "url": "https://www.omie.es/en/file-download?parents=marginalpdbc&filename=marginalpdbc_20250608.1",
+        "sha256": "2444b72a638c329c4e45cd06543b8799017b4b4bd55389d4f0a0b237c2feca58",
+        "bytes": 626
+      },
+      {
+        "local_date": "2025-06-09",
+        "url": "https://www.omie.es/en/file-download?parents=marginalpdbc&filename=marginalpdbc_20250609.1",
+        "sha256": "d0b182764683c6251635fbfca1f71b7dbf898ea7de3a6e84a4d09721a16df0ec",
+        "bytes": 649
+      },
+      {
+        "local_date": "2025-06-10",
+        "url": "https://www.omie.es/en/file-download?parents=marginalpdbc&filename=marginalpdbc_20250610.1",
+        "sha256": "936ff3fc3b9e0498b2cf7a3263453eb831af39ef4b72b670562523f935e38b42",
+        "bytes": 677
+      },
+      {
+        "local_date": "2025-06-11",
+        "url": "https://www.omie.es/en/file-download?parents=marginalpdbc&filename=marginalpdbc_20250611.1",
+        "sha256": "831e2cef58dbe290b306a7d3cf17261c2a4b007d504f90a6afbfb6ac2d0283d3",
+        "bytes": 663
+      },
+      {
+        "local_date": "2025-06-12",
+        "url": "https://www.omie.es/en/file-download?parents=marginalpdbc&filename=marginalpdbc_20250612.1",
+        "sha256": "94f884019114106cb899908980f4fec01b0e5301e6ce3486602263c582e80d06",
+        "bytes": 656
+      },
+      {
+        "local_date": "2025-06-13",
+        "url": "https://www.omie.es/en/file-download?parents=marginalpdbc&filename=marginalpdbc_20250613.1",
+        "sha256": "ba727f7e17290fef1887c9a272819bacf0b8fe959c657779697eb6d9db602ac3",
+        "bytes": 679
+      },
+      {
+        "local_date": "2025-06-14",
+        "url": "https://www.omie.es/en/file-download?parents=marginalpdbc&filename=marginalpdbc_20250614.1",
+        "sha256": "0798ae4e85e9e446caacd9b673c36077c3013f530cd010f4c27db9f6442f0af9",
+        "bytes": 661
+      },
+      {
+        "local_date": "2025-06-15",
+        "url": "https://www.omie.es/en/file-download?parents=marginalpdbc&filename=marginalpdbc_20250615.1",
+        "sha256": "40f9cc657f72ed2de46f6c2ccdff5f47803efd660f5d3c3456a05cd1b5859afb",
+        "bytes": 626
+      },
+      {
+        "local_date": "2025-06-16",
+        "url": "https://www.omie.es/en/file-download?parents=marginalpdbc&filename=marginalpdbc_20250616.1",
+        "sha256": "dd22500e25051eba5a5aab1a1729c63187765c18db1fa3a69603e81fd0860ee0",
+        "bytes": 655
+      },
+      {
+        "local_date": "2025-06-17",
+        "url": "https://www.omie.es/en/file-download?parents=marginalpdbc&filename=marginalpdbc_20250617.1",
+        "sha256": "607ca47b9f5039b92d4f370507b6774235e7dac3fcb19607a81f176bd642557d",
+        "bytes": 687
+      },
+      {
+        "local_date": "2025-06-18",
+        "url": "https://www.omie.es/en/file-download?parents=marginalpdbc&filename=marginalpdbc_20250618.1",
+        "sha256": "de0afbcc855712669ec2a874dfe26a8c5e6cd3a2620ed4bc8b52ec57fafba18c",
+        "bytes": 703
+      },
+      {
+        "local_date": "2025-06-19",
+        "url": "https://www.omie.es/en/file-download?parents=marginalpdbc&filename=marginalpdbc_20250619.1",
+        "sha256": "040c5602315bb3a92c7f9acf17e61cd538737577ff68f33e8b9c7dd5dbaf76a4",
+        "bytes": 683
+      },
+      {
+        "local_date": "2025-06-20",
+        "url": "https://www.omie.es/en/file-download?parents=marginalpdbc&filename=marginalpdbc_20250620.1",
+        "sha256": "bb0c83fb9fd3e4439e51cf4e6cf933ef8eb6ae01d0f75e3b26ae3be4f50fcd94",
+        "bytes": 671
+      },
+      {
+        "local_date": "2025-06-21",
+        "url": "https://www.omie.es/en/file-download?parents=marginalpdbc&filename=marginalpdbc_20250621.1",
+        "sha256": "390788b3a41f5dab3da2353e7be1be858e1b7779939fc04eb2683442a06377fc",
+        "bytes": 653
+      },
+      {
+        "local_date": "2025-06-22",
+        "url": "https://www.omie.es/en/file-download?parents=marginalpdbc&filename=marginalpdbc_20250622.1",
+        "sha256": "3ce738c54c5d66444cbc911157346ec50418fe4fbe3cff078129bb7271f8fa46",
+        "bytes": 671
+      },
+      {
+        "local_date": "2025-06-23",
+        "url": "https://www.omie.es/en/file-download?parents=marginalpdbc&filename=marginalpdbc_20250623.1",
+        "sha256": "c392f953ac9815c6b4e3b3d9fc94832a087458f92593b35ee1043ee4e474cea6",
+        "bytes": 689
+      },
+      {
+        "local_date": "2025-06-24",
+        "url": "https://www.omie.es/en/file-download?parents=marginalpdbc&filename=marginalpdbc_20250624.1",
+        "sha256": "69740985193c70132759bc98aec6944b562fb1c9e3c0598035036f2847fdfc3b",
+        "bytes": 699
+      },
+      {
+        "local_date": "2025-06-25",
+        "url": "https://www.omie.es/en/file-download?parents=marginalpdbc&filename=marginalpdbc_20250625.1",
+        "sha256": "b7b5fd31e980f11c8a55a91fcaa18f631665751788e0b6c7fa811a8297e7f2a4",
+        "bytes": 667
+      },
+      {
+        "local_date": "2025-06-26",
+        "url": "https://www.omie.es/en/file-download?parents=marginalpdbc&filename=marginalpdbc_20250626.1",
+        "sha256": "b522c01f30992852851ee4cd80ef46dc830ccbee262db66d6697e6e93d6db7d9",
+        "bytes": 675
+      },
+      {
+        "local_date": "2025-06-27",
+        "url": "https://www.omie.es/en/file-download?parents=marginalpdbc&filename=marginalpdbc_20250627.1",
+        "sha256": "95ba807d579f15ee81e5d5f7d3a9d5a7d751f5fefd19a5ad486a864c7ea45461",
+        "bytes": 699
+      },
+      {
+        "local_date": "2025-06-28",
+        "url": "https://www.omie.es/en/file-download?parents=marginalpdbc&filename=marginalpdbc_20250628.1",
+        "sha256": "ff996fdb56f8868071548c96eaa9b58cc2c7aa37599b30784d7915bf6f1228bd",
+        "bytes": 642
+      },
+      {
+        "local_date": "2025-06-29",
+        "url": "https://www.omie.es/en/file-download?parents=marginalpdbc&filename=marginalpdbc_20250629.1",
+        "sha256": "d6b1f5b797c2337b425f583a3c252121a5ac75bffe214a8b17d4688750e5fca7",
+        "bytes": 653
+      },
+      {
+        "local_date": "2025-06-30",
+        "url": "https://www.omie.es/en/file-download?parents=marginalpdbc&filename=marginalpdbc_20250630.1",
+        "sha256": "1095cb7574ca0c27676d5aa747e135c7d14d8c4fc7a92ad6de6d0bfbd7ff855c",
+        "bytes": 665
+      },
+      {
+        "local_date": "2025-07-01",
+        "url": "https://www.omie.es/en/file-download?parents=marginalpdbc&filename=marginalpdbc_20250701.1",
+        "sha256": "d0b03015a4dba6835d4c18e6c351cc8bfd5f53f85c27b0bfa1b6e84702ea3ff1",
+        "bytes": 667
+      }
+    ],
+    "reuse_terms": "Review OMIE site data reuse terms independently before republishing original files"
+  },
+  "solar": {
+    "publisher": "Fraunhofer ISE, Energy-Charts",
+    "source": "https://api.energy-charts.info/v2/public_power?country=es&start=2025-06-01T00%3A00%3A00Z&end=2025-07-01T00%3A00%3A00Z",
+    "source_sha256": "09c9e4e139d66944907b169eb992308d3bda03317117b6a19bbc7ad6da00113c",
+    "source_bytes": 1486700,
+    "source_generated_at": "2026-10-19T14:39:26+02:00",
+    "license": "CC BY 4.0 (creativecommons.org/licenses/by/4.0), attribution: energy-charts.info",
+    "series_id": "solar",
+    "definition": "Aggregate solar production, not independently established photovoltaic-only production or revenue-grade metering",
+    "source_unit": "MW",
+    "converted_unit": "MWh per hourly interval",
+    "conversion": "four quarter-hourly MW observations integrated as sum(MW * 0.25 hour)"
+  },
+  "utc_join": "Madrid civil date and hour mapped from each UTC hour, 15-minute solar aggregated to hourly MWh; 100% non-null coverage required",
+  "evidence_limit": "Public-system aggregates, not plant-level energy, PPA/CfD transactions, or proved market settlement"
+}

@@ -1,0 +1,10 @@
+{
+  "_note": "Fictional. Metered energy of a small AI inference cluster in Taiwan on 1 March 2026, by UTC hour (10:00 to 13:00 and 22:00 local time). The night hour has no solar generation to match.",
+  "workloads": [
+    { "facility": "demo-ai-cluster", "hour": "2026-03-01T02", "energy_wh": 3400, "record_id": "demo-ai-cluster:2026-03-01T02" },
+    { "facility": "demo-ai-cluster", "hour": "2026-03-01T03", "energy_wh": 3400, "record_id": "demo-ai-cluster:2026-03-01T03" },
+    { "facility": "demo-ai-cluster", "hour": "2026-03-01T04", "energy_wh": 3400, "record_id": "demo-ai-cluster:2026-03-01T04" },
+    { "facility": "demo-ai-cluster", "hour": "2026-03-01T05", "energy_wh": 3400, "record_id": "demo-ai-cluster:2026-03-01T05" },
+    { "facility": "demo-ai-cluster", "hour": "2026-03-01T14", "energy_wh": 3400, "record_id": "demo-ai-cluster:2026-03-01T14" }
+  ]
+}

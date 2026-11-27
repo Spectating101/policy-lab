@@ -1,0 +1,197 @@
+{
+  "schema": "policylab.ausgrid_source_gap_audit.v1",
+  "case_id": "PUB-AUSGRID-001P",
+  "state": "HISTORICAL_PUBLIC_DATA_L0_NO_OPERATOR_OR_METER_TRUTH",
+  "assessment_kind": "PUBLIC_CHECKPOINT_AND_SOURCE_CODE_INSPECTION_NOT_FULL_ARCHIVE_REPLAY",
+  "source_binding": {
+    "input_files_sha256": {
+      "CURRENT_SURFACE.json": "48604f691453b01cbf33da51f1fb1674242876b1d043275e4aecb889c0c7f13e",
+      "frontend/src/data/publicEvidenceCheckpoint.js": "f01696b5cb24b2c0c44b2f8fb402ddfa4a329f3850258af5845a6262a96ecbd3",
+      "scripts/external_case_001p_ausgrid.mjs": "4cfdf3606e9729e731430d70b94b02d85b1142bd7d51fa4db465c88332073111",
+      "protocol/policies-v2/ENERGY-CASE-PILOT-005.json": "71fcba43539d933e4fe58b53a534e5db4e35be8512e7119ce6b23fadfd0c353f",
+      "protocol/policies-v2/ENERGY-CASE-STRICT-006.json": "b148033a3e368c2f586997903ba65c7d7db45e3d4181d20459790902590f3a7e",
+      "protocol/schema/operator-source-manifest.v1.schema.json": "1092e0437e69c86227256a0332d7be335e852549e7ba7e93143034109bd24d11",
+      "packages/constraint-core/src/operatorIntake.js": "d352300502b83dd8b5b3af96b0ec9a61637338d271c21bcc6a27a2f2d7329b4a",
+      "docs/external-cases/EXTERNAL_CASE_001_INTAKE.md": "8845c9512dab136747556769c0db16d7613d5feccafa778e4c50af7fd578994e",
+      "scripts/provenance/ausgrid_gap_audit.mjs": "d14a99a756491e3c5ef9cf847b9cde7a6471b6b9c840f6df33675edba7d5e139"
+    },
+    "frozen_mirror_archive_sha256": "6949ffee7ef8e2260f229f8a7e3b992390187facaaf023bb933b811a11cd1a11",
+    "frozen_mirror_archive_bytes": 14973763,
+    "frozen_mirror_revision": "ddb96f511059a410bfb3ea61c32e7def0d9c88f0",
+    "original_publisher_archive_equivalence_verified": false,
+    "original_15mb_archive_recomputed_in_this_audit": false
+  },
+  "actual_case": {
+    "assurance": "L0",
+    "window": [
+      "2012-07-01",
+      "2012-07-07"
+    ],
+    "interval_count": 336,
+    "derived_surplus_kwh": 33.066,
+    "measured_channels": [
+      "GG gross generation",
+      "GC general consumption",
+      "CL controlled load, if present"
+    ],
+    "derived_export_formula": "sum(max(GG - (GC + CL), 0)) by half-hour",
+    "directly_metered_grid_export_verified": false,
+    "open_policy": {
+      "id": "LAB-CASE-OPEN-004",
+      "result": "ADMIT_WITH_LIMIT",
+      "conditional_research_ceiling": 33.066
+    },
+    "pilot_policy": {
+      "id": "ENERGY-CASE-PILOT-005",
+      "result": "BLOCKED",
+      "blocked_rules": [
+        "SIGNED_EVIDENCE",
+        "MIN_PROVENANCE"
+      ],
+      "requires_signed_evidence": true,
+      "minimum_assurance": "L2"
+    },
+    "strict_policy": {
+      "id": "ENERGY-CASE-STRICT-006",
+      "actual_evaluation_here": "NOT_EVALUATED",
+      "requires_signed_evidence": true,
+      "minimum_assurance": "L4",
+      "requires_external_corroboration": true
+    },
+    "settlement": {
+      "classification": "HYPOTHETICAL_STRESS_ONLY",
+      "fraction": 0.4,
+      "result": "PARTIAL",
+      "covered": 13.2264,
+      "shortfall": 19.8396
+    },
+    "R4": "UNTESTED",
+    "checkpoint_decision_reproduction": "PASS"
+  },
+  "existing_operator_contract": {
+    "manifest_schema": "protocol/schema/operator-source-manifest.v1.schema.json",
+    "receipt_implementation": "packages/constraint-core/src/operatorIntake.js",
+    "private_scaffold": "scripts/scaffold_external_case_001.mjs",
+    "private_intake": "scripts/prepare_operator_source_intake.mjs",
+    "new_source_contract_needed": false,
+    "permissioned_operator_package_already_in_public_case": false,
+    "automatic_assurance_promotion_allowed": false
+  },
+  "gap_register": [
+    {
+      "id": "ARCHIVE-01",
+      "priority": 1,
+      "status": "NOT_ESTABLISHED_BY_PUBLISHED_CASE",
+      "finding": "Exact third-party mirror bytes are pinned, but equivalence to the original Ausgrid-hosted archive is not independently established.",
+      "missing_evidence": "Publisher-origin archive identity or documented custody chain to the published mirror.",
+      "first_action": "Seek authorized original-archive identity; preserve the mirror SHA separately.",
+      "hardware_splicer_role": "NONE_DOCUMENT_FIRST"
+    },
+    {
+      "id": "CUSTODY-02",
+      "priority": 1,
+      "status": "NOT_ESTABLISHED_BY_PUBLISHED_CASE",
+      "finding": "No source-holder correspondence, permissioned operator custody or named source-owner confirmation was obtained for the historical de-identified customer.",
+      "missing_evidence": "Permission scope, operator/source-holder confirmation, direct source transfer and documented custody.",
+      "first_action": "Use the existing operator manifest and receipt for a NEW consenting operator, not a fabricated historic customer.",
+      "hardware_splicer_role": "NONE_OPERATOR_EVIDENCE_FIRST"
+    },
+    {
+      "id": "METER-03",
+      "priority": 2,
+      "status": "NOT_ESTABLISHED_BY_PUBLISHED_CASE",
+      "finding": "De-identified customer data does not establish physical meter serial, installation, meter accuracy or historical calibration.",
+      "missing_evidence": "Authorized original meter/installation identification, relevant accuracy and calibration basis for the source window.",
+      "first_action": "Request original operator/device records through permitted channels.",
+      "hardware_splicer_role": "ADAPTER_ONLY_IF_A_CURRENT_PARTNER_PROVIDES_A_METER"
+    },
+    {
+      "id": "BOUNDARY-04",
+      "priority": 1,
+      "status": "NOT_ESTABLISHED_BY_PUBLISHED_CASE",
+      "finding": "GG is gross generation; GC/CL are consumption. Export is derived as max(GG-(GC+CL),0) each half hour, not directly metered grid export.",
+      "missing_evidence": "Direct export-register data at the same physical boundary/window or an explicit restriction to a derived-surplus research quantity.",
+      "first_action": "Keep gross generation, demand, derived surplus and directly metered export distinct.",
+      "hardware_splicer_role": "READ_ONLY_EXPORT_REGISTER_ADAPTER_IF_FUTURE_PARTNER_HAS_ONE"
+    },
+    {
+      "id": "TIME-05",
+      "priority": 2,
+      "status": "NOT_ESTABLISHED_BY_PUBLISHED_CASE",
+      "finding": "Half-hour interval labels were converted using a fixed Sydney winter offset, without external meter timebase validation.",
+      "missing_evidence": "Original timestamp conventions, time synchronization or known offset, and coverage of missing/reset intervals.",
+      "first_action": "Check existing source/utility time records before adding a witness clock.",
+      "hardware_splicer_role": "POSSIBLE_CLOCK_WITNESS_FOR_NEW_SITE_ONLY"
+    },
+    {
+      "id": "SIGNATURE-06",
+      "priority": 1,
+      "status": "NOT_ESTABLISHED_BY_PUBLISHED_CASE",
+      "finding": "Source is operator-unsigned and cryptographically unverified. Pilot blocks SIGNED_EVIDENCE and requires at least L2.",
+      "missing_evidence": "Signed original or trusted gateway record; independent verification of signer/key authority, source identity and time/window.",
+      "first_action": "Obtain verifiable signed source. Boolean claims, receipt hashes and filenames cannot authenticate it.",
+      "hardware_splicer_role": "READ_ONLY_SIGNED_EXPORT_ADAPTER_IF_AVAILABLE"
+    },
+    {
+      "id": "CORROB-07",
+      "priority": 2,
+      "status": "NOT_ESTABLISHED_BY_PUBLISHED_CASE",
+      "finding": "No independently verified utility/export or second acquisition chain for the same installed source and time window.",
+      "missing_evidence": "Independent utility/operator observation, matching physical quantity, clock/boundary and uncertainty.",
+      "first_action": "Find the actual metering boundary and independent source before requesting a new device.",
+      "hardware_splicer_role": "INDEPENDENT_WITNESS_ONLY_FOR_NEW_MEASUREMENT_PERIOD"
+    },
+    {
+      "id": "RIGHTS-08",
+      "priority": 1,
+      "status": "NOT_ESTABLISHED_BY_PUBLISHED_CASE",
+      "finding": "Publication of readings does not show energy attribute ownership, transfer rights or absence of duplicate claims.",
+      "missing_evidence": "Applicable contracts, entitlement allocation, existing certificate/registry claims and retirement evidence.",
+      "first_action": "Keep research admission separate from rights, token issuance and double-counting checks.",
+      "hardware_splicer_role": "NONE_LEGAL_REGISTRY_EVIDENCE_FIRST"
+    },
+    {
+      "id": "SETTLEMENT-09",
+      "priority": 2,
+      "status": "NOT_ESTABLISHED_BY_PUBLISHED_CASE",
+      "finding": "Forty-percent settlement capacity is an authored stress scenario, not observed cash, reserves, delivery or redemption.",
+      "missing_evidence": "Independent obligations and realized financial settlement evidence if monetary performance is claimed.",
+      "first_action": "Retain R4 UNTESTED; do not infer financial instruments from the software stress.",
+      "hardware_splicer_role": "NONE_FINANCIAL_EVIDENCE_FIRST"
+    },
+    {
+      "id": "HISTORICAL-10",
+      "priority": 1,
+      "status": "NOT_ESTABLISHED_BY_PUBLISHED_CASE",
+      "finding": "These records describe July 2012. A sensor installed now cannot measure those historic periods.",
+      "missing_evidence": "Contemporaneous 2012 operator/utility records, or retain this case as an L0 benchmark.",
+      "first_action": "Use a different consenting CURRENT site for new physical instrumentation.",
+      "hardware_splicer_role": "DO_NOT_BUILD_RETROSPECTIVE_SENSOR"
+    }
+  ],
+  "hardware_splicer_recommendation": {
+    "for_this_historical_case": "DO_NOT_BUILD",
+    "first_for_next_case": "OBTAIN_PERMISSIONED_CURRENT_SITE_AND_EXISTING_METER_EXPORT",
+    "contingent_deliverable": "READ_ONLY_SOURCE_SPECIFIC_EXPORT_ADAPTER_ONLY_IF_NEEDED",
+    "independent_witness": "ONLY_IF_EXISTING_METER_AND_CORROBORATION_INADEQUATE",
+    "quantities_that_must_not_be_conflated": [
+      "DC_BENCH_LOAD_ENERGY",
+      "PV_GROSS_GENERATION",
+      "DERIVED_SITE_SURPLUS",
+      "UTILITY_METERED_GRID_EXPORT"
+    ],
+    "electrical_operation_authorized": false,
+    "fabrication_authorized": false
+  },
+  "research_claim_issuance_authorized": false,
+  "assurance_promoted": false,
+  "legal_monetary_performance_established": false,
+  "limitations": [
+    "This inspects the pinned public CI checkpoint and source code, not the complete historical archive or an original utility record.",
+    "NOT_ESTABLISHED_BY_PUBLISHED_CASE means absent from published evidence, not proven nonexistent in the source-holder world.",
+    "Source-file hashes prove these bytes were read; they do not prove meter authenticity or publisher equivalence.",
+    "33.066 kWh is a conditional research quantity derived from generation and demand channels, not direct export or legal entitlement.",
+    "A new physical sensor cannot retrospectively validate a 2012 meter interval.",
+    "No energy certificate, financial issuance, rights, redemption, physical operation or independent assurance upgrade is authorized."
+  ]
+}

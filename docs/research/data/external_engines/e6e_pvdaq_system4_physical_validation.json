@@ -1,0 +1,158 @@
+{
+  "acceptance": {
+    "development_2019_is_diagnostic_not_training": true,
+    "financial_cash_inference": false,
+    "holdout_2020_not_inspected_before_protocol_frozen": true,
+    "holdout_data_reliable_only_subject_to_PVDAQ_source_integrity": true,
+    "outcome_does_not_certify_year_round_or_new_sites": true,
+    "physically_issuable_meter_quantity_kwh": 0,
+    "sensitivity_and_default_models_are_both_published": true
+  },
+  "caveats": [
+    "2020 partitions omit 61 minutes/day at local margins; some 2019 days have 20-minute gaps. No missing values interpolated. Reported energy sums are observed paired minutes only.",
+    "Uses original site POA irradiance and module temperature measured during the production interval: this is sensor-conditioned conversion, NOT out-of-sample weather forecast",
+    "Small seven-day dates on the same test site, selected in advance, may not generalize to other seasons/equipment",
+    "No owner-issued signed meter or operator attestation for claim issuance",
+    "PVDAQ released QA metadata contains clipping/orientation caveats; observed inverter power may have noise",
+    "Physical model coefficient and losses are generic, not actual measured module degradation or plant maintenance",
+    "No merchant spot sales, paid PPA, invoice, site financing, or fiscal welfare claims."
+  ],
+  "data_source": {
+    "observed_measured_channel_ids": {
+      "313": "poa_wm2",
+      "314": "dc_w",
+      "315": "ac_w",
+      "320": "ambient_c",
+      "321": "module_c"
+    },
+    "paired_gzip_sha256": "72528cd50414ed26315a2939c069645acfaeb9a27d0aa5d51e67c4022cf929c5",
+    "provider": "DOE/NLR PVDAQ OEDI, original site 4 daily records",
+    "public_source_but_unauthenticated_physical_meter": true,
+    "source_manifest_sha256": "1347353a142d9466596435393cf9c26f70c76f691e4c5c7c849260b891c971b8"
+  },
+  "hardware": {
+    "azimuth_deg": 180,
+    "inverter_model": "Unknown manufacturer; metadata model 1800, no verified operating model",
+    "module_temperature_from_physical_sensor": true,
+    "modules": "5 \u00d7 Sanyo HIP-200BA3 200W",
+    "poa_irradiance_from_physical_sensor": true,
+    "pv_dc_nameplate_w": 1000,
+    "tilt_deg": 40
+  },
+  "model": {
+    "engine": "pvlib.pvsystem.pvwatts_dc + pvlib.inverter.pvwatts",
+    "fixed_loss_cases": [
+      0.140757,
+      0.0
+    ],
+    "gamma_pdc_per_c": -0.0045,
+    "no_fit_to_any_data": true,
+    "nominal_inverter_efficiency": 0.96,
+    "version": "0.13.1"
+  },
+  "periods": {
+    "development_2019": {
+      "fixed_models": {
+        "pvwatts_reference_14pct_losses": {
+          "daylight_mae_pct_dc_nameplate": 2.076605,
+          "daylight_mae_w": 20.766053,
+          "daylight_pearson_r": 0.995858,
+          "daylight_poa_gte_50_minutes": 5286,
+          "daylight_rmse_w": 29.334149,
+          "fixed_loss_fraction": 0.140757,
+          "model_ac_energy_kwh_on_same_observed_minutes_only": 33.977223,
+          "operator_revenue_meter_attested": false,
+          "passes_illustrative_research_screen": true,
+          "predeclared_screening_thresholds": {
+            "absolute_energy_bias_pct": 15,
+            "nameplate_daylight_mae_pct": 15
+          },
+          "signed_energy_bias_pct": 3.522333,
+          "source_measured_ac_energy_kwh_for_observed_minutes_only": 32.821152,
+          "true_weather_only_forecast": false
+        },
+        "pvwatts_zero_loss_optimistic": {
+          "daylight_mae_pct_dc_nameplate": 7.664168,
+          "daylight_mae_w": 76.64168,
+          "daylight_pearson_r": 0.995649,
+          "daylight_poa_gte_50_minutes": 5286,
+          "daylight_rmse_w": 86.088237,
+          "fixed_loss_fraction": 0.0,
+          "model_ac_energy_kwh_on_same_observed_minutes_only": 39.517023,
+          "operator_revenue_meter_attested": false,
+          "passes_illustrative_research_screen": false,
+          "predeclared_screening_thresholds": {
+            "absolute_energy_bias_pct": 15,
+            "nameplate_daylight_mae_pct": 15
+          },
+          "signed_energy_bias_pct": 20.401083,
+          "source_measured_ac_energy_kwh_for_observed_minutes_only": 32.821152,
+          "true_weather_only_forecast": false
+        }
+      },
+      "quality": {
+        "ac_negative_noise_minutes": 43,
+        "dc_negative_noise_minutes": 21,
+        "expected_minutes": 10080,
+        "missing_or_nonfinite_minutes": 0,
+        "missing_original_minutes": 40,
+        "original_paired_timestamp_rows": 10040,
+        "paired_coverage_fraction": 0.996032,
+        "paired_finite_minutes": 10040,
+        "poa_negative_noise_minutes": 3769
+      }
+    },
+    "holdout_2020": {
+      "fixed_models": {
+        "pvwatts_reference_14pct_losses": {
+          "daylight_mae_pct_dc_nameplate": 2.103656,
+          "daylight_mae_w": 21.036565,
+          "daylight_pearson_r": 0.996083,
+          "daylight_poa_gte_50_minutes": 5142,
+          "daylight_rmse_w": 29.101898,
+          "fixed_loss_fraction": 0.140757,
+          "model_ac_energy_kwh_on_same_observed_minutes_only": 36.245941,
+          "operator_revenue_meter_attested": false,
+          "passes_illustrative_research_screen": true,
+          "predeclared_screening_thresholds": {
+            "absolute_energy_bias_pct": 15,
+            "nameplate_daylight_mae_pct": 15
+          },
+          "signed_energy_bias_pct": 2.444609,
+          "source_measured_ac_energy_kwh_for_observed_minutes_only": 35.381014,
+          "true_weather_only_forecast": false
+        },
+        "pvwatts_zero_loss_optimistic": {
+          "daylight_mae_pct_dc_nameplate": 7.980617,
+          "daylight_mae_w": 79.806171,
+          "daylight_pearson_r": 0.996016,
+          "daylight_poa_gte_50_minutes": 5142,
+          "daylight_rmse_w": 87.313306,
+          "fixed_loss_fraction": 0.0,
+          "model_ac_energy_kwh_on_same_observed_minutes_only": 42.190591,
+          "operator_revenue_meter_attested": false,
+          "passes_illustrative_research_screen": false,
+          "predeclared_screening_thresholds": {
+            "absolute_energy_bias_pct": 15,
+            "nameplate_daylight_mae_pct": 15
+          },
+          "signed_energy_bias_pct": 19.246416,
+          "source_measured_ac_energy_kwh_for_observed_minutes_only": 35.381014,
+          "true_weather_only_forecast": false
+        }
+      },
+      "quality": {
+        "ac_negative_noise_minutes": 50,
+        "dc_negative_noise_minutes": 12,
+        "expected_minutes": 10080,
+        "missing_or_nonfinite_minutes": 0,
+        "missing_original_minutes": 427,
+        "original_paired_timestamp_rows": 9653,
+        "paired_coverage_fraction": 0.957639,
+        "paired_finite_minutes": 9653,
+        "poa_negative_noise_minutes": 3416
+      }
+    }
+  },
+  "schema": "policylab.pvdaq_system4_heldout_sensor_conditioned_physics.v0.1"
+}

@@ -1,0 +1,286 @@
+{
+  "_note": "Fictional. Claims for the 12 synthetic sites in packages/policy-lab/demo/example.csv (half-hourly, 1-4 June 2026, UTC+10). SYNTH-03..07 add a matching second-meter statement (evidence level 2); SYNTH-08..11 have none (level 1); SYNTH-04 also holds a T-REC on the same energy (the green claim; SPK coexists); SYNTH-12 has another token already issued on the same energy (blocks); COPY-DAY and NIGHT-OUTPUT carry planted faults that the fleet screen holds.",
+  "fleet_csv": "packages/policy-lab/demo/example.csv",
+  "claims": {
+    "COPY-DAY": {
+      "site_key": "AU-NSW-COPY-DAY",
+      "claim": {
+        "basis": "generation",
+        "kwh": 58.348,
+        "purpose": "SolarPunk issuance"
+      },
+      "site": {
+        "capacity_kw": 5,
+        "commissioning_date": "2025-07-01T00:00:00+10:00",
+        "grid_connection_date": "2025-07-08T00:00:00+10:00",
+        "permit_reference": "fictional connection agreement COPY-DAY",
+        "capacity_evidence_reference": "fictional inverter datasheet COPY-DAY"
+      },
+      "other_claims": [],
+      "independent_records": [
+        {
+          "kind": "generation_meter_statement",
+          "period_start": "2026-05-31T14:00:00Z",
+          "period_end": "2026-06-04T14:00:00Z",
+          "generation_kwh": 58.348,
+          "reference": "fictional second-meter statement COPY-DAY"
+        }
+      ]
+    },
+    "NIGHT-OUTPUT": {
+      "site_key": "AU-NSW-NIGHT-OUTPUT",
+      "claim": {
+        "basis": "generation",
+        "kwh": 63.729,
+        "purpose": "SolarPunk issuance"
+      },
+      "site": {
+        "capacity_kw": 5,
+        "commissioning_date": "2025-07-01T00:00:00+10:00",
+        "grid_connection_date": "2025-07-08T00:00:00+10:00",
+        "permit_reference": "fictional connection agreement NIGHT-OUTPUT",
+        "capacity_evidence_reference": "fictional inverter datasheet NIGHT-OUTPUT"
+      },
+      "other_claims": [],
+      "independent_records": [
+        {
+          "kind": "generation_meter_statement",
+          "period_start": "2026-05-31T14:00:00Z",
+          "period_end": "2026-06-04T14:00:00Z",
+          "generation_kwh": 63.729,
+          "reference": "fictional second-meter statement NIGHT-OUTPUT"
+        }
+      ]
+    },
+    "SYNTH-03": {
+      "site_key": "AU-NSW-SYNTH-03",
+      "claim": {
+        "basis": "generation",
+        "kwh": 59.619,
+        "purpose": "SolarPunk issuance"
+      },
+      "site": {
+        "capacity_kw": 5,
+        "commissioning_date": "2025-07-01T00:00:00+10:00",
+        "grid_connection_date": "2025-07-08T00:00:00+10:00",
+        "permit_reference": "fictional connection agreement SYNTH-03",
+        "capacity_evidence_reference": "fictional inverter datasheet SYNTH-03"
+      },
+      "other_claims": [],
+      "independent_records": [
+        {
+          "kind": "generation_meter_statement",
+          "period_start": "2026-05-31T14:00:00Z",
+          "period_end": "2026-06-04T14:00:00Z",
+          "generation_kwh": 59.619,
+          "reference": "fictional second-meter statement SYNTH-03"
+        }
+      ]
+    },
+    "SYNTH-04": {
+      "site_key": "AU-NSW-SYNTH-04",
+      "claim": {
+        "basis": "generation",
+        "kwh": 59.727,
+        "purpose": "SolarPunk issuance"
+      },
+      "site": {
+        "capacity_kw": 5,
+        "commissioning_date": "2025-07-01T00:00:00+10:00",
+        "grid_connection_date": "2025-07-08T00:00:00+10:00",
+        "permit_reference": "fictional connection agreement SYNTH-04",
+        "capacity_evidence_reference": "fictional inverter datasheet SYNTH-04"
+      },
+      "other_claims": [
+        {
+          "scheme": "T-REC",
+          "layer": "attribute",
+          "covers": "generation",
+          "kwh": 59.727,
+          "period_start": "2026-05-31T14:00:00Z",
+          "period_end": "2026-06-04T14:00:00Z",
+          "reference": "fictional certificate batch"
+        }
+      ],
+      "independent_records": [
+        {
+          "kind": "generation_meter_statement",
+          "period_start": "2026-05-31T14:00:00Z",
+          "period_end": "2026-06-04T14:00:00Z",
+          "generation_kwh": 59.727,
+          "reference": "fictional second-meter statement SYNTH-04"
+        }
+      ]
+    },
+    "SYNTH-05": {
+      "site_key": "AU-NSW-SYNTH-05",
+      "claim": {
+        "basis": "generation",
+        "kwh": 59.621,
+        "purpose": "SolarPunk issuance"
+      },
+      "site": {
+        "capacity_kw": 5,
+        "commissioning_date": "2025-07-01T00:00:00+10:00",
+        "grid_connection_date": "2025-07-08T00:00:00+10:00",
+        "permit_reference": "fictional connection agreement SYNTH-05",
+        "capacity_evidence_reference": "fictional inverter datasheet SYNTH-05"
+      },
+      "other_claims": [],
+      "independent_records": [
+        {
+          "kind": "generation_meter_statement",
+          "period_start": "2026-05-31T14:00:00Z",
+          "period_end": "2026-06-04T14:00:00Z",
+          "generation_kwh": 59.621,
+          "reference": "fictional second-meter statement SYNTH-05"
+        }
+      ]
+    },
+    "SYNTH-06": {
+      "site_key": "AU-NSW-SYNTH-06",
+      "claim": {
+        "basis": "generation",
+        "kwh": 59.725,
+        "purpose": "SolarPunk issuance"
+      },
+      "site": {
+        "capacity_kw": 5,
+        "commissioning_date": "2025-07-01T00:00:00+10:00",
+        "grid_connection_date": "2025-07-08T00:00:00+10:00",
+        "permit_reference": "fictional connection agreement SYNTH-06",
+        "capacity_evidence_reference": "fictional inverter datasheet SYNTH-06"
+      },
+      "other_claims": [],
+      "independent_records": [
+        {
+          "kind": "generation_meter_statement",
+          "period_start": "2026-05-31T14:00:00Z",
+          "period_end": "2026-06-04T14:00:00Z",
+          "generation_kwh": 59.725,
+          "reference": "fictional second-meter statement SYNTH-06"
+        }
+      ]
+    },
+    "SYNTH-07": {
+      "site_key": "AU-NSW-SYNTH-07",
+      "claim": {
+        "basis": "generation",
+        "kwh": 59.623,
+        "purpose": "SolarPunk issuance"
+      },
+      "site": {
+        "capacity_kw": 5,
+        "commissioning_date": "2025-07-01T00:00:00+10:00",
+        "grid_connection_date": "2025-07-08T00:00:00+10:00",
+        "permit_reference": "fictional connection agreement SYNTH-07",
+        "capacity_evidence_reference": "fictional inverter datasheet SYNTH-07"
+      },
+      "other_claims": [],
+      "independent_records": [
+        {
+          "kind": "generation_meter_statement",
+          "period_start": "2026-05-31T14:00:00Z",
+          "period_end": "2026-06-04T14:00:00Z",
+          "generation_kwh": 59.623,
+          "reference": "fictional second-meter statement SYNTH-07"
+        }
+      ]
+    },
+    "SYNTH-08": {
+      "site_key": "AU-NSW-SYNTH-08",
+      "claim": {
+        "basis": "generation",
+        "kwh": 59.723,
+        "purpose": "SolarPunk issuance"
+      },
+      "site": {
+        "capacity_kw": 5,
+        "commissioning_date": "2025-07-01T00:00:00+10:00",
+        "grid_connection_date": "2025-07-08T00:00:00+10:00",
+        "permit_reference": "fictional connection agreement SYNTH-08",
+        "capacity_evidence_reference": "fictional inverter datasheet SYNTH-08"
+      },
+      "other_claims": [],
+      "independent_records": []
+    },
+    "SYNTH-09": {
+      "site_key": "AU-NSW-SYNTH-09",
+      "claim": {
+        "basis": "generation",
+        "kwh": 59.626,
+        "purpose": "SolarPunk issuance"
+      },
+      "site": {
+        "capacity_kw": 5,
+        "commissioning_date": "2025-07-01T00:00:00+10:00",
+        "grid_connection_date": "2025-07-08T00:00:00+10:00",
+        "permit_reference": "fictional connection agreement SYNTH-09",
+        "capacity_evidence_reference": "fictional inverter datasheet SYNTH-09"
+      },
+      "other_claims": [],
+      "independent_records": []
+    },
+    "SYNTH-10": {
+      "site_key": "AU-NSW-SYNTH-10",
+      "claim": {
+        "basis": "generation",
+        "kwh": 59.72,
+        "purpose": "SolarPunk issuance"
+      },
+      "site": {
+        "capacity_kw": 5,
+        "commissioning_date": "2025-07-01T00:00:00+10:00",
+        "grid_connection_date": "2025-07-08T00:00:00+10:00",
+        "permit_reference": "fictional connection agreement SYNTH-10",
+        "capacity_evidence_reference": "fictional inverter datasheet SYNTH-10"
+      },
+      "other_claims": [],
+      "independent_records": []
+    },
+    "SYNTH-11": {
+      "site_key": "AU-NSW-SYNTH-11",
+      "claim": {
+        "basis": "generation",
+        "kwh": 59.628,
+        "purpose": "SolarPunk issuance"
+      },
+      "site": {
+        "capacity_kw": 5,
+        "commissioning_date": "2025-07-01T00:00:00+10:00",
+        "grid_connection_date": "2025-07-08T00:00:00+10:00",
+        "permit_reference": "fictional connection agreement SYNTH-11",
+        "capacity_evidence_reference": "fictional inverter datasheet SYNTH-11"
+      },
+      "other_claims": [],
+      "independent_records": []
+    },
+    "SYNTH-12": {
+      "site_key": "AU-NSW-SYNTH-12",
+      "claim": {
+        "basis": "generation",
+        "kwh": 59.717,
+        "purpose": "SolarPunk issuance"
+      },
+      "site": {
+        "capacity_kw": 5,
+        "commissioning_date": "2025-07-01T00:00:00+10:00",
+        "grid_connection_date": "2025-07-08T00:00:00+10:00",
+        "permit_reference": "fictional connection agreement SYNTH-12",
+        "capacity_evidence_reference": "fictional inverter datasheet SYNTH-12"
+      },
+      "other_claims": [
+        {
+          "scheme": "another energy token",
+          "layer": "value",
+          "covers": "generation",
+          "kwh": 59.717,
+          "period_start": "2026-05-31T14:00:00Z",
+          "period_end": "2026-06-04T14:00:00Z",
+          "reference": "fictional earlier token issuance"
+        }
+      ],
+      "independent_records": []
+    }
+  }
+}

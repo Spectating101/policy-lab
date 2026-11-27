@@ -1,0 +1,265 @@
+{
+  "validation_cells": 275,
+  "maximum_unrounded_xlsx_vs_pdf_difference": 8e-07,
+  "tables": [
+    {
+      "section": "feed_in_eligible_kwh",
+      "units": "kWh",
+      "xlsx_tab": "Anlage 1a",
+      "pdf_page": 1,
+      "checked_operator_and_total_rows": 5,
+      "technology_columns_plus_all": 8,
+      "solar_column": "H",
+      "solar_total_source_cell": "Anlage 1a!H11",
+      "solar_reported_total": 39078150815.0,
+      "all_technology_reported_total": 42682719294.0,
+      "per_transmission_operator_solar": [
+        {
+          "transmission_operator": "50Hertz",
+          "xl_cell": "Anlage 1a!H7",
+          "pdf_reported_solar": 5489540495.0,
+          "xlsx_cached_solar": 5489540495.0
+        },
+        {
+          "transmission_operator": "Amprion",
+          "xl_cell": "Anlage 1a!H8",
+          "pdf_reported_solar": 10863565214.0,
+          "xlsx_cached_solar": 10863565214.0
+        },
+        {
+          "transmission_operator": "TenneT",
+          "xl_cell": "Anlage 1a!H9",
+          "pdf_reported_solar": 16212314265.0,
+          "xlsx_cached_solar": 16212314265.0
+        },
+        {
+          "transmission_operator": "TransnetBW",
+          "xl_cell": "Anlage 1a!H10",
+          "pdf_reported_solar": 6512730841.0,
+          "xlsx_cached_solar": 6512730841.0
+        },
+        {
+          "transmission_operator": "Summe",
+          "xl_cell": "Anlage 1a!H11",
+          "pdf_reported_solar": 39078150815.0,
+          "xlsx_cached_solar": 39078150815.0
+        }
+      ]
+    },
+    {
+      "section": "feed_in_remuneration_eur",
+      "units": "EUR",
+      "xlsx_tab": "Anlage 1a",
+      "pdf_page": 1,
+      "checked_operator_and_total_rows": 5,
+      "technology_columns_plus_all": 8,
+      "solar_column": "H",
+      "solar_total_source_cell": "Anlage 1a!H22",
+      "solar_reported_total": 8928349025.53,
+      "all_technology_reported_total": 9459423967.75,
+      "per_transmission_operator_solar": [
+        {
+          "transmission_operator": "50Hertz",
+          "xl_cell": "Anlage 1a!H18",
+          "pdf_reported_solar": 1136773691.71,
+          "xlsx_cached_solar": 1136773691.71
+        },
+        {
+          "transmission_operator": "Amprion",
+          "xl_cell": "Anlage 1a!H19",
+          "pdf_reported_solar": 2407113366.64,
+          "xlsx_cached_solar": 2407113366.64
+        },
+        {
+          "transmission_operator": "TenneT",
+          "xl_cell": "Anlage 1a!H20",
+          "pdf_reported_solar": 3836454706.21,
+          "xlsx_cached_solar": 3836454706.21
+        },
+        {
+          "transmission_operator": "TransnetBW",
+          "xl_cell": "Anlage 1a!H21",
+          "pdf_reported_solar": 1548007260.97,
+          "xlsx_cached_solar": 1548007260.97
+        },
+        {
+          "transmission_operator": "Summe",
+          "xl_cell": "Anlage 1a!H22",
+          "pdf_reported_solar": 8928349025.53,
+          "xlsx_cached_solar": 8928349025.53
+        }
+      ]
+    },
+    {
+      "section": "market_premium_payment_eur",
+      "units": "EUR",
+      "xlsx_tab": "Anlage 1b",
+      "pdf_page": 2,
+      "checked_operator_and_total_rows": 5,
+      "technology_columns_plus_all": 8,
+      "solar_column": "H",
+      "solar_total_source_cell": "Anlage 1b!H12",
+      "solar_reported_total": 1776316928.14,
+      "all_technology_reported_total": 8132317940.45,
+      "per_transmission_operator_solar": [
+        {
+          "transmission_operator": "50Hertz",
+          "xl_cell": "Anlage 1b!H8",
+          "pdf_reported_solar": 761963310.74,
+          "xlsx_cached_solar": 761963310.74
+        },
+        {
+          "transmission_operator": "Amprion",
+          "xl_cell": "Anlage 1b!H9",
+          "pdf_reported_solar": 278296025.44,
+          "xlsx_cached_solar": 278296025.44
+        },
+        {
+          "transmission_operator": "TenneT",
+          "xl_cell": "Anlage 1b!H10",
+          "pdf_reported_solar": 579632159.5,
+          "xlsx_cached_solar": 579632159.5
+        },
+        {
+          "transmission_operator": "TransnetBW",
+          "xl_cell": "Anlage 1b!H11",
+          "pdf_reported_solar": 156425432.46,
+          "xlsx_cached_solar": 156425432.46
+        },
+        {
+          "transmission_operator": "Summe",
+          "xl_cell": "Anlage 1b!H12",
+          "pdf_reported_solar": 1776316928.14,
+          "xlsx_cached_solar": 1776316928.14
+        }
+      ]
+    },
+    {
+      "section": "market_premium_eligible_kwh",
+      "units": "kWh",
+      "xlsx_tab": "Anlage 1b",
+      "pdf_page": 2,
+      "checked_operator_and_total_rows": 5,
+      "technology_columns_plus_all": 8,
+      "solar_column": "H",
+      "solar_total_source_cell": "Anlage 1b!H23",
+      "solar_reported_total": 23942099936.0,
+      "all_technology_reported_total": 164889717134.0,
+      "per_transmission_operator_solar": [
+        {
+          "transmission_operator": "50Hertz",
+          "xl_cell": "Anlage 1b!H19",
+          "pdf_reported_solar": 10205455406.0,
+          "xlsx_cached_solar": 10205455406.0
+        },
+        {
+          "transmission_operator": "Amprion",
+          "xl_cell": "Anlage 1b!H20",
+          "pdf_reported_solar": 3621089821.0,
+          "xlsx_cached_solar": 3621089821.0
+        },
+        {
+          "transmission_operator": "TenneT",
+          "xl_cell": "Anlage 1b!H21",
+          "pdf_reported_solar": 8162958550.0,
+          "xlsx_cached_solar": 8162958550.0
+        },
+        {
+          "transmission_operator": "TransnetBW",
+          "xl_cell": "Anlage 1b!H22",
+          "pdf_reported_solar": 1952596159.0,
+          "xlsx_cached_solar": 1952596159.0
+        },
+        {
+          "transmission_operator": "Summe",
+          "xl_cell": "Anlage 1b!H23",
+          "pdf_reported_solar": 23942099936.0,
+          "xlsx_cached_solar": 23942099936.0
+        }
+      ]
+    },
+    {
+      "section": "other_direct_marketing_kwh",
+      "units": "kWh",
+      "xlsx_tab": "Anlage 1b",
+      "pdf_page": 2,
+      "checked_operator_and_total_rows": 5,
+      "technology_columns_plus_all": 8,
+      "solar_column": "H",
+      "solar_total_source_cell": "Anlage 1b!H35",
+      "solar_reported_total": 5885544088.0,
+      "all_technology_reported_total": 33916865621.0,
+      "per_transmission_operator_solar": [
+        {
+          "transmission_operator": "50Hertz",
+          "xl_cell": "Anlage 1b!H31",
+          "pdf_reported_solar": 2460749551.0,
+          "xlsx_cached_solar": 2460749551.0
+        },
+        {
+          "transmission_operator": "Amprion",
+          "xl_cell": "Anlage 1b!H32",
+          "pdf_reported_solar": 751776138.0,
+          "xlsx_cached_solar": 751776138.0
+        },
+        {
+          "transmission_operator": "TenneT",
+          "xl_cell": "Anlage 1b!H33",
+          "pdf_reported_solar": 2226136672.0,
+          "xlsx_cached_solar": 2226136672.0
+        },
+        {
+          "transmission_operator": "TransnetBW",
+          "xl_cell": "Anlage 1b!H34",
+          "pdf_reported_solar": 446881727.0,
+          "xlsx_cached_solar": 446881727.0
+        },
+        {
+          "transmission_operator": "Summe",
+          "xl_cell": "Anlage 1b!H35",
+          "pdf_reported_solar": 5885544088.0,
+          "xlsx_cached_solar": 5885544088.0
+        }
+      ]
+    }
+  ],
+  "solar_other_direct_marketing_mwh": 5885544.088,
+  "nominal_solar_eligible_plus_other_marketing_mwh": 68905794.839,
+  "not_an_industry_total": "Sum of reported financial and other direct-marketing kWh groupings is NOT a verified physical national injected generation total; feed-in class may include solar self-consumption remuneration and there are other eligibility regimes.",
+  "additional_cross_tab_checks": [
+    {
+      "transmission_operator": "50Hertz",
+      "summary_row": 5
+    },
+    {
+      "transmission_operator": "Amprion",
+      "summary_row": 165
+    },
+    {
+      "transmission_operator": "TenneT",
+      "summary_row": 383
+    },
+    {
+      "transmission_operator": "TransnetBW",
+      "summary_row": 735
+    },
+    {
+      "transmission_operator": "Summe",
+      "summary_row": 864
+    }
+  ],
+  "schema": "policylab.germany_2025_eeg_workbook_primary_source_reconciliation.v0.1",
+  "source": "Original four German TSO annual accounts, Anlagen 1a and 1b, 2025",
+  "workbook_sha256": "3a2375c45c25544ec627f2d3df72316bf7ff09f42f1d7a60a2847eb47c7746ac",
+  "pdf_sha256": "a582ff7d91fce66acdf135418e760557a7765ba5a54f51c02c3c8e9ab42ae0e9",
+  "workbook_sheet_count": 10,
+  "as_of_date": "2026-10-20",
+  "audit_method": "Independent read of 200 XLSX cached numeric worksheet cells and comparison to 200 separately PDF-extracted numeric cells; 25 PDF row totals, 40 PDF four-TSO column sums and 10 independent XLSX cross-tab summary comparisons: 275 numeric checks. Source formula caches verified, not recalculated.",
+  "scope_limitations": [
+    "The workbook source is SHA-pinned and checked against original PDF, but this is not an external financial statement audit.",
+    "Computed caches were checked for numeric agreement; Excel workbook formulas were NOT recalculated with Excel/LibreOffice or verified for hidden external links.",
+    "2025 gross eligible categories are NOT 2025 newly installed generation, realized electricity market revenue, state net fiscal spending, investment returns or retail costs.",
+    "Other direct marketing PV MWh is a distinct, non-market-premium volume category, not another premium support payment.",
+    "Feed-in remuneration category can include self-consumed PV remuneration; therefore category sums do not establish national physical injected PV generation."
+  ]
+}

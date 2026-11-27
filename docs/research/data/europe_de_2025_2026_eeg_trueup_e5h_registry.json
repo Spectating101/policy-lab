@@ -1,0 +1,225 @@
+{
+  "schema": "policylab.de_2025_to_2026_eeg_clearing_channel_e5h.v0.1",
+  "source2025": {
+    "sha256": "2430842aab15715fb3378ea0b1cf55fac2df10e6c9a404c009ec007e06662016",
+    "url": "https://www.netztransparenz.de/cdn/files/a8bfef12-df90-47bd-d485-08dea9a89783/aktuelle_daten_zu_den_einnahmen-_und_ausgabenpositionen_nach_enfg_ivm_%20eeg_dezember_2025.pdf",
+    "accounting_period": "2025 full calendar year",
+    "release_date": "2026-01-12"
+  },
+  "source2026": {
+    "sha256": "e03caf908a70db67f4399a7d5e8f94c1a2093a0927c6c7abe54133b702ff00fd",
+    "url": "https://www.netztransparenz.de/cdn/files/62bd1c14-42f9-4265-a668-08df22d1ba8a/aktuelle_daten_zu_den_einnahmen-_und_ausgabenpositionen_nach_enfg%20ivm%20eeg_september_2026.pdf",
+    "accounting_period": "January-September 2026 as of 2026-09-30",
+    "release_date": "2026-10-09"
+  },
+  "source_scope": "FOUR_TSO_PUBLIC_MONTHLY_ACCOUNTING_AGGREGATES_NOT_TRANSACTION_POSTING_IDS",
+  "data_grain": "2026 monthly cash-account category and nine-month cumulative totals, all EEG technologies",
+  "legal_timing": {
+    "statute": "EnFG §19(1) and (2), §20 and §6",
+    "prior_year_settlement_due_date": "2026-08-31",
+    "payment_claim_due_date": "2026-09-15",
+    "match_2025_beneficiaries_from_2026_aggregate": false
+  },
+  "entries": {
+    "recoveries_enfg_18_19_20_income": {
+      "source_label": "3. Erlöse aus Rückforderungsansprüchen",
+      "monthly_eur_cents": [
+        0,
+        0,
+        92891668,
+        36318627,
+        52342863,
+        85014936,
+        7084121,
+        806372960,
+        125187678953,
+        0,
+        0,
+        0
+      ],
+      "year_to_date_eur_cents": 126267704128,
+      "reference": "OBSERVED_MONTH_CASH_BOOKING_NOT_GENERATION_ENTITLEMENT_YEAR"
+    },
+    "federal_advance_to_eeg_income": {
+      "source_label": "2. Zahlungen der Bundesrepublik Deutschland an die Übertragungsnetzbetreiber",
+      "monthly_eur_cents": [
+        29073947399,
+        45226140398,
+        57178763218,
+        125179495746,
+        316744504719,
+        181389127384,
+        164590846664,
+        185588697563,
+        154246421197,
+        0,
+        0,
+        0
+      ],
+      "year_to_date_eur_cents": 1259217944288,
+      "reference": "OBSERVED_MONTH_CASH_BOOKING_NOT_GENERATION_ENTITLEMENT_YEAR"
+    },
+    "correction_enfg20_expense": {
+      "source_label": "2. Zahlungen auf Grund von nachträglichen Korrekturen",
+      "monthly_eur_cents": [
+        0,
+        94175538,
+        13670549,
+        0,
+        62897928,
+        0,
+        0,
+        4520,
+        27313607585,
+        0,
+        0,
+        0
+      ],
+      "year_to_date_eur_cents": 27484356120,
+      "reference": "OBSERVED_MONTH_CASH_BOOKING_NOT_GENERATION_ENTITLEMENT_YEAR"
+    },
+    "repayment_enfg19_expense": {
+      "source_label": "3. Rückzahlungen der Übertragungsnetzbetreiber",
+      "monthly_eur_cents": [
+        0,
+        -593893,
+        56897621,
+        6413014,
+        239260623,
+        89299767,
+        0,
+        11425191,
+        54393928000,
+        0,
+        0,
+        0
+      ],
+      "year_to_date_eur_cents": 54796630323,
+      "reference": "OBSERVED_MONTH_CASH_BOOKING_NOT_GENERATION_ENTITLEMENT_YEAR"
+    },
+    "main_eeg_plant_support_outflow": {
+      "source_label": "1. Zahlungen nach § 19 EEG und § 50 EEG",
+      "monthly_eur_cents": [
+        79381395043,
+        61828631855,
+        88720466408,
+        138061244097,
+        198722630463,
+        204969276903,
+        191424964261,
+        192401835476,
+        161704041860,
+        0,
+        0,
+        0
+      ],
+      "year_to_date_eur_cents": 1317214486366,
+      "reference": "OBSERVED_MONTH_CASH_BOOKING_NOT_GENERATION_ENTITLEMENT_YEAR"
+    },
+    "federal_repayment_enfg6_7_expense": {
+      "source_label": "11. Zahlungen der Übertragungsnetzbetreiber an die Bundesrepublik Deutschland",
+      "monthly_eur_cents": [
+        0,
+        0,
+        0,
+        0,
+        154026565447,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "year_to_date_eur_cents": 154026565447,
+      "reference": "OBSERVED_MONTH_CASH_BOOKING_NOT_GENERATION_ENTITLEMENT_YEAR"
+    },
+    "total_income": {
+      "source_label": "Gesamt [€]",
+      "monthly_eur_cents": [
+        48241514626,
+        62279592598,
+        85485314349,
+        141787971220,
+        339191572367,
+        225761849747,
+        206128069034,
+        234346590595,
+        322180122122,
+        0,
+        0,
+        0
+      ],
+      "year_to_date_eur_cents": 1665402596658,
+      "reference": "OBSERVED_MONTH_CASH_BOOKING_NOT_GENERATION_ENTITLEMENT_YEAR"
+    },
+    "total_expense": {
+      "source_label": "Gesamt [€]",
+      "monthly_eur_cents": [
+        84114186188,
+        64808317496,
+        90864048308,
+        141036961282,
+        356575730157,
+        208597247938,
+        197317270338,
+        197568830429,
+        247549954362,
+        0,
+        0,
+        0
+      ],
+      "year_to_date_eur_cents": 1588432546498,
+      "reference": "OBSERVED_MONTH_CASH_BOOKING_NOT_GENERATION_ENTITLEMENT_YEAR"
+    },
+    "net_cash_movement": {
+      "source_label": "Saldo [€]",
+      "monthly_eur_cents": [
+        -35872671562,
+        -2528724898,
+        -5378733959,
+        751009938,
+        -17384157790,
+        17164601809,
+        8810798696,
+        36777760166,
+        74630167760,
+        0,
+        0,
+        0
+      ],
+      "year_to_date_eur_cents": 76970050160,
+      "reference": "OBSERVED_MONTH_CASH_BOOKING_NOT_GENERATION_ENTITLEMENT_YEAR"
+    }
+  },
+  "recovered_prior_year_account_opening_eur_cents": 153932204394,
+  "published_2025_account_audit_adjustment_eur_cents": 68094778,
+  "audited_prior_year_end_balance_eur_cents": 154000299172,
+  "reported_september_2026_book_balance_eur_cents": 230902254554,
+  "actual_may_2026_federal_remittance_eur_cents": 154026565447,
+  "may_remittance_minus_audited_2025_year_end_balance_eur_cents": 26266275,
+  "actual_september_2026_settlement_related_eur_cents": {
+    "mixed_18_19_20_recoveries_in_eur_cents": 125187678953,
+    "20_correction_out_eur_cents": 27313607585,
+    "19_repayment_out_eur_cents": 54393928000,
+    "net_of_selected_account_categories_eur_cents": 43480143368,
+    "NO_CAUSAL_ASSIGNMENT_TO_2025": true
+  },
+  "prior_2025_account_selected_channels_eur_cents": {
+    "recoveries_enfg_18_19_20_income": 129337176293,
+    "correction_enfg20_expense": 20163372376,
+    "repayment_enfg19_expense": 35311378854
+  },
+  "remaining_e5f_cash_to_entitlement_gap_eur_cents": 72369891839,
+  "underlying_transfer_reconciliation_completed": false,
+  "limitations": [
+    "The September income category combines §18 recoveries, §19 claims and §20 corrections, not a pure 2025 §19 receipt.",
+    "The cash statement is aggregated nationwide across TSOs and calendar months; it does not disclose party-specific transfer IDs, original entitlement years or plant classification.",
+    "Statutory end-August/15-September timing and a September cash-flow spike are observationally consistent, not a proved match to the €723.70m cross-vintage residual.",
+    "May repayment to the federal government is close to, but not exactly equal to, the audited prior-year balance; €262,662.75 remains unallocated to interest/adjustments without payment statement.",
+    "The 2026 September source is only YTD through Sep, not a full-year 2026 operating statement.",
+    "Does not establish retail/taxpayer incidence, policy causal welfare, bankable PV economics, missing money or any original payee ledger reconciliation."
+  ],
+  "next_needed": "TSO/DSO settlement invoice/payment date, originating entitlement year, debtor/creditor identifiers (secure redacted aggregates), account booking and subsequent adjustment reference"
+}

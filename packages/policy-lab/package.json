@@ -1,0 +1,22 @@
+{
+  "name": "policy-lab-verification",
+  "version": "0.1.0-rc.2",
+  "description": "Offline evidence-readiness and photovoltaic fleet screening with reproducible review outputs",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "bin": { "policy-lab": "./dist/bin/policy-lab.mjs" },
+  "exports": {
+    ".": "./dist/core/api.js",
+    "./readiness": "./dist/core/claimReadiness.js",
+    "./fleet": "./dist/core/fleetScreen.js"
+  },
+  "files": [ "dist/", "README.md", "LICENSE" ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "prepack": "node scripts/build.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": ["solar", "energy", "evidence", "verification", "open-source", "research"]
+}

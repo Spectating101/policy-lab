@@ -1,0 +1,235 @@
+{
+ "convention": "measured_on read as UTC-6",
+ "months": {
+  "7": {
+   "1257": {
+    "days": 31,
+    "sha256_of_concatenated_files": "7652aa1dac52171039337fd67aa878bf7305e3b90202ddcc8352c9a7e178b0bf",
+    "valid_readings": 8899,
+    "control": {
+     "ghi": 41.8,
+     "poa": -18.9
+    },
+    "plants": {
+     "-60": {
+      "ghi": -18.2,
+      "poa": -78.9
+     },
+     "-30": {
+      "ghi": 11.8,
+      "poa": -48.9
+     },
+     "-15": {
+      "ghi": 26.8,
+      "poa": -33.9
+     },
+     "15": {
+      "ghi": 56.8,
+      "poa": -3.9
+     },
+     "30": {
+      "ghi": 71.8,
+      "poa": 11.1
+     },
+     "60": {
+      "ghi": 101.8,
+      "poa": 41.1
+     }
+    }
+   },
+   "1258": {
+    "days": 31,
+    "sha256_of_concatenated_files": "05c8862634e028e72c08ce79273b599cc1c817ea4c76527113c24b06ee09fbfd",
+    "valid_readings": 8890,
+    "control": {
+     "ghi": -55.8,
+     "poa": -15.8
+    },
+    "plants": {
+     "-60": {
+      "ghi": -115.8,
+      "poa": -75.8
+     },
+     "-30": {
+      "ghi": -85.8,
+      "poa": -45.8
+     },
+     "-15": {
+      "ghi": -70.8,
+      "poa": -30.8
+     },
+     "15": {
+      "ghi": -40.8,
+      "poa": -0.8
+     },
+     "30": {
+      "ghi": -25.8,
+      "poa": 14.2
+     },
+     "60": {
+      "ghi": 4.2,
+      "poa": 44.2
+     }
+    }
+   },
+   "shared_convention_estimate_L": -17.4,
+   "prediction_1_ghi_east_earlier_by": 97.6,
+   "prediction_2_poa_disagreement": 3.1,
+   "flags": {
+    "1257": {
+     "control_flag_poa": false,
+     "poa": {
+      "-60": true,
+      "-30": true,
+      "-15": true,
+      "15": false,
+      "30": true,
+      "60": true
+     },
+     "ghi_own_baseline": {
+      "-60": true,
+      "-30": true,
+      "-15": false,
+      "15": false,
+      "30": true,
+      "60": true
+     }
+    },
+    "1258": {
+     "control_flag_poa": false,
+     "poa": {
+      "-60": true,
+      "-30": true,
+      "-15": false,
+      "15": true,
+      "30": true,
+      "60": true
+     },
+     "ghi_own_baseline": {
+      "-60": true,
+      "-30": true,
+      "-15": false,
+      "15": false,
+      "30": true,
+      "60": true
+     }
+    }
+   }
+  },
+  "8": {
+   "1257": {
+    "days": 31,
+    "sha256_of_concatenated_files": "ff95eb20f0452c82aa4ecb435554aceba8e0ab936aeea033adc6e3e364fe0683",
+    "valid_readings": 8908,
+    "control": {
+     "ghi": 48.7,
+     "poa": -11.7
+    },
+    "plants": {
+     "-60": {
+      "ghi": -11.3,
+      "poa": -71.7
+     },
+     "-30": {
+      "ghi": 18.7,
+      "poa": -41.7
+     },
+     "-15": {
+      "ghi": 33.7,
+      "poa": -26.7
+     },
+     "15": {
+      "ghi": 63.7,
+      "poa": 3.3
+     },
+     "30": {
+      "ghi": 78.7,
+      "poa": 18.3
+     },
+     "60": {
+      "ghi": 108.7,
+      "poa": 48.3
+     }
+    }
+   },
+   "1258": {
+    "days": 31,
+    "sha256_of_concatenated_files": "4032cc1da2f7334ca1d74851ee0dd189073dcc0bf883debe755d95d4137c21d5",
+    "valid_readings": 8897,
+    "control": {
+     "ghi": -47.2,
+     "poa": -5.5
+    },
+    "plants": {
+     "-60": {
+      "ghi": -107.2,
+      "poa": -65.5
+     },
+     "-30": {
+      "ghi": -77.2,
+      "poa": -35.5
+     },
+     "-15": {
+      "ghi": -62.2,
+      "poa": -20.5
+     },
+     "15": {
+      "ghi": -32.2,
+      "poa": 9.5
+     },
+     "30": {
+      "ghi": -17.2,
+      "poa": 24.5
+     },
+     "60": {
+      "ghi": 12.8,
+      "poa": 54.5
+     }
+    }
+   },
+   "shared_convention_estimate_L": -8.6,
+   "prediction_1_ghi_east_earlier_by": 95.9,
+   "prediction_2_poa_disagreement": 6.2,
+   "flags": {
+    "1257": {
+     "control_flag_poa": false,
+     "poa": {
+      "-60": true,
+      "-30": true,
+      "-15": true,
+      "15": false,
+      "30": true,
+      "60": true
+     },
+     "ghi_own_baseline": {
+      "-60": true,
+      "-30": true,
+      "-15": false,
+      "15": false,
+      "30": true,
+      "60": true
+     }
+    },
+    "1258": {
+     "control_flag_poa": false,
+     "poa": {
+      "-60": true,
+      "-30": true,
+      "-15": false,
+      "15": true,
+      "30": true,
+      "60": true
+     },
+     "ghi_own_baseline": {
+      "-60": true,
+      "-30": true,
+      "-15": false,
+      "15": false,
+      "30": true,
+      "60": true
+     }
+    }
+   }
+  }
+ }
+}

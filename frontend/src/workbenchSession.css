@@ -1,0 +1,223 @@
+/* Release-hardening layer: guided local session flow and deployable hash navigation. */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible,
+[tabindex="0"]:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+
+.lab-session-bar {
+  max-width: 960px;
+  margin: -0.25rem auto 1.25rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  background: rgba(251, 252, 252, 0.82);
+  box-shadow: 0 18px 50px rgba(27, 36, 48, 0.048);
+}
+
+.lab-session-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.lab-session-kicker {
+  color: var(--green);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  text-transform: none;
+}
+
+.lab-session-summary {
+  margin-top: 0.3rem;
+  color: var(--text);
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+.lab-session-summary code {
+  color: var(--green);
+  font-family: var(--font-mono);
+}
+
+.lab-session-privacy {
+  margin-top: 0.2rem;
+  color: var(--muted-readable);
+  font-size: 0.76rem;
+  line-height: 1.4;
+}
+
+.session-clear-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex: 0 0 auto;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted-readable);
+  cursor: pointer;
+  font-size: 0.76rem;
+}
+
+.session-clear-button:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.lab-session-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin-top: 0.8rem;
+}
+
+.lab-session-step {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: rgba(251, 252, 252, 0.72);
+  color: var(--muted-readable);
+  cursor: pointer;
+  text-align: left;
+}
+
+.lab-session-step:hover,
+.lab-session-step.active {
+  border-color: var(--border-strong);
+  background: rgba(35, 112, 74, 0.055);
+  color: var(--text);
+}
+
+.lab-session-step.ready .lab-session-step-index,
+.lab-session-step.ready small {
+  color: var(--green);
+}
+
+.lab-session-step.blocked small {
+  color: var(--amber);
+}
+
+.lab-session-step.optional small,
+.lab-session-step.waiting small,
+.lab-session-step.start small {
+  color: var(--muted);
+}
+
+.lab-session-step-index {
+  color: var(--dim);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.lab-session-step-copy {
+  display: grid;
+  min-width: 0;
+}
+
+.lab-session-step-copy strong {
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+
+.lab-session-step-copy small {
+  margin-top: 0.1rem;
+  overflow: hidden;
+  font-size: 0.75rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.workbench-session-note,
+.guided-demo-card {
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: rgba(35, 112, 74, 0.055);
+  color: var(--muted-readable);
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.workbench-session-note {
+  margin: 1rem 0;
+}
+
+.guided-demo-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.guided-demo-card h2 {
+  margin: 0 0 0.25rem;
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+.guided-demo-actions,
+.workbench-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.workbench-card-actions {
+  margin-top: 0.75rem;
+}
+
+.workbench-warning {
+  margin-bottom: 1rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid rgba(138, 90, 0, 0.45);
+  border-radius: 8px;
+  background: rgba(224, 162, 27, 0.11);
+  color: #8A5A00;
+}
+
+.event-warn .event-type {
+  color: var(--amber);
+}
+
+.inline-link-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.9rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: transparent;
+  color: var(--green);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.82rem;
+}
+
+@media (max-width: 720px) {
+  .lab-session-top,
+  .guided-demo-card {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .lab-session-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .session-clear-button {
+    align-self: flex-start;
+  }
+}

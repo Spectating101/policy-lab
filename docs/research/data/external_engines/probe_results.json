@@ -1,0 +1,84 @@
+{
+  "admissibility": {
+    "cfd_eeg_settlement_implied": false,
+    "permitted_for_live_issuance": false,
+    "pypsa_load_and_asset_assumptions_observed": false,
+    "pypsa_price_observed": true,
+    "pysam_weather_observed": false,
+    "real_project_roi_demonstrated": false,
+    "realized_german_customer_savings_demonstrated": false
+  },
+  "interoperability": "External models run offline and write a reviewed JSON research capsule; constraint-core separately classifies admissibility. No engine can write directly to claim issuance.",
+  "observed_source": {
+    "optimization_hours": 48,
+    "provider": "Bundesnetzagentur SMARD",
+    "source_entire_year_hour_count": 8760,
+    "source_sha256": "0909f90dde2c09afe9285e89cfec5eb43c18f853ee83ab5e0a2356c8c94cf3b6",
+    "source_slice_utc_start": "2025-06-01T00:00:00.000Z",
+    "year": 2025
+  },
+  "pypsa": {
+    "asset_constraints": {
+      "battery_power_mw": 0.75,
+      "efficiency_dispatch": 0.95,
+      "efficiency_store": 0.95,
+      "fixed_load_mw": 1.0,
+      "storage_mwh": 1.5
+    },
+    "ex_post_48h_purchase_cost_delta_eur": 521.068419,
+    "highspy_version": "1.15.1",
+    "linopy_version": "0.10.0",
+    "optimizer": "HiGHS",
+    "value_interpretation": "Perfect-foresight hourly wholesale purchase-cost difference in 48 observed price hours; no CAPEX or economic deployment feasibility",
+    "version": "1.4.0",
+    "with_battery": {
+      "battery_charge_mwh": 5.24102,
+      "battery_discharge_mwh": 4.275,
+      "battery_max_soc_mwh": 1.5,
+      "grid_import_mwh": 42.971707,
+      "grid_procurement_cost_eur_48h": 2282.71211,
+      "nonsimulated_capex_degradation_and_network_charges": true,
+      "pv_utilized_mwh": 5.994313,
+      "status": "ok",
+      "storage_enabled": true,
+      "termination": "optimal"
+    },
+    "without_battery": {
+      "battery_charge_mwh": 0.0,
+      "battery_discharge_mwh": 0.0,
+      "battery_max_soc_mwh": 0.0,
+      "grid_import_mwh": 42.005687,
+      "grid_procurement_cost_eur_48h": 2803.780529,
+      "nonsimulated_capex_degradation_and_network_charges": true,
+      "pv_utilized_mwh": 5.994313,
+      "status": "ok",
+      "storage_enabled": false,
+      "termination": "optimal"
+    }
+  },
+  "pysam": {
+    "2025_spot_exposure_from_synthetic_generation_eur": 73966.554616,
+    "actually_observed_cash_receipts": false,
+    "annual_pvwatts_energy_kwh": 1248300.722978,
+    "comparison_to_E3": "Independent PV performance and FCR cost model, but cannot serve as a benchmark for actual 2025 irradiation, lifetime NPV, tariff revenue or German site ROI",
+    "location_assumption": {
+      "elevation_m": 200,
+      "latitude": 50.0,
+      "longitude": 10.0,
+      "timezone_hours": 1
+    },
+    "model": "PySAM.Pvwattsv8 + PySAM.Lcoefcr",
+    "project_assumptions": {
+      "annual_fixed_om_eur": 15000,
+      "capacity_kw": 1000,
+      "capex_eur": 1200000,
+      "fixed_charge_rate": 0.08
+    },
+    "pvwatts_capacity_factor": 0.1425,
+    "pysam_version": "7.1.1.post1",
+    "resource_kind": "EXPLICITLY_SYNTHETIC_IRRADIANCE_NOT_MEASURED_WEATHER",
+    "simple_fcr_lcoe_eur_mwh": 88.920881
+  },
+  "run_type": "ISOLATED_EXTERNAL_MODEL_PROOF_NO_PRODUCTION",
+  "schema": "policylab.external_engine_probe.v0.1"
+}

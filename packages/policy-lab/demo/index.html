@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Policy Lab · Try a solar CSV</title>
+<style>
+  :root { color-scheme: light; font: 16px/1.55 system-ui, sans-serif; color: #19342e; background: #f4f6f2; }
+  body { max-width: 1080px; margin: 0 auto; padding: 32px 24px 48px; }
+  h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; margin: 10px 0 18px; letter-spacing: -.04em; }
+  h2 { font-size: 1.1rem; margin-top: 26px; } p { max-width: 850px; }
+  .eyebrow { font-size: .8rem; text-transform: uppercase; letter-spacing: .15em; }
+  .drop { border: 2px dashed #688677; background: white; border-radius: 12px; padding: 24px; margin: 24px 0; }
+  .drop.over { background: #e0eee4; } button, input, select { font: inherit; }
+  button { background: #215340; color: white; border: 0; border-radius: 5px; padding: 9px 15px; cursor: pointer; }
+  button:disabled { opacity: .45; cursor: default; } button.secondary { background: #e3eae1; color: #19342e; }
+  input[type=file] { max-width: 100%; } .fields { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+  label { display: grid; gap: 3px; font-size: .85rem; } input[type=number] { width: 135px; padding: 6px; }
+  select { padding: 6px; } .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  .scroll { overflow-x: auto; } table { width: 100%; border-collapse: collapse; background: white; }
+  caption { text-align: left; margin-bottom: 10px; font-weight: 600; } th, td { padding: 12px; border-bottom: 1px solid #d5ded5; text-align: left; vertical-align: top; }
+  th { font-size: .8rem; text-transform: uppercase; } td:last-child { min-width: 240px; font-size: .9rem; }
+  .pass { color: #1b6443; font-weight: 700; } .hold { color: #8a3f14; font-weight: 700; }
+  #error { color: #9e281e; white-space: pre-wrap; } .note { font-size: .9rem; color: #425e52; }
+  :focus-visible { outline: 3px solid #a05a12; outline-offset: 3px; } footer { border-top: 1px solid #c7d1c4; margin-top: 30px; padding-top: 12px; }
+</style>
+<header>
+  <div class="eyebrow">Policy Lab / v0.1 research candidate</div>
+  <h1>Give a solar CSV a first check.</h1>
+  <p>Drop interval generation data. See which sites need a closer look, and why. Everything runs in this browser, even offline. No file is uploaded.</p>
+</header>
+<main>
+  <section class="drop" id="drop" aria-label="CSV drop area">
+    <strong>Drop a CSV here</strong>, or <label for="file">Choose a local CSV<input id="file" type="file" accept=".csv,text/csv"></label>
+    <p class="note">Long: <code>timestamp,site,kwh</code> (or <code>kw,interval_minutes</code>). Wide: <code>timestamp,SITE-A,SITE-B</code>. Use interval start times with <code>Z</code> or a UTC offset. Empty values are errors; omit missing readings, never replace them with zero.</p>
+    <div class="actions"><button id="example" class="secondary">Load synthetic example</button><a href="example.csv" download>Download example CSV</a></div>
+  </section>
+  <details id="context">
+    <summary>Site context and units for your CSV</summary>
+    <p class="note">These values apply to every site. For different sites, add <code>lat,lon,capacity_kw,utc_offset_hours</code> columns to a long table; those columns take precedence. Nothing is assumed if context is missing. UTC offset is a fixed local-day boundary; split periods at daylight-saving changes.</p>
+    <div class="fields">
+      <label>Latitude<input id="lat" type="number" min="-90" max="90" step="any"></label>
+      <label>Longitude<input id="lon" type="number" min="-180" max="180" step="any"></label>
+      <label>Capacity (kW)<input id="capacity_kw" type="number" min="0" step="any"></label>
+      <label>UTC offset (hours)<input id="utc_offset_hours" type="number" min="-14" max="14" step="any"></label>
+      <label>Wide-table unit<select id="unit"><option value="">kWh (or long header)</option><option value="kw">kW average power</option></select></label>
+      <label>Interval (minutes, for kW)<input id="interval" type="number" min="0" step="any"></label>
+    </div>
+    <button id="rerun">Screen with this context</button>
+  </details>
+  <p id="source" class="note"></p>
+  <p id="error" role="alert"></p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Site screening results"><table><caption id="summary" aria-live="polite">Loading example…</caption>
+    <thead><tr><th scope="col">Site</th><th scope="col">Overall result</th><th scope="col">kWh</th><th scope="col">Data checks / peer comparison / details</th></tr></thead><tbody id="results"></tbody>
+  </table></div>
+  <div class="actions"><button id="download" disabled>Download JSON report</button></div>
+  <h2>What does the result mean?</h2>
+  <p><strong>PASS</strong>: the checks that ran found no reason to hold. <strong>HOLD</strong>: inspect the source data and missing evidence before relying on it. Each row reports data checks and peer comparison separately. Data checks can pass while the overall result stays HOLD because required evidence is unavailable. A match requests review, not a finding of fraud.</p>
+  <p class="note">Completeness minimum share: 95%. Any missing interval inside the screening period holds the site, even above that share. Regular spacing and full period coverage are required.</p>
+  <p class="note">Default benchmark thresholds are unchanged. Peer yield needs 10 other sites with passing completeness in the same geographic cell. Interval energy above declared capacity × interval hours × the fixed 1.5 DC/AC margin holds the site, as does any unusable input reading. Weather yield does not run here. A 1.25× inflation can slip through; a PASS does not prove the meter or the quantity is truthful. Repeated-day comparison skips partial local days (S2). If most files omit the last day, the median screening period can shrink and the omission can pass (S3). This is research screening, not certification or payment authority.</p>
+</main>
+<footer class="note">Example: 12 fictional solar sites, four days at 30-minute intervals near Sydney with declared 5 kW capacity. COPY-DAY repeats its first day on day three. NIGHT-OUTPUT has planted midnight generation. There is no household data.</footer>
+<script src="engine.js"></script>
+<script>
+  const $ = id => document.getElementById(id);
+  const contextKeys = ['lat', 'lon', 'capacity_kw', 'utc_offset_hours'];
+  let csv = '', name = '', report = null, selectionRevision = 0, loading = false;
+  function invalidate(message) {
+    $('error').textContent = ''; $('results').replaceChildren(); $('download').disabled = true; report = null;
+    $('summary').textContent = message;
+  }
+  function run() {
+    if (loading) return;
+    invalidate('Screening…');
+    $('source').textContent = name;
+    try {
+      const options = { defaults: Object.fromEntries(contextKeys.map(key => [key, $(key).value])) };
+      if ($('unit').value) options.unit = $('unit').value;
+      if ($('interval').value) options.intervalMinutes = $('interval').value;
+      report = PolicyLab.screenCsv(csv, options);
+      for (const r of report.results) {
+        const row = document.createElement('tr');
+        const details = `${PolicyLab.screenOutcomeText(r)} | Data problem found: ${r.findings.join('; ') || 'none by checks that ran'} | Evidence unavailable: ${r.not_checked.join('; ') || 'none'} | Checks not run: ${r.not_run.join('; ') || 'none'}`;
+        for (const [i, value] of [r.site_id, r.status, r.total_kwh, details].entries()) {
+          const cell = document.createElement('td'); cell.textContent = value;
+          if (i === 1) cell.className = r.status.toLowerCase(); row.append(cell);
+        }
+        $('results').append(row);
+      }
+      const held = report.results.filter(r => r.status === 'HOLD').length;
+      $('summary').textContent = `${report.results.length} sites · ${report.results.length - held} PASS · ${held} HOLD`;
+      $('download').disabled = false;
+    } catch (error) { $('error').textContent = error.message; $('summary').textContent = 'Input could not be screened'; }
+  }
+  async function load(file) {
+    if (!file) return;
+    const revision = ++selectionRevision;
+    loading = true; csv = ''; name = file.name;
+    invalidate('Reading selected file…'); $('source').textContent = name; $('rerun').disabled = true;
+    // Clear example/shared context so a new file cannot inherit fictional metadata.
+    for (const key of [...contextKeys, 'interval', 'unit']) $(key).value = '';
+    try {
+      const text = await file.text();
+      if (revision !== selectionRevision) return;
+      csv = text; loading = false; $('rerun').disabled = false; run(); $('context').open = true;
+    } catch (error) {
+      if (revision !== selectionRevision) return;
+      loading = false; invalidate('Input could not be read');
+      $('error').textContent = `Could not read ${file.name}: ${error.message}`;
+    }
+  }
+  $('file').addEventListener('change', event => load(event.target.files[0]));
+  for (const type of ['dragover', 'dragleave', 'drop']) $('drop').addEventListener(type, event => {
+    event.preventDefault(); $('drop').classList.toggle('over', type === 'dragover');
+    if (type === 'drop') load(event.dataTransfer.files[0]);
+  });
+  function example() {
+    selectionRevision += 1; loading = false; $('rerun').disabled = false;
+    for (const key of [...contextKeys, 'interval', 'unit']) $(key).value = '';
+    csv = PolicyLab.example; name = 'Bundled synthetic example — fictional data only'; run();
+  }
+  $('example').addEventListener('click', example); $('rerun').addEventListener('click', run);
+  for (const key of [...contextKeys, 'interval', 'unit']) {
+    $(key).addEventListener('input', () => invalidate('Context changed. Screen again to obtain a current result.'));
+  }
+  $('download').addEventListener('click', () => {
+    if (!report) return;
+    const url = URL.createObjectURL(new Blob([JSON.stringify(report, null, 2) + '\n'], { type: 'application/json' }));
+    const a = document.createElement('a'); a.href = url; a.download = 'policy-lab-screen.json'; a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+  example();
+</script>
+</html>

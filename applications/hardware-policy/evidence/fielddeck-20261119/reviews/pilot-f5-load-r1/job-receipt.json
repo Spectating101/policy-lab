@@ -1,0 +1,9 @@
+{
+  "status": "completed",
+  "job_id": "pilot-f5-load-r1",
+  "action": "hardware-policy-review",
+  "parent_job_id": null,
+  "input_sha256": "ca5db1d31bf04457df1a6badbd080de61306ca1867f04e112fb0f1c4863567a6",
+  "result_sha256": "2676638ca279dfb217614cf5e123e5a0bce4665455463cc4d5ec91d1fad53d89",
+  "completed_at": "2026-11-19T07:50:43.958Z"
+}

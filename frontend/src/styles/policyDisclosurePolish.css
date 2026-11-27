@@ -1,0 +1,77 @@
+/* Policy diff disclosures share the flagship interaction grammar. */
+
+.policy-diff-rule-section,
+.policy-metadata-disclosure {
+  display: grid;
+  gap: 12px;
+}
+
+.policy-diff-rule-section > summary,
+.policy-metadata-disclosure > summary {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 18px;
+  list-style: none;
+}
+
+.policy-diff-rule-section > summary::-webkit-details-marker,
+.policy-metadata-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+
+.policy-diff-rule-section > summary > span:first-child,
+.policy-metadata-disclosure > summary > span:first-child {
+  display: grid;
+  gap: 5px;
+}
+
+.policy-diff-rule-section > summary > span:first-child small,
+.policy-metadata-disclosure > summary > span:first-child small {
+  color: var(--dim);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: none;
+}
+
+.policy-diff-rule-section > summary > span:first-child strong,
+.policy-metadata-disclosure > summary > span:first-child strong {
+  color: var(--text);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.policy-diff-rule-section > summary > .responsive-disclosure-meta,
+.policy-metadata-disclosure > summary > .responsive-disclosure-meta {
+  color: var(--dim);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.policy-diff-rule-section > .responsive-disclosure-body,
+.policy-metadata-disclosure > .responsive-disclosure-body {
+  padding: 0;
+  border-top: 0;
+}
+
+@media (min-width: 681px) {
+  .policy-diff-rule-section > summary,
+  .policy-metadata-disclosure > summary {
+    cursor: default;
+    pointer-events: none;
+  }
+
+  .policy-diff-rule-section > summary svg,
+  .policy-metadata-disclosure > summary svg {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .policy-diff-rule-section > summary,
+  .policy-metadata-disclosure > summary {
+    flex-wrap: wrap;
+    gap: 6px 12px;
+  }
+}

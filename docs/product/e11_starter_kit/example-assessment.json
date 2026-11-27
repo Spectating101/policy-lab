@@ -1,0 +1,384 @@
+{
+  "schema": "policylab.external_evidence_review.v1",
+  "source_type": "BROWSER_LOCAL_UNSIGNED_CSV",
+  "case_id": "LOCAL-E7-b555aedef9587c2b",
+  "title": "Browser-local interval CSV",
+  "question": "Which energy quantities can the declared research policies support, given only unsigned user-provided intervals?",
+  "source_record": {
+    "filename": "sample-unsigned.csv",
+    "original_file_sha256": "f87991c765c81be07da7e65a41704a98db8863266e3320f02e66b3a7f1ab6c5b",
+    "evidence_hash": "b555aedef9587c2b258d22c99c8869843134187abc4dc2cf5b5485373120c9cb",
+    "evidence_intervals": 3,
+    "original_eligible_surplus_kwh": 4.5,
+    "source_bytes_independently_authenticated": false,
+    "signed_operator_proven": false,
+    "source_type": "UNAUTHENTICATED_SELF_SUPPLIED"
+  },
+  "support": [
+    {
+      "label": "Derived potential energy surplus from the uploaded rows",
+      "value": 4.5,
+      "unit": "kWh",
+      "kind": "DATA_DERIVED_NOT_METER_ATTESTED"
+    }
+  ],
+  "not_established": [
+    "Source truth, device signatures and operator control are not established.",
+    "A lab demonstration admission does not grant legal claim rights, financial revenue or issuance authority."
+  ],
+  "next_evidence": [
+    "Operator-origin signed meter/inverter export",
+    "Independently verified installation and instrument identifiers",
+    "Corroborated export or settlement record and verifiable chain of custody"
+  ],
+  "model_validation": "NO_PHYSICAL_MODEL_IN_THIS_CSV_RUN",
+  "input_integrity_screen": {
+    "schema": "policylab.e10_csv_integrity.v1",
+    "rows_checked": 3,
+    "source_channels": 1,
+    "nominal_capacity_kw": 5,
+    "physical_upper_bound_margin": 1.1,
+    "source_assurance": "L0_NOT_AUTHENTICATED",
+    "note": "Screening plausibility, not a certified physical plant model or genuine instrument provenance."
+  },
+  "provenance_level": "L0",
+  "policies": [
+    {
+      "policy": "LAB-CASE-OPEN-004",
+      "result": "ADMIT_WITH_LIMIT",
+      "admitted_maximum_kwh": 4.5,
+      "blocking_rules": [],
+      "decision_id": "c08c8c449ca1fcc86602c21f23a5d9bf19ba98f8c6d17f5d2dc773de1aba8f39",
+      "receipt": {
+        "schema": "solarpunk.constraint.decision_receipt.v1",
+        "decision_id": "c08c8c449ca1fcc86602c21f23a5d9bf19ba98f8c6d17f5d2dc773de1aba8f39",
+        "case_id": "LOCAL-E7-b555aedef9587c2b",
+        "evaluated_at": "2026-10-20T00:00:00Z",
+        "policy": {
+          "id": "LAB-CASE-OPEN-004",
+          "version": "1.0.0",
+          "manifest_hash": "223dbb9a41e9362dc898fbf5d0ccffca8f1ac263279e1fbaa379c30b78c1aca8"
+        },
+        "evidence": [
+          {
+            "hash": "b555aedef9587c2b258d22c99c8869843134187abc4dc2cf5b5485373120c9cb",
+            "raw_included": false
+          }
+        ],
+        "contexts": [
+          {
+            "id": "resource:LOCAL-E7-b555aedef9587c2b:nameplate",
+            "hash": "935f081eca4491216e0ef03d39eefed79db3d11709320907853d4705a0aae722"
+          }
+        ],
+        "runtime": {
+          "package": "@solarpunk/constraint-core",
+          "package_version": "0.1.0-alpha.1",
+          "source_revision": "e7.browser-local-review.v1"
+        },
+        "evaluated_rules": [
+          {
+            "evaluation_id": "7f0523a06dab552008b1ad84cd5f8f8048898595fe452e4b2274b512a5d5ff3b",
+            "calculator_id": "POSITIVE_SURPLUS",
+            "calculator_version": "1.0.0",
+            "policy_rule_id": "case.open.positive-surplus.v1",
+            "constraint_class": "ADMISSION_GATE",
+            "status": "PASS"
+          },
+          {
+            "evaluation_id": "6a09d273b950701352512c7f0158665998b663a5ee202398f54ad139459f15fc",
+            "calculator_id": "ZERO_BLOCKERS",
+            "calculator_version": "1.0.0",
+            "policy_rule_id": "case.open.zero-blockers.v1",
+            "constraint_class": "ADMISSION_GATE",
+            "status": "PASS"
+          },
+          {
+            "evaluation_id": "4fed3be9be32a854d57e74e5517d75bb53c8d91bc4940f25764afb74e569ae4d",
+            "calculator_id": "EVIDENCE_BACKED_CAPACITY",
+            "calculator_version": "1.0.0",
+            "policy_rule_id": "case.open.evidence-capacity.v1",
+            "constraint_class": "QUANTITY_CEILING",
+            "status": "PASS"
+          },
+          {
+            "evaluation_id": "26da568564c07b29643a3927b4d3e021ad3fe732f76ca6c13114c364af2f3ad7",
+            "calculator_id": "RESOURCE_CONTEXT_CAPACITY",
+            "calculator_version": "1.0.0",
+            "policy_rule_id": "case.open.resource-context.v1",
+            "constraint_class": "QUANTITY_CEILING",
+            "status": "PASS"
+          },
+          {
+            "evaluation_id": "b58c1b8f2a98309e760239559f6b53ba71d130581705eb8a454b0086b77deb5f",
+            "calculator_id": "ABSOLUTE_POLICY_CAP",
+            "calculator_version": "1.0.0",
+            "policy_rule_id": "case.open.absolute-cap.v1",
+            "constraint_class": "QUANTITY_CEILING",
+            "status": "PASS"
+          }
+        ],
+        "blocking_rules": [],
+        "binding_constraints": [
+          "EVIDENCE_BACKED_CAPACITY"
+        ],
+        "result": "ADMIT_WITH_LIMIT",
+        "data_boundary": "Unsigned locally supplied CSV, not audited source/operator custody. Browser-local research-only policy decision."
+      }
+    },
+    {
+      "policy": "ENERGY-CASE-PILOT-005",
+      "result": "BLOCKED",
+      "admitted_maximum_kwh": 0,
+      "blocking_rules": [
+        "SIGNED_EVIDENCE",
+        "MIN_PROVENANCE"
+      ],
+      "decision_id": "8ab8738070cd0a7a254e6a5328e4717e52c6732ed672975d5f8dda859f5f2c76",
+      "receipt": {
+        "schema": "solarpunk.constraint.decision_receipt.v1",
+        "decision_id": "8ab8738070cd0a7a254e6a5328e4717e52c6732ed672975d5f8dda859f5f2c76",
+        "case_id": "LOCAL-E7-b555aedef9587c2b",
+        "evaluated_at": "2026-10-20T00:00:00Z",
+        "policy": {
+          "id": "ENERGY-CASE-PILOT-005",
+          "version": "1.0.0",
+          "manifest_hash": "5d2037af61021d4fe9560389793975d633e13ad07c21743ab92e4bd6abf3cd5d"
+        },
+        "evidence": [
+          {
+            "hash": "b555aedef9587c2b258d22c99c8869843134187abc4dc2cf5b5485373120c9cb",
+            "raw_included": false
+          }
+        ],
+        "contexts": [
+          {
+            "id": "resource:LOCAL-E7-b555aedef9587c2b:nameplate",
+            "hash": "935f081eca4491216e0ef03d39eefed79db3d11709320907853d4705a0aae722"
+          }
+        ],
+        "runtime": {
+          "package": "@solarpunk/constraint-core",
+          "package_version": "0.1.0-alpha.1",
+          "source_revision": "e7.browser-local-review.v1"
+        },
+        "evaluated_rules": [
+          {
+            "evaluation_id": "5d2866bb4424d83ab47cfe35d31f2cf36288102fc50d6ba572bbd327af2c4580",
+            "calculator_id": "POSITIVE_SURPLUS",
+            "calculator_version": "1.0.0",
+            "policy_rule_id": "energy.pilot.positive-surplus.v1",
+            "constraint_class": "ADMISSION_GATE",
+            "status": "PASS"
+          },
+          {
+            "evaluation_id": "de14a58c43403550120ca223597b37aa7a2200c97d391ef4133ce784155d96be",
+            "calculator_id": "ZERO_BLOCKERS",
+            "calculator_version": "1.0.0",
+            "policy_rule_id": "energy.pilot.zero-blockers.v1",
+            "constraint_class": "ADMISSION_GATE",
+            "status": "PASS"
+          },
+          {
+            "evaluation_id": "2f2d4a67743fe151055868e0b0c1b9414a7f528ca420c9be1002b1ba6f29c8ae",
+            "calculator_id": "SIGNED_EVIDENCE",
+            "calculator_version": "1.0.0",
+            "policy_rule_id": "energy.pilot.signed-evidence.v1",
+            "constraint_class": "ADMISSION_GATE",
+            "status": "BLOCK"
+          },
+          {
+            "evaluation_id": "7cf8437024b0f8fbf5f07b21e365a37b237acde4e15d2dd9978e809bf52cb7fb",
+            "calculator_id": "MIN_PROVENANCE",
+            "calculator_version": "1.0.0",
+            "policy_rule_id": "energy.pilot.minimum-provenance.v1",
+            "constraint_class": "ADMISSION_GATE",
+            "status": "BLOCK"
+          }
+        ],
+        "blocking_rules": [
+          "SIGNED_EVIDENCE",
+          "MIN_PROVENANCE"
+        ],
+        "binding_constraints": [],
+        "result": "BLOCKED",
+        "data_boundary": "Unsigned locally supplied CSV, not audited source/operator custody. Browser-local research-only policy decision."
+      }
+    },
+    {
+      "policy": "ENERGY-CASE-STRICT-006",
+      "result": "BLOCKED",
+      "admitted_maximum_kwh": 0,
+      "blocking_rules": [
+        "SIGNED_EVIDENCE",
+        "MIN_PROVENANCE",
+        "EXTERNAL_CORROBORATION"
+      ],
+      "decision_id": "a902450f01ddd69eaea31ccf02a1224af48a06fc28768c8ec435825dbe6547b9",
+      "receipt": {
+        "schema": "solarpunk.constraint.decision_receipt.v1",
+        "decision_id": "a902450f01ddd69eaea31ccf02a1224af48a06fc28768c8ec435825dbe6547b9",
+        "case_id": "LOCAL-E7-b555aedef9587c2b",
+        "evaluated_at": "2026-10-20T00:00:00Z",
+        "policy": {
+          "id": "ENERGY-CASE-STRICT-006",
+          "version": "1.0.0",
+          "manifest_hash": "2e77e159bcddd9bf1791f5651634dd2e3ee9f0512bf162769051a84069e2bf13"
+        },
+        "evidence": [
+          {
+            "hash": "b555aedef9587c2b258d22c99c8869843134187abc4dc2cf5b5485373120c9cb",
+            "raw_included": false
+          }
+        ],
+        "contexts": [
+          {
+            "id": "resource:LOCAL-E7-b555aedef9587c2b:nameplate",
+            "hash": "935f081eca4491216e0ef03d39eefed79db3d11709320907853d4705a0aae722"
+          }
+        ],
+        "runtime": {
+          "package": "@solarpunk/constraint-core",
+          "package_version": "0.1.0-alpha.1",
+          "source_revision": "e7.browser-local-review.v1"
+        },
+        "evaluated_rules": [
+          {
+            "evaluation_id": "5f048d94898017a2d13e720be4e2e964b300deb7fe468971c8db5723cbf65c94",
+            "calculator_id": "POSITIVE_SURPLUS",
+            "calculator_version": "1.0.0",
+            "policy_rule_id": "energy.strict.positive-surplus.v1",
+            "constraint_class": "ADMISSION_GATE",
+            "status": "PASS"
+          },
+          {
+            "evaluation_id": "3606d9eb4e794b2fdf9aaa971e16b31200487a971327acd5b0871a23bf37fc42",
+            "calculator_id": "ZERO_BLOCKERS",
+            "calculator_version": "1.0.0",
+            "policy_rule_id": "energy.strict.zero-blockers.v1",
+            "constraint_class": "ADMISSION_GATE",
+            "status": "PASS"
+          },
+          {
+            "evaluation_id": "cce3d2a38aff39f7049865ee45067a2bdbcf06537fc1cc843c3969a9a338a3e4",
+            "calculator_id": "SIGNED_EVIDENCE",
+            "calculator_version": "1.0.0",
+            "policy_rule_id": "energy.strict.signed-evidence.v1",
+            "constraint_class": "ADMISSION_GATE",
+            "status": "BLOCK"
+          },
+          {
+            "evaluation_id": "b71b0990b5a97cbd0b3fdbc3bf64e8ed5114cbcfa39557859de18630128a9af5",
+            "calculator_id": "MIN_PROVENANCE",
+            "calculator_version": "1.0.0",
+            "policy_rule_id": "energy.strict.minimum-provenance.v1",
+            "constraint_class": "ADMISSION_GATE",
+            "status": "BLOCK"
+          },
+          {
+            "evaluation_id": "79427a640107796a8b831e80c06d491bba80121514d2530936077add0fb53f7d",
+            "calculator_id": "EXTERNAL_CORROBORATION",
+            "calculator_version": "1.0.0",
+            "policy_rule_id": "energy.strict.external-corroboration.v1",
+            "constraint_class": "ADMISSION_GATE",
+            "status": "BLOCK"
+          }
+        ],
+        "blocking_rules": [
+          "SIGNED_EVIDENCE",
+          "MIN_PROVENANCE",
+          "EXTERNAL_CORROBORATION"
+        ],
+        "binding_constraints": [],
+        "result": "BLOCKED",
+        "data_boundary": "Unsigned locally supplied CSV, not audited source/operator custody. Browser-local research-only policy decision."
+      }
+    }
+  ],
+  "decision_summary": "Policy Lab compares declared research rules only; L0 self-supplied source is not an actual trusted meter.",
+  "reproduction": {
+    "policy_core_replay_passed": true,
+    "envelope_and_model_context_hashes_verified": true,
+    "original_csv_sha256": "f87991c765c81be07da7e65a41704a98db8863266e3320f02e66b3a7f1ab6c5b"
+  },
+  "boundary": "Browser-local unsigned file. A lab policy may admit in simulation but no energy issuance, redemption, legal entitlement or real project income is established.",
+  "exported_research_only": true,
+  "original_objects": {
+    "case_manifest": {
+      "schema": "solarpunk.constraint.case_manifest.v1",
+      "case_id": "LOCAL-E7-b555aedef9587c2b",
+      "subject": "User-provided local interval data",
+      "case_type": "energy_site",
+      "spatial_identity": null,
+      "measurement_window": {
+        "start": "2025-06-01T00:00:00.000Z",
+        "end": "2025-06-01T03:00:00.000Z"
+      },
+      "evidence_refs": [
+        "b555aedef9587c2b258d22c99c8869843134187abc4dc2cf5b5485373120c9cb"
+      ],
+      "context_refs": [
+        "resource:LOCAL-E7-b555aedef9587c2b:nameplate"
+      ],
+      "default_policy_ref": {
+        "id": "ENERGY-CASE-PILOT-005",
+        "version": "1.0.0"
+      },
+      "boundaries": [
+        "CSV was uploaded locally without an independently authenticated operator or meter signature.",
+        "A lab research-policy admission is not legal authorization to issue electricity or financial instruments.",
+        "Nameplate capacity is declared, not independently measured."
+      ]
+    },
+    "provenance": {
+      "schema": "solarpunk.constraint.provenance_decision.v1",
+      "level": "L0",
+      "rank": 0,
+      "label": "Adapter sample or fixture",
+      "stage": "public_lab_only",
+      "default_haircut_pct": 100,
+      "default_cap_kwh_day": 0,
+      "closed_pilot_candidate": false,
+      "paid_launch_hardware_candidate": false,
+      "cryptographically_verified": false,
+      "trusted_operator_context": false,
+      "reasons": [
+        "Sample, fixture, browser-local, or otherwise uncorroborated evidence remains public-lab only."
+      ],
+      "missing_for_next_level": [
+        "named real operator source",
+        "device or gateway identity anchored outside the uploaded registry",
+        "signed operator evidence under a documented custody process"
+      ],
+      "explicit_boundary": "Provenance class is an evidence-assurance classification, not proof of legal ownership, environmental-attribute ownership, redemption enforceability, or production audit completion."
+    },
+    "contexts": [
+      {
+        "schema": "solarpunk.constraint.context_manifest.v1",
+        "context_id": "resource:LOCAL-E7-b555aedef9587c2b:nameplate",
+        "context_type": "resource_model",
+        "label": "User-declared non-predictive nameplate upper bound",
+        "source": {
+          "provider": "user declaration",
+          "source_kind": "nameplate_physical_upper_bound",
+          "formula": "capacity_kw * 24 * 365"
+        },
+        "spatial_identity": null,
+        "temporal_semantics": {
+          "kind": "PHYSICAL_UPPER_BOUND",
+          "observed_case_window": false,
+          "expected_generation_model": false
+        },
+        "values": {
+          "annual_ac_kwh": 43800,
+          "system_capacity_kw": 5
+        },
+        "hash_algorithm": "SHA-256",
+        "boundary": "User-entered upper bound only, not observed or predicted generation.",
+        "context_hash": "935f081eca4491216e0ef03d39eefed79db3d11709320907853d4705a0aae722"
+      }
+    ],
+    "evidence_hash": "b555aedef9587c2b258d22c99c8869843134187abc4dc2cf5b5485373120c9cb",
+    "raw_intervals_withheld_for_privacy": true
+  }
+}

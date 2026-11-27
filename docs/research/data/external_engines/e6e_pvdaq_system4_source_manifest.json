@@ -1,0 +1,167 @@
+{
+  "development_dates": [
+    "2019-06-10",
+    "2019-06-11",
+    "2019-06-12",
+    "2019-06-13",
+    "2019-06-14",
+    "2019-06-15",
+    "2019-06-16"
+  ],
+  "equipment": "Five Sanyo HIP-200BA3 200 W modules, 1 kW DC, south fixed tilt 40 deg",
+  "holdout_dates": [
+    "2020-06-10",
+    "2020-06-11",
+    "2020-06-12",
+    "2020-06-13",
+    "2020-06-14",
+    "2020-06-15",
+    "2020-06-16"
+  ],
+  "metric_ids": {
+    "313": "poa_wm2",
+    "314": "dc_w",
+    "315": "ac_w",
+    "320": "ambient_c",
+    "321": "module_c"
+  },
+  "model_input_provenance": "PVDAQ measured POA + PVDAQ measured module temperature, not independent forecast weather.",
+  "original_inventory_sha256": "54ddbd1ef044a7eb822ddf8bf3e53f319606598cc37b20d05c96b4631e03d65c",
+  "original_object_count": 14,
+  "original_objects": [
+    {
+      "day": "2019-06-10",
+      "original_bytes": 256562,
+      "original_rows": 21600,
+      "original_sha256": "0c98372a3e8e64504463da60bf1780167cc36cd5a5211b9f7a4cb69b5a28057f",
+      "paired_minutes": 1440,
+      "source_s3_key": "pvdaq/parquet/pvdata/system_id=4/year=2019/month=6/day=10/system_4__date_2019_06_10.snappy.000.parquet",
+      "source_timezone": "Original local timestamps retained by PVDAQ; UTC comparison uses utc_measured_on"
+    },
+    {
+      "day": "2019-06-11",
+      "original_bytes": 253754,
+      "original_rows": 21600,
+      "original_sha256": "99744ad4728d90ba0a4c00951de0b1b407f580ec95ce7f2d683be0d2fef3aaf6",
+      "paired_minutes": 1440,
+      "source_s3_key": "pvdaq/parquet/pvdata/system_id=4/year=2019/month=6/day=11/system_4__date_2019_06_11.snappy.000.parquet",
+      "source_timezone": "Original local timestamps retained by PVDAQ; UTC comparison uses utc_measured_on"
+    },
+    {
+      "day": "2019-06-12",
+      "original_bytes": 253577,
+      "original_rows": 21600,
+      "original_sha256": "21ad541bb414f829076a7eeee259a546381fa47c874b6a5d4c27831108d7e548",
+      "paired_minutes": 1440,
+      "source_s3_key": "pvdaq/parquet/pvdata/system_id=4/year=2019/month=6/day=12/system_4__date_2019_06_12.snappy.000.parquet",
+      "source_timezone": "Original local timestamps retained by PVDAQ; UTC comparison uses utc_measured_on"
+    },
+    {
+      "day": "2019-06-13",
+      "original_bytes": 254525,
+      "original_rows": 21300,
+      "original_sha256": "17165d527ae219621394e3a9fad78da13a549076939e90a3f5b87173d0d5c07b",
+      "paired_minutes": 1420,
+      "source_s3_key": "pvdaq/parquet/pvdata/system_id=4/year=2019/month=6/day=13/system_4__date_2019_06_13.snappy.000.parquet",
+      "source_timezone": "Original local timestamps retained by PVDAQ; UTC comparison uses utc_measured_on"
+    },
+    {
+      "day": "2019-06-14",
+      "original_bytes": 255395,
+      "original_rows": 21300,
+      "original_sha256": "b65d6d27120ffb326c816a8aef7d77c6710d7a9a526a7b09a4e620406765c06f",
+      "paired_minutes": 1420,
+      "source_s3_key": "pvdaq/parquet/pvdata/system_id=4/year=2019/month=6/day=14/system_4__date_2019_06_14.snappy.000.parquet",
+      "source_timezone": "Original local timestamps retained by PVDAQ; UTC comparison uses utc_measured_on"
+    },
+    {
+      "day": "2019-06-15",
+      "original_bytes": 254720,
+      "original_rows": 21600,
+      "original_sha256": "2b47a6084e2d6e8489563ec6af26cfc7ef5866ce8102cf14139c3783c6653849",
+      "paired_minutes": 1440,
+      "source_s3_key": "pvdaq/parquet/pvdata/system_id=4/year=2019/month=6/day=15/system_4__date_2019_06_15.snappy.000.parquet",
+      "source_timezone": "Original local timestamps retained by PVDAQ; UTC comparison uses utc_measured_on"
+    },
+    {
+      "day": "2019-06-16",
+      "original_bytes": 252783,
+      "original_rows": 21600,
+      "original_sha256": "a8f456f69dac474962725b7d5732c3b446d40e3d1ab08f36479d89658edcf0f7",
+      "paired_minutes": 1440,
+      "source_s3_key": "pvdaq/parquet/pvdata/system_id=4/year=2019/month=6/day=16/system_4__date_2019_06_16.snappy.000.parquet",
+      "source_timezone": "Original local timestamps retained by PVDAQ; UTC comparison uses utc_measured_on"
+    },
+    {
+      "day": "2020-06-10",
+      "original_bytes": 248455,
+      "original_rows": 20685,
+      "original_sha256": "2274d96b1a9d0d1be9e95860ca6f12dc50f49ea4ce21c5c8dda04877b94f06a8",
+      "paired_minutes": 1379,
+      "source_s3_key": "pvdaq/parquet/pvdata/system_id=4/year=2020/month=6/day=10/system_4__date_2020_06_10.snappy.000.parquet",
+      "source_timezone": "Original local timestamps retained by PVDAQ; UTC comparison uses utc_measured_on"
+    },
+    {
+      "day": "2020-06-11",
+      "original_bytes": 247650,
+      "original_rows": 20685,
+      "original_sha256": "5ff30692345d6bf045eed1c071f18d08260528f258edeafb2c0c8f9589ce103c",
+      "paired_minutes": 1379,
+      "source_s3_key": "pvdaq/parquet/pvdata/system_id=4/year=2020/month=6/day=11/system_4__date_2020_06_11.snappy.000.parquet",
+      "source_timezone": "Original local timestamps retained by PVDAQ; UTC comparison uses utc_measured_on"
+    },
+    {
+      "day": "2020-06-12",
+      "original_bytes": 248030,
+      "original_rows": 20685,
+      "original_sha256": "fe79f6933cd0859189e86494938f118cd5ccf7efce01b6ce5b87dcfcea59a907",
+      "paired_minutes": 1379,
+      "source_s3_key": "pvdaq/parquet/pvdata/system_id=4/year=2020/month=6/day=12/system_4__date_2020_06_12.snappy.000.parquet",
+      "source_timezone": "Original local timestamps retained by PVDAQ; UTC comparison uses utc_measured_on"
+    },
+    {
+      "day": "2020-06-13",
+      "original_bytes": 247592,
+      "original_rows": 20685,
+      "original_sha256": "42e72ddb93cc147fb279484a86c6b886b23e3a874a9ee134f3c718eb05773db2",
+      "paired_minutes": 1379,
+      "source_s3_key": "pvdaq/parquet/pvdata/system_id=4/year=2020/month=6/day=13/system_4__date_2020_06_13.snappy.000.parquet",
+      "source_timezone": "Original local timestamps retained by PVDAQ; UTC comparison uses utc_measured_on"
+    },
+    {
+      "day": "2020-06-14",
+      "original_bytes": 250844,
+      "original_rows": 20685,
+      "original_sha256": "d37410fec18ddabad2dcdf155931fff7d86d8a56944ae97711627202849d73dc",
+      "paired_minutes": 1379,
+      "source_s3_key": "pvdaq/parquet/pvdata/system_id=4/year=2020/month=6/day=14/system_4__date_2020_06_14.snappy.000.parquet",
+      "source_timezone": "Original local timestamps retained by PVDAQ; UTC comparison uses utc_measured_on"
+    },
+    {
+      "day": "2020-06-15",
+      "original_bytes": 249851,
+      "original_rows": 20685,
+      "original_sha256": "e30dd4ff871b44230ba27d50375c2ac6c7515845994ac131344590dd3eb357fb",
+      "paired_minutes": 1379,
+      "source_s3_key": "pvdaq/parquet/pvdata/system_id=4/year=2020/month=6/day=15/system_4__date_2020_06_15.snappy.000.parquet",
+      "source_timezone": "Original local timestamps retained by PVDAQ; UTC comparison uses utc_measured_on"
+    },
+    {
+      "day": "2020-06-16",
+      "original_bytes": 247277,
+      "original_rows": 20685,
+      "original_sha256": "40963e7c0b72f50ca9084ff7f2957b295afa1d57f17b09c46de279bf75f9f976",
+      "paired_minutes": 1379,
+      "source_s3_key": "pvdaq/parquet/pvdata/system_id=4/year=2020/month=6/day=16/system_4__date_2020_06_16.snappy.000.parquet",
+      "source_timezone": "Original local timestamps retained by PVDAQ; UTC comparison uses utc_measured_on"
+    }
+  ],
+  "paired_gzip_sha256": "72528cd50414ed26315a2939c069645acfaeb9a27d0aa5d51e67c4022cf929c5",
+  "paired_original_minute_rows": 19693,
+  "paired_uncompressed_sha256": "e31588fca7cbd4a23094b8468261e3a5b4098eeb4bb75f5c74ebdc64a7daaa49",
+  "protocol": "docs/research/PVDAQ_SYSTEM4_VALIDATION_PROTOCOL_E6E.md",
+  "schema": "policylab.pvdaq_system4_original_2020_holdout.v0.1",
+  "source": "DOE NLR PVDAQ public OEDI data lake, no signature/physical meter certificate",
+  "source_license": "Publicly accessible DOE/NLR PVDAQ. Third-party/compiled data rights require separate review.",
+  "system_id": 4
+}

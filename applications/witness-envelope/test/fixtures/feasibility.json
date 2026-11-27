@@ -1,0 +1,333 @@
+{
+  "all_corners_spice_verified": true,
+  "baseline": {
+    "controls": {
+      "at_least_declared_headroom": false,
+      "load_power_below_declared_ceiling": false,
+      "minimum_current_for_reference_signal": true,
+      "source_current_limit_not_needed_at_high_corner": true
+    },
+    "eligible": false,
+    "load_nominal_ohm": 10,
+    "minimum_current": {
+      "current_a": 0.4460093896713615,
+      "load_actual_ohm": 10.5,
+      "load_nominal_ohm": 10,
+      "load_power_w": 2.088705944587714,
+      "series_ohm": 0.15,
+      "source_v": 4.75,
+      "spice_verified": true
+    },
+    "nominal": {
+      "current_a": 0.49627791563275436,
+      "load_actual_ohm": 10,
+      "load_nominal_ohm": 10,
+      "load_power_w": 2.4629176954479126,
+      "series_ohm": 0.075,
+      "source_v": 5,
+      "spice_verified": true
+    },
+    "nominal_reference_shunt_mV": 4.962779156327543,
+    "worst_power": {
+      "current_a": 0.5526315789473685,
+      "load_actual_ohm": 9.5,
+      "load_nominal_ohm": 10,
+      "load_power_w": 2.901315789473685,
+      "series_ohm": 0,
+      "source_v": 5.25,
+      "spice_verified": true
+    },
+    "worst_reference_shunt_mV": 4.460093896713615
+  },
+  "candidates": [
+    {
+      "controls": {
+        "at_least_declared_headroom": false,
+        "load_power_below_declared_ceiling": false,
+        "minimum_current_for_reference_signal": true,
+        "source_current_limit_not_needed_at_high_corner": true
+      },
+      "eligible": false,
+      "load_nominal_ohm": 10,
+      "minimum_current": {
+        "current_a": 0.4460093896713615,
+        "load_actual_ohm": 10.5,
+        "load_nominal_ohm": 10,
+        "load_power_w": 2.088705944587714,
+        "series_ohm": 0.15,
+        "source_v": 4.75,
+        "spice_verified": true
+      },
+      "nominal": {
+        "current_a": 0.49627791563275436,
+        "load_actual_ohm": 10,
+        "load_nominal_ohm": 10,
+        "load_power_w": 2.4629176954479126,
+        "series_ohm": 0.075,
+        "source_v": 5,
+        "spice_verified": true
+      },
+      "nominal_reference_shunt_mV": 4.962779156327543,
+      "worst_power": {
+        "current_a": 0.5526315789473685,
+        "load_actual_ohm": 9.5,
+        "load_nominal_ohm": 10,
+        "load_power_w": 2.901315789473685,
+        "series_ohm": 0,
+        "source_v": 5.25,
+        "spice_verified": true
+      },
+      "worst_reference_shunt_mV": 4.460093896713615
+    },
+    {
+      "controls": {
+        "at_least_declared_headroom": false,
+        "load_power_below_declared_ceiling": false,
+        "minimum_current_for_reference_signal": true,
+        "source_current_limit_not_needed_at_high_corner": true
+      },
+      "eligible": false,
+      "load_nominal_ohm": 11,
+      "minimum_current": {
+        "current_a": 0.40598290598290593,
+        "load_actual_ohm": 11.55,
+        "load_nominal_ohm": 11,
+        "load_power_w": 1.9036954854262542,
+        "series_ohm": 0.15,
+        "source_v": 4.75,
+        "spice_verified": true
+      },
+      "nominal": {
+        "current_a": 0.4514672686230249,
+        "load_actual_ohm": 11,
+        "load_nominal_ohm": 11,
+        "load_power_w": 2.2420496410172794,
+        "series_ohm": 0.075,
+        "source_v": 5,
+        "spice_verified": true
+      },
+      "nominal_reference_shunt_mV": 4.514672686230249,
+      "worst_power": {
+        "current_a": 0.5023923444976077,
+        "load_actual_ohm": 10.45,
+        "load_nominal_ohm": 11,
+        "load_power_w": 2.6375598086124405,
+        "series_ohm": 0,
+        "source_v": 5.25,
+        "spice_verified": true
+      },
+      "worst_reference_shunt_mV": 4.05982905982906
+    },
+    {
+      "controls": {
+        "at_least_declared_headroom": false,
+        "load_power_below_declared_ceiling": true,
+        "minimum_current_for_reference_signal": true,
+        "source_current_limit_not_needed_at_high_corner": true
+      },
+      "eligible": false,
+      "load_nominal_ohm": 12,
+      "minimum_current": {
+        "current_a": 0.3725490196078431,
+        "load_actual_ohm": 12.600000000000001,
+        "load_nominal_ohm": 12,
+        "load_power_w": 1.74878892733564,
+        "series_ohm": 0.15,
+        "source_v": 4.75,
+        "spice_verified": true
+      },
+      "nominal": {
+        "current_a": 0.4140786749482402,
+        "load_actual_ohm": 12,
+        "load_nominal_ohm": 12,
+        "load_power_w": 2.0575337885626843,
+        "series_ohm": 0.075,
+        "source_v": 5,
+        "spice_verified": true
+      },
+      "nominal_reference_shunt_mV": 4.140786749482402,
+      "worst_power": {
+        "current_a": 0.46052631578947373,
+        "load_actual_ohm": 11.399999999999999,
+        "load_nominal_ohm": 12,
+        "load_power_w": 2.417763157894737,
+        "series_ohm": 0,
+        "source_v": 5.25,
+        "spice_verified": true
+      },
+      "worst_reference_shunt_mV": 3.725490196078431
+    },
+    {
+      "controls": {
+        "at_least_declared_headroom": true,
+        "load_power_below_declared_ceiling": true,
+        "minimum_current_for_reference_signal": true,
+        "source_current_limit_not_needed_at_high_corner": true
+      },
+      "eligible": true,
+      "load_nominal_ohm": 13,
+      "minimum_current": {
+        "current_a": 0.3442028985507246,
+        "load_actual_ohm": 13.65,
+        "load_nominal_ohm": 13,
+        "load_power_w": 1.6171924228103338,
+        "series_ohm": 0.15,
+        "source_v": 4.75,
+        "spice_verified": true
+      },
+      "nominal": {
+        "current_a": 0.38240917782026773,
+        "load_actual_ohm": 13,
+        "load_nominal_ohm": 13,
+        "load_power_w": 1.9010781306552509,
+        "series_ohm": 0.075,
+        "source_v": 5,
+        "spice_verified": true
+      },
+      "nominal_reference_shunt_mV": 3.8240917782026775,
+      "worst_power": {
+        "current_a": 0.4251012145748988,
+        "load_actual_ohm": 12.35,
+        "load_nominal_ohm": 13,
+        "load_power_w": 2.2317813765182186,
+        "series_ohm": 0,
+        "source_v": 5.25,
+        "spice_verified": true
+      },
+      "worst_reference_shunt_mV": 3.442028985507246
+    },
+    {
+      "controls": {
+        "at_least_declared_headroom": true,
+        "load_power_below_declared_ceiling": true,
+        "minimum_current_for_reference_signal": false,
+        "source_current_limit_not_needed_at_high_corner": true
+      },
+      "eligible": false,
+      "load_nominal_ohm": 15,
+      "minimum_current": {
+        "current_a": 0.29874213836477986,
+        "load_actual_ohm": 15.75,
+        "load_nominal_ohm": 15,
+        "load_power_w": 1.40563812744749,
+        "series_ohm": 0.15,
+        "source_v": 4.75,
+        "spice_verified": true
+      },
+      "nominal": {
+        "current_a": 0.33167495854063017,
+        "load_actual_ohm": 15,
+        "load_nominal_ohm": 15,
+        "load_power_w": 1.650124171843931,
+        "series_ohm": 0.075,
+        "source_v": 5,
+        "spice_verified": true
+      },
+      "nominal_reference_shunt_mV": 3.316749585406302,
+      "worst_power": {
+        "current_a": 0.3684210526315789,
+        "load_actual_ohm": 14.25,
+        "load_nominal_ohm": 15,
+        "load_power_w": 1.9342105263157892,
+        "series_ohm": 0,
+        "source_v": 5.25,
+        "spice_verified": true
+      },
+      "worst_reference_shunt_mV": 2.9874213836477983
+    },
+    {
+      "controls": {
+        "at_least_declared_headroom": true,
+        "load_power_below_declared_ceiling": true,
+        "minimum_current_for_reference_signal": false,
+        "source_current_limit_not_needed_at_high_corner": true
+      },
+      "eligible": false,
+      "load_nominal_ohm": 18,
+      "minimum_current": {
+        "current_a": 0.24934383202099736,
+        "load_actual_ohm": 18.900000000000002,
+        "load_nominal_ohm": 18,
+        "load_power_w": 1.1750573501147001,
+        "series_ohm": 0.15,
+        "source_v": 4.75,
+        "spice_verified": true
+      },
+      "nominal": {
+        "current_a": 0.2766251728907331,
+        "load_actual_ohm": 18,
+        "load_nominal_ohm": 18,
+        "load_power_w": 1.3773867529829034,
+        "series_ohm": 0.075,
+        "source_v": 5,
+        "spice_verified": true
+      },
+      "nominal_reference_shunt_mV": 2.7662517289073305,
+      "worst_power": {
+        "current_a": 0.30701754385964913,
+        "load_actual_ohm": 17.099999999999998,
+        "load_nominal_ohm": 18,
+        "load_power_w": 1.6118421052631577,
+        "series_ohm": 0,
+        "source_v": 5.25,
+        "spice_verified": true
+      },
+      "worst_reference_shunt_mV": 2.493438320209974
+    }
+  ],
+  "evidence_kind": "digital_spice_sensitivity_study",
+  "experiment_sha256": "2440f2fac6ce150e2b5e186019f2cf2a26b8fa0cfa4977a733470228dd4ec8aa",
+  "limitations": [
+    "Zero-series resistance is a hypothetical conservative corner, not measured source resistance",
+    "5% resistive load tolerance and 10% reserve are research trial assumptions, not vendor supplied specs",
+    "13-ohm load is not a procured exact component or commissioned thermal assembly",
+    "KiCad ERC/DRC is for the original unchanged witness PCB, not the external load",
+    "Policy Lab software-fixture intake is not independently calibrated physical metrology",
+    "No feasible load choice resolves actual fuse, isolated source, DMM reference or current-path physical gates"
+  ],
+  "native_verification_sha256": "e9e2b853575b0d3aaba487be9136da7b5b783f9c04fb902d3918e3f8ffa8fd93",
+  "number_of_independent_spice_corners": 162,
+  "original_spice_sha256": "d47459fd995a3449e753a001156cf8334b5be28aa93befa0976397578a73621e",
+  "physical_authority_granted": false,
+  "schema": "hardware_splicer.witness_envelope_design_experiment.v1",
+  "selected": {
+    "controls": {
+      "at_least_declared_headroom": true,
+      "load_power_below_declared_ceiling": true,
+      "minimum_current_for_reference_signal": true,
+      "source_current_limit_not_needed_at_high_corner": true
+    },
+    "eligible": true,
+    "load_nominal_ohm": 13,
+    "minimum_current": {
+      "current_a": 0.3442028985507246,
+      "load_actual_ohm": 13.65,
+      "load_nominal_ohm": 13,
+      "load_power_w": 1.6171924228103338,
+      "series_ohm": 0.15,
+      "source_v": 4.75,
+      "spice_verified": true
+    },
+    "nominal": {
+      "current_a": 0.38240917782026773,
+      "load_actual_ohm": 13,
+      "load_nominal_ohm": 13,
+      "load_power_w": 1.9010781306552509,
+      "series_ohm": 0.075,
+      "source_v": 5,
+      "spice_verified": true
+    },
+    "nominal_reference_shunt_mV": 3.8240917782026775,
+    "worst_power": {
+      "current_a": 0.4251012145748988,
+      "load_actual_ohm": 12.35,
+      "load_nominal_ohm": 13,
+      "load_power_w": 2.2317813765182186,
+      "series_ohm": 0,
+      "source_v": 5.25,
+      "spice_verified": true
+    },
+    "worst_reference_shunt_mV": 3.442028985507246
+  },
+  "spec_sha256": "78257576dd6b78c158ed35157ade26d79a10ee9071b9d704758d0c17e29ad016"
+}

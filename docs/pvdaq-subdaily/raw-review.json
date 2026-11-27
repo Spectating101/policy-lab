@@ -1,0 +1,306 @@
+{
+  "scope": "Six isolated HOLDs only; no fleet output exists and no PASS audit was possible",
+  "reviews": [
+    {
+      "system_id": 14522,
+      "source_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14522/year=2019/14522_ac_20190101_20190620_corrected.csv",
+      "source_sha256": "8ef4554210909147292a021a20172f49d08012eec57871683b0b90c6a6c9d226",
+      "source_column": "ac_power_inv_30210",
+      "observed_intervals": 5110,
+      "expected_intervals": 8928,
+      "absent_intervals": 3818,
+      "sum_internal_gap_intervals": 3818,
+      "complete_local_days": 0,
+      "first_gap": {
+        "before_line": 16416,
+        "before": "2019-05-01 02:35:00",
+        "after_line": 16417,
+        "after": "2019-05-01 13:05:00",
+        "absent_intervals": 125
+      },
+      "largest_gap": {
+        "before_line": 18849,
+        "before": "2019-05-16 02:30:00",
+        "after_line": 18850,
+        "after": "2019-05-16 13:20:00",
+        "absent_intervals": 129
+      },
+      "first_declared_local_midnight_reading": {
+        "source_line": 16385,
+        "measured_on": "2019-05-01 00:00:00",
+        "published_kw": "0.5880999999999998"
+      },
+      "rounded_plateau": {
+        "intervals": 4,
+        "first_source_line": 21090,
+        "last_source_line": 21093,
+        "start": "2019-05-29 18:15:00",
+        "end": "2019-05-29 18:30:00",
+        "distinct_raw_values": 4,
+        "raw_min_kw": 8.971299999999998,
+        "raw_max_kw": 8.9795,
+        "rounded_interval_kwh": 0.748
+      },
+      "verdict": "true problem: observed file coverage is insufficient; no physical meter-fault claim",
+      "finding_verdicts": {
+        "DATA_COMPLETENESS": "true problem: direct raw timestamp count and gaps",
+        "NIGHT_OUTPUT": "unclear: positive readings under declared local clock; underlying timestamp basis unresolved"
+      },
+      "unavailable_evidence": [
+        "REPEATED_DAYS: zero complete local days",
+        "PEER_YIELD and COPIED_SERIES: single-site diagnostics; fleet import was refused"
+      ]
+    },
+    {
+      "system_id": 14536,
+      "source_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14536/year=2019/14536_ac_20190101_20190620_corrected.csv",
+      "source_sha256": "c022838fea1a4c62b50c5c5d5fd5a0c54b80b38651046383c911de5b577a0b38",
+      "source_column": "ac_power_inv_30229",
+      "observed_intervals": 5052,
+      "expected_intervals": 8928,
+      "absent_intervals": 3876,
+      "sum_internal_gap_intervals": 3876,
+      "complete_local_days": 0,
+      "first_gap": {
+        "before_line": 16230,
+        "before": "2019-05-01 02:30:00",
+        "after_line": 16231,
+        "after": "2019-05-01 02:40:00",
+        "absent_intervals": 1
+      },
+      "largest_gap": {
+        "before_line": 17509,
+        "before": "2019-05-09 02:35:00",
+        "after_line": 17510,
+        "after": "2019-05-09 13:45:00",
+        "absent_intervals": 133
+      },
+      "first_declared_local_midnight_reading": {
+        "source_line": 16200,
+        "measured_on": "2019-05-01 00:00:00",
+        "published_kw": "1.1365"
+      },
+      "rounded_plateau": {
+        "intervals": 2,
+        "first_source_line": 16577,
+        "last_source_line": 16578,
+        "start": "2019-05-03 15:00:00",
+        "end": "2019-05-03 15:05:00",
+        "distinct_raw_values": 2,
+        "raw_min_kw": 1.7472,
+        "raw_max_kw": 1.7577,
+        "rounded_interval_kwh": 0.146
+      },
+      "verdict": "true problem: observed file coverage is insufficient; no physical meter-fault claim",
+      "finding_verdicts": {
+        "DATA_COMPLETENESS": "true problem: direct raw timestamp count and gaps",
+        "NIGHT_OUTPUT": "unclear: positive readings under declared local clock; underlying timestamp basis unresolved"
+      },
+      "unavailable_evidence": [
+        "REPEATED_DAYS: zero complete local days",
+        "PEER_YIELD and COPIED_SERIES: single-site diagnostics; fleet import was refused"
+      ]
+    },
+    {
+      "system_id": 14539,
+      "source_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14539/year=2019/14539_ac_20190101_20190620_corrected.csv",
+      "source_sha256": "66a48c377df140e14bcd0681aeaa5b39b33fed208ea46c8b03867c9f877042b0",
+      "source_column": "ac_power_inv_30232",
+      "observed_intervals": 5104,
+      "expected_intervals": 8928,
+      "absent_intervals": 3824,
+      "sum_internal_gap_intervals": 3824,
+      "complete_local_days": 0,
+      "first_gap": {
+        "before_line": 16401,
+        "before": "2019-05-01 02:35:00",
+        "after_line": 16402,
+        "after": "2019-05-01 13:10:00",
+        "absent_intervals": 126
+      },
+      "largest_gap": {
+        "before_line": 17692,
+        "before": "2019-05-09 02:35:00",
+        "after_line": 17693,
+        "after": "2019-05-09 13:30:00",
+        "absent_intervals": 130
+      },
+      "first_declared_local_midnight_reading": {
+        "source_line": 16370,
+        "measured_on": "2019-05-01 00:00:00",
+        "published_kw": "1.0112"
+      },
+      "rounded_plateau": {
+        "intervals": 9,
+        "first_source_line": 17104,
+        "last_source_line": 17112,
+        "start": "2019-05-05 17:45:00",
+        "end": "2019-05-05 18:25:00",
+        "distinct_raw_values": 8,
+        "raw_min_kw": 6.7505,
+        "raw_max_kw": 6.7619,
+        "rounded_interval_kwh": 0.563
+      },
+      "verdict": "true problem: observed file coverage is insufficient; no physical meter-fault claim",
+      "finding_verdicts": {
+        "DATA_COMPLETENESS": "true problem: direct raw timestamp count and gaps",
+        "NIGHT_OUTPUT": "unclear: positive readings under declared local clock; underlying timestamp basis unresolved",
+        "DAYLIGHT_FLATLINE": "unclear: rounded-energy plateau; raw values vary, freezing not established"
+      },
+      "unavailable_evidence": [
+        "REPEATED_DAYS: zero complete local days",
+        "PEER_YIELD and COPIED_SERIES: single-site diagnostics; fleet import was refused"
+      ]
+    },
+    {
+      "system_id": 14540,
+      "source_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14540/year=2019/14540_ac_20190101_20190620_corrected.csv",
+      "source_sha256": "146a2d26c8c0cbdb86d643367003bddfd6d8dab748d1edc9f847fa15a9336ea4",
+      "source_column": "ac_power_inv_30233",
+      "observed_intervals": 5053,
+      "expected_intervals": 8928,
+      "absent_intervals": 3875,
+      "sum_internal_gap_intervals": 3875,
+      "complete_local_days": 0,
+      "first_gap": {
+        "before_line": 16215,
+        "before": "2019-05-01 02:35:00",
+        "after_line": 16216,
+        "after": "2019-05-01 13:10:00",
+        "absent_intervals": 126
+      },
+      "largest_gap": {
+        "before_line": 18617,
+        "before": "2019-05-16 02:25:00",
+        "after_line": 18618,
+        "after": "2019-05-16 13:20:00",
+        "absent_intervals": 130
+      },
+      "first_declared_local_midnight_reading": {
+        "source_line": 16184,
+        "measured_on": "2019-05-01 00:00:00",
+        "published_kw": "0.5456999999999999"
+      },
+      "rounded_plateau": {
+        "intervals": 5,
+        "first_source_line": 20837,
+        "last_source_line": 20841,
+        "start": "2019-05-29 18:10:00",
+        "end": "2019-05-29 18:30:00",
+        "distinct_raw_values": 5,
+        "raw_min_kw": 7.1706,
+        "raw_max_kw": 7.1792,
+        "rounded_interval_kwh": 0.598
+      },
+      "verdict": "true problem: observed file coverage is insufficient; no physical meter-fault claim",
+      "finding_verdicts": {
+        "DATA_COMPLETENESS": "true problem: direct raw timestamp count and gaps",
+        "NIGHT_OUTPUT": "unclear: positive readings under declared local clock; underlying timestamp basis unresolved"
+      },
+      "unavailable_evidence": [
+        "REPEATED_DAYS: zero complete local days",
+        "PEER_YIELD and COPIED_SERIES: single-site diagnostics; fleet import was refused"
+      ]
+    },
+    {
+      "system_id": 14546,
+      "source_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14546/year=2019/14546_ac_20190101_20190620_corrected.csv",
+      "source_sha256": "30af9bdd3a1b4a03cf87e7680031bdd23cae7cd4e32ee00e1ce6996daf6e2ccc",
+      "source_column": "ac_power_inv_30246",
+      "observed_intervals": 5203,
+      "expected_intervals": 8928,
+      "absent_intervals": 3725,
+      "sum_internal_gap_intervals": 3725,
+      "complete_local_days": 0,
+      "first_gap": {
+        "before_line": 16608,
+        "before": "2019-05-01 02:40:00",
+        "after_line": 16609,
+        "after": "2019-05-01 13:00:00",
+        "absent_intervals": 123
+      },
+      "largest_gap": {
+        "before_line": 19084,
+        "before": "2019-05-16 02:30:00",
+        "after_line": 19085,
+        "after": "2019-05-16 13:10:00",
+        "absent_intervals": 127
+      },
+      "first_declared_local_midnight_reading": {
+        "source_line": 16576,
+        "measured_on": "2019-05-01 00:00:00",
+        "published_kw": "0.2783999999999999"
+      },
+      "rounded_plateau": {
+        "intervals": 3,
+        "first_source_line": 17955,
+        "last_source_line": 17957,
+        "start": "2019-05-09 15:25:00",
+        "end": "2019-05-09 15:35:00",
+        "distinct_raw_values": 3,
+        "raw_min_kw": 0.8715,
+        "raw_max_kw": 0.8734,
+        "rounded_interval_kwh": 0.073
+      },
+      "verdict": "true problem: observed file coverage is insufficient; no physical meter-fault claim",
+      "finding_verdicts": {
+        "DATA_COMPLETENESS": "true problem: direct raw timestamp count and gaps",
+        "NIGHT_OUTPUT": "unclear: positive readings under declared local clock; underlying timestamp basis unresolved"
+      },
+      "unavailable_evidence": [
+        "REPEATED_DAYS: zero complete local days",
+        "PEER_YIELD and COPIED_SERIES: single-site diagnostics; fleet import was refused"
+      ]
+    },
+    {
+      "system_id": 14556,
+      "source_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14556/year=2019/14556_ac_20190101_20190620_corrected.csv",
+      "source_sha256": "e1368bcb6976411cb549b9923885bdf082210bac57deeecf0d605b566ee22932",
+      "source_column": "ac_power_inv_30264",
+      "observed_intervals": 4987,
+      "expected_intervals": 8928,
+      "absent_intervals": 3941,
+      "sum_internal_gap_intervals": 3941,
+      "complete_local_days": 0,
+      "first_gap": {
+        "before_line": 15928,
+        "before": "2019-05-01 02:35:00",
+        "after_line": 15929,
+        "after": "2019-05-01 13:25:00",
+        "absent_intervals": 129
+      },
+      "largest_gap": {
+        "before_line": 18139,
+        "before": "2019-05-15 02:40:00",
+        "after_line": 18140,
+        "after": "2019-05-15 14:15:00",
+        "absent_intervals": 138
+      },
+      "first_declared_local_midnight_reading": {
+        "source_line": 15897,
+        "measured_on": "2019-05-01 00:00:00",
+        "published_kw": "0.9934"
+      },
+      "rounded_plateau": {
+        "intervals": 3,
+        "first_source_line": 16588,
+        "last_source_line": 16590,
+        "start": "2019-05-05 15:55:00",
+        "end": "2019-05-05 16:05:00",
+        "distinct_raw_values": 3,
+        "raw_min_kw": 0.4985999999999999,
+        "raw_max_kw": 0.5047,
+        "rounded_interval_kwh": 0.042
+      },
+      "verdict": "true problem: observed file coverage is insufficient; no physical meter-fault claim",
+      "finding_verdicts": {
+        "DATA_COMPLETENESS": "true problem: direct raw timestamp count and gaps",
+        "NIGHT_OUTPUT": "unclear: positive readings under declared local clock; underlying timestamp basis unresolved"
+      },
+      "unavailable_evidence": [
+        "REPEATED_DAYS: zero complete local days",
+        "PEER_YIELD and COPIED_SERIES: single-site diagnostics; fleet import was refused"
+      ]
+    }
+  ]
+}

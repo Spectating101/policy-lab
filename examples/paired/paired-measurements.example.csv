@@ -1,0 +1,7 @@
+# SYNTHETIC EXAMPLE. Shows the file format only. Replace with your own paired measurements.
+site_id,window,tier,primary_kwh,reference_kwh
+site-001,2026-03-W1,L2,412.5,398.1
+site-001,2026-03-W2,L2,388.0,391.2
+site-002,2026-03-W1,L2,205.4,190.0
+site-002,2026-03-W2,L2,210.9,204.5
+site-003,2026-03-W1,L1,96.0,71.3

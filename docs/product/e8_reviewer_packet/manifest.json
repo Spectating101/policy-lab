@@ -1,0 +1,26 @@
+{
+  "schema": "policylab.e8_pilot_packet.v1",
+  "protocol_sha256": "3ab1d7ce474b17a998e65817e5b6de8d18af51ee29e710b1fc246cc071850eca",
+  "e7_source_revision": "0a181831bd5000ec5790e3b1dffecac151d91fa2",
+  "source_research_only": true,
+  "independent_reviewers_recruited": 0,
+  "independent_outcomes_observed": 0,
+  "files": [
+    {
+      "file": "tasks.json",
+      "sha256": "41cda1b6be27fd8fab9128eb6a9a27c17dcc7cb54f7c8fd1d526d01c365cda5e"
+    },
+    {
+      "file": "submission-template.json",
+      "sha256": "0e9337dd203e7954f4a80a5f183b3ea624ed93169bf890778377011f67b5baa5"
+    },
+    {
+      "file": "sample-unsigned.csv",
+      "sha256": "f87991c765c81be07da7e65a41704a98db8863266e3320f02e66b3a7f1ab6c5b"
+    },
+    {
+      "file": "instructions.md",
+      "sha256": "65a9f30d7ef27e01d799c85cff3b7e6960de47a0b5ae3bbe9ce3dbafd047aadb"
+    }
+  ]
+}

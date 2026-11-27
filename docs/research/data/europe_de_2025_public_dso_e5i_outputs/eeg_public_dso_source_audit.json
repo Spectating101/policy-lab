@@ -1,0 +1,23 @@
+{
+  "schema": "policylab.de_eeg_2025_dso_publication_and_source_access_e5i.v0.1",
+  "annual_original_xlsx_source_sha256": "3a2375c45c25544ec627f2d3df72316bf7ff09f42f1d7a60a2847eb47c7746ac",
+  "regional_dso_rows": 850,
+  "region_counts": {
+    "50Hertz": 158,
+    "Amprion": 215,
+    "TenneT": 350,
+    "TransnetBW": 127
+  },
+  "original_annual_market_premium_eur_cents": 813231794045,
+  "original_annual_feed_in_eur_cents": 945942396775,
+  "regional_dso_source_minor_discrepancies_preserved": true,
+  "actual_bank_posting_dates_obtained": false,
+  "eligibility_vintage_to_cash_month_match_obtained": false,
+  "original_e5f_residual_eur_cents": 72369891839,
+  "publication_basis": "EnFG §51(1)(2)(c) public annual DSO-level categories",
+  "regulator_data_holder": "Bundesnetzagentur Referat 618, EnFG §59(4) statutory annual data",
+  "official_bnetza_contact": "eeg-kwkg@bnetza.de",
+  "tsolink": "https://www.netztransparenz.de/de-de/Impressum/Kontakt",
+  "external_inquiry_sent": false,
+  "conclusions": "Public annual DSO rows verified; required actual transfer posting and year-specific settlement references not obtained."
+}

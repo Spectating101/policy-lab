@@ -1,0 +1,242 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+/lib/
+/lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+cover/
+
+# Translations
+*.mo
+*.pot
+
+# Django stuff:
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+
+# Flask stuff:
+instance/
+.webassets-cache
+
+# Scrapy stuff
+.scrapy
+
+# Sphinx documentation
+docs/_build/
+
+# PyBuilder
+.pybuilder/
+target/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# IPython
+profile_default/
+ipython_config.py
+
+# pyenv
+.python-version
+
+# pipenv
+Pipfile.lock
+
+# poetry
+poetry.lock
+
+# pdm
+.pdm.toml
+
+# PEP 582
+__pypackages__/
+
+# Celery stuff
+celerybeat-schedule
+celerybeat.pid
+
+# SageMath parsed files
+*.sage.py
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Spyder project settings
+.spyderproject
+.spyproject
+
+# Rope project settings
+.ropeproject
+
+# mkdocs documentation
+/site
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Pyre type checker
+.pyre/
+
+# pytype static type analyzer
+.pytype/
+
+# Cython debug symbols
+cython_debug/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Node.js (Critical for grants)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+!/package-lock.json
+!frontend/package-lock.json
+.pnpm-debug.log*
+
+# Hardhat
+cache/
+artifacts/
+typechain-types/
+
+# Project specific
+energy_derivatives/results/
+energy_derivatives/data/*.csv
+energy_derivatives/data/*.json
+!energy_derivatives/data/.gitkeep
+*.png
+*.pdf
+!energy_constraint_thesis_final_submission_*.pdf
+*.html
+!docs/index.html
+!docs/demo/index.html
+
+# Large binary files
+*.zip
+# Static, intentionally public and deterministic Evidence Check starter artifact
+!frontend/public/kits/policy-lab-evidence-check-starter.zip
+!frontend/public/kits/policy-lab-quickstart.zip
+
+# Deployment state (machine-specific)
+.pillar3_address
+.pillar3_tx_hash
+.testnet_address
+.testnet_tx_hash
+
+# Environment files (keep examples)
+.env.*
+!.env.example
+
+
+# Temporary files
+*.tmp
+*.bak
+spk_simulation_results.csv
+
+# Gemini CLI Brainstorming
+.superpowers/
+
+# Generated demo screenshots (npm run demo:screenshots)
+screenshots/
+
+# Private operator evidence and custody receipts
+state/private/
+data/operator/private_*
+data/operator/operator_export.*
+data/operator/operator_source_manifest.json
+!data/operator/operator_source_manifest.template.json
+
+# Operator hardware exports (keep templates/samples only)
+data/inverter/my_site_*.json
+data/inverter/operator_*.json
+!data/inverter/operator_snapshot_template.json
+data/meter/my_*.csv
+data/meter/operator_*.csv
+data/meter/normalized_*.csv
+data/meter/green_button_normalized.csv
+!data/meter/green_button_sample.csv
+!data/meter/spk_meter_import_template.csv
+
+# Locally built renewable-research bundles are reproducible, not committed
+dist/research/
+
+# SPK mint v4 local rehearsal manifests
+deployments/*.hardhat.json
+deployments/*.localhost.json
+
+# Generated vitest results (stack review L1)
+frontend/.vitest/
+
+# Synthetic/public reviewer preview generated during frontend prebuild
+/frontend/public/pilot/
+/frontend/public/research/
+
+# Example settings for the oracle service; the real .env.oracle stays local.
+!.env.oracle.example
+
+# Local pipeline and tool output
+/out/
+# The MCP server pins its SDK; its lockfile is tracked like the root and frontend ones.
+!packages/policy-lab-mcp/package-lock.json

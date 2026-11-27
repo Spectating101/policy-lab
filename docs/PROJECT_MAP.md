@@ -1,0 +1,135 @@
+# Project map
+
+**SolarPunk Policy Lab, as of 2026-11-26.** One project in four layers, built bottom-up:
+- **Policy Lab** is the foundation. It checks evidence against versioned rules and records
+  decisions that anyone can replay.
+- **Applications** are rule modules built on that foundation.
+- **Products** are applications that issue value. SolarPunk (SPK) is the first.
+- **Hardware Splicer (HS)** supplies the measuring equipment that real evidence has to come from.
+
+`CURRENT_SURFACE.json` stays the machine-declared authority for what the public site exposes. This
+page is the human map of everything else.
+
+## The layers
+
+| Layer | What it is | Where | Check it |
+| --- | --- | --- | --- |
+| **1. Foundation** | Decision engine: evidence, then policy, then admission checks, then a quantity ceiling, then a receipt | `packages/constraint-core/` | `node --test packages/constraint-core/test/*.test.mjs` |
+| | Application registry and replay (`evaluateApplication`, `verifyApplicationAssessment`) | `packages/policy-foundation/` | `node --test packages/policy-foundation/test/*.test.mjs` |
+| | **Product standard**: the 11 principles every product must meet | `packages/policy-foundation/src/productStandard.js`, [`docs/standard/`](standard/POLICY_LAB_PRODUCT_STANDARD.md) | `node scripts/check_product.mjs` |
+| | Schemas, versioned policies, controlled case packs | `protocol/` | current-surface check |
+| **2. Applications** | Energy claims: proof, attribute and value layers; issuance; hourly pools; retirement | `applications/energy-claims/` | `node --test applications/energy-claims/test/*.test.mjs` |
+| | Hardware engineering evidence and product rules | `applications/hardware-policy/` | its `test/` |
+| | Mechanical fixture review; witness-station operating envelope | `applications/mechanical-fixture-policy/`, `applications/witness-envelope/` | their `test/` |
+| | Example modules and job store used by the foundation's own tests | `applications/crypto-lab/`, `applications/owned-jobs/` | `packages/policy-foundation/test/` |
+| **3. Products** | **SolarPunk SPK v2**: 1 SPK = 1 kWh of verified clean generation, minted as the producer's reward and retired against AI compute energy | `products/solarpunk/product.json`, [`docs/economics/`](economics/SPK_ECONOMIC_FRAMEWORK.md) | `node scripts/check_product.mjs` |
+| | SPK mint v4 contracts: site registry, claim registry, M-of-N mint controller, timelock, legally gated sale, and `SpkHourPools` (hourly backing and retirement on chain) | `contracts/mint/`, [`docs/protocol/SPK_MINT_V4_SPEC.md`](protocol/SPK_MINT_V4_SPEC.md) | `npx hardhat test` |
+| **4. Hardware link** | HS measurement equipment and bench intake, and engineering investigations | `docs/equipment-infrastructure/`, `scripts/equipment/` | `test-node/dc_bench_capture.test.mjs`, `test-node/engineering_investigation.test.mjs` |
+
+**Ways in:**
+
+| For | Use |
+| --- | --- |
+| Anyone with a solar file | [The site](https://spectating101.github.io/solarpunk-coin/demo/), or `node scripts/policy_lab_assess.mjs --csv your.csv --capacity-kw 5 --out out/` |
+| An installable toolkit | `packages/policy-lab/` (`policy-lab screen`, `readiness`, `fleet`), see [`docs/TRY_IT.md`](TRY_IT.md) |
+| AI agents | `packages/policy-lab-mcp/`, a read-only MCP server over the constraint core |
+| Builders | The *Build on it* page and `packages/policy-foundation/README.md` |
+
+**Research behind it:**
+
+| Study | Where |
+| --- | --- |
+| Claim-readiness benchmark v2 (what each check buys) | `docs/research/claim_readiness_benchmark_v2/` |
+| Mint-leakage benchmark (at most 0.93 SPK per real kWh under every tested fault) | `docs/research/spk_mint_leakage_v1/` |
+| Real-data trials (PVDAQ, sub-daily, real passes, planted faults) | `docs/pvdaq-*`, `docs/real-pass-check/`, `docs/planted-faults/` |
+| Outside-data checkpoint and its provenance gaps | `docs/research/ausgrid_provenance_gap_v1/` |
+| Sun-position checks | `docs/solar-position-checks/` |
+| Witness-node demand research | `docs/witness-node/` |
+| Pilots: the energy cost of AI, GB market capture, the physical-economy ledger | `research/pilots/` |
+| European renewables economics | `research/renewables/`, `docs/research/` |
+| Frozen HS × Policy Lab research baseline | `docs/research/freezes/hs-pl-physical-economy-2026-11-20/` |
+
+## How the pieces connect: one command runs all of it
+
+```text
+fleet of meter files ─► fleet screen ─► per site: readiness ─► evidence level ─► generation-proof ─► spk-issuance
++ claim per site        (free checks:     (core file checks)    0 held / 1 / 2     proven kWh          against the ledger
+                        copies, night,                                                                    │
+                        peers, capacity)                                                                  ▼
+AI compute ◄─ clean-compute retirement ◄─ hour pools summed across sites and runs ◄─ mint permit per site ─► MintController
+workloads                                                                                (2-of-2 EIP-712)      (mint v4)
+                                   every run appends to the ledger; every bundle replays
+```
+
+```sh
+npm run spk:pipeline:demo     # 12-site fictional fleet + AI workload, against out/spk-ledger -> out/spk-pipeline-demo/bundle.json
+npm run spk:pipeline:ledger   # verify every ledger entry and print the state
+npm run spk:pipeline:chain    # mint every passing site and burn the retired SPK on the mint v4 contracts (local Hardhat)
+npm run verify                # every suite in the repository (npm run verify:fast for the seconds-long subset)
+```
+
+`applications/energy-claims/pipeline.mjs` is the off-chain attestor that section 3 of the mint v4
+specification calls for. It runs the readiness checks *and* the context checks (the fleet screen),
+decides the evidence level, and writes one permit per site. The levels follow what the mint factors
+were measured on (claim-readiness benchmark v2):
+- **Level 1 (80%):** the file checks, the free public-data checks and the shared registry.
+- **Level 2 (95.238%):** level 1 plus a matching independent record.
+- **Level 0:** a site the screen holds, including one it could not check. A lone site has no
+  neighbours to compare with, so it never mints.
+
+`applications/energy-claims/ledger.mjs` is that shared registry. Each run reads it and appends one
+entry, and the state is a fold over the entries:
+- earlier claims make a second mint on the same energy fail;
+- hour pools add up across sites and runs;
+- a compute record is never covered beyond its energy.
+
+On the demo fleet:
+- **Screen:** it holds COPY-DAY and NIGHT-OUTPUT, so neither mints.
+- **Level 2:** five sites with a second-meter statement mint 56 SPK each. That includes SYNTH-04,
+  whose T-REC coexists.
+- **Level 1:** four sites without one mint 47 SPK each.
+- **Blocked:** SYNTH-12, because another token already holds its energy.
+- **Total:** 468 SPK. The fleet's pools cover 9 kWh in each midday compute hour, and the night hour
+  is refused.
+- **Second run:** run the demo again and it mints nothing, because the ledger remembers.
+
+On chain, the nine sites mint 467.99972 SPK for 468 admitted. The contract refuses a replayed
+permit, an overlapping claim and a single signature, and the 36 retired SPK are burned.
+
+Every product is described by a manifest and checked by `scripts/check_product.mjs`; the pipeline
+runs that check too.
+
+## What is measured, and what is still open
+
+**Measured:**
+- The checks have known catch and miss rates on real and planted data.
+- Issuance leakage is bounded.
+- Decisions replay.
+- SPK v2 passes all 11 principles.
+
+**Open, in order of how much each unlocks:**
+
+| # | Gap | What closes it | Who |
+| --- | --- | --- | --- |
+| 1 | **No real site has been checked end to end** | Data from YZU (requested), MCUT, Pecan Street or Heriot-Watt, run through the full proof → mint → pools flow | Owner sends follow-ups; agent runs the flow |
+| 2 | Real SPK issuance is NO-GO: a fabricated meter identity can still pass without signed meters | The level-3 path is wired: a signed meter the claimant does not control, covering the period and matching the file, plus a site verification. What's missing is real meters: HS witness hardware or utility meters signing real readings | HS + site partner |
+| 3 | The weather check is calibrated only for Sydney | The pipeline runs it on real NASA POWER sunshine at the benchmark's seasonal thresholds (Sydney calibration). Other climates need their own calibration (`calibrateFleet`). The earlier weather-only holdout (+15.79% against 15%) still stands | Agent, with real fleet data |
+| 4 | SPK's price is not held by any real retailer | `retailer-redemption` is built: capacity comes only from delivered energy, and every run publishes the redeemable share. A licensed retailer has to sign on | Owner approaches a retailer |
+| 5 | Night-time compute depends on storage that nobody has metered yet | Storage accounting is built (`storage-shift`, and `SpkHourPools.shiftBacking` on chain): a battery moves backing to the hours it discharges in, after losses and within its capacity. The missing piece is a real battery's metered flows, ideally signed like the level 3 meter | HS + site partner |
+| 6 | No outside project uses the standard | Offer "check before mint" to one energy-token or crypto-infrastructure project | Owner |
+| 7 | The EUR 723.70m EEG cash-versus-entitlement gap is unexplained | Settlement-data follow-up in the European research | Agent |
+| 8 | GitHub Actions is billing-blocked | Fix billing, or publish the clean public `policy-lab` export, where Actions is free | Owner |
+
+Funding route on record: fiscal hosting through Taiwan's Open Culture Foundation first, with LF Energy
+as the ecosystem target (`docs/ideas/CHATGPT_IDEAS_2026-11.md`).
+
+## What is not part of this project
+
+- **`IE-JDE/`, `thesis_package/` and the thesis files** belong to separate research projects
+  (Invisible Ledger, Fiscal Choke Points, the thesis). They are kept here but are not part of the
+  Policy Lab build.
+- **Earlier iterations** are kept, not deleted:
+  - `archive/legacy/` holds old launch, grant and deployment documents.
+  - `contracts/protocol/` holds the SPK v1 contracts.
+  - Every pruned branch is tagged `archive/<branch>`. `archive/BRANCH_ARCHIVE.md`
+    lists them and says how to bring one back.

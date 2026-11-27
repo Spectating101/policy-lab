@@ -1,0 +1,31 @@
+{
+  "recorded_at_utc": "2026-11-15T15:19:01.020479+00:00",
+  "acceptance": {
+    "command": "test -s docs/planted-faults/README.md && git diff --quiet origin/auto/pl-verdict-split-20261113 -- packages/ && node --test packages/constraint-core/test/*.test.mjs >/dev/null && npm --prefix packages/policy-lab test >/dev/null",
+    "exit": 0,
+    "result": "PASS",
+    "stdout": "redirected to /dev/null as requested"
+  },
+  "package_baseline_ref": "origin/auto/pl-verdict-split-20261113",
+  "package_baseline_commit": "4313c8a522e3f575621751f066bf34f89cfe4943",
+  "packages_diff_exit": 0,
+  "surface": {
+    "command": "npm run policy-lab:surface",
+    "exit": 0,
+    "ok": true
+  },
+  "preflight": {
+    "command": "npm run policy-lab:preflight",
+    "exit": 0,
+    "ok": true,
+    "checks_passed": 29,
+    "log": "downloads/planted-faults/preflight.log",
+    "log_sha256": "15ae27a000ce07c830024bc6b9a285499b72df7260ee2a1978aae28734f206c5"
+  },
+  "independent_audit": {
+    "command": "python3 docs/planted-faults/audit.py",
+    "exit": 0,
+    "artifact": "docs/planted-faults/audit.json"
+  },
+  "scope": "No packages, checks, thresholds or canonical-surface files changed. No raw meter files committed."
+}

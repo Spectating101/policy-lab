@@ -1,0 +1,147 @@
+{
+  "generated_at": "2026-05-20T12:28:13.336Z",
+  "title": "SolarPunk Currency Framework Readiness",
+  "current_internal_stage": "local_governed_pilot_stack_ready",
+  "launch_gate_context": "public_testnet_product",
+  "design_thesis": "Treat SPK as an energy-denominated cryptocurrency: surplus attestations create supply, invoice settlement creates circulation, redemption burns supply into owed-kWh claims, and delivery resolution measures whether the system clears real obligations.",
+  "mechanism_path": [
+    "meter_or_inverter_reading",
+    "signed_surplus_attestation",
+    "spk_mint",
+    "invoice_settlement",
+    "redemption_burn",
+    "owed_kwh_claim",
+    "delivery_resolution",
+    "empirical_readiness_update"
+  ],
+  "readiness": {
+    "passed": 9,
+    "total": 9,
+    "ratio": 1
+  },
+  "checks": [
+    {
+      "name": "Surplus issuance proof",
+      "pass": true,
+      "status": "public_testnet_evidence",
+      "evidence": "docs/product/SPK_ATTESTED_MINT_PROOF.md",
+      "interpretation": "SPK is not a naked token in the lab; it starts from an accepted surplus-energy attestation."
+    },
+    {
+      "name": "Ledger conservation",
+      "pass": true,
+      "status": "model_verified",
+      "evidence": "state/product/currency_system_lab.json",
+      "interpretation": "The lab ledger preserves minted supply across active balances and redemption burn."
+    },
+    {
+      "name": "Invoice settlement contract",
+      "pass": true,
+      "status": "implemented",
+      "evidence": "contracts/SolarPunkCurrencySystem.sol",
+      "interpretation": "SPK can now be routed as payment against hashed invoices with replay protection."
+    },
+    {
+      "name": "Energy claim contract",
+      "pass": true,
+      "status": "implemented",
+      "evidence": "contracts/SolarPunkCurrencySystem.sol",
+      "interpretation": "SPK can be transferred into a registry, burned through redeemForEnergy, and converted into an owed-kWh claim."
+    },
+    {
+      "name": "Delivery resolution and dispute state",
+      "pass": true,
+      "status": "implemented",
+      "evidence": "contracts/SolarPunkCurrencySystem.sol",
+      "interpretation": "The framework can track pending, fulfilled, shortfall, and disputed redemption states."
+    },
+    {
+      "name": "Contract regression tests",
+      "pass": true,
+      "status": "tested",
+      "evidence": "test/SolarPunkCurrencySystem.test.js",
+      "interpretation": "The new currency mechanics are covered by settlement, burn/redemption, replay, slippage, fulfillment, shortfall, dispute, and re-resolution accounting tests."
+    },
+    {
+      "name": "Local SPK loop",
+      "pass": true,
+      "status": "local_end_to_end_spk_loop",
+      "evidence": "docs/product/FIELD_RECEIPT_LOOP.md",
+      "interpretation": "The repo can run the whole internal currency path with no external dependency: signed meter surplus, SPK mint, invoice settlement, redemption burn, owed-kWh claim, and delivery resolution."
+    },
+    {
+      "name": "Governed pilot-stack drill",
+      "pass": true,
+      "status": "local_governed_stack_exercised",
+      "evidence": "docs/product/PILOT_STACK_CURRENCY_DRILL.md",
+      "interpretation": "The latest SPK, treasury, and currency-system contracts can run as one governed-style stack: mint, payment, redemption, and delivery accounting."
+    },
+    {
+      "name": "Empirical feed continuity",
+      "pass": true,
+      "status": "running_experiment",
+      "evidence": "docs/project/DAILY_EXPERIMENT_STATUS.md",
+      "interpretation": "The daily data loop is long enough to support continuing empirical claims instead of a one-off demo."
+    }
+  ],
+  "current_quantitative_state": {
+    "accepted_surplus_kwh": 2606.7,
+    "minted_spk": 130.1697,
+    "active_supply_spk": 110.1697,
+    "redeemed_spk_lab": 20,
+    "redeemed_energy_kwh_lab": 400,
+    "settlement_volume_spk_lab": 83,
+    "velocity_ratio_lab": 0.6376,
+    "field_receipt_minted_spk": 130.1697,
+    "field_receipt_settlement_volume_spk": 75,
+    "field_receipt_redeemed_spk": 20,
+    "field_receipt_owed_kwh": 400,
+    "field_receipt_delivered_kwh": 400,
+    "pilot_stack_minted_spk": 130.1697,
+    "pilot_stack_settlement_volume_spk": 75,
+    "pilot_stack_redeemed_spk": 20,
+    "pilot_stack_owed_kwh": 400,
+    "pilot_stack_delivered_kwh": 400,
+    "daily_keeper_runs": 22
+  },
+  "internal_boundary": "This is an internal engineering-readiness artifact. It measures whether the currency mechanism is coherent, testable, and empirically instrumented; it does not assert legal, audit, market, or mainnet readiness.",
+  "next_build_targets": [
+    {
+      "name": "Currency stress harness",
+      "status": "next_internal_target",
+      "description": "Simulate multi-actor payment velocity, redemption load, reserve ratio, and delivery shortfalls under daily energy-price scenarios."
+    },
+    {
+      "name": "Public Sepolia pilot-stack drill",
+      "status": "next_internal_target",
+      "description": "Run the same governed SPK mint, payment, redemption, and delivery drill against a public Sepolia pilot stack."
+    },
+    {
+      "name": "Real meter export loop",
+      "status": "next_internal_target",
+      "description": "Replace the fixture meter bundle with a real inverter or utility export while keeping the same local SPK script and accounting checks."
+    }
+  ],
+  "references": [
+    {
+      "name": "BIS unified ledger/tokenisation framing",
+      "url": "https://www.bis.org/publ/arpdf/ar2023e3.htm",
+      "relevance": "Separates asset records, money/settlement instruments, and programmable rules."
+    },
+    {
+      "name": "NIST Smart Grid program",
+      "url": "https://www.nist.gov/engineering-laboratory/smart-grid",
+      "relevance": "Anchors the need for interoperable, measurement-based energy data."
+    },
+    {
+      "name": "Chainlink Proof of Reserve",
+      "url": "https://chain.link/proof-of-reserve",
+      "relevance": "Design pattern for reserve-backed mint controls and transparent backing feeds."
+    },
+    {
+      "name": "OpenZeppelin ERC20",
+      "url": "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC20",
+      "relevance": "Base token standard and burnable token extension used by SPK."
+    }
+  ]
+}

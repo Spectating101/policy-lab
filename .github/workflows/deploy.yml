@@ -1,0 +1,84 @@
+# Build and publish the current Policy Lab research surface to the repository's
+# GitHub Pages source: /docs on main.
+#
+# Live path: https://spectating101.github.io/solarpunk-coin/demo/
+#
+# Historical SolarPunk/SPK reference assets remain available in the built site,
+# but they are not deployment prerequisites and this workflow does not refresh
+# historical Sepolia runtime state.
+
+name: Deploy Policy Lab to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            frontend/package-lock.json
+
+      - name: Policy Lab preflight
+        run: node scripts/policy_lab_preflight.mjs
+
+      - name: Install root dependencies
+        run: npm ci
+
+      - name: Test deterministic case workbench core
+        run: node --test packages/constraint-core/test/*.test.mjs
+
+      - name: Install and test public interface
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run test:run
+
+      - name: Build and mirror Policy Lab to docs/demo
+        env:
+          VITE_SOURCE_REVISION: ${{ github.sha }}
+        run: bash scripts/publish_demo_to_docs.sh
+
+      - name: Verify default bundle boundaries
+        run: node scripts/check_frontend_bundle.mjs docs/demo
+
+      - name: Confirm current research surfaces
+        run: |
+          test -f docs/demo/index.html
+          test -f docs/demo/empirical/market-capacity-v1/market-capacity-summary.json
+          test -f docs/demo/empirical/market-capacity-v1/methods-manifest.json
+          node -e 'const j=require("./docs/demo/empirical/market-capacity-v1/market-capacity-summary.json"); if(!j.policy_metrics?.length) process.exit(1); console.log(j.study_id, j.policy_metrics.length);'
+          grep -q 'Policy Lab | Case Workbench' docs/demo/index.html
+          grep -R -q 'PUB-AUSGRID-001P' docs/demo/assets
+
+      - name: Commit deployable Pages mirror
+        run: |
+          if git diff --quiet -- docs/demo; then
+            echo "docs/demo already matches the current build"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/demo
+          git commit -m "Publish Policy Lab research surface [skip ci]"
+          git push origin HEAD:main

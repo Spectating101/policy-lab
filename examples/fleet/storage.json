@@ -1,0 +1,16 @@
+{
+  "_note": "Fictional. A 13.5 kWh home battery at SYNTH-04 (90% round trip) charges 10 kWh from the fleet's uncovered solar at 14:00 local on 2 June 2026 and discharges 9 kWh at 22:00 local, when the AI cluster's night hour has no solar of its own.",
+  "storage": [
+    {
+      "storage_id": "demo-battery-SYNTH-04",
+      "site_key": "AU-NSW-SYNTH-04",
+      "capacity_wh": 13500,
+      "round_trip_ppm": 900000,
+      "reference": "fictional battery datasheet and installer certificate SYNTH-04",
+      "flows": [
+        { "hour": "2026-06-02T04", "charge_wh": 10000, "discharge_wh": 0 },
+        { "hour": "2026-06-02T12", "charge_wh": 0, "discharge_wh": 9000 }
+      ]
+    }
+  ]
+}

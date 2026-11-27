@@ -1,0 +1,15 @@
+site_id,lat,lon,capacity_kw,file,utc_offset_hours
+SITE-01,-33.800,151.150,1.5,files/SITE-01.csv,10
+SITE-02,-33.788,151.150,2,files/SITE-02.csv,10
+SITE-03,-33.776,151.150,3,files/SITE-03.csv,10
+SITE-04,-33.764,151.150,2.5,files/SITE-04.csv,10
+SITE-05,-33.752,151.150,5,files/SITE-05.csv,10
+SITE-06,-33.740,151.150,1.5,files/SITE-06.csv,10
+SITE-07,-33.728,151.150,2,files/SITE-07.csv,10
+SITE-08,-33.716,151.150,3,files/SITE-08.csv,10
+SITE-09,-33.704,151.150,2.5,files/SITE-09.csv,10
+SITE-10,-33.692,151.150,2,files/SITE-10.csv,10
+SITE-11,-33.680,151.150,1.5,files/SITE-11.csv,10
+SITE-12,-33.668,151.150,2,files/SITE-12.csv,10
+SITE-13,-33.656,151.150,3,files/SITE-13.csv,10
+SITE-14,-33.644,151.150,2.5,files/SITE-14.csv,10

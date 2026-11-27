@@ -1,0 +1,191 @@
+{
+  "admissibility": {
+    "actual_annual_savings_verified": false,
+    "actual_customer_offtake_agreement_present": false,
+    "claimed_bankable_irr_validated": false,
+    "era5_grid_reanalysis_observed_meter_weather": false,
+    "historical_market_prices_observed": true,
+    "live_issuance_or_energy_claim_allowed": false,
+    "modeled_specific_site_pv_observed": false,
+    "no_policy_welfare_causality": true
+  },
+  "alignment_sensitivity_unshifted_radiation": {
+    "misaligned_time_interpretation_not_preferred": true,
+    "pv_energy_kwh": 1094541.801964,
+    "pv_weighted_price_difference_unshifted_minus_aligned_eur_mwh": 0.634485,
+    "pv_weighted_price_eur_mwh": 47.704528
+  },
+  "base_year": 2025,
+  "contract_sensitivity": {
+    "actual_feed_in_tariff_or_subsidy_modeled": false,
+    "annualized_simple_fcr_capex_plus_fixed_om_eur": 111000.0,
+    "contract_hedge_bearing_and_shape_risk_modeled": false,
+    "financial_return_npv_irr_tax_loan_modeled": false,
+    "fixed_price_offtake_sensitivities": [
+      {
+        "assumes_all_produced_energy_contracted": true,
+        "fixed_offtake_eur_mwh": 35.0,
+        "gross_revenue_less_simple_annual_fcr_om_eur": -72894.012106,
+        "hypothetical_gross_revenue_eur": 38105.987894,
+        "realized_contract_income": false,
+        "verified_market_quote": false
+      },
+      {
+        "assumes_all_produced_energy_contracted": true,
+        "fixed_offtake_eur_mwh": 55.0,
+        "gross_revenue_less_simple_annual_fcr_om_eur": -51119.161881,
+        "hypothetical_gross_revenue_eur": 59880.838119,
+        "realized_contract_income": false,
+        "verified_market_quote": false
+      },
+      {
+        "assumes_all_produced_energy_contracted": true,
+        "fixed_offtake_eur_mwh": 75.0,
+        "gross_revenue_less_simple_annual_fcr_om_eur": -29344.311656,
+        "hypothetical_gross_revenue_eur": 81655.688344,
+        "realized_contract_income": false,
+        "verified_market_quote": false
+      }
+    ],
+    "merchant_spot_gross_exposure_less_fcr_om_eur": -59752.842663,
+    "simple_fcr_cost_eur_mwh": 101.952481
+  },
+  "economic_boundaries": [
+    "ERA5 reanalysis interpolates/model-assimilates historic weather, not local irradiance measured at an actual installation.",
+    "Grid reference coordinates 50N 10E represent a hypothetical installation, not a named German project.",
+    "PVWatts default fixed tilt/orientation, loss and module temperature choices were not calibrated with real plant production.",
+    "Historical wholesale spot times modeled PV energy is an ex-post wholesale exposure, not signed PPA, EEG settlement, actual merchant dispatch or bank receipts.",
+    "Negative spot exposure is not a realized negative payment or proof curtailment would be profitable.",
+    "Fixed-price cases €35/€55/€75 per MWh are manually specified sensitivities, NOT confirmed PPA quotes.",
+    "Simple FCR cost is neither 25-year project NPV nor financing with income taxes, depreciation, loans or dispatch-related charges.",
+    "Weather is trailing-hour means shifted by one hour; sensitivity to the alternative convention is reported.",
+    "Open-Meteo free API is for non-commercial use; third-party source data rights and commercial access require separate approval."
+  ],
+  "model": {
+    "arbitrary_grid_latitude": 50,
+    "arbitrary_grid_longitude": 10,
+    "assumed_utc_timezone_for_solar_model": 0,
+    "capacity_kw": 1000.0,
+    "engine": "PySAM.Pvwattsv8",
+    "pvwatts_default_module_loss_orientations_unchanged": true,
+    "real_plant_equipment_or_performance_calibration": false,
+    "version": "7.1.1.post1"
+  },
+  "research_status": "HISTORICAL_ERA5_REANALYSIS_BASED_MODELED_SITE_NOT_METERED",
+  "schema": "policylab.e6c_era5_2025_pvwatts_contract_study.v0.1",
+  "sources": {
+    "era5_open_meteo_2025_plus_2026jan1_sha256": "c04dd6c1be5f94a97d2c8e4a0544d8497cb711a7892bd46709c7b04946e1ed85",
+    "historical_market_provider": "Bundesnetzagentur SMARD, Germany-Luxembourg DE-LU day ahead",
+    "market_hours_aligned": 8760,
+    "reanalysis_source": "ECMWF ERA5, not a weather station",
+    "smard_original_2025_sha256": "0909f90dde2c09afe9285e89cfec5eb43c18f853ee83ab5e0a2356c8c94cf3b6",
+    "time_alignment": "ERA5 value at UTC hour t+1 is trailing-hour average for interval t to t+1, paired with SMARD price timestamp t",
+    "weather_data_attribution": "Weather data by Open-Meteo.com (CC BY 4.0 data; free API non-commercial use)",
+    "weather_full_source_hours": 8784,
+    "weather_provider": "Open-Meteo archive historical API",
+    "weather_query": {
+      "end_date": "2026-01-01",
+      "hourly": "shortwave_radiation,direct_normal_irradiance,diffuse_radiation,temperature_2m,wind_speed_10m",
+      "latitude": 50,
+      "longitude": 10,
+      "models": "era5",
+      "start_date": "2025-01-01",
+      "timezone": "GMT",
+      "wind_speed_unit": "ms"
+    }
+  },
+  "weather_aligned_pv": {
+    "by_month": {
+      "2025-01": {
+        "modeled_pv_kwh": 37667.862101,
+        "modeled_pv_price_weighted_eur_mwh": 117.766657,
+        "negative_hour_fraction": 0.043057,
+        "negative_hour_pv_kwh": 1621.856433,
+        "negative_hours": 14
+      },
+      "2025-02": {
+        "modeled_pv_kwh": 59296.520124,
+        "modeled_pv_price_weighted_eur_mwh": 114.373579,
+        "negative_hour_fraction": 0.0,
+        "negative_hour_pv_kwh": 0.0,
+        "negative_hours": 0
+      },
+      "2025-03": {
+        "modeled_pv_kwh": 108533.775974,
+        "modeled_pv_price_weighted_eur_mwh": 51.438845,
+        "negative_hour_fraction": 0.129786,
+        "negative_hour_pv_kwh": 14086.196097,
+        "negative_hours": 30
+      },
+      "2025-04": {
+        "modeled_pv_kwh": 131825.587526,
+        "modeled_pv_price_weighted_eur_mwh": 27.663264,
+        "negative_hour_fraction": 0.348166,
+        "negative_hour_pv_kwh": 45897.241785,
+        "negative_hours": 75
+      },
+      "2025-05": {
+        "modeled_pv_kwh": 142055.53471,
+        "modeled_pv_price_weighted_eur_mwh": 17.39077,
+        "negative_hour_fraction": 0.475533,
+        "negative_hour_pv_kwh": 67552.065064,
+        "negative_hours": 129
+      },
+      "2025-06": {
+        "modeled_pv_kwh": 146901.959941,
+        "modeled_pv_price_weighted_eur_mwh": 16.490742,
+        "negative_hour_fraction": 0.499667,
+        "negative_hour_pv_kwh": 73402.032767,
+        "negative_hours": 141
+      },
+      "2025-07": {
+        "modeled_pv_kwh": 126360.555238,
+        "modeled_pv_price_weighted_eur_mwh": 57.554106,
+        "negative_hour_fraction": 0.059309,
+        "negative_hour_pv_kwh": 7494.306203,
+        "negative_hours": 12
+      },
+      "2025-08": {
+        "modeled_pv_kwh": 131995.575513,
+        "modeled_pv_price_weighted_eur_mwh": 37.464814,
+        "negative_hour_fraction": 0.223307,
+        "negative_hour_pv_kwh": 29475.547247,
+        "negative_hours": 64
+      },
+      "2025-09": {
+        "modeled_pv_kwh": 78497.579445,
+        "modeled_pv_price_weighted_eur_mwh": 40.114733,
+        "negative_hour_fraction": 0.276783,
+        "negative_hour_pv_kwh": 21726.818182,
+        "negative_hours": 60
+      },
+      "2025-10": {
+        "modeled_pv_kwh": 55228.050284,
+        "modeled_pv_price_weighted_eur_mwh": 68.703935,
+        "negative_hour_fraction": 0.088013,
+        "negative_hour_pv_kwh": 4860.797756,
+        "negative_hours": 48
+      },
+      "2025-11": {
+        "modeled_pv_kwh": 36373.484563,
+        "modeled_pv_price_weighted_eur_mwh": 95.560075,
+        "negative_hour_fraction": 0.0,
+        "negative_hour_pv_kwh": 0.0,
+        "negative_hours": 0
+      },
+      "2025-12": {
+        "modeled_pv_kwh": 34006.025831,
+        "modeled_pv_price_weighted_eur_mwh": 96.151288,
+        "negative_hour_fraction": 0.0,
+        "negative_hour_pv_kwh": 0.0,
+        "negative_hours": 0
+      }
+    },
+    "negative_hour_modeled_energy_fraction": 0.244426,
+    "negative_hour_modeled_pv_kwh": 266116.861534,
+    "negative_hour_pv_times_price_eur": -3864.774345,
+    "pv_energy_kwh": 1088742.51125,
+    "pv_price_weighted_eur_mwh": 47.070043,
+    "unhedged_spot_price_times_modeled_pv_eur": 51247.157337
+  }
+}

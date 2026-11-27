@@ -1,0 +1,54 @@
+name: Policy Lab Live Smoke
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 1 * * *'
+  workflow_run:
+    workflows: ["Deploy Policy Lab to GitHub Pages"]
+    types: [completed]
+
+permissions:
+  contents: read
+
+jobs:
+  live-smoke:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      # This live-site smoke deliberately installs only isolated browser tooling.
+      # Playwright is the only runtime the live-smoke script needs.
+      - name: Install isolated browser tooling
+        run: |
+          set -euo pipefail
+          SMOKE_DIR="$RUNNER_TEMP/policy-live-smoke"
+          mkdir -p "$SMOKE_DIR"
+          cp scripts/smoke_live_policy_lab.mjs "$SMOKE_DIR/smoke_live_policy_lab.mjs"
+          npm install \
+            --prefix "$SMOKE_DIR" \
+            --no-save \
+            --no-package-lock \
+            --no-audit \
+            --no-fund \
+            playwright@1.61.1
+          echo "POLICY_LAB_SMOKE_DIR=$SMOKE_DIR" >> "$GITHUB_ENV"
+
+      - name: Install Chromium
+        working-directory: ${{ env.POLICY_LAB_SMOKE_DIR }}
+        run: npx playwright install --with-deps chromium
+
+      - name: Test live Policy Lab
+        env:
+          POLICY_LAB_URL: https://spectating101.github.io/solarpunk-coin/demo/
+        run: node "$POLICY_LAB_SMOKE_DIR/smoke_live_policy_lab.mjs"

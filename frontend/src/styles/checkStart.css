@@ -1,0 +1,307 @@
+/* File check start (#check), in the ledger world. The live check below the
+   landing keeps EvidenceCheckStart.css; this file styles the landing only. */
+
+.ck-shell {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 4vw, 40px) 24px;
+  color: var(--ink);
+}
+
+.ck-head {
+  padding: clamp(32px, 5vw, 64px) 0 clamp(24px, 3vw, 36px);
+}
+
+.ck-head h1 {
+  max-width: 23ch;
+  font-size: clamp(2.3rem, 5vw, 4.2rem);
+  font-weight: 760;
+  font-stretch: 70%;
+  line-height: 0.96;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.ck-head p {
+  margin-top: 18px;
+  max-width: 60ch;
+  font-size: 1.1rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.ck-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(280px, 1fr);
+  gap: clamp(20px, 3vw, 40px);
+  align-items: start;
+}
+
+/* Three ways in, as rows of one ruled sheet */
+.ck-paths {
+  display: grid;
+  background: var(--slip);
+  border: 1px solid var(--rule);
+  box-shadow: 0 1px 1px rgba(27, 36, 48, 0.05), 0 18px 40px -26px rgba(27, 36, 48, 0.35);
+}
+
+.ck-path {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  padding: 20px clamp(16px, 2.6vw, 28px) 22px;
+  text-align: left;
+  color: var(--ink);
+  background: transparent;
+  border-bottom: 1px solid var(--rule-blue);
+  cursor: pointer;
+  transition: background-color 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ck-path:last-child {
+  border-bottom: 0;
+}
+
+.ck-path strong {
+  font-size: 1.35rem;
+  font-weight: 700;
+  font-stretch: 82%;
+}
+
+.ck-path span {
+  max-width: 62ch;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.ck-path:hover {
+  background: var(--surface-2);
+}
+
+.ck-path-primary {
+  color: var(--slip);
+  background: var(--ink);
+}
+
+.ck-path-primary span {
+  color: #D5DBE1;
+}
+
+.ck-path-primary:hover {
+  background: #2A3644;
+}
+
+/* Take-away column */
+.ck-takeaway h2 {
+  padding-bottom: 8px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  font-stretch: 85%;
+  border-bottom: 1px solid var(--ink);
+}
+
+.ck-takeaway dl {
+  margin: 0;
+}
+
+.ck-takeaway dl > div {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rule-blue);
+}
+
+.ck-takeaway dt {
+  font-weight: 650;
+}
+
+.ck-takeaway dd {
+  margin: 2px 0 0;
+  font-size: 0.93rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.ck-downloads {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ck-downloads a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 0;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--rule-blue);
+  text-underline-offset: 4px;
+}
+
+.ck-downloads a:hover {
+  text-decoration-color: var(--ink);
+}
+
+.ck-more {
+  margin-top: 14px;
+}
+
+.ck-more summary {
+  cursor: pointer;
+  font-weight: 600;
+  text-decoration: underline dotted var(--ink-soft);
+  text-underline-offset: 4px;
+}
+
+.ck-more summary:focus-visible {
+  outline: 2px solid var(--stamp-missing);
+  outline-offset: 3px;
+}
+
+/* Sections below the fold */
+.ck-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: clamp(20px, 4vw, 56px);
+  margin-top: clamp(56px, 8vw, 96px);
+  padding-top: 28px;
+  border-top: 3px double var(--ink);
+}
+
+.ck-section-head h2 {
+  font-size: clamp(1.6rem, 3vw, 2.3rem);
+  font-weight: 740;
+  font-stretch: 74%;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.ck-section-head p {
+  margin-top: 12px;
+  max-width: 58ch;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.ck-section-head p strong {
+  color: var(--ink);
+}
+
+.ck-button {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 11px 18px;
+  color: var(--slip);
+  background: var(--ink);
+  border: 1px solid var(--ink);
+  border-radius: 3px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.ck-button:hover {
+  background: #2A3644;
+}
+
+.ck-button-quiet {
+  color: var(--ink);
+  background: var(--slip);
+}
+
+.ck-button-quiet:hover {
+  color: var(--slip);
+  background: var(--ink);
+}
+
+.ck-questions {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--slip);
+  border: 1px solid var(--rule);
+}
+
+.ck-questions li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 6px 24px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--rule-blue);
+}
+
+.ck-questions li:last-child {
+  border-bottom: 0;
+}
+
+.ck-questions b {
+  font-weight: 650;
+}
+
+.ck-questions span {
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.ck-sites {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--slip);
+  border: 1px solid var(--rule);
+}
+
+.ck-sites th,
+.ck-sites td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--rule-blue);
+}
+
+.ck-sites thead th {
+  font-size: 0.85rem;
+  font-weight: 650;
+  color: var(--ink-soft);
+  border-bottom: 2px solid var(--ink);
+}
+
+.ck-sites tbody th {
+  font-weight: 600;
+}
+
+.ck-sites td:nth-child(2) {
+  font-size: 1.15rem;
+  font-weight: 650;
+}
+
+.ck-source {
+  margin-top: 12px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.ck-more-section {
+  margin-top: clamp(40px, 6vw, 64px);
+  padding: 18px 0 0;
+  border-top: 1px solid var(--ink);
+}
+
+.ck-more-section .ck-section-body {
+  max-width: 72ch;
+  margin-top: 12px;
+}
+
+.ck-more-section p {
+  line-height: 1.55;
+}
+
+.ck-feedback {
+  margin-bottom: clamp(48px, 7vw, 80px);
+}
+
+@media (max-width: 900px) {
+  .ck-layout,
+  .ck-section,
+  .ck-questions li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

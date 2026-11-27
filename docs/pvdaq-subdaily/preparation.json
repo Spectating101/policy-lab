@@ -1,0 +1,1443 @@
+{
+  "schema": "policylab.pvdaq_subdaily.preparation.v1",
+  "period": "2019-05",
+  "status": "BLOCKED: unsupported negative AC values retained for importer diagnostics",
+  "time_interpretation": "Publisher dictionary measured_on=local; inverter L alignment; no inferred clock repair",
+  "power_conversion": "Published kW supplied as kw with interval_minutes=5; unchanged importer multiplies by 5/60",
+  "systems": [
+    {
+      "system_id": 14515,
+      "index_first": "1/1/2014 0:00",
+      "index_last": "6/20/2019 23:50",
+      "metadata_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/system_metadata/14515_system_metadata.json",
+      "context": {
+        "lat": "33.77289",
+        "lon": "-117.80456",
+        "capacity_kw": "5.3",
+        "timezone": "America/Los_Angeles"
+      },
+      "average_ac_channels": [
+        {
+          "column": "ac_power_inv_30198",
+          "metric_id": 160385,
+          "sensor_name": "2002098730_ac_power",
+          "common_name": "AC power",
+          "raw_units": "kW",
+          "units": "kW",
+          "calc_scale": 1.0,
+          "calc_offset": 0.0,
+          "calc_details": null,
+          "aggregation_type": "avg",
+          "source_type": "INVERTER",
+          "source_id": 30198,
+          "comments": "PVDB_API_HID=2002098730",
+          "offline": true
+        }
+      ],
+      "alignment": "L",
+      "source_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14515/year=2019/14515_ac_20190101_20190620_corrected.csv",
+      "may": {
+        "rows": 5218,
+        "present_ac_rows": 5218,
+        "dates": 31,
+        "gap_seconds_counts": {
+          "300.0": 5186,
+          "36900.0": 6,
+          "35400.0": 6,
+          "37200.0": 3,
+          "36600.0": 3,
+          "34500.0": 3,
+          "37800.0": 2,
+          "35700.0": 2
+        },
+        "median_gap_seconds": 300.0,
+        "negative_ac_rows": 1,
+        "first": "2019-05-01 00:00:00",
+        "last": "2019-05-31 23:55:00"
+      },
+      "utc_offset_hours": -7.0,
+      "observed_rows": 5218,
+      "expected_month_intervals": 8928,
+      "absent_month_intervals": 3710,
+      "duplicate_timestamps": 0,
+      "empty_ac_omissions": [],
+      "negative_ac_count": 1,
+      "first_negative": {
+        "source_line": 21818,
+        "timestamp": "2019-05-31 12:50:00",
+        "value": "-1000000.0",
+        "diagnostic_csv_row": 5086
+      },
+      "negative_source_lines": [
+        21818
+      ],
+      "input_path": "downloads/pvdaq-subdaily/diagnostic-inputs/14515.csv",
+      "input_sha256": "18ef754a2a6bed323147831c694339de33b514d0b3c4b196330393dd832d373d"
+    },
+    {
+      "system_id": 14517,
+      "index_first": "6/12/2014 12:40",
+      "index_last": "6/20/2019 23:50",
+      "metadata_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/system_metadata/14517_system_metadata.json",
+      "context": {
+        "lat": "33.73036",
+        "lon": "-117.87135",
+        "capacity_kw": "5.13",
+        "timezone": "America/Los_Angeles"
+      },
+      "average_ac_channels": [
+        {
+          "column": "ac_power_inv_30201",
+          "metric_id": 160409,
+          "sensor_name": "2002103834_ac_power",
+          "common_name": "AC power",
+          "raw_units": "kW",
+          "units": "kW",
+          "calc_scale": 1.0,
+          "calc_offset": 0.0,
+          "calc_details": null,
+          "aggregation_type": "avg",
+          "source_type": "INVERTER",
+          "source_id": 30201,
+          "comments": "PVDB_API_HID=2002103834",
+          "offline": true
+        }
+      ],
+      "alignment": "L",
+      "source_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14517/year=2019/14517_ac_20190101_20190620_corrected.csv",
+      "may": {
+        "rows": 5162,
+        "present_ac_rows": 5162,
+        "dates": 31,
+        "gap_seconds_counts": {
+          "300.0": 5106,
+          "900.0": 20,
+          "37200.0": 5,
+          "36900.0": 4,
+          "600.0": 4,
+          "35400.0": 4,
+          "35700.0": 4,
+          "37500.0": 3
+        },
+        "median_gap_seconds": 300.0,
+        "negative_ac_rows": 2,
+        "first": "2019-05-01 00:00:00",
+        "last": "2019-05-31 23:55:00"
+      },
+      "utc_offset_hours": -7.0,
+      "observed_rows": 5162,
+      "expected_month_intervals": 8928,
+      "absent_month_intervals": 3766,
+      "duplicate_timestamps": 0,
+      "empty_ac_omissions": [],
+      "negative_ac_count": 2,
+      "first_negative": {
+        "source_line": 18573,
+        "timestamp": "2019-05-12 12:45:00",
+        "value": "-1000000.0",
+        "diagnostic_csv_row": 1844
+      },
+      "negative_source_lines": [
+        18573,
+        19393
+      ],
+      "input_path": "downloads/pvdaq-subdaily/diagnostic-inputs/14517.csv",
+      "input_sha256": "82505a25ca112497bcccd972b8ceb2d7cf6d3fd8b6597a2925281d5dcf70260e"
+    },
+    {
+      "system_id": 14522,
+      "index_first": "1/1/2014 0:00",
+      "index_last": "6/20/2019 23:50",
+      "metadata_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/system_metadata/14522_system_metadata.json",
+      "context": {
+        "lat": "33.77971",
+        "lon": "-117.77954",
+        "capacity_kw": "10.56",
+        "timezone": "America/Los_Angeles"
+      },
+      "average_ac_channels": [
+        {
+          "column": "ac_power_inv_30210",
+          "metric_id": 160482,
+          "sensor_name": "839108604_ac_power",
+          "common_name": "AC power",
+          "raw_units": "kW",
+          "units": "kW",
+          "calc_scale": 1.0,
+          "calc_offset": 0.0,
+          "calc_details": null,
+          "aggregation_type": "avg",
+          "source_type": "INVERTER",
+          "source_id": 30210,
+          "comments": "PVDB_API_HID=839108604",
+          "offline": true
+        }
+      ],
+      "alignment": "L",
+      "source_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14522/year=2019/14522_ac_20190101_20190620_corrected.csv",
+      "may": {
+        "rows": 5110,
+        "present_ac_rows": 5110,
+        "dates": 31,
+        "gap_seconds_counts": {
+          "300.0": 5069,
+          "600.0": 6,
+          "37800.0": 5,
+          "35700.0": 4,
+          "38400.0": 3,
+          "36600.0": 3,
+          "38100.0": 2,
+          "36900.0": 2
+        },
+        "median_gap_seconds": 300.0,
+        "negative_ac_rows": 0,
+        "first": "2019-05-01 00:00:00",
+        "last": "2019-05-31 23:55:00"
+      },
+      "utc_offset_hours": -7.0,
+      "observed_rows": 5110,
+      "expected_month_intervals": 8928,
+      "absent_month_intervals": 3818,
+      "duplicate_timestamps": 0,
+      "empty_ac_omissions": [],
+      "negative_ac_count": 0,
+      "first_negative": null,
+      "negative_source_lines": [],
+      "input_path": "downloads/pvdaq-subdaily/diagnostic-inputs/14522.csv",
+      "input_sha256": "849fe74111b46d797abccf6af2e199652008054916254b4ed18b4c314de7287d"
+    },
+    {
+      "system_id": 14523,
+      "index_first": "1/1/2014 0:00",
+      "index_last": "6/20/2019 23:50",
+      "metadata_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/system_metadata/14523_system_metadata.json",
+      "context": {
+        "lat": "33.76854",
+        "lon": "-117.77599",
+        "capacity_kw": "6.91",
+        "timezone": "America/Los_Angeles"
+      },
+      "average_ac_channels": [
+        {
+          "column": "ac_power_inv_30211",
+          "metric_id": 160489,
+          "sensor_name": "2884_ac_power",
+          "common_name": "AC power",
+          "raw_units": "kW",
+          "units": "kW",
+          "calc_scale": 1.0,
+          "calc_offset": 0.0,
+          "calc_details": null,
+          "aggregation_type": "avg",
+          "source_type": "INVERTER",
+          "source_id": 30211,
+          "comments": "PVDB_API_HID=2884",
+          "offline": true
+        }
+      ],
+      "alignment": "L",
+      "source_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14523/year=2019/14523_ac_20190101_20190620_corrected.csv",
+      "may": {
+        "rows": 5407,
+        "present_ac_rows": 5405,
+        "dates": 31,
+        "gap_seconds_counts": {
+          "300.0": 5373,
+          "33600.0": 6,
+          "35400.0": 5,
+          "35100.0": 4,
+          "33300.0": 4,
+          "35700.0": 3,
+          "34800.0": 3,
+          "34500.0": 2
+        },
+        "median_gap_seconds": 300.0,
+        "negative_ac_rows": 11,
+        "first": "2019-05-01 00:00:00",
+        "last": "2019-05-31 23:55:00"
+      },
+      "utc_offset_hours": -7.0,
+      "observed_rows": 5405,
+      "expected_month_intervals": 8928,
+      "absent_month_intervals": 3523,
+      "duplicate_timestamps": 0,
+      "empty_ac_omissions": [
+        {
+          "source_line": 21402,
+          "reason": "empty AC cell; absent reading"
+        },
+        {
+          "source_line": 22294,
+          "reason": "empty AC cell; absent reading"
+        }
+      ],
+      "negative_ac_count": 11,
+      "first_negative": {
+        "source_line": 17923,
+        "timestamp": "2019-05-05 12:45:00",
+        "value": "-1000000.0",
+        "diagnostic_csv_row": 720
+      },
+      "negative_source_lines": [
+        17923,
+        18266,
+        18608,
+        18779,
+        19298,
+        19644,
+        20515,
+        20693,
+        21582,
+        22115,
+        22473
+      ],
+      "input_path": "downloads/pvdaq-subdaily/diagnostic-inputs/14523.csv",
+      "input_sha256": "7a7cc3371443d3e82b4954da6149cbb67512d1027f3a422fd8ad70061182746e"
+    },
+    {
+      "system_id": 14527,
+      "index_first": "1/1/2014 0:00",
+      "index_last": "6/20/2019 23:50",
+      "metadata_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/system_metadata/14527_system_metadata.json",
+      "context": {
+        "lat": "33.75447",
+        "lon": "-117.88624",
+        "capacity_kw": "4.88",
+        "timezone": "America/Los_Angeles"
+      },
+      "average_ac_channels": [
+        {
+          "column": "ac_power_inv_30219",
+          "metric_id": 160561,
+          "sensor_name": "866313_ac_power",
+          "common_name": "AC power",
+          "raw_units": "kW",
+          "units": "kW",
+          "calc_scale": 1.0,
+          "calc_offset": 0.0,
+          "calc_details": null,
+          "aggregation_type": "avg",
+          "source_type": "INVERTER",
+          "source_id": 30219,
+          "comments": "PVDB_API_HID=866313",
+          "offline": true
+        }
+      ],
+      "alignment": "L",
+      "source_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14527/year=2019/14527_ac_20190101_20190620_corrected.csv",
+      "may": {
+        "rows": 5370,
+        "present_ac_rows": 5370,
+        "dates": 31,
+        "gap_seconds_counts": {
+          "300.0": 5337,
+          "33600.0": 6,
+          "35700.0": 5,
+          "35400.0": 5,
+          "35100.0": 4,
+          "34200.0": 4,
+          "33900.0": 3,
+          "36000.0": 1
+        },
+        "median_gap_seconds": 300.0,
+        "negative_ac_rows": 14,
+        "first": "2019-05-01 00:00:00",
+        "last": "2019-05-31 23:55:00"
+      },
+      "utc_offset_hours": -7.0,
+      "observed_rows": 5370,
+      "expected_month_intervals": 8928,
+      "absent_month_intervals": 3558,
+      "duplicate_timestamps": 0,
+      "empty_ac_omissions": [],
+      "negative_ac_count": 14,
+      "first_negative": {
+        "source_line": 17279,
+        "timestamp": "2019-05-01 12:45:00",
+        "value": "-1000000.0",
+        "diagnostic_csv_row": 37
+      },
+      "negative_source_lines": [
+        17279,
+        17618,
+        17789,
+        17960,
+        18642,
+        18983,
+        19156,
+        19501,
+        19673,
+        19844,
+        19845,
+        20540,
+        20709,
+        21238
+      ],
+      "input_path": "downloads/pvdaq-subdaily/diagnostic-inputs/14527.csv",
+      "input_sha256": "56efd272ee74db32a89c05b1c631704ea92a479bc92899a0591ad3f1040f9079"
+    },
+    {
+      "system_id": 14530,
+      "index_first": "1/1/2014 0:00",
+      "index_last": "6/20/2019 23:50",
+      "metadata_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/system_metadata/14530_system_metadata.json",
+      "context": {
+        "lat": "33.76816",
+        "lon": "-117.77159",
+        "capacity_kw": "6.94",
+        "timezone": "America/Los_Angeles"
+      },
+      "average_ac_channels": [
+        {
+          "column": "ac_power_inv_30223",
+          "metric_id": 160597,
+          "sensor_name": "2002127401_ac_power",
+          "common_name": "AC power",
+          "raw_units": "kW",
+          "units": "kW",
+          "calc_scale": 1.0,
+          "calc_offset": 0.0,
+          "calc_details": null,
+          "aggregation_type": "avg",
+          "source_type": "INVERTER",
+          "source_id": 30223,
+          "comments": "PVDB_API_HID=2002127401",
+          "offline": true
+        }
+      ],
+      "alignment": "L",
+      "source_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14530/year=2019/14530_ac_20190101_20190620_corrected.csv",
+      "may": {
+        "rows": 5233,
+        "present_ac_rows": 5233,
+        "dates": 31,
+        "gap_seconds_counts": {
+          "300.0": 5201,
+          "36900.0": 5,
+          "36600.0": 5,
+          "37200.0": 3,
+          "35400.0": 3,
+          "35100.0": 3,
+          "34800.0": 3,
+          "35700.0": 2
+        },
+        "median_gap_seconds": 300.0,
+        "negative_ac_rows": 1,
+        "first": "2019-05-01 00:00:00",
+        "last": "2019-05-31 23:55:00"
+      },
+      "utc_offset_hours": -7.0,
+      "observed_rows": 5233,
+      "expected_month_intervals": 8928,
+      "absent_month_intervals": 3695,
+      "duplicate_timestamps": 0,
+      "empty_ac_omissions": [],
+      "negative_ac_count": 1,
+      "first_negative": {
+        "source_line": 18344,
+        "timestamp": "2019-05-10 12:50:00",
+        "value": "-1000000.0",
+        "diagnostic_csv_row": 1526
+      },
+      "negative_source_lines": [
+        18344
+      ],
+      "input_path": "downloads/pvdaq-subdaily/diagnostic-inputs/14530.csv",
+      "input_sha256": "598b7332817b7b987106fb427f460cb101460eadb7a84c3d92995b16136be0eb"
+    },
+    {
+      "system_id": 14531,
+      "index_first": "1/1/2014 0:00",
+      "index_last": "6/20/2019 23:50",
+      "metadata_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/system_metadata/14531_system_metadata.json",
+      "context": {
+        "lat": "33.71185",
+        "lon": "-117.90075",
+        "capacity_kw": "5.4",
+        "timezone": "America/Los_Angeles"
+      },
+      "average_ac_channels": [
+        {
+          "column": "ac_power_inv_30224",
+          "metric_id": 160607,
+          "sensor_name": "17957_ac_power",
+          "common_name": "AC power",
+          "raw_units": "kW",
+          "units": "kW",
+          "calc_scale": 1.0,
+          "calc_offset": 0.0,
+          "calc_details": null,
+          "aggregation_type": "avg",
+          "source_type": "INVERTER",
+          "source_id": 30224,
+          "comments": "PVDB_API_HID=17957",
+          "offline": true
+        }
+      ],
+      "alignment": "L",
+      "source_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14531/year=2019/14531_ac_20190101_20190620_corrected.csv",
+      "may": {
+        "rows": 5383,
+        "present_ac_rows": 5383,
+        "dates": 31,
+        "gap_seconds_counts": {
+          "300.0": 5351,
+          "33600.0": 6,
+          "35700.0": 4,
+          "35400.0": 4,
+          "35100.0": 4,
+          "33900.0": 4,
+          "36000.0": 2,
+          "34500.0": 2
+        },
+        "median_gap_seconds": 300.0,
+        "negative_ac_rows": 13,
+        "first": "2019-05-01 00:00:00",
+        "last": "2019-05-31 23:55:00"
+      },
+      "utc_offset_hours": -7.0,
+      "observed_rows": 5383,
+      "expected_month_intervals": 8928,
+      "absent_month_intervals": 3545,
+      "duplicate_timestamps": 0,
+      "empty_ac_omissions": [],
+      "negative_ac_count": 13,
+      "first_negative": {
+        "source_line": 17347,
+        "timestamp": "2019-05-01 12:45:00",
+        "value": "-1000000.0",
+        "diagnostic_csv_row": 37
+      },
+      "negative_source_lines": [
+        17347,
+        18367,
+        18709,
+        19224,
+        19398,
+        19743,
+        19913,
+        19914,
+        20611,
+        20787,
+        21318,
+        21673,
+        21674
+      ],
+      "input_path": "downloads/pvdaq-subdaily/diagnostic-inputs/14531.csv",
+      "input_sha256": "3dcf95feb656f4edc098d9c4e163ecbb1f2c41a9afc58f6703d46d2e19d368e0"
+    },
+    {
+      "system_id": 14532,
+      "index_first": "1/1/2014 0:00",
+      "index_last": "6/20/2019 23:50",
+      "metadata_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/system_metadata/14532_system_metadata.json",
+      "context": {
+        "lat": "33.73603",
+        "lon": "-117.8589",
+        "capacity_kw": "3.77",
+        "timezone": "America/Los_Angeles"
+      },
+      "average_ac_channels": [
+        {
+          "column": "ac_power_inv_30225",
+          "metric_id": 160617,
+          "sensor_name": "134380_ac_power",
+          "common_name": "AC power",
+          "raw_units": "kW",
+          "units": "kW",
+          "calc_scale": 1.0,
+          "calc_offset": 0.0,
+          "calc_details": null,
+          "aggregation_type": "avg",
+          "source_type": "INVERTER",
+          "source_id": 30225,
+          "comments": "PVDB_API_HID=134380",
+          "offline": true
+        }
+      ],
+      "alignment": "L",
+      "source_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14532/year=2019/14532_ac_20190101_20190620_corrected.csv",
+      "may": {
+        "rows": 5326,
+        "present_ac_rows": 5326,
+        "dates": 31,
+        "gap_seconds_counts": {
+          "300.0": 5294,
+          "36000.0": 5,
+          "34500.0": 4,
+          "34200.0": 4,
+          "33900.0": 4,
+          "36300.0": 3,
+          "36600.0": 3,
+          "35700.0": 3
+        },
+        "median_gap_seconds": 300.0,
+        "negative_ac_rows": 7,
+        "first": "2019-05-01 00:00:00",
+        "last": "2019-05-31 23:55:00"
+      },
+      "utc_offset_hours": -7.0,
+      "observed_rows": 5326,
+      "expected_month_intervals": 8928,
+      "absent_month_intervals": 3602,
+      "duplicate_timestamps": 0,
+      "empty_ac_omissions": [],
+      "negative_ac_count": 7,
+      "first_negative": {
+        "source_line": 17564,
+        "timestamp": "2019-05-04 12:55:00",
+        "value": "-1000000.0",
+        "diagnostic_csv_row": 541
+      },
+      "negative_source_lines": [
+        17564,
+        18239,
+        18574,
+        19258,
+        20114,
+        21688,
+        22216
+      ],
+      "input_path": "downloads/pvdaq-subdaily/diagnostic-inputs/14532.csv",
+      "input_sha256": "1bb5ffa84662dcdaf6b01bec51b38196c3a7b97946eafc395ae191a3524cd59c"
+    },
+    {
+      "system_id": 14535,
+      "index_first": "1/1/2014 0:00",
+      "index_last": "6/20/2019 23:45",
+      "metadata_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/system_metadata/14535_system_metadata.json",
+      "context": {
+        "lat": "33.7681",
+        "lon": "-117.80548",
+        "capacity_kw": "7.21",
+        "timezone": "America/Los_Angeles"
+      },
+      "average_ac_channels": [
+        {
+          "column": "ac_power_inv_30228",
+          "metric_id": 160645,
+          "sensor_name": "2002260685_ac_power",
+          "common_name": "AC power",
+          "raw_units": "kW",
+          "units": "kW",
+          "calc_scale": 1.0,
+          "calc_offset": 0.0,
+          "calc_details": null,
+          "aggregation_type": "avg",
+          "source_type": "INVERTER",
+          "source_id": 30228,
+          "comments": "PVDB_API_HID=2002260685",
+          "offline": true
+        }
+      ],
+      "alignment": "L",
+      "source_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14535/year=2019/14535_ac_20190101_20190620_corrected.csv",
+      "may": {
+        "rows": 5234,
+        "present_ac_rows": 5234,
+        "dates": 31,
+        "gap_seconds_counts": {
+          "300.0": 5201,
+          "36600.0": 7,
+          "35100.0": 4,
+          "34800.0": 4,
+          "34500.0": 4,
+          "36900.0": 3,
+          "37200.0": 2,
+          "37500.0": 2
+        },
+        "median_gap_seconds": 300.0,
+        "negative_ac_rows": 1,
+        "first": "2019-05-01 00:00:00",
+        "last": "2019-05-31 23:55:00"
+      },
+      "utc_offset_hours": -7.0,
+      "observed_rows": 5234,
+      "expected_month_intervals": 8928,
+      "absent_month_intervals": 3694,
+      "duplicate_timestamps": 0,
+      "empty_ac_omissions": [],
+      "negative_ac_count": 1,
+      "first_negative": {
+        "source_line": 17381,
+        "timestamp": "2019-05-04 13:00:00",
+        "value": "-1000000.0",
+        "diagnostic_csv_row": 534
+      },
+      "negative_source_lines": [
+        17381
+      ],
+      "input_path": "downloads/pvdaq-subdaily/diagnostic-inputs/14535.csv",
+      "input_sha256": "7e393e6f8cedb1e78796483f1ca0d777862ea00f2186a181495c9cc06cf73753"
+    },
+    {
+      "system_id": 14536,
+      "index_first": "1/1/2014 0:00",
+      "index_last": "6/20/2019 23:50",
+      "metadata_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/system_metadata/14536_system_metadata.json",
+      "context": {
+        "lat": "33.76847",
+        "lon": "-117.82252",
+        "capacity_kw": "7.86",
+        "timezone": "America/Los_Angeles"
+      },
+      "average_ac_channels": [
+        {
+          "column": "ac_power_inv_30229",
+          "metric_id": 160653,
+          "sensor_name": "839132039_ac_power",
+          "common_name": "AC power",
+          "raw_units": "kW",
+          "units": "kW",
+          "calc_scale": 1.0,
+          "calc_offset": 0.0,
+          "calc_details": null,
+          "aggregation_type": "avg",
+          "source_type": "INVERTER",
+          "source_id": 30229,
+          "comments": "PVDB_API_HID=839132039",
+          "offline": true
+        }
+      ],
+      "alignment": "L",
+      "source_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14536/year=2019/14536_ac_20190101_20190620_corrected.csv",
+      "may": {
+        "rows": 5052,
+        "present_ac_rows": 5052,
+        "dates": 31,
+        "gap_seconds_counts": {
+          "300.0": 4982,
+          "600.0": 24,
+          "900.0": 11,
+          "37800.0": 6,
+          "36000.0": 5,
+          "38400.0": 4,
+          "36900.0": 3,
+          "36600.0": 3
+        },
+        "median_gap_seconds": 300.0,
+        "negative_ac_rows": 0,
+        "first": "2019-05-01 00:00:00",
+        "last": "2019-05-31 23:55:00"
+      },
+      "utc_offset_hours": -7.0,
+      "observed_rows": 5052,
+      "expected_month_intervals": 8928,
+      "absent_month_intervals": 3876,
+      "duplicate_timestamps": 0,
+      "empty_ac_omissions": [],
+      "negative_ac_count": 0,
+      "first_negative": null,
+      "negative_source_lines": [],
+      "input_path": "downloads/pvdaq-subdaily/diagnostic-inputs/14536.csv",
+      "input_sha256": "02b3ee9543549532482c8b9a761b5b23a45bceaddc9672fbcbe84dd5e58836d7"
+    },
+    {
+      "system_id": 14539,
+      "index_first": "1/1/2014 0:00",
+      "index_last": "6/20/2019 23:50",
+      "metadata_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/system_metadata/14539_system_metadata.json",
+      "context": {
+        "lat": "33.76994",
+        "lon": "-117.81311",
+        "capacity_kw": "8.11",
+        "timezone": "America/Los_Angeles"
+      },
+      "average_ac_channels": [
+        {
+          "column": "ac_power_inv_30232",
+          "metric_id": 160675,
+          "sensor_name": "839149470_ac_power",
+          "common_name": "AC power",
+          "raw_units": "kW",
+          "units": "kW",
+          "calc_scale": 1.0,
+          "calc_offset": 0.0,
+          "calc_details": null,
+          "aggregation_type": "avg",
+          "source_type": "INVERTER",
+          "source_id": 30232,
+          "comments": "PVDB_API_HID=839149470",
+          "offline": true
+        }
+      ],
+      "alignment": "L",
+      "source_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14539/year=2019/14539_ac_20190101_20190620_corrected.csv",
+      "may": {
+        "rows": 5104,
+        "present_ac_rows": 5104,
+        "dates": 31,
+        "gap_seconds_counts": {
+          "300.0": 5065,
+          "600.0": 5,
+          "36000.0": 4,
+          "38100.0": 3,
+          "37200.0": 3,
+          "38700.0": 3,
+          "37800.0": 3,
+          "36900.0": 3
+        },
+        "median_gap_seconds": 300.0,
+        "negative_ac_rows": 0,
+        "first": "2019-05-01 00:00:00",
+        "last": "2019-05-31 23:55:00"
+      },
+      "utc_offset_hours": -7.0,
+      "observed_rows": 5104,
+      "expected_month_intervals": 8928,
+      "absent_month_intervals": 3824,
+      "duplicate_timestamps": 0,
+      "empty_ac_omissions": [],
+      "negative_ac_count": 0,
+      "first_negative": null,
+      "negative_source_lines": [],
+      "input_path": "downloads/pvdaq-subdaily/diagnostic-inputs/14539.csv",
+      "input_sha256": "c5b7bda53ba00e248f9d5d4082681e24febcbbdbb9b9c39114162b28ab59e461"
+    },
+    {
+      "system_id": 14540,
+      "index_first": "1/1/2014 0:00",
+      "index_last": "6/20/2019 23:50",
+      "metadata_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/system_metadata/14540_system_metadata.json",
+      "context": {
+        "lat": "33.74546",
+        "lon": "-117.82033",
+        "capacity_kw": "8.05",
+        "timezone": "America/Los_Angeles"
+      },
+      "average_ac_channels": [
+        {
+          "column": "ac_power_inv_30233",
+          "metric_id": 160688,
+          "sensor_name": "839153438_ac_power",
+          "common_name": "AC power",
+          "raw_units": "kW",
+          "units": "kW",
+          "calc_scale": 1.0,
+          "calc_offset": 0.0,
+          "calc_details": null,
+          "aggregation_type": "avg",
+          "source_type": "INVERTER",
+          "source_id": 30233,
+          "comments": "PVDB_API_HID=839153438",
+          "offline": true
+        }
+      ],
+      "alignment": "L",
+      "source_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14540/year=2019/14540_ac_20190101_20190620_corrected.csv",
+      "may": {
+        "rows": 5053,
+        "present_ac_rows": 5053,
+        "dates": 31,
+        "gap_seconds_counts": {
+          "300.0": 5000,
+          "600.0": 15,
+          "38700.0": 4,
+          "900.0": 4,
+          "35700.0": 4,
+          "39300.0": 3,
+          "38400.0": 3,
+          "37500.0": 3
+        },
+        "median_gap_seconds": 300.0,
+        "negative_ac_rows": 0,
+        "first": "2019-05-01 00:00:00",
+        "last": "2019-05-31 23:55:00"
+      },
+      "utc_offset_hours": -7.0,
+      "observed_rows": 5053,
+      "expected_month_intervals": 8928,
+      "absent_month_intervals": 3875,
+      "duplicate_timestamps": 0,
+      "empty_ac_omissions": [],
+      "negative_ac_count": 0,
+      "first_negative": null,
+      "negative_source_lines": [],
+      "input_path": "downloads/pvdaq-subdaily/diagnostic-inputs/14540.csv",
+      "input_sha256": "faeeca7ec19cf6348abf86f217694cb425eba6d740c1d45e68a718abc10b4795"
+    },
+    {
+      "system_id": 14544,
+      "index_first": "1/1/2014 0:00",
+      "index_last": "5/29/2019 12:40",
+      "metadata_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/system_metadata/14544_system_metadata.json",
+      "context": {
+        "lat": "33.76801",
+        "lon": "-117.77933",
+        "capacity_kw": "3.78",
+        "timezone": "America/Los_Angeles"
+      },
+      "average_ac_channels": [
+        {
+          "column": "ac_power_inv_30241",
+          "metric_id": 160766,
+          "sensor_name": "105677_ac_power",
+          "common_name": "AC power",
+          "raw_units": "kW",
+          "units": "kW",
+          "calc_scale": 1.0,
+          "calc_offset": 0.0,
+          "calc_details": null,
+          "aggregation_type": "avg",
+          "source_type": "INVERTER",
+          "source_id": 30241,
+          "comments": "PVDB_API_HID=105677",
+          "offline": true
+        }
+      ],
+      "alignment": "L",
+      "source_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14544/year=2019/14544_ac_20190101_20190529_corrected.csv",
+      "may": {
+        "rows": 4834,
+        "present_ac_rows": 4834,
+        "dates": 29,
+        "gap_seconds_counts": {
+          "300.0": 4804,
+          "36300.0": 6,
+          "36000.0": 5,
+          "34800.0": 3,
+          "34200.0": 3,
+          "36600.0": 2,
+          "35700.0": 2,
+          "35400.0": 2
+        },
+        "median_gap_seconds": 300.0,
+        "negative_ac_rows": 7,
+        "first": "2019-05-01 00:00:00",
+        "last": "2019-05-29 12:40:00"
+      },
+      "utc_offset_hours": -7.0,
+      "observed_rows": 4834,
+      "expected_month_intervals": 8928,
+      "absent_month_intervals": 4094,
+      "duplicate_timestamps": 0,
+      "empty_ac_omissions": [],
+      "negative_ac_count": 7,
+      "first_negative": {
+        "source_line": 17429,
+        "timestamp": "2019-05-01 12:50:00",
+        "value": "-1000000.0",
+        "diagnostic_csv_row": 37
+      },
+      "negative_source_lines": [
+        17429,
+        17934,
+        18102,
+        18607,
+        20996,
+        22048,
+        22225
+      ],
+      "input_path": "downloads/pvdaq-subdaily/diagnostic-inputs/14544.csv",
+      "input_sha256": "65686e41fa189b7127d04b76a0752d717e74daeab44b366341aee1c2463ca2ab"
+    },
+    {
+      "system_id": 14546,
+      "index_first": "10/16/2014 17:10",
+      "index_last": "6/20/2019 23:50",
+      "metadata_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/system_metadata/14546_system_metadata.json",
+      "context": {
+        "lat": "33.77268",
+        "lon": "-117.77746",
+        "capacity_kw": "5.06",
+        "timezone": "America/Los_Angeles"
+      },
+      "average_ac_channels": [
+        {
+          "column": "ac_power_inv_30246",
+          "metric_id": 160814,
+          "sensor_name": "2007315568_ac_power",
+          "common_name": "AC power",
+          "raw_units": "kW",
+          "units": "kW",
+          "calc_scale": 1.0,
+          "calc_offset": 0.0,
+          "calc_details": null,
+          "aggregation_type": "avg",
+          "source_type": "INVERTER",
+          "source_id": 30246,
+          "comments": "PVDB_API_HID=2007315568",
+          "offline": true
+        }
+      ],
+      "alignment": "L",
+      "source_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14546/year=2019/14546_ac_20190101_20190620_corrected.csv",
+      "may": {
+        "rows": 5203,
+        "present_ac_rows": 5203,
+        "dates": 31,
+        "gap_seconds_counts": {
+          "300.0": 5171,
+          "37200.0": 5,
+          "36900.0": 5,
+          "35700.0": 4,
+          "35100.0": 4,
+          "36000.0": 3,
+          "37500.0": 2,
+          "37800.0": 2
+        },
+        "median_gap_seconds": 300.0,
+        "negative_ac_rows": 0,
+        "first": "2019-05-01 00:00:00",
+        "last": "2019-05-31 23:55:00"
+      },
+      "utc_offset_hours": -7.0,
+      "observed_rows": 5203,
+      "expected_month_intervals": 8928,
+      "absent_month_intervals": 3725,
+      "duplicate_timestamps": 0,
+      "empty_ac_omissions": [],
+      "negative_ac_count": 0,
+      "first_negative": null,
+      "negative_source_lines": [],
+      "input_path": "downloads/pvdaq-subdaily/diagnostic-inputs/14546.csv",
+      "input_sha256": "174e0640d9cf975081e00c895e0f596e70b013db951c209627bd19e319b3cbe0"
+    },
+    {
+      "system_id": 14550,
+      "index_first": "1/1/2014 0:00",
+      "index_last": "6/20/2019 23:50",
+      "metadata_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/system_metadata/14550_system_metadata.json",
+      "context": {
+        "lat": "33.72463",
+        "lon": "-117.88905",
+        "capacity_kw": "2.86",
+        "timezone": "America/Los_Angeles"
+      },
+      "average_ac_channels": [
+        {
+          "column": "ac_power_inv_30253",
+          "metric_id": 160884,
+          "sensor_name": "663013_ac_power",
+          "common_name": "AC power",
+          "raw_units": "kW",
+          "units": "kW",
+          "calc_scale": 1.0,
+          "calc_offset": 0.0,
+          "calc_details": null,
+          "aggregation_type": "avg",
+          "source_type": "INVERTER",
+          "source_id": 30253,
+          "comments": "PVDB_API_HID=663013",
+          "offline": true
+        }
+      ],
+      "alignment": "L",
+      "source_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14550/year=2019/14550_ac_20190101_20190620_corrected.csv",
+      "may": {
+        "rows": 5302,
+        "present_ac_rows": 5302,
+        "dates": 31,
+        "gap_seconds_counts": {
+          "300.0": 5270,
+          "36300.0": 7,
+          "34200.0": 4,
+          "36600.0": 3,
+          "36000.0": 3,
+          "35100.0": 3,
+          "34500.0": 3,
+          "33900.0": 3
+        },
+        "median_gap_seconds": 300.0,
+        "negative_ac_rows": 4,
+        "first": "2019-05-01 00:00:00",
+        "last": "2019-05-31 23:55:00"
+      },
+      "utc_offset_hours": -7.0,
+      "observed_rows": 5302,
+      "expected_month_intervals": 8928,
+      "absent_month_intervals": 3626,
+      "duplicate_timestamps": 0,
+      "empty_ac_omissions": [],
+      "negative_ac_count": 4,
+      "first_negative": {
+        "source_line": 17742,
+        "timestamp": "2019-05-05 13:05:00",
+        "value": "-1000000.0",
+        "diagnostic_csv_row": 709
+      },
+      "negative_source_lines": [
+        17742,
+        19939,
+        20112,
+        22029
+      ],
+      "input_path": "downloads/pvdaq-subdaily/diagnostic-inputs/14550.csv",
+      "input_sha256": "0f6a70c8df4949dc6267830544328ca3383cff406454c040b8b996bda76fcbf5"
+    },
+    {
+      "system_id": 14552,
+      "index_first": "10/24/2014 18:20",
+      "index_last": "6/20/2019 23:50",
+      "metadata_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/system_metadata/14552_system_metadata.json",
+      "context": {
+        "lat": "33.7662",
+        "lon": "-117.795",
+        "capacity_kw": "10.71",
+        "timezone": "America/Los_Angeles"
+      },
+      "average_ac_channels": [
+        {
+          "column": "ac_power_inv_30256",
+          "metric_id": 160912,
+          "sensor_name": "839216737_ac_power",
+          "common_name": "AC power",
+          "raw_units": "kW",
+          "units": "kW",
+          "calc_scale": 1.0,
+          "calc_offset": 0.0,
+          "calc_details": null,
+          "aggregation_type": "avg",
+          "source_type": "INVERTER",
+          "source_id": 30256,
+          "comments": "PVDB_API_HID=839216737",
+          "offline": true
+        }
+      ],
+      "alignment": "L",
+      "source_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14552/year=2019/14552_ac_20190101_20190620_corrected.csv",
+      "may": {
+        "rows": 5056,
+        "present_ac_rows": 5056,
+        "dates": 31,
+        "gap_seconds_counts": {
+          "300.0": 4989,
+          "600.0": 20,
+          "900.0": 8,
+          "37800.0": 4,
+          "38100.0": 4,
+          "1200.0": 4,
+          "36600.0": 4,
+          "38400.0": 3
+        },
+        "median_gap_seconds": 300.0,
+        "negative_ac_rows": 1,
+        "first": "2019-05-01 00:00:00",
+        "last": "2019-05-31 23:55:00"
+      },
+      "utc_offset_hours": -7.0,
+      "observed_rows": 5056,
+      "expected_month_intervals": 8928,
+      "absent_month_intervals": 3872,
+      "duplicate_timestamps": 0,
+      "empty_ac_omissions": [],
+      "negative_ac_count": 1,
+      "first_negative": {
+        "source_line": 19567,
+        "timestamp": "2019-05-22 12:30:00",
+        "value": "-1000000.0",
+        "diagnostic_csv_row": 3425
+      },
+      "negative_source_lines": [
+        19567
+      ],
+      "input_path": "downloads/pvdaq-subdaily/diagnostic-inputs/14552.csv",
+      "input_sha256": "64d93c013caa5c8d3720ad14602a2661f219e350a9677f41b565b907b560dbe5"
+    },
+    {
+      "system_id": 14556,
+      "index_first": "3/21/2014 17:10",
+      "index_last": "6/20/2019 23:50",
+      "metadata_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/system_metadata/14556_system_metadata.json",
+      "context": {
+        "lat": "33.70228",
+        "lon": "-117.89388",
+        "capacity_kw": "3.0",
+        "timezone": "America/Los_Angeles"
+      },
+      "average_ac_channels": [
+        {
+          "column": "ac_power_inv_30264",
+          "metric_id": 160985,
+          "sensor_name": "839061356_ac_power",
+          "common_name": "AC power",
+          "raw_units": "kW",
+          "units": "kW",
+          "calc_scale": 1.0,
+          "calc_offset": 0.0,
+          "calc_details": null,
+          "aggregation_type": "avg",
+          "source_type": "INVERTER",
+          "source_id": 30264,
+          "comments": "PVDB_API_HID=839061356",
+          "offline": true
+        }
+      ],
+      "alignment": "L",
+      "source_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14556/year=2019/14556_ac_20190101_20190620_corrected.csv",
+      "may": {
+        "rows": 4987,
+        "present_ac_rows": 4987,
+        "dates": 31,
+        "gap_seconds_counts": {
+          "300.0": 4950,
+          "39600.0": 4,
+          "37500.0": 4,
+          "38700.0": 3,
+          "600.0": 3,
+          "38400.0": 2,
+          "39300.0": 2,
+          "37200.0": 2
+        },
+        "median_gap_seconds": 300.0,
+        "negative_ac_rows": 0,
+        "first": "2019-05-01 00:00:00",
+        "last": "2019-05-31 23:55:00"
+      },
+      "utc_offset_hours": -7.0,
+      "observed_rows": 4987,
+      "expected_month_intervals": 8928,
+      "absent_month_intervals": 3941,
+      "duplicate_timestamps": 0,
+      "empty_ac_omissions": [],
+      "negative_ac_count": 0,
+      "first_negative": null,
+      "negative_source_lines": [],
+      "input_path": "downloads/pvdaq-subdaily/diagnostic-inputs/14556.csv",
+      "input_sha256": "f4ad5eea49a6b3d46867d89670b6e90615fbb67a2e5949a956838b81e583dfeb"
+    },
+    {
+      "system_id": 14557,
+      "index_first": "3/3/2014 22:30",
+      "index_last": "6/20/2019 23:50",
+      "metadata_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/system_metadata/14557_system_metadata.json",
+      "context": {
+        "lat": "33.77101",
+        "lon": "-117.79094",
+        "capacity_kw": "5.24",
+        "timezone": "America/Los_Angeles"
+      },
+      "average_ac_channels": [
+        {
+          "column": "ac_power_inv_30265",
+          "metric_id": 160994,
+          "sensor_name": "483517-3G03-4613_ac_power",
+          "common_name": "AC power",
+          "raw_units": "kW",
+          "units": "kW",
+          "calc_scale": 1.0,
+          "calc_offset": 0.0,
+          "calc_details": null,
+          "aggregation_type": "avg",
+          "source_type": "INVERTER",
+          "source_id": 30265,
+          "comments": "PVDB_API_HID=483517-3G03-4613",
+          "offline": true
+        }
+      ],
+      "alignment": "L",
+      "source_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14557/year=2019/14557_ac_20190101_20190620_corrected.csv",
+      "may": {
+        "rows": 5391,
+        "present_ac_rows": 5391,
+        "dates": 31,
+        "gap_seconds_counts": {
+          "300.0": 5359,
+          "35400.0": 6,
+          "33900.0": 6,
+          "33300.0": 6,
+          "35700.0": 3,
+          "35100.0": 3,
+          "36000.0": 2,
+          "34500.0": 2
+        },
+        "median_gap_seconds": 300.0,
+        "negative_ac_rows": 16,
+        "first": "2019-05-01 00:00:00",
+        "last": "2019-05-31 23:55:00"
+      },
+      "utc_offset_hours": -7.0,
+      "observed_rows": 5391,
+      "expected_month_intervals": 8928,
+      "absent_month_intervals": 3537,
+      "duplicate_timestamps": 0,
+      "empty_ac_omissions": [],
+      "negative_ac_count": 16,
+      "first_negative": {
+        "source_line": 17247,
+        "timestamp": "2019-05-01 12:45:00",
+        "value": "-1000000.0",
+        "diagnostic_csv_row": 37
+      },
+      "negative_source_lines": [
+        17247,
+        17757,
+        17758,
+        18269,
+        18951,
+        19124,
+        19298,
+        19642,
+        19815,
+        19988,
+        20339,
+        21221,
+        21577,
+        21578,
+        21931,
+        22466
+      ],
+      "input_path": "downloads/pvdaq-subdaily/diagnostic-inputs/14557.csv",
+      "input_sha256": "ea58831e12045fba2982bb7edefadcd523228e682987329a56bcc5cdacb7b8fb"
+    },
+    {
+      "system_id": 14559,
+      "index_first": "4/16/2015 23:30",
+      "index_last": "6/20/2019 23:50",
+      "metadata_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/system_metadata/14559_system_metadata.json",
+      "context": {
+        "lat": "33.71711",
+        "lon": "-117.85799",
+        "capacity_kw": "2.95",
+        "timezone": "America/Los_Angeles"
+      },
+      "average_ac_channels": [
+        {
+          "column": "ac_power_inv_30268",
+          "metric_id": 161026,
+          "sensor_name": "552524-3G96-4713_ac_power",
+          "common_name": "AC power",
+          "raw_units": "kW",
+          "units": "kW",
+          "calc_scale": 1.0,
+          "calc_offset": 0.0,
+          "calc_details": null,
+          "aggregation_type": "avg",
+          "source_type": "INVERTER",
+          "source_id": 30268,
+          "comments": "PVDB_API_HID=552524-3G96-4713",
+          "offline": true
+        }
+      ],
+      "alignment": "L",
+      "source_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14559/year=2019/14559_ac_20190101_20190620_corrected.csv",
+      "may": {
+        "rows": 5167,
+        "present_ac_rows": 5167,
+        "dates": 31,
+        "gap_seconds_counts": {
+          "300.0": 5133,
+          "34800.0": 7,
+          "36300.0": 4,
+          "36000.0": 4,
+          "36900.0": 3,
+          "36600.0": 3,
+          "34500.0": 3,
+          "35700.0": 2
+        },
+        "median_gap_seconds": 300.0,
+        "negative_ac_rows": 8,
+        "first": "2019-05-01 00:00:00",
+        "last": "2019-05-31 23:55:00"
+      },
+      "utc_offset_hours": -7.0,
+      "observed_rows": 5167,
+      "expected_month_intervals": 8928,
+      "absent_month_intervals": 3761,
+      "duplicate_timestamps": 0,
+      "empty_ac_omissions": [],
+      "negative_ac_count": 8,
+      "first_negative": {
+        "source_line": 17229,
+        "timestamp": "2019-05-02 12:50:00",
+        "value": "-1000000.0",
+        "diagnostic_csv_row": 205
+      },
+      "negative_source_lines": [
+        17229,
+        18402,
+        18908,
+        19581,
+        20317,
+        20663,
+        21357,
+        21709
+      ],
+      "input_path": "downloads/pvdaq-subdaily/diagnostic-inputs/14559.csv",
+      "input_sha256": "f9dd5b5ea3283c4f0ace6e682b64d3a63133c6b001362df15bfa026f1d2e8b76"
+    },
+    {
+      "system_id": 14562,
+      "index_first": "9/13/2016 19:45",
+      "index_last": "6/20/2019 23:50",
+      "metadata_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/system_metadata/14562_system_metadata.json",
+      "context": {
+        "lat": "33.72617",
+        "lon": "-117.85895",
+        "capacity_kw": "2.54",
+        "timezone": "America/Los_Angeles"
+      },
+      "average_ac_channels": [
+        {
+          "column": "ac_power_inv_30274",
+          "metric_id": 161089,
+          "sensor_name": "1913056144_ac_power",
+          "common_name": "AC power",
+          "raw_units": "kW",
+          "units": "kW",
+          "calc_scale": 1.0,
+          "calc_offset": 0.0,
+          "calc_details": null,
+          "aggregation_type": "avg",
+          "source_type": "INVERTER",
+          "source_id": 30274,
+          "comments": "PVDB_API_HID=1913056144",
+          "offline": true
+        }
+      ],
+      "alignment": "L",
+      "source_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14562/year=2019/14562_ac_20190101_20190620_corrected.csv",
+      "may": {
+        "rows": 5144,
+        "present_ac_rows": 5142,
+        "dates": 31,
+        "gap_seconds_counts": {
+          "300.0": 5110,
+          "37500.0": 6,
+          "36300.0": 6,
+          "35400.0": 4,
+          "38400.0": 3,
+          "38100.0": 2,
+          "37800.0": 2,
+          "38700.0": 2
+        },
+        "median_gap_seconds": 300.0,
+        "negative_ac_rows": 4,
+        "first": "2019-05-01 00:00:00",
+        "last": "2019-05-31 23:55:00"
+      },
+      "utc_offset_hours": -7.0,
+      "observed_rows": 5142,
+      "expected_month_intervals": 8928,
+      "absent_month_intervals": 3786,
+      "duplicate_timestamps": 0,
+      "empty_ac_omissions": [
+        {
+          "source_line": 18490,
+          "reason": "empty AC cell; absent reading"
+        },
+        {
+          "source_line": 18814,
+          "reason": "empty AC cell; absent reading"
+        }
+      ],
+      "negative_ac_count": 4,
+      "first_negative": {
+        "source_line": 17505,
+        "timestamp": "2019-05-07 13:00:00",
+        "value": "-1000000.0",
+        "diagnostic_csv_row": 1012
+      },
+      "negative_source_lines": [
+        17505,
+        18155,
+        19809,
+        20996
+      ],
+      "input_path": "downloads/pvdaq-subdaily/diagnostic-inputs/14562.csv",
+      "input_sha256": "1c8bfa93bd25e28fb4b3803e5e706fc8d87c36b0584fc94a015256026ebd6366"
+    }
+  ],
+  "fleet_rows": 103732,
+  "fleet_sha256": "1f04b95be19e1e39cf24f43956a4f3f9c30c711d248d7ae44771c69c7ac8e36f"
+}

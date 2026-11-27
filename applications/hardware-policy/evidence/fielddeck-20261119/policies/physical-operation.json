@@ -1,0 +1,17 @@
+{
+  "schema": "policylab.hardware_policy.v1",
+  "id": "physical-operation",
+  "version": "1.0.0",
+  "scope": "physical_operation",
+  "enabled": true,
+  "constraints": [
+    {
+      "id": "work-runtime",
+      "fact": "metric.work_runtime_lower_h",
+      "operator": ">=",
+      "value": 3,
+      "unit": "h"
+    }
+  ],
+  "revision_requirements": {}
+}

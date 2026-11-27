@@ -1,0 +1,4489 @@
+{
+  "schema": "policylab.planted_faults.v1",
+  "plan_commit": "63abdd2d7212aa17d9ba4183dc9146bf1cbd1fcd",
+  "initial_plan_commit": "ee6cac3df1504f720a1170911bc4c44944ffccd4",
+  "source_commit": "63abdd2d7212aa17d9ba4183dc9146bf1cbd1fcd",
+  "node": "v24.18.0",
+  "npm": "11.16.0",
+  "tarball_sha256": "4f23e3674c9d4cceeef28a03a75a5381c16efba0470270a4d2e5256aac9ac3c9",
+  "module_sha256": {
+    "screenCsv.js": "fe6434f5ad2b853971c165a7fc9ca05616726f0a4dec3091b9ae084da0b9cad2",
+    "fleetScreen.js": "f3d69d16edc867ce28d9f3e7c2d3ec834ab3f3f97b7785417e7fb739c8e90ac8",
+    "contextChecks.js": "061ff27e26a8d79ec31c4ad064527ebe4f2f51cf9c70d332a3c49cd72580b2c7",
+    "screenOutcomes.js": "8b9d1d824d1c0e039b5b6ea5fe92e38c1ad7e1406d1ce4eda5ed29e5b09cad72",
+    "csv.js": "ae54dd81a1c6e60e0bdba0b39a2d0d4aab7cfc4bceff9de0677fc49a143b205b"
+  },
+  "selected_systems": [
+    2107,
+    4901
+  ],
+  "selection": {
+    "strict": [],
+    "completeness_only_fallback": [
+      4901
+    ]
+  },
+  "controls": [
+    {
+      "system_id": 2107,
+      "month": "2023-10",
+      "family": "bounty",
+      "channel": "meter_revenue_grade_ac_output_meter_149578",
+      "context": {
+        "lat": 38.996306,
+        "lon": -122.134111,
+        "capacity_kw": 893,
+        "utc_offset_hours": -7
+      },
+      "cadence_minutes": 15,
+      "source_alignment": "L",
+      "time_column": "measured_on",
+      "input": "downloads/planted-faults/inputs/2107.csv",
+      "input_sha256": "999e6c2bb2243209b42d51bd3458941bcf2a127d73a7e09e486632f3a5500905",
+      "lineage": "downloads/planted-faults/inputs/2107.lineage.json",
+      "lineage_sha256": "762fc62c50de34f3669ac26fedd688827b61ecd63a52d3fed9e4e9d21de7e192",
+      "source_urls": [
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/2023-solar-data-prize/2107_OEDI/data/2107_meter_15m_data.csv"
+      ],
+      "rows": 2976,
+      "expected": 2976,
+      "run_key": "2107-control",
+      "findings": [],
+      "checks": [
+        {
+          "id": "DATA_COMPLETENESS",
+          "status": "PASS",
+          "metric": 1,
+          "threshold": 0.95,
+          "requirement": "Any missing interval inside the screening period holds the site, even above the minimum share. Regular spacing and full period coverage are required."
+        },
+        {
+          "id": "DAYLIGHT_FLATLINE",
+          "status": "PASS",
+          "metric": 3,
+          "threshold": 6
+        },
+        {
+          "id": "REPEATED_DAYS",
+          "status": "PASS",
+          "metric": 0,
+          "threshold": 0
+        },
+        {
+          "id": "NIGHT_OUTPUT",
+          "status": "PASS",
+          "metric": 0.001433370660694289,
+          "threshold": 0.20394736842105265
+        },
+        {
+          "id": "PEER_YIELD",
+          "status": "HOLD",
+          "metric": null,
+          "threshold": 1.397,
+          "could_not_check": true
+        },
+        {
+          "id": "COPIED_SERIES",
+          "status": "HOLD",
+          "metric": 0,
+          "threshold": 0,
+          "could_not_check": true
+        }
+      ],
+      "data_checks": {
+        "status": "incomplete",
+        "passed": 4,
+        "run": 4,
+        "total": 5,
+        "finding_count": 0,
+        "unavailable_checks": [
+          "COPIED_SERIES"
+        ]
+      },
+      "eligible_strict": true,
+      "selected": true
+    },
+    {
+      "system_id": 4901,
+      "month": "2017-09",
+      "family": "nist",
+      "channel": "ac_power_inv_14537",
+      "context": {
+        "lat": 39.1385,
+        "lon": -77.2155,
+        "capacity_kw": 242.5,
+        "utc_offset_hours": -5
+      },
+      "cadence_minutes": 1,
+      "source_alignment": "L",
+      "time_column": "measured_on",
+      "input": "downloads/planted-faults/inputs/4901.csv",
+      "input_sha256": "63cc62957d1468f35d0bdc47185361585ae96ac352b0163c035bc599e2c739a6",
+      "lineage": "downloads/planted-faults/inputs/4901.lineage.json",
+      "lineage_sha256": "04394cd6483127eb3b66e73a0229c4e797aef42bf79baaeae94673868be29553",
+      "source_urls": [
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=1/system_4901__date_2017_09_01.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=10/system_4901__date_2017_09_10.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=11/system_4901__date_2017_09_11.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=12/system_4901__date_2017_09_12.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=13/system_4901__date_2017_09_13.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=14/system_4901__date_2017_09_14.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=15/system_4901__date_2017_09_15.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=16/system_4901__date_2017_09_16.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=17/system_4901__date_2017_09_17.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=18/system_4901__date_2017_09_18.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=19/system_4901__date_2017_09_19.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=2/system_4901__date_2017_09_02.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=20/system_4901__date_2017_09_20.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=21/system_4901__date_2017_09_21.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=22/system_4901__date_2017_09_22.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=23/system_4901__date_2017_09_23.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=24/system_4901__date_2017_09_24.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=25/system_4901__date_2017_09_25.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=26/system_4901__date_2017_09_26.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=27/system_4901__date_2017_09_27.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=28/system_4901__date_2017_09_28.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=29/system_4901__date_2017_09_29.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=3/system_4901__date_2017_09_03.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=30/system_4901__date_2017_09_30.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=4/system_4901__date_2017_09_04.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=5/system_4901__date_2017_09_05.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=6/system_4901__date_2017_09_06.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=7/system_4901__date_2017_09_07.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=8/system_4901__date_2017_09_08.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=9/system_4901__date_2017_09_09.csv"
+      ],
+      "rows": 43149,
+      "expected": 43200,
+      "run_key": "4901-control",
+      "findings": [
+        "DATA_COMPLETENESS: The file is incomplete: 51 internal interval readings are missing. Checks on missing readings cannot clear them."
+      ],
+      "checks": [
+        {
+          "id": "DATA_COMPLETENESS",
+          "status": "HOLD",
+          "metric": 0.9988194444444445,
+          "threshold": 0.95,
+          "requirement": "Any missing interval inside the screening period holds the site, even above the minimum share. Regular spacing and full period coverage are required."
+        },
+        {
+          "id": "DAYLIGHT_FLATLINE",
+          "status": "PASS",
+          "metric": 4,
+          "threshold": 6
+        },
+        {
+          "id": "REPEATED_DAYS",
+          "status": "PASS",
+          "metric": 0,
+          "threshold": 0
+        },
+        {
+          "id": "NIGHT_OUTPUT",
+          "status": "PASS",
+          "metric": 0,
+          "threshold": 0.19713541666666667
+        },
+        {
+          "id": "PEER_YIELD",
+          "status": "HOLD",
+          "metric": null,
+          "threshold": 1.397,
+          "could_not_check": true
+        },
+        {
+          "id": "COPIED_SERIES",
+          "status": "HOLD",
+          "metric": 0,
+          "threshold": 0,
+          "could_not_check": true
+        }
+      ],
+      "data_checks": {
+        "status": "findings",
+        "passed": 3,
+        "run": 4,
+        "total": 5,
+        "finding_count": 1,
+        "unavailable_checks": [
+          "COPIED_SERIES"
+        ]
+      },
+      "eligible_strict": false,
+      "selected": true
+    },
+    {
+      "system_id": 4902,
+      "month": "2017-09",
+      "family": "nist",
+      "channel": "ac_power_inv_14538",
+      "context": {
+        "lat": 39.1319,
+        "lon": -77.2141,
+        "capacity_kw": 270.7,
+        "utc_offset_hours": -5
+      },
+      "cadence_minutes": 1,
+      "source_alignment": "L",
+      "time_column": "measured_on",
+      "input": "downloads/planted-faults/inputs/4902.csv",
+      "input_sha256": "c6e205ddd82768592e752048b5571022c4137eb7d54bd004a333bb50c5faffb2",
+      "lineage": "downloads/planted-faults/inputs/4902.lineage.json",
+      "lineage_sha256": "fb7683a25fce5bd75e88839d59d8beb96bbe0f0a80615e5451d37a8d8999c5bd",
+      "source_urls": [
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4902/year=2017/month=9/day=1/system_4902__date_2017_09_01.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4902/year=2017/month=9/day=10/system_4902__date_2017_09_10.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4902/year=2017/month=9/day=11/system_4902__date_2017_09_11.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4902/year=2017/month=9/day=12/system_4902__date_2017_09_12.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4902/year=2017/month=9/day=13/system_4902__date_2017_09_13.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4902/year=2017/month=9/day=14/system_4902__date_2017_09_14.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4902/year=2017/month=9/day=15/system_4902__date_2017_09_15.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4902/year=2017/month=9/day=16/system_4902__date_2017_09_16.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4902/year=2017/month=9/day=17/system_4902__date_2017_09_17.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4902/year=2017/month=9/day=18/system_4902__date_2017_09_18.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4902/year=2017/month=9/day=19/system_4902__date_2017_09_19.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4902/year=2017/month=9/day=2/system_4902__date_2017_09_02.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4902/year=2017/month=9/day=20/system_4902__date_2017_09_20.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4902/year=2017/month=9/day=21/system_4902__date_2017_09_21.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4902/year=2017/month=9/day=22/system_4902__date_2017_09_22.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4902/year=2017/month=9/day=23/system_4902__date_2017_09_23.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4902/year=2017/month=9/day=24/system_4902__date_2017_09_24.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4902/year=2017/month=9/day=25/system_4902__date_2017_09_25.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4902/year=2017/month=9/day=26/system_4902__date_2017_09_26.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4902/year=2017/month=9/day=27/system_4902__date_2017_09_27.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4902/year=2017/month=9/day=28/system_4902__date_2017_09_28.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4902/year=2017/month=9/day=29/system_4902__date_2017_09_29.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4902/year=2017/month=9/day=3/system_4902__date_2017_09_03.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4902/year=2017/month=9/day=30/system_4902__date_2017_09_30.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4902/year=2017/month=9/day=4/system_4902__date_2017_09_04.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4902/year=2017/month=9/day=5/system_4902__date_2017_09_05.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4902/year=2017/month=9/day=6/system_4902__date_2017_09_06.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4902/year=2017/month=9/day=7/system_4902__date_2017_09_07.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4902/year=2017/month=9/day=8/system_4902__date_2017_09_08.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4902/year=2017/month=9/day=9/system_4902__date_2017_09_09.csv"
+      ],
+      "rows": 43178,
+      "expected": 43200,
+      "run_key": "4902-control",
+      "findings": [
+        "DATA_READINGS: 5 readings were not usable: negative or placeholder values, blank or non-numeric cells; rows 26324-26328. These intervals are missing for this site; no energy or zero readings were substituted.",
+        "DATA_COMPLETENESS: The file is incomplete: 27 internal interval readings are missing. Checks on missing readings cannot clear them."
+      ],
+      "checks": [
+        {
+          "id": "DATA_COMPLETENESS",
+          "status": "HOLD",
+          "metric": 0.999375,
+          "threshold": 0.95,
+          "requirement": "Any missing interval inside the screening period holds the site, even above the minimum share. Regular spacing and full period coverage are required."
+        },
+        {
+          "id": "DAYLIGHT_FLATLINE",
+          "status": "PASS",
+          "metric": 4,
+          "threshold": 6
+        },
+        {
+          "id": "REPEATED_DAYS",
+          "status": "PASS",
+          "metric": 0,
+          "threshold": 0
+        },
+        {
+          "id": "NIGHT_OUTPUT",
+          "status": "PASS",
+          "metric": 0,
+          "threshold": 0.1972450657894737
+        },
+        {
+          "id": "PEER_YIELD",
+          "status": "HOLD",
+          "metric": null,
+          "threshold": 1.397,
+          "could_not_check": true
+        },
+        {
+          "id": "COPIED_SERIES",
+          "status": "HOLD",
+          "metric": 0,
+          "threshold": 0,
+          "could_not_check": true
+        }
+      ],
+      "data_checks": {
+        "status": "findings",
+        "passed": 3,
+        "run": 4,
+        "total": 5,
+        "finding_count": 2,
+        "unavailable_checks": [
+          "COPIED_SERIES"
+        ]
+      },
+      "eligible_strict": false,
+      "selected": false
+    },
+    {
+      "system_id": 4903,
+      "month": "2017-09",
+      "family": "nist",
+      "channel": "ac_power_inv_14539",
+      "context": {
+        "lat": 39.1354,
+        "lon": -77.2156,
+        "capacity_kw": 73.7,
+        "utc_offset_hours": -5
+      },
+      "cadence_minutes": 1,
+      "source_alignment": "L",
+      "time_column": "measured_on",
+      "input": "downloads/planted-faults/inputs/4903.csv",
+      "input_sha256": "8357aa9db58d28d6d141711401621e97ed0ce0a6451eb6f0ca53d67e321fe33f",
+      "lineage": "downloads/planted-faults/inputs/4903.lineage.json",
+      "lineage_sha256": "aa7932083eee1f1d01809086b203be4ac89bd91aecf8de530b800dae21192fbe",
+      "source_urls": [
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4903/year=2017/month=9/day=1/system_4903__date_2017_09_01.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4903/year=2017/month=9/day=10/system_4903__date_2017_09_10.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4903/year=2017/month=9/day=11/system_4903__date_2017_09_11.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4903/year=2017/month=9/day=12/system_4903__date_2017_09_12.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4903/year=2017/month=9/day=13/system_4903__date_2017_09_13.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4903/year=2017/month=9/day=14/system_4903__date_2017_09_14.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4903/year=2017/month=9/day=15/system_4903__date_2017_09_15.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4903/year=2017/month=9/day=16/system_4903__date_2017_09_16.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4903/year=2017/month=9/day=17/system_4903__date_2017_09_17.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4903/year=2017/month=9/day=18/system_4903__date_2017_09_18.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4903/year=2017/month=9/day=19/system_4903__date_2017_09_19.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4903/year=2017/month=9/day=2/system_4903__date_2017_09_02.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4903/year=2017/month=9/day=20/system_4903__date_2017_09_20.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4903/year=2017/month=9/day=21/system_4903__date_2017_09_21.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4903/year=2017/month=9/day=22/system_4903__date_2017_09_22.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4903/year=2017/month=9/day=23/system_4903__date_2017_09_23.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4903/year=2017/month=9/day=24/system_4903__date_2017_09_24.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4903/year=2017/month=9/day=25/system_4903__date_2017_09_25.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4903/year=2017/month=9/day=26/system_4903__date_2017_09_26.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4903/year=2017/month=9/day=27/system_4903__date_2017_09_27.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4903/year=2017/month=9/day=28/system_4903__date_2017_09_28.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4903/year=2017/month=9/day=29/system_4903__date_2017_09_29.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4903/year=2017/month=9/day=3/system_4903__date_2017_09_03.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4903/year=2017/month=9/day=30/system_4903__date_2017_09_30.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4903/year=2017/month=9/day=4/system_4903__date_2017_09_04.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4903/year=2017/month=9/day=5/system_4903__date_2017_09_05.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4903/year=2017/month=9/day=6/system_4903__date_2017_09_06.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4903/year=2017/month=9/day=7/system_4903__date_2017_09_07.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4903/year=2017/month=9/day=8/system_4903__date_2017_09_08.csv",
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4903/year=2017/month=9/day=9/system_4903__date_2017_09_09.csv"
+      ],
+      "rows": 42714,
+      "expected": 43200,
+      "run_key": "4903-control",
+      "findings": [
+        "DATA_READINGS: 21704 readings were not usable: negative or placeholder values, blank or non-numeric cells; rows 2-349, 1079-1800, 2509-3220, 3963-4642, 5392-6083, 6673-6744, 6752-7517, 8233-8235, 8239-8924, 9668-10345, 11082-11760, 11975-11990, 12249-12283, 12468-13163, 13900-14593, 15316-16033, 16743-17464, 18160-18851, 19564-20291, 21015-21719, 22433-23160, 23873-24597, 25298-26026, 26723-27420, 28126-28859, 29552-30269, 30271-30280, 30969-31710, 32410-33144, 33841-34577, 35268-36003, 36685-37434, 38094-38826, 38863-38885, 39489-40222, 40903-41656, 42342-42715. These intervals are missing for this site; no energy or zero readings were substituted. Small negative readings (possible inverter standby, up to 0.05 kW magnitude): 52, rows 1079, 3963, 5392, 6673, 6752, 7517, 8233, 8235, 8239, 8924, 9668-9669, 11082, 12468, 13153, 13900, 15316, 16033, 16743, 17463-17464, 18160, 18851, 19564, 20281, 22433, 23150, 23873, 24587, 25298-25299, 26026, 26723, 28126, 29552, 30269, 30969, 32410-32411, 33841, 35268, 36685-36686, 37413-37414, 38094, 38826, 39489, 40903-40904, 42342-42343; also treated as missing, not measured zero generation.",
+        "DATA_COMPLETENESS: The file is incomplete: 21457 internal interval readings are missing; 733 interval readings are absent from the fleet's common period on this site's interval lattice; only 48.6% of the screening period's readings are present. Checks on missing readings cannot clear them."
+      ],
+      "checks": [
+        {
+          "id": "DATA_COMPLETENESS",
+          "status": "HOLD",
+          "metric": 0.4863425925925926,
+          "threshold": 0.95,
+          "requirement": "Any missing interval inside the screening period holds the site, even above the minimum share. Regular spacing and full period coverage are required."
+        },
+        {
+          "id": "DAYLIGHT_FLATLINE",
+          "status": "PASS",
+          "metric": 3,
+          "threshold": 6
+        },
+        {
+          "id": "REPEATED_DAYS",
+          "status": "HOLD",
+          "metric": 0,
+          "threshold": 0,
+          "could_not_check": true
+        },
+        {
+          "id": "NIGHT_OUTPUT",
+          "status": "HOLD",
+          "metric": null,
+          "threshold": 0.09598866959064328,
+          "could_not_check": true
+        },
+        {
+          "id": "PEER_YIELD",
+          "status": "HOLD",
+          "metric": null,
+          "threshold": 1.397,
+          "could_not_check": true
+        },
+        {
+          "id": "COPIED_SERIES",
+          "status": "HOLD",
+          "metric": 0,
+          "threshold": 0,
+          "could_not_check": true
+        }
+      ],
+      "data_checks": {
+        "status": "findings",
+        "passed": 1,
+        "run": 2,
+        "total": 5,
+        "finding_count": 2,
+        "unavailable_checks": [
+          "REPEATED_DAYS",
+          "NIGHT_OUTPUT",
+          "COPIED_SERIES"
+        ]
+      },
+      "eligible_strict": false,
+      "selected": false
+    },
+    {
+      "system_id": 9068,
+      "month": "2023-10",
+      "family": "bounty",
+      "channel": "meter_ac_power_(kw)_meter_150150",
+      "context": {
+        "lat": 40.3864,
+        "lon": -104.5512,
+        "capacity_kw": 4738,
+        "utc_offset_hours": -7
+      },
+      "cadence_minutes": 5,
+      "source_alignment": "L",
+      "time_column": "measured_on",
+      "input": "downloads/planted-faults/inputs/9068.csv",
+      "input_sha256": "1c433839c389176cf7ec47ff53c12737d5b4dccffa849cc28bbc6da7b8b37b37",
+      "lineage": "downloads/planted-faults/inputs/9068.lineage.json",
+      "lineage_sha256": "9de696fa0c0ba8f1f4031bf92d47bf65134015574a4b946b582b5db82c27f2c8",
+      "source_urls": [
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/2023-solar-data-prize/9068_OEDI/data/9068_ac_power_data.csv"
+      ],
+      "rows": 8928,
+      "expected": 8928,
+      "run_key": "9068-control",
+      "findings": [
+        "DATA_READINGS: 4841 readings were not usable: negative or placeholder values, blank or non-numeric cells; rows 2-88, 224-375, 508-663, 799-950, 952, 1088-1241, 1376-1531, 1662-1816, 1951-2103, 2238-2392, 2526-2680, 2811-2968, 3083-3089, 3094-3095, 3100-3265, 3381-3545, 3677-3832, 3964-4120, 4253-4408, 4540-4696, 4820, 4823, 4825, 4985-4986, 5115-5273, 5403-5561, 5691-5850, 5978-6138, 6266-6426, 6552-6619, 6621-6714, 6840-7012, 7128-7296, 7299-7301, 7417-7585, 7704-7872, 7971, 7981-7993, 8006-8174, 8176-8178, 8180-8183, 8282-8444, 8569-8732, 8856-8929. These intervals are missing for this site; no energy or zero readings were substituted.",
+        "DATA_COMPLETENESS: The file is incomplete: 4680 internal interval readings are missing; 161 interval readings are absent from the fleet's common period on this site's interval lattice; only 45.8% of the screening period's readings are present. Checks on missing readings cannot clear them.",
+        "NIGHT_OUTPUT: 1583.667 kWh was recorded while the sun was below the horizon at the site (268 night intervals checked). Solar panels cannot produce in the dark."
+      ],
+      "checks": [
+        {
+          "id": "DATA_COMPLETENESS",
+          "status": "HOLD",
+          "metric": 0.4577732974910394,
+          "threshold": 0.95,
+          "requirement": "Any missing interval inside the screening period holds the site, even above the minimum share. Regular spacing and full period coverage are required."
+        },
+        {
+          "id": "DAYLIGHT_FLATLINE",
+          "status": "PASS",
+          "metric": 2,
+          "threshold": 6
+        },
+        {
+          "id": "REPEATED_DAYS",
+          "status": "HOLD",
+          "metric": 0,
+          "threshold": 0,
+          "could_not_check": true
+        },
+        {
+          "id": "NIGHT_OUTPUT",
+          "status": "HOLD",
+          "metric": 0.3342479245813986,
+          "threshold": 0.09336165935672515
+        },
+        {
+          "id": "PEER_YIELD",
+          "status": "HOLD",
+          "metric": null,
+          "threshold": 1.397,
+          "could_not_check": true
+        },
+        {
+          "id": "COPIED_SERIES",
+          "status": "HOLD",
+          "metric": 0,
+          "threshold": 0,
+          "could_not_check": true
+        }
+      ],
+      "data_checks": {
+        "status": "findings",
+        "passed": 1,
+        "run": 3,
+        "total": 5,
+        "finding_count": 3,
+        "unavailable_checks": [
+          "REPEATED_DAYS",
+          "COPIED_SERIES"
+        ]
+      },
+      "eligible_strict": false,
+      "selected": false
+    },
+    {
+      "system_id": 14200,
+      "month": "2022-10",
+      "family": "sas",
+      "channel": "ac_power_meter_3105",
+      "context": {
+        "lat": 35.813315,
+        "lon": -78.748991,
+        "capacity_kw": 1000,
+        "utc_offset_hours": -4
+      },
+      "cadence_minutes": 5,
+      "source_alignment": "R",
+      "time_column": "utc_measured_on",
+      "input": "downloads/planted-faults/inputs/14200.csv",
+      "input_sha256": "a6ed53f0d9182b9192d14c5c951dfcf32fea0c82e29fb62b244e0b11ed2ffa35",
+      "lineage": "downloads/planted-faults/inputs/14200.lineage.json",
+      "lineage_sha256": "e9791d3cedcda7837901847e8d6593b79ee778257a33416cd26fde70f9b4bb82",
+      "source_urls": [
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14200/year=2022/14200_all_channels_20220101_20221231.csv"
+      ],
+      "rows": 8920,
+      "expected": 8928,
+      "run_key": "14200-control",
+      "findings": [
+        "DATA_READINGS: 5025 readings were not usable: negative or placeholder values, blank or non-numeric cells; rows 2-95, 203, 221-381, 494-495, 499-672, 800-958, 1089-1246, 1377-1534, 1666-1821, 1954-2107, 2240-2397, 2528-2686, 2816-2974, 3103-3260, 3388-3554, 3680-3836, 3967-4126, 4254-4413, 4541-4701, 4704-4705, 4822-4824, 4828, 4830-4990, 5117-5278, 5405-5566, 5693-5854, 5981-6143, 6269-6430, 6557-6719, 6844-7008, 7132-7295, 7419-7583, 7708-7865, 7984-8152, 8272-8440, 8562-8727, 8850-8921. These intervals are missing for this site; no energy or zero readings were substituted. Small negative readings (possible inverter standby, up to 0.05 kW magnitude): 1, rows 7419; also treated as missing, not measured zero generation.",
+        "DATA_COMPLETENESS: The file is incomplete: 4867 internal interval readings are missing; 166 interval readings are absent from the fleet's common period on this site's interval lattice; only 43.6% of the screening period's readings are present. Checks on missing readings cannot clear them."
+      ],
+      "checks": [
+        {
+          "id": "DATA_COMPLETENESS",
+          "status": "HOLD",
+          "metric": 0.4362679211469534,
+          "threshold": 0.95,
+          "requirement": "Any missing interval inside the screening period holds the site, even above the minimum share. Regular spacing and full period coverage are required."
+        },
+        {
+          "id": "DAYLIGHT_FLATLINE",
+          "status": "PASS",
+          "metric": 1,
+          "threshold": 6
+        },
+        {
+          "id": "REPEATED_DAYS",
+          "status": "HOLD",
+          "metric": 0,
+          "threshold": 0,
+          "could_not_check": true
+        },
+        {
+          "id": "NIGHT_OUTPUT",
+          "status": "HOLD",
+          "metric": null,
+          "threshold": 0.08897569444444445,
+          "could_not_check": true
+        },
+        {
+          "id": "PEER_YIELD",
+          "status": "HOLD",
+          "metric": null,
+          "threshold": 1.397,
+          "could_not_check": true
+        },
+        {
+          "id": "COPIED_SERIES",
+          "status": "HOLD",
+          "metric": 0,
+          "threshold": 0,
+          "could_not_check": true
+        }
+      ],
+      "data_checks": {
+        "status": "findings",
+        "passed": 1,
+        "run": 2,
+        "total": 5,
+        "finding_count": 2,
+        "unavailable_checks": [
+          "REPEATED_DAYS",
+          "NIGHT_OUTPUT",
+          "COPIED_SERIES"
+        ]
+      },
+      "eligible_strict": false,
+      "selected": false
+    },
+    {
+      "system_id": 14201,
+      "month": "2022-10",
+      "family": "sas",
+      "channel": "ac_power_meter_3106",
+      "context": {
+        "lat": 35.812367,
+        "lon": -78.749346,
+        "capacity_kw": 1340,
+        "utc_offset_hours": -4
+      },
+      "cadence_minutes": 5,
+      "source_alignment": "R",
+      "time_column": "utc_measured_on",
+      "input": "downloads/planted-faults/inputs/14201.csv",
+      "input_sha256": "cb174dc971fa90e1d63a11f42ac56d51a1a7b8fe91d1bcc4c77bbe1107ad48fd",
+      "lineage": "downloads/planted-faults/inputs/14201.lineage.json",
+      "lineage_sha256": "5afd9e6865b835bba8f2edafb8dc214027bfed6e88e3c82014020d63739ba42f",
+      "source_urls": [
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14201/year=2022/14201_all_channels_20220101_20221231.csv"
+      ],
+      "rows": 8920,
+      "expected": 8928,
+      "run_key": "14201-control",
+      "findings": [
+        "DATA_READINGS: 4917 readings were not usable: negative or placeholder values, blank or non-numeric cells; rows 2-92, 222-378, 502, 504-670, 802-954, 1090-1242, 1378-1530, 1666-1818, 1955-2105, 2242-2394, 2529-2685, 2817-2970, 3104-3258, 3389-3552, 3681-3835, 3967-4123, 4255-4411, 4542-4701, 4823, 4831-4987, 5119-5276, 5407-5564, 5694-5852, 5982-6141, 6269-6428, 6557-6717, 6845-7006, 7133-7294, 7420-7582, 7709-7863, 7987-8152, 8273-8439, 8563-8727, 8850-8921. These intervals are missing for this site; no energy or zero readings were substituted. Small negative readings (possible inverter standby, up to 0.05 kW magnitude): 2, rows 3967, 4255; also treated as missing, not measured zero generation.",
+        "DATA_COMPLETENESS: The file is incomplete: 4762 internal interval readings are missing; 163 interval readings are absent from the fleet's common period on this site's interval lattice; only 44.8% of the screening period's readings are present. Checks on missing readings cannot clear them."
+      ],
+      "checks": [
+        {
+          "id": "DATA_COMPLETENESS",
+          "status": "HOLD",
+          "metric": 0.4483646953405018,
+          "threshold": 0.95,
+          "requirement": "Any missing interval inside the screening period holds the site, even above the minimum share. Regular spacing and full period coverage are required."
+        },
+        {
+          "id": "DAYLIGHT_FLATLINE",
+          "status": "PASS",
+          "metric": 1,
+          "threshold": 6
+        },
+        {
+          "id": "REPEATED_DAYS",
+          "status": "HOLD",
+          "metric": 0,
+          "threshold": 0,
+          "could_not_check": true
+        },
+        {
+          "id": "NIGHT_OUTPUT",
+          "status": "HOLD",
+          "metric": null,
+          "threshold": 0.09144279970760234,
+          "could_not_check": true
+        },
+        {
+          "id": "PEER_YIELD",
+          "status": "HOLD",
+          "metric": null,
+          "threshold": 1.397,
+          "could_not_check": true
+        },
+        {
+          "id": "COPIED_SERIES",
+          "status": "HOLD",
+          "metric": 0,
+          "threshold": 0,
+          "could_not_check": true
+        }
+      ],
+      "data_checks": {
+        "status": "findings",
+        "passed": 1,
+        "run": 2,
+        "total": 5,
+        "finding_count": 2,
+        "unavailable_checks": [
+          "REPEATED_DAYS",
+          "NIGHT_OUTPUT",
+          "COPIED_SERIES"
+        ]
+      },
+      "eligible_strict": false,
+      "selected": false
+    },
+    {
+      "system_id": 14596,
+      "month": "2017-05",
+      "family": "pvdb",
+      "channel": "ac_power_inv_30286",
+      "context": {
+        "lat": 33.74496,
+        "lon": -117.87187,
+        "capacity_kw": 98.62,
+        "utc_offset_hours": -7
+      },
+      "cadence_minutes": 5,
+      "source_alignment": "L",
+      "time_column": "measured_on",
+      "input": "downloads/planted-faults/inputs/14596.csv",
+      "input_sha256": "0d7a670314b7b48dd9f9b533e97288edf369c2cd1057ede060c6b40eba418df4",
+      "lineage": "downloads/planted-faults/inputs/14596.lineage.json",
+      "lineage_sha256": "e0e586b37b066e0427428011c6dd5d6f175daad6914965619f64d8ddb7a95d18",
+      "source_urls": [
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14596/year=2017/14596_ac_20170101_20171231_corrected.csv"
+      ],
+      "rows": 8765,
+      "expected": 8928,
+      "run_key": "14596-control",
+      "findings": [
+        "DATA_COMPLETENESS: The file is incomplete: 163 internal interval readings are missing. Checks on missing readings cannot clear them.",
+        "NIGHT_OUTPUT: 8807.014 kWh was recorded while the sun was below the horizon at the site (3286 night intervals checked). Solar panels cannot produce in the dark."
+      ],
+      "checks": [
+        {
+          "id": "DATA_COMPLETENESS",
+          "status": "HOLD",
+          "metric": 0.9817428315412187,
+          "threshold": 0.95,
+          "requirement": "Any missing interval inside the screening period holds the site, even above the minimum share. Regular spacing and full period coverage are required."
+        },
+        {
+          "id": "DAYLIGHT_FLATLINE",
+          "status": "PASS",
+          "metric": 2,
+          "threshold": 6
+        },
+        {
+          "id": "REPEATED_DAYS",
+          "status": "PASS",
+          "metric": 0,
+          "threshold": 0
+        },
+        {
+          "id": "NIGHT_OUTPUT",
+          "status": "HOLD",
+          "metric": 89.30251267491374,
+          "threshold": 0.20022386695906436
+        },
+        {
+          "id": "PEER_YIELD",
+          "status": "HOLD",
+          "metric": null,
+          "threshold": 1.397,
+          "could_not_check": true
+        },
+        {
+          "id": "COPIED_SERIES",
+          "status": "HOLD",
+          "metric": 0,
+          "threshold": 0,
+          "could_not_check": true
+        }
+      ],
+      "data_checks": {
+        "status": "findings",
+        "passed": 2,
+        "run": 4,
+        "total": 5,
+        "finding_count": 2,
+        "unavailable_checks": [
+          "COPIED_SERIES"
+        ]
+      },
+      "eligible_strict": false,
+      "selected": false
+    },
+    {
+      "system_id": 14598,
+      "month": "2017-05",
+      "family": "pvdb",
+      "channel": "ac_power_inv_30289",
+      "context": {
+        "lat": 33.69577,
+        "lon": -117.87574,
+        "capacity_kw": 251.27,
+        "utc_offset_hours": -7
+      },
+      "cadence_minutes": 5,
+      "source_alignment": "L",
+      "time_column": "measured_on",
+      "input": "downloads/planted-faults/inputs/14598.csv",
+      "input_sha256": "afb1c36d028ab7b00aaa8c4421130cdf49d8835db3f207972329488cfcc33438",
+      "lineage": "downloads/planted-faults/inputs/14598.lineage.json",
+      "lineage_sha256": "cb8542b1d7a6611cfb459a34c55d8a8fded30e2c7971cea3528d8ad31a88f6b5",
+      "source_urls": [
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14598/year=2017/14598_ac_20170101_20171231_corrected.csv"
+      ],
+      "rows": 8766,
+      "expected": 8928,
+      "run_key": "14598-control",
+      "findings": [
+        "DATA_READINGS: 4008 readings were not usable: negative or placeholder values, blank or non-numeric cells; rows 32-161, 320-449, 608-738, 896-1027, 1184-1321, 1470-1602, 1759-1892, 2049-2175, 2337-2469, 2623-2755, 2912-3039, 3202-3331, 3489-3616, 3732-3858, 4019-4148, 4308-4433, 4595-4722, 4884-5008, 5172-5296, 5460-5584, 5685-5809, 5973-6101, 6262-6387, 6549-6679, 6838-6968, 7124-7250, 7414-7537, 7687-7809, 7976-8104, 8226-8358, 8510-8646. These intervals are missing for this site; no energy or zero readings were substituted. Small negative readings (possible inverter standby, up to 0.05 kW magnitude): 2, rows 2623, 5172; also treated as missing, not measured zero generation.",
+        "DATA_COMPLETENESS: The file is incomplete: 4170 internal interval readings are missing; only 53.3% of the screening period's readings are present. Checks on missing readings cannot clear them.",
+        "NIGHT_OUTPUT: 20826.532 kWh was recorded while the sun was below the horizon at the site (2280 night intervals checked). Solar panels cannot produce in the dark."
+      ],
+      "checks": [
+        {
+          "id": "DATA_COMPLETENESS",
+          "status": "HOLD",
+          "metric": 0.5329301075268817,
+          "threshold": 0.95,
+          "requirement": "Any missing interval inside the screening period holds the site, even above the minimum share. Regular spacing and full period coverage are required."
+        },
+        {
+          "id": "DAYLIGHT_FLATLINE",
+          "status": "PASS",
+          "metric": 1,
+          "threshold": 6
+        },
+        {
+          "id": "REPEATED_DAYS",
+          "status": "HOLD",
+          "metric": 0,
+          "threshold": 0,
+          "could_not_check": true
+        },
+        {
+          "id": "NIGHT_OUTPUT",
+          "status": "HOLD",
+          "metric": 82.88507252159033,
+          "threshold": 0.10868969298245613
+        },
+        {
+          "id": "PEER_YIELD",
+          "status": "HOLD",
+          "metric": null,
+          "threshold": 1.397,
+          "could_not_check": true
+        },
+        {
+          "id": "COPIED_SERIES",
+          "status": "HOLD",
+          "metric": 0,
+          "threshold": 0,
+          "could_not_check": true
+        }
+      ],
+      "data_checks": {
+        "status": "findings",
+        "passed": 1,
+        "run": 3,
+        "total": 5,
+        "finding_count": 3,
+        "unavailable_checks": [
+          "REPEATED_DAYS",
+          "COPIED_SERIES"
+        ]
+      },
+      "eligible_strict": false,
+      "selected": false
+    },
+    {
+      "system_id": 14602,
+      "month": "2017-05",
+      "family": "pvdb",
+      "channel": "ac_power_inv_30296",
+      "context": {
+        "lat": 33.70432,
+        "lon": -117.87564,
+        "capacity_kw": 96.98,
+        "utc_offset_hours": -7
+      },
+      "cadence_minutes": 5,
+      "source_alignment": "L",
+      "time_column": "measured_on",
+      "input": "downloads/planted-faults/inputs/14602.csv",
+      "input_sha256": "e5cc6f30dc3569cbad0c87976f4e61a4e17c5b491430fd534f2ba92f4c10d9e6",
+      "lineage": "downloads/planted-faults/inputs/14602.lineage.json",
+      "lineage_sha256": "303385b623532ee95563b39c9e164e7e412432f5d9ee1d21d13c249f0ff878c4",
+      "source_urls": [
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14602/year=2017/14602_ac_20170101_20171231_corrected.csv"
+      ],
+      "rows": 8750,
+      "expected": 8928,
+      "run_key": "14602-control",
+      "findings": [
+        "DATA_COMPLETENESS: The file is incomplete: 178 internal interval readings are missing. Checks on missing readings cannot clear them.",
+        "NIGHT_OUTPUT: 7809.676 kWh was recorded while the sun was below the horizon at the site (3291 night intervals checked). Solar panels cannot produce in the dark."
+      ],
+      "checks": [
+        {
+          "id": "DATA_COMPLETENESS",
+          "status": "HOLD",
+          "metric": 0.9800627240143369,
+          "threshold": 0.95,
+          "requirement": "Any missing interval inside the screening period holds the site, even above the minimum share. Regular spacing and full period coverage are required."
+        },
+        {
+          "id": "DAYLIGHT_FLATLINE",
+          "status": "PASS",
+          "metric": 1,
+          "threshold": 6
+        },
+        {
+          "id": "REPEATED_DAYS",
+          "status": "PASS",
+          "metric": 0,
+          "threshold": 0
+        },
+        {
+          "id": "NIGHT_OUTPUT",
+          "status": "HOLD",
+          "metric": 80.52872293256364,
+          "threshold": 0.1998812134502924
+        },
+        {
+          "id": "PEER_YIELD",
+          "status": "HOLD",
+          "metric": null,
+          "threshold": 1.397,
+          "could_not_check": true
+        },
+        {
+          "id": "COPIED_SERIES",
+          "status": "HOLD",
+          "metric": 0,
+          "threshold": 0,
+          "could_not_check": true
+        }
+      ],
+      "data_checks": {
+        "status": "findings",
+        "passed": 2,
+        "run": 4,
+        "total": 5,
+        "finding_count": 2,
+        "unavailable_checks": [
+          "COPIED_SERIES"
+        ]
+      },
+      "eligible_strict": false,
+      "selected": false
+    },
+    {
+      "system_id": 14694,
+      "month": "2017-05",
+      "family": "pvdb",
+      "channel": "ac_power_inv_31111",
+      "context": {
+        "lat": 33.7293,
+        "lon": -117.84775,
+        "capacity_kw": 352.96,
+        "utc_offset_hours": -7
+      },
+      "cadence_minutes": 5,
+      "source_alignment": "L",
+      "time_column": "measured_on",
+      "input": "downloads/planted-faults/inputs/14694.csv",
+      "input_sha256": "ff7b16216f768805148a6dfffe7639524ac149d18a8fabaf3b91c4c6d6cb832f",
+      "lineage": "downloads/planted-faults/inputs/14694.lineage.json",
+      "lineage_sha256": "b09cca855732917e45af3d0eba75774a786219948194e2c0b245c53abb92beef",
+      "source_urls": [
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14694/year=2017/14694_ac_20170101_20171231_corrected.csv"
+      ],
+      "rows": 8769,
+      "expected": 8928,
+      "run_key": "14694-control",
+      "findings": [
+        "DATA_READINGS: 194 readings were not usable: negative or placeholder values, blank or non-numeric cells; rows 31-36, 319-324, 607-612, 895-900, 1183-1188, 1469-1475, 1759-1764, 1888-1890, 2048-2053, 2336-2341, 2621-2628, 2911-2916, 3201-3206, 3489-3494, 3734-3739, 4022-4027, 4310-4315, 4598-4602, 4886-4892, 5175-5180, 5462-5467, 5690-5695, 5978-5984, 6267-6272, 6554-6559, 6843-6848, 7129-7134, 7419-7424, 7690-7695, 7979-7984, 8230-8235, 8514-8520. These intervals are missing for this site; no energy or zero readings were substituted. Small negative readings (possible inverter standby, up to 0.05 kW magnitude): 2, rows 2621, 4886; also treated as missing, not measured zero generation.",
+        "DATA_COMPLETENESS: The file is incomplete: 353 internal interval readings are missing. Checks on missing readings cannot clear them.",
+        "NIGHT_OUTPUT: 32425.994 kWh was recorded while the sun was below the horizon at the site (3108 night intervals checked). Solar panels cannot produce in the dark."
+      ],
+      "checks": [
+        {
+          "id": "DATA_COMPLETENESS",
+          "status": "HOLD",
+          "metric": 0.9604614695340502,
+          "threshold": 0.95,
+          "requirement": "Any missing interval inside the screening period holds the site, even above the minimum share. Regular spacing and full period coverage are required."
+        },
+        {
+          "id": "DAYLIGHT_FLATLINE",
+          "status": "PASS",
+          "metric": 2,
+          "threshold": 6
+        },
+        {
+          "id": "REPEATED_DAYS",
+          "status": "HOLD",
+          "metric": 0,
+          "threshold": 0,
+          "could_not_check": true
+        },
+        {
+          "id": "NIGHT_OUTPUT",
+          "status": "HOLD",
+          "metric": 91.8687493932268,
+          "threshold": 0.19588358918128657
+        },
+        {
+          "id": "PEER_YIELD",
+          "status": "HOLD",
+          "metric": null,
+          "threshold": 1.397,
+          "could_not_check": true
+        },
+        {
+          "id": "COPIED_SERIES",
+          "status": "HOLD",
+          "metric": 0,
+          "threshold": 0,
+          "could_not_check": true
+        }
+      ],
+      "data_checks": {
+        "status": "findings",
+        "passed": 1,
+        "run": 3,
+        "total": 5,
+        "finding_count": 3,
+        "unavailable_checks": [
+          "REPEATED_DAYS",
+          "COPIED_SERIES"
+        ]
+      },
+      "eligible_strict": false,
+      "selected": false
+    },
+    {
+      "system_id": 14697,
+      "month": "2017-05",
+      "family": "pvdb",
+      "channel": "ac_power_inv_31116",
+      "context": {
+        "lat": 33.72692,
+        "lon": -117.89714,
+        "capacity_kw": 455.27,
+        "utc_offset_hours": -7
+      },
+      "cadence_minutes": 5,
+      "source_alignment": "L",
+      "time_column": "measured_on",
+      "input": "downloads/planted-faults/inputs/14697.csv",
+      "input_sha256": "efe97414b308a667347b3bf3df842b6b56d726412d8492fa0ebca1d5762353c6",
+      "lineage": "downloads/planted-faults/inputs/14697.lineage.json",
+      "lineage_sha256": "f5664d2900e38cf0302d0daa82c46c43477d6719cc2ff62eba142369b8b15a3c",
+      "source_urls": [
+        "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14697/year=2017/14697_ac_20170101_20171231_corrected.csv"
+      ],
+      "rows": 8765,
+      "expected": 8928,
+      "run_key": "14697-control",
+      "findings": [
+        "DATA_READINGS: 172 readings were not usable: negative or placeholder values, blank or non-numeric cells; rows 31-36, 319-324, 608-612, 896-900, 1183-1188, 1471-1475, 1760-1764, 2048-2053, 2336-2341, 2623-2628, 2911-2916, 3201-3206, 3489-3494, 3731-3736, 4019-4023, 4307-4312, 4595-4599, 4884-4888, 5172-5176, 5460-5464, 5583, 5685-5689, 5973-5977, 6261-6266, 6549-6553, 6838-6842, 7124-7129, 7414-7418, 7686-7690, 7974-7979, 8224-8229, 8509-8514. These intervals are missing for this site; no energy or zero readings were substituted. Small negative readings (possible inverter standby, up to 0.05 kW magnitude): 1, rows 6261; also treated as missing, not measured zero generation.",
+        "DATA_COMPLETENESS: The file is incomplete: 335 internal interval readings are missing. Checks on missing readings cannot clear them.",
+        "NIGHT_OUTPUT: 38443.105 kWh was recorded while the sun was below the horizon at the site (3123 night intervals checked). Solar panels cannot produce in the dark."
+      ],
+      "checks": [
+        {
+          "id": "DATA_COMPLETENESS",
+          "status": "HOLD",
+          "metric": 0.9624775985663082,
+          "threshold": 0.95,
+          "requirement": "Any missing interval inside the screening period holds the site, even above the minimum share. Regular spacing and full period coverage are required."
+        },
+        {
+          "id": "DAYLIGHT_FLATLINE",
+          "status": "PASS",
+          "metric": 1,
+          "threshold": 6
+        },
+        {
+          "id": "REPEATED_DAYS",
+          "status": "HOLD",
+          "metric": 0,
+          "threshold": 0,
+          "could_not_check": true
+        },
+        {
+          "id": "NIGHT_OUTPUT",
+          "status": "HOLD",
+          "metric": 84.44023347683816,
+          "threshold": 0.1962947733918129
+        },
+        {
+          "id": "PEER_YIELD",
+          "status": "HOLD",
+          "metric": null,
+          "threshold": 1.397,
+          "could_not_check": true
+        },
+        {
+          "id": "COPIED_SERIES",
+          "status": "HOLD",
+          "metric": 0,
+          "threshold": 0,
+          "could_not_check": true
+        }
+      ],
+      "data_checks": {
+        "status": "findings",
+        "passed": 1,
+        "run": 3,
+        "total": 5,
+        "finding_count": 3,
+        "unavailable_checks": [
+          "REPEATED_DAYS",
+          "COPIED_SERIES"
+        ]
+      },
+      "eligible_strict": false,
+      "selected": false
+    }
+  ],
+  "sources": [
+    {
+      "system_id": 2107,
+      "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/2023-solar-data-prize/2107_OEDI/data/2107_meter_15m_data.csv",
+      "final_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/2023-solar-data-prize/2107_OEDI/data/2107_meter_15m_data.csv",
+      "retrieved_at": "2026-11-15T10:37:17.570261+00:00",
+      "status": 200,
+      "bytes": 6319525,
+      "sha256": "7f6c7cf80aae5dd8dd3687a7df95e35d03ffdc5bc0848256a1d76147bce9eb47",
+      "path": "downloads/planted-faults/raw/7f6c7cf80aae5dd8dd3687a7df95e35d03ffdc5bc0848256a1d76147bce9eb47.bin"
+    },
+    {
+      "system_id": 4901,
+      "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=1/system_4901__date_2017_09_01.csv",
+      "final_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=1/system_4901__date_2017_09_01.csv",
+      "retrieved_at": "2026-11-15T10:43:38.188582+00:00",
+      "status": 200,
+      "bytes": 925174,
+      "sha256": "f2e39cec6143e1ead8c3fefe79e8077dc397c78a166b2290d7ecc5394eb37199",
+      "path": "downloads/planted-faults/raw/f2e39cec6143e1ead8c3fefe79e8077dc397c78a166b2290d7ecc5394eb37199.bin"
+    },
+    {
+      "system_id": 4901,
+      "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=2/system_4901__date_2017_09_02.csv",
+      "final_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=2/system_4901__date_2017_09_02.csv",
+      "retrieved_at": "2026-11-15T10:43:39.652665+00:00",
+      "status": 200,
+      "bytes": 924625,
+      "sha256": "5463d221c4962a973d97048473ca99a938bfa43a72ccecca42f4aae91d88a8fa",
+      "path": "downloads/planted-faults/raw/5463d221c4962a973d97048473ca99a938bfa43a72ccecca42f4aae91d88a8fa.bin"
+    },
+    {
+      "system_id": 4901,
+      "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=3/system_4901__date_2017_09_03.csv",
+      "final_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=3/system_4901__date_2017_09_03.csv",
+      "retrieved_at": "2026-11-15T10:43:41.252310+00:00",
+      "status": 200,
+      "bytes": 908499,
+      "sha256": "cd3ade45251b0347fcb9e77fb4acdfcd391ca0e9c1ebf9bb0a74f66583aba016",
+      "path": "downloads/planted-faults/raw/cd3ade45251b0347fcb9e77fb4acdfcd391ca0e9c1ebf9bb0a74f66583aba016.bin"
+    },
+    {
+      "system_id": 4901,
+      "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=4/system_4901__date_2017_09_04.csv",
+      "final_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=4/system_4901__date_2017_09_04.csv",
+      "retrieved_at": "2026-11-15T10:43:42.541861+00:00",
+      "status": 200,
+      "bytes": 913477,
+      "sha256": "1ecf592b70a0199ce06902b1236e50ac5573714895690c81cdb341261252d220",
+      "path": "downloads/planted-faults/raw/1ecf592b70a0199ce06902b1236e50ac5573714895690c81cdb341261252d220.bin"
+    },
+    {
+      "system_id": 4901,
+      "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=5/system_4901__date_2017_09_05.csv",
+      "final_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=5/system_4901__date_2017_09_05.csv",
+      "retrieved_at": "2026-11-15T10:43:42.617069+00:00",
+      "status": 200,
+      "bytes": 926315,
+      "sha256": "b15c5010f5d2e3f426e2a60e663e03aa3fdf0aaefba57567d0829ee3a9f7136d",
+      "path": "downloads/planted-faults/raw/b15c5010f5d2e3f426e2a60e663e03aa3fdf0aaefba57567d0829ee3a9f7136d.bin"
+    },
+    {
+      "system_id": 4901,
+      "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=6/system_4901__date_2017_09_06.csv",
+      "final_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=6/system_4901__date_2017_09_06.csv",
+      "retrieved_at": "2026-11-15T10:43:42.627574+00:00",
+      "status": 200,
+      "bytes": 936424,
+      "sha256": "bfdbaf6e3668c9be44fe49f226a10d890165959ab1ecc49780728c4087c8040b",
+      "path": "downloads/planted-faults/raw/bfdbaf6e3668c9be44fe49f226a10d890165959ab1ecc49780728c4087c8040b.bin"
+    },
+    {
+      "system_id": 4901,
+      "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=7/system_4901__date_2017_09_07.csv",
+      "final_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=7/system_4901__date_2017_09_07.csv",
+      "retrieved_at": "2026-11-15T10:43:42.658408+00:00",
+      "status": 200,
+      "bytes": 914177,
+      "sha256": "d19011efe92913d9346ba00b042642a6de49f64a05a9cc2bcac7f98c36038f37",
+      "path": "downloads/planted-faults/raw/d19011efe92913d9346ba00b042642a6de49f64a05a9cc2bcac7f98c36038f37.bin"
+    },
+    {
+      "system_id": 4901,
+      "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=8/system_4901__date_2017_09_08.csv",
+      "final_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=8/system_4901__date_2017_09_08.csv",
+      "retrieved_at": "2026-11-15T10:43:42.805679+00:00",
+      "status": 200,
+      "bytes": 922488,
+      "sha256": "5b3c01eded739cd66897abcb8a1e2a2ac9751f0f664311bb0fbf796d22cbcbbb",
+      "path": "downloads/planted-faults/raw/5b3c01eded739cd66897abcb8a1e2a2ac9751f0f664311bb0fbf796d22cbcbbb.bin"
+    },
+    {
+      "system_id": 4901,
+      "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=9/system_4901__date_2017_09_09.csv",
+      "final_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=9/system_4901__date_2017_09_09.csv",
+      "retrieved_at": "2026-11-15T10:43:43.622991+00:00",
+      "status": 200,
+      "bytes": 923721,
+      "sha256": "545a95b7cbaf30ffb7f934e6566f94b768a22c031f8027d3a2e8fd5dd0fd64ab",
+      "path": "downloads/planted-faults/raw/545a95b7cbaf30ffb7f934e6566f94b768a22c031f8027d3a2e8fd5dd0fd64ab.bin"
+    },
+    {
+      "system_id": 4901,
+      "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=10/system_4901__date_2017_09_10.csv",
+      "final_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=10/system_4901__date_2017_09_10.csv",
+      "retrieved_at": "2026-11-15T10:43:38.186291+00:00",
+      "status": 200,
+      "bytes": 928537,
+      "sha256": "7293b92c1774256705ba9a3bf80bd8f2f701d5645d95bc5e795233bdf0c62e3c",
+      "path": "downloads/planted-faults/raw/7293b92c1774256705ba9a3bf80bd8f2f701d5645d95bc5e795233bdf0c62e3c.bin"
+    },
+    {
+      "system_id": 4901,
+      "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=11/system_4901__date_2017_09_11.csv",
+      "final_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=11/system_4901__date_2017_09_11.csv",
+      "retrieved_at": "2026-11-15T10:43:38.184167+00:00",
+      "status": 200,
+      "bytes": 926149,
+      "sha256": "f89fd2d9582493aabcb15d0800ea083bfca3606ed2ca2e9a11a9db277eab45ea",
+      "path": "downloads/planted-faults/raw/f89fd2d9582493aabcb15d0800ea083bfca3606ed2ca2e9a11a9db277eab45ea.bin"
+    },
+    {
+      "system_id": 4901,
+      "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=12/system_4901__date_2017_09_12.csv",
+      "final_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=12/system_4901__date_2017_09_12.csv",
+      "retrieved_at": "2026-11-15T10:43:38.180847+00:00",
+      "status": 200,
+      "bytes": 923898,
+      "sha256": "3839525c882081e68a7c10df8fb4569c8a74fc903cf8e533c8eafa9b89b1825b",
+      "path": "downloads/planted-faults/raw/3839525c882081e68a7c10df8fb4569c8a74fc903cf8e533c8eafa9b89b1825b.bin"
+    },
+    {
+      "system_id": 4901,
+      "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=13/system_4901__date_2017_09_13.csv",
+      "final_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=13/system_4901__date_2017_09_13.csv",
+      "retrieved_at": "2026-11-15T10:43:38.190696+00:00",
+      "status": 200,
+      "bytes": 925758,
+      "sha256": "869cc1c1e7c6f250db6347eb1d9e984df8c908bb074288bccee65d10b3c62b84",
+      "path": "downloads/planted-faults/raw/869cc1c1e7c6f250db6347eb1d9e984df8c908bb074288bccee65d10b3c62b84.bin"
+    },
+    {
+      "system_id": 4901,
+      "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=14/system_4901__date_2017_09_14.csv",
+      "final_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=14/system_4901__date_2017_09_14.csv",
+      "retrieved_at": "2026-11-15T10:43:38.192873+00:00",
+      "status": 200,
+      "bytes": 924639,
+      "sha256": "7da5de39b1debcabe52815a0dc94bd82a02a26a994eb66cf490230e0d2bb48bd",
+      "path": "downloads/planted-faults/raw/7da5de39b1debcabe52815a0dc94bd82a02a26a994eb66cf490230e0d2bb48bd.bin"
+    },
+    {
+      "system_id": 4901,
+      "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=15/system_4901__date_2017_09_15.csv",
+      "final_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=15/system_4901__date_2017_09_15.csv",
+      "retrieved_at": "2026-11-15T10:43:38.195053+00:00",
+      "status": 200,
+      "bytes": 920893,
+      "sha256": "ffa04824cd3014f4a71c3cf69ba3be8f3bddd1044144dc18b65774a26128a71f",
+      "path": "downloads/planted-faults/raw/ffa04824cd3014f4a71c3cf69ba3be8f3bddd1044144dc18b65774a26128a71f.bin"
+    },
+    {
+      "system_id": 4901,
+      "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=16/system_4901__date_2017_09_16.csv",
+      "final_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=16/system_4901__date_2017_09_16.csv",
+      "retrieved_at": "2026-11-15T10:43:38.197181+00:00",
+      "status": 200,
+      "bytes": 923660,
+      "sha256": "afb60b5d751d5de25ba5190593d594a96891687a3cb4b85a6f4831cab3868861",
+      "path": "downloads/planted-faults/raw/afb60b5d751d5de25ba5190593d594a96891687a3cb4b85a6f4831cab3868861.bin"
+    },
+    {
+      "system_id": 4901,
+      "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=17/system_4901__date_2017_09_17.csv",
+      "final_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=17/system_4901__date_2017_09_17.csv",
+      "retrieved_at": "2026-11-15T10:43:39.620086+00:00",
+      "status": 200,
+      "bytes": 928502,
+      "sha256": "1ec0d42f78401b272c5d8a034aac8870eacd0fa42453a1ecbd42f8117f23067f",
+      "path": "downloads/planted-faults/raw/1ec0d42f78401b272c5d8a034aac8870eacd0fa42453a1ecbd42f8117f23067f.bin"
+    },
+    {
+      "system_id": 4901,
+      "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=18/system_4901__date_2017_09_18.csv",
+      "final_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=18/system_4901__date_2017_09_18.csv",
+      "retrieved_at": "2026-11-15T10:43:39.630266+00:00",
+      "status": 200,
+      "bytes": 924040,
+      "sha256": "f854376bb4e9171c4672ec4d6bdafa62ba41453c599a9e1f506414fd5c9c89f8",
+      "path": "downloads/planted-faults/raw/f854376bb4e9171c4672ec4d6bdafa62ba41453c599a9e1f506414fd5c9c89f8.bin"
+    },
+    {
+      "system_id": 4901,
+      "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=19/system_4901__date_2017_09_19.csv",
+      "final_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=19/system_4901__date_2017_09_19.csv",
+      "retrieved_at": "2026-11-15T10:43:39.640399+00:00",
+      "status": 200,
+      "bytes": 916002,
+      "sha256": "060d01dd1e67f0ae6fca5388f624f5c69875656f49ae49b5954fe0460f834b75",
+      "path": "downloads/planted-faults/raw/060d01dd1e67f0ae6fca5388f624f5c69875656f49ae49b5954fe0460f834b75.bin"
+    },
+    {
+      "system_id": 4901,
+      "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=20/system_4901__date_2017_09_20.csv",
+      "final_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=20/system_4901__date_2017_09_20.csv",
+      "retrieved_at": "2026-11-15T10:43:39.663050+00:00",
+      "status": 200,
+      "bytes": 921161,
+      "sha256": "bfb6620c4485c83704315786165ee3244256bef9d1d73346e7ee87c62aa81db6",
+      "path": "downloads/planted-faults/raw/bfb6620c4485c83704315786165ee3244256bef9d1d73346e7ee87c62aa81db6.bin"
+    },
+    {
+      "system_id": 4901,
+      "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=21/system_4901__date_2017_09_21.csv",
+      "final_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=21/system_4901__date_2017_09_21.csv",
+      "retrieved_at": "2026-11-15T10:43:39.672837+00:00",
+      "status": 200,
+      "bytes": 920819,
+      "sha256": "42ffd774597a985ac7532a0002eae3d89699dcaf74bacef78fb8dfc3229966fa",
+      "path": "downloads/planted-faults/raw/42ffd774597a985ac7532a0002eae3d89699dcaf74bacef78fb8dfc3229966fa.bin"
+    },
+    {
+      "system_id": 4901,
+      "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=22/system_4901__date_2017_09_22.csv",
+      "final_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=22/system_4901__date_2017_09_22.csv",
+      "retrieved_at": "2026-11-15T10:43:39.710765+00:00",
+      "status": 200,
+      "bytes": 924136,
+      "sha256": "646c9e8414b366138e8125cdd8f9af02ff11522520955ae9671da8e5c21c3a91",
+      "path": "downloads/planted-faults/raw/646c9e8414b366138e8125cdd8f9af02ff11522520955ae9671da8e5c21c3a91.bin"
+    },
+    {
+      "system_id": 4901,
+      "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=23/system_4901__date_2017_09_23.csv",
+      "final_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=23/system_4901__date_2017_09_23.csv",
+      "retrieved_at": "2026-11-15T10:43:39.720418+00:00",
+      "status": 200,
+      "bytes": 923261,
+      "sha256": "1d032ae99c04b75158f4dc22fa0fc05355e1bf0f3b4d83b65fbfca95b320ce0b",
+      "path": "downloads/planted-faults/raw/1d032ae99c04b75158f4dc22fa0fc05355e1bf0f3b4d83b65fbfca95b320ce0b.bin"
+    },
+    {
+      "system_id": 4901,
+      "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=24/system_4901__date_2017_09_24.csv",
+      "final_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=24/system_4901__date_2017_09_24.csv",
+      "retrieved_at": "2026-11-15T10:43:41.056293+00:00",
+      "status": 200,
+      "bytes": 924136,
+      "sha256": "b1aca63bd95f7a2bf1559f5cb52fe4d656afab18af013b8aee677bc1723ce951",
+      "path": "downloads/planted-faults/raw/b1aca63bd95f7a2bf1559f5cb52fe4d656afab18af013b8aee677bc1723ce951.bin"
+    },
+    {
+      "system_id": 4901,
+      "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=25/system_4901__date_2017_09_25.csv",
+      "final_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=25/system_4901__date_2017_09_25.csv",
+      "retrieved_at": "2026-11-15T10:43:41.116266+00:00",
+      "status": 200,
+      "bytes": 927379,
+      "sha256": "f73cc22a4b8ccfe89c93384cebfa6effcff4c539fcf471c312d3d946e65042eb",
+      "path": "downloads/planted-faults/raw/f73cc22a4b8ccfe89c93384cebfa6effcff4c539fcf471c312d3d946e65042eb.bin"
+    },
+    {
+      "system_id": 4901,
+      "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=26/system_4901__date_2017_09_26.csv",
+      "final_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=26/system_4901__date_2017_09_26.csv",
+      "retrieved_at": "2026-11-15T10:43:41.144572+00:00",
+      "status": 200,
+      "bytes": 921901,
+      "sha256": "a011c10b5d271382b4a0b47f83e727d3eb8e154a4b7305777240084db9d359ad",
+      "path": "downloads/planted-faults/raw/a011c10b5d271382b4a0b47f83e727d3eb8e154a4b7305777240084db9d359ad.bin"
+    },
+    {
+      "system_id": 4901,
+      "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=27/system_4901__date_2017_09_27.csv",
+      "final_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=27/system_4901__date_2017_09_27.csv",
+      "retrieved_at": "2026-11-15T10:43:41.183398+00:00",
+      "status": 200,
+      "bytes": 920607,
+      "sha256": "2449e6e1624299902cc652b5fa3d8c282c90f3403f09b997af53d80eab735e57",
+      "path": "downloads/planted-faults/raw/2449e6e1624299902cc652b5fa3d8c282c90f3403f09b997af53d80eab735e57.bin"
+    },
+    {
+      "system_id": 4901,
+      "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=28/system_4901__date_2017_09_28.csv",
+      "final_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=28/system_4901__date_2017_09_28.csv",
+      "retrieved_at": "2026-11-15T10:43:41.193815+00:00",
+      "status": 200,
+      "bytes": 916918,
+      "sha256": "255cce4c9f24ee0d95a9772ccb857770f0f56328c00f81a97ec8bbd3c2747f24",
+      "path": "downloads/planted-faults/raw/255cce4c9f24ee0d95a9772ccb857770f0f56328c00f81a97ec8bbd3c2747f24.bin"
+    },
+    {
+      "system_id": 4901,
+      "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=29/system_4901__date_2017_09_29.csv",
+      "final_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=29/system_4901__date_2017_09_29.csv",
+      "retrieved_at": "2026-11-15T10:43:41.204097+00:00",
+      "status": 200,
+      "bytes": 920838,
+      "sha256": "40f843c6331c1141b6dac123fb9ecaa426b94956e11901cbf374ab3cc2277508",
+      "path": "downloads/planted-faults/raw/40f843c6331c1141b6dac123fb9ecaa426b94956e11901cbf374ab3cc2277508.bin"
+    },
+    {
+      "system_id": 4901,
+      "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=30/system_4901__date_2017_09_30.csv",
+      "final_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=30/system_4901__date_2017_09_30.csv",
+      "retrieved_at": "2026-11-15T10:43:42.480889+00:00",
+      "status": 200,
+      "bytes": 923015,
+      "sha256": "33fc6a6adc76be7b16e4670a8b812432976cee8c09e28a3d6ec4a00d1524dddc",
+      "path": "downloads/planted-faults/raw/33fc6a6adc76be7b16e4670a8b812432976cee8c09e28a3d6ec4a00d1524dddc.bin"
+    }
+  ],
+  "plants": [
+    {
+      "key": "2107-copied-day",
+      "system_id": 2107,
+      "fault": "copied-day",
+      "classification": "caught",
+      "new_findings": [
+        "REPEATED_DAYS: 1 pair of days has identical interval readings (for example days 1 and 2). Check the source profiles and export process before relying on these readings."
+      ],
+      "details": {
+        "donor_date": "2023-10-01",
+        "target_date": "2023-10-02",
+        "donor_csv_rows": [
+          2,
+          97
+        ]
+      },
+      "cadence_minutes": 15,
+      "affected_csv_rows": [
+        98,
+        193
+      ],
+      "affected_intervals": 96,
+      "changed_intervals": 46,
+      "changed_rows_sha256": "7969ee4d9651cb31a1afcfeb496b32d76a21a5076cf9ee9296d7b892a70936b0",
+      "start_local": "2023-10-02T00:00:00-07:00",
+      "end_local_exclusive": "2023-10-03T07:00:00.000Z",
+      "original_total_kwh": 118036.9599810001,
+      "planted_total_kwh": 118158.5599820001,
+      "run_key": "2107-copied-day"
+    },
+    {
+      "key": "2107-stuck-2h",
+      "system_id": 2107,
+      "fault": "stuck-2h",
+      "classification": "caught",
+      "new_findings": [
+        "DAYLIGHT_FLATLINE: 8 consecutive productive daytime readings have exactly equal parsed interval energy. Check for a frozen sensor, export truncation or legitimate inverter clipping before relying on the file; this is not proof of fraud."
+      ],
+      "details": {
+        "duration_minutes": 120,
+        "seed_csv_row": 34,
+        "seed_fraction_of_capacity": 0.1433370660694289,
+        "minimum_midpoint_elevation_deg": 11.26513368170972
+      },
+      "cadence_minutes": 15,
+      "affected_csv_rows": [
+        34,
+        41
+      ],
+      "affected_intervals": 8,
+      "changed_intervals": 7,
+      "changed_rows_sha256": "49efd412090636fed73027f4b59b497b640793d7926947fc817ed0949f4dbb14",
+      "start_local": "2023-10-01T08:00:00-07:00",
+      "end_local_exclusive": "2023-10-01T17:00:00.000Z",
+      "original_total_kwh": 118036.9599810001,
+      "planted_total_kwh": 117695.51998100008,
+      "run_key": "2107-stuck-2h"
+    },
+    {
+      "key": "2107-stuck-6h",
+      "system_id": 2107,
+      "fault": "stuck-6h",
+      "classification": "caught",
+      "new_findings": [
+        "DAYLIGHT_FLATLINE: 24 consecutive productive daytime readings have exactly equal parsed interval energy. Check for a frozen sensor, export truncation or legitimate inverter clipping before relying on the file; this is not proof of fraud."
+      ],
+      "details": {
+        "duration_minutes": 360,
+        "seed_csv_row": 34,
+        "seed_fraction_of_capacity": 0.1433370660694289,
+        "minimum_midpoint_elevation_deg": 11.26513368170972
+      },
+      "cadence_minutes": 15,
+      "affected_csv_rows": [
+        34,
+        57
+      ],
+      "affected_intervals": 24,
+      "changed_intervals": 23,
+      "changed_rows_sha256": "e2d637ca3ccb205fb57129fe7b2ba504c86810befd9cfd0413b8cbf678b12ccc",
+      "start_local": "2023-10-01T08:00:00-07:00",
+      "end_local_exclusive": "2023-10-01T21:00:00.000Z",
+      "original_total_kwh": 118036.9599810001,
+      "planted_total_kwh": 115825.43998200007,
+      "run_key": "2107-stuck-6h"
+    },
+    {
+      "key": "2107-clock-30m",
+      "system_id": 2107,
+      "fault": "clock-30m",
+      "classification": "missed",
+      "new_findings": [],
+      "details": {
+        "shift_minutes": 30,
+        "edge_policy": "Keep every shifted row; no crop, wrap, fill or energy edit."
+      },
+      "cadence_minutes": 15,
+      "affected_csv_rows": [
+        2,
+        2977
+      ],
+      "affected_intervals": 2976,
+      "changed_intervals": 2976,
+      "changed_rows_sha256": "135d5d1de1a16234456cbb95cdc15a3fb67fe77b2fc5e8723534b13f0def2234",
+      "start_local": "2023-10-01T00:00:00-07:00",
+      "end_local_exclusive": "2023-11-01T07:00:00.000Z",
+      "original_total_kwh": 118036.9599810001,
+      "planted_total_kwh": 118036.9599810001,
+      "run_key": "2107-clock-30m"
+    },
+    {
+      "key": "2107-clock-60m",
+      "system_id": 2107,
+      "fault": "clock-60m",
+      "classification": "missed",
+      "new_findings": [],
+      "details": {
+        "shift_minutes": 60,
+        "edge_policy": "Keep every shifted row; no crop, wrap, fill or energy edit."
+      },
+      "cadence_minutes": 15,
+      "affected_csv_rows": [
+        2,
+        2977
+      ],
+      "affected_intervals": 2976,
+      "changed_intervals": 2976,
+      "changed_rows_sha256": "135d5d1de1a16234456cbb95cdc15a3fb67fe77b2fc5e8723534b13f0def2234",
+      "start_local": "2023-10-01T00:00:00-07:00",
+      "end_local_exclusive": "2023-11-01T07:00:00.000Z",
+      "original_total_kwh": 118036.9599810001,
+      "planted_total_kwh": 118036.9599810001,
+      "run_key": "2107-clock-60m"
+    },
+    {
+      "key": "2107-drop-50pct-5d",
+      "system_id": 2107,
+      "fault": "drop-50pct-5d",
+      "classification": "missed",
+      "new_findings": [],
+      "details": {
+        "factor": 0.5,
+        "local_dates": [
+          "2023-10-01",
+          "2023-10-02",
+          "2023-10-03",
+          "2023-10-04",
+          "2023-10-05"
+        ],
+        "original_window_kwh": 23376.799995,
+        "planted_window_kwh": 11688.3999975
+      },
+      "cadence_minutes": 15,
+      "affected_csv_rows": [
+        2,
+        481
+      ],
+      "affected_intervals": 480,
+      "changed_intervals": 480,
+      "changed_rows_sha256": "1759a7fc764582a417d26234b4fefdf5e730f98bc362deb97952c563532b3901",
+      "start_local": "2023-10-01T00:00:00-07:00",
+      "end_local_exclusive": "2023-10-06T07:00:00.000Z",
+      "original_total_kwh": 118036.9599810001,
+      "planted_total_kwh": 106348.55998350012,
+      "run_key": "2107-drop-50pct-5d"
+    },
+    {
+      "key": "4901-copied-day",
+      "system_id": 4901,
+      "fault": "copied-day",
+      "classification": "caught",
+      "new_findings": [
+        "REPEATED_DAYS: 1 pair of days has identical interval readings (for example days 1 and 2). Check the source profiles and export process before relying on these readings."
+      ],
+      "details": {
+        "donor_date": "2017-09-04",
+        "target_date": "2017-09-09",
+        "donor_csv_rows": [
+          4312,
+          5751
+        ]
+      },
+      "cadence_minutes": 1,
+      "affected_csv_rows": [
+        11502,
+        12941
+      ],
+      "affected_intervals": 1440,
+      "changed_intervals": 768,
+      "changed_rows_sha256": "72d536941f94f1f2417caf0898c0071b70cb0db8e166654db14b0f1c0697e74d",
+      "start_local": "2017-09-09T00:00:00-05:00",
+      "end_local_exclusive": "2017-09-10T05:00:00.000Z",
+      "original_total_kwh": 26938.182850000092,
+      "planted_total_kwh": 27019.51828333341,
+      "run_key": "4901-copied-day"
+    },
+    {
+      "key": "4901-stuck-2h",
+      "system_id": 4901,
+      "fault": "stuck-2h",
+      "classification": "caught",
+      "new_findings": [
+        "DAYLIGHT_FLATLINE: 120 consecutive productive daytime readings have exactly equal parsed interval energy. Check for a frozen sensor, export truncation or legitimate inverter clipping before relying on the file; this is not proof of fraud."
+      ],
+      "details": {
+        "duration_minutes": 120,
+        "seed_csv_row": 4709,
+        "seed_fraction_of_capacity": 0.06445360824742269,
+        "minimum_midpoint_elevation_deg": 10.161920498038903
+      },
+      "cadence_minutes": 1,
+      "affected_csv_rows": [
+        4709,
+        4828
+      ],
+      "affected_intervals": 120,
+      "changed_intervals": 119,
+      "changed_rows_sha256": "b1415910f553a159d9ea939b2f743c8bc6ebb4b7cae98baed9ede509fd351d06",
+      "start_local": "2017-09-04T06:37:00-05:00",
+      "end_local_exclusive": "2017-09-04T13:37:00.000Z",
+      "original_total_kwh": 26938.182850000092,
+      "planted_total_kwh": 26855.67101666678,
+      "run_key": "4901-stuck-2h"
+    },
+    {
+      "key": "4901-stuck-6h",
+      "system_id": 4901,
+      "fault": "stuck-6h",
+      "classification": "caught",
+      "new_findings": [
+        "DAYLIGHT_FLATLINE: 360 consecutive productive daytime readings have exactly equal parsed interval energy. Check for a frozen sensor, export truncation or legitimate inverter clipping before relying on the file; this is not proof of fraud."
+      ],
+      "details": {
+        "duration_minutes": 360,
+        "seed_csv_row": 4709,
+        "seed_fraction_of_capacity": 0.06445360824742269,
+        "minimum_midpoint_elevation_deg": 10.161920498038903
+      },
+      "cadence_minutes": 1,
+      "affected_csv_rows": [
+        4709,
+        5068
+      ],
+      "affected_intervals": 360,
+      "changed_intervals": 359,
+      "changed_rows_sha256": "8ebee901de4a6740c26720241fd70451fcaa865054392ca1140a89d0460333fc",
+      "start_local": "2017-09-04T06:37:00-05:00",
+      "end_local_exclusive": "2017-09-04T17:37:00.000Z",
+      "original_total_kwh": 26938.182850000092,
+      "planted_total_kwh": 26312.27068333344,
+      "run_key": "4901-stuck-6h"
+    },
+    {
+      "key": "4901-clock-30m",
+      "system_id": 4901,
+      "fault": "clock-30m",
+      "classification": "missed",
+      "new_findings": [],
+      "details": {
+        "shift_minutes": 30,
+        "edge_policy": "Keep every shifted row; no crop, wrap, fill or energy edit."
+      },
+      "cadence_minutes": 1,
+      "affected_csv_rows": [
+        2,
+        43150
+      ],
+      "affected_intervals": 43149,
+      "changed_intervals": 43149,
+      "changed_rows_sha256": "af193aa95bcff39c6e6f679324b37ae377daa0600c6153216d9fdabd8be210ef",
+      "start_local": "2017-09-01T00:00:00-05:00",
+      "end_local_exclusive": "2017-10-01T05:00:00.000Z",
+      "original_total_kwh": 26938.182850000092,
+      "planted_total_kwh": 26938.182850000092,
+      "run_key": "4901-clock-30m"
+    },
+    {
+      "key": "4901-clock-60m",
+      "system_id": 4901,
+      "fault": "clock-60m",
+      "classification": "missed",
+      "new_findings": [],
+      "details": {
+        "shift_minutes": 60,
+        "edge_policy": "Keep every shifted row; no crop, wrap, fill or energy edit."
+      },
+      "cadence_minutes": 1,
+      "affected_csv_rows": [
+        2,
+        43150
+      ],
+      "affected_intervals": 43149,
+      "changed_intervals": 43149,
+      "changed_rows_sha256": "af193aa95bcff39c6e6f679324b37ae377daa0600c6153216d9fdabd8be210ef",
+      "start_local": "2017-09-01T00:00:00-05:00",
+      "end_local_exclusive": "2017-10-01T05:00:00.000Z",
+      "original_total_kwh": 26938.182850000092,
+      "planted_total_kwh": 26938.182850000092,
+      "run_key": "4901-clock-60m"
+    },
+    {
+      "key": "4901-drop-50pct-5d",
+      "system_id": 4901,
+      "fault": "drop-50pct-5d",
+      "classification": "missed",
+      "new_findings": [],
+      "original_disposition": {
+        "key": "4901-drop-50pct-5d",
+        "system_id": 4901,
+        "fault": "drop-50pct-5d",
+        "classification": "blocked",
+        "reason": "No window satisfying the preregistered placement rule; no alternative planted."
+      },
+      "supplemental_plan_commit": "8f27a28b3ceb71531987267ac1e303a1c1bb275f",
+      "details": {
+        "factor": 0.5,
+        "local_dates": [
+          "2017-09-01",
+          "2017-09-02",
+          "2017-09-03",
+          "2017-09-04",
+          "2017-09-05"
+        ],
+        "expected_window_intervals": 7200,
+        "observed_window_intervals": 7189,
+        "missing_window_intervals": 11,
+        "placement_deviation": "Five calendar days; existing gaps retained.",
+        "original_window_kwh": 4121.116933333322,
+        "planted_window_kwh": 2060.558466666661
+      },
+      "cadence_minutes": 1,
+      "affected_csv_rows": [
+        2,
+        7190
+      ],
+      "affected_intervals": 7189,
+      "changed_intervals": 7189,
+      "changed_rows_sha256": "825d65d0d22e67977f9ecdddee0d1787ae1ead6940953e758d3a6e7f4f46dae4",
+      "start_local": "2017-09-01T00:00:00-05:00",
+      "end_local_exclusive": "2017-09-06T00:00:00-05:00",
+      "original_total_kwh": 26938.182850000092,
+      "planted_total_kwh": 24877.62438333337,
+      "run_key": "4901-drop-50pct-5d"
+    }
+  ],
+  "runs": [
+    {
+      "key": "example",
+      "command": [
+        "npx",
+        "--no-install",
+        "policy-lab",
+        "screen",
+        "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-planted-faults/downloads/planted-faults/installed/node_modules/policy-lab-verification/dist/demo/example.csv",
+        "--out",
+        "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-planted-faults/downloads/planted-faults/reports/example.json"
+      ],
+      "cwd": "downloads/planted-faults/installed",
+      "exit": 2,
+      "input": "downloads/planted-faults/installed/node_modules/policy-lab-verification/dist/demo/example.csv",
+      "input_sha256": "dc03a9a743ae2632389954edca3420e8fdae7bb0caafce0c1f9e185dfb1dd6e3",
+      "report": "downloads/planted-faults/reports/example.json",
+      "report_sha256": "43a0dbd9402bd4f90304bad313ae6a07d60d6e5d83e18c0fc77ecc68007e980d",
+      "log": "downloads/planted-faults/reports/example.log",
+      "log_sha256": "623efd7ade1051eaa8b455c6d09fd4b246d91160c135233cbc9eceaf0e8a6931",
+      "thresholds": {
+        "source": "claim-readiness benchmark v2 calibration (300 Ausgrid homes, 2010-11, 99.5th percentile of honest months); calibrate on your own fleet for production use",
+        "night_kwh_per_kw_per_day": 0.006578947368421053,
+        "peer_ratio": 1.397,
+        "weather_ratio": null
+      },
+      "results": [
+        {
+          "site_id": "COPY-DAY",
+          "status": "HOLD",
+          "reasons": [
+            "1 pair of days has identical interval readings (for example days 1 and 3). Check the source profiles and export process before relying on these readings."
+          ],
+          "findings": [
+            "REPEATED_DAYS: 1 pair of days has identical interval readings (for example days 1 and 3). Check the source profiles and export process before relying on these readings."
+          ],
+          "total_kwh": 58.348,
+          "whole_days": 4,
+          "partial_days": 0,
+          "not_checked": [],
+          "not_run": [
+            "WEATHER_YIELD: no calibrated weather_ratio and no sunshine data were supplied."
+          ],
+          "checks": [
+            {
+              "id": "DATA_COMPLETENESS",
+              "status": "PASS",
+              "metric": 1,
+              "threshold": 0.95,
+              "requirement": "Any missing interval inside the screening period holds the site, even above the minimum share. Regular spacing and full period coverage are required."
+            },
+            {
+              "id": "DAYLIGHT_FLATLINE",
+              "status": "PASS",
+              "metric": 1,
+              "threshold": 6
+            },
+            {
+              "id": "REPEATED_DAYS",
+              "status": "HOLD",
+              "metric": 1,
+              "threshold": 0
+            },
+            {
+              "id": "NIGHT_OUTPUT",
+              "status": "PASS",
+              "metric": 0,
+              "threshold": 0.026315789473684213
+            },
+            {
+              "id": "PEER_YIELD",
+              "status": "PASS",
+              "metric": 0.9770654261634324,
+              "threshold": 1.397
+            },
+            {
+              "id": "COPIED_SERIES",
+              "status": "PASS",
+              "metric": 0,
+              "threshold": 0
+            }
+          ],
+          "data_checks": {
+            "status": "findings",
+            "passed": 4,
+            "run": 5,
+            "total": 5,
+            "finding_count": 1,
+            "unavailable_checks": []
+          },
+          "peer_comparison": {
+            "status": "passed",
+            "neighbours": 11,
+            "required": 10
+          },
+          "evidence": {
+            "status": "sufficient",
+            "unavailable_checks": []
+          }
+        },
+        {
+          "site_id": "NIGHT-OUTPUT",
+          "status": "HOLD",
+          "reasons": [
+            "4.000 kWh was recorded while the sun was below the horizon at the site (100 night intervals checked). Solar panels cannot produce in the dark."
+          ],
+          "findings": [
+            "NIGHT_OUTPUT: 4.000 kWh was recorded while the sun was below the horizon at the site (100 night intervals checked). Solar panels cannot produce in the dark."
+          ],
+          "total_kwh": 63.729,
+          "whole_days": 4,
+          "partial_days": 0,
+          "not_checked": [],
+          "not_run": [
+            "WEATHER_YIELD: no calibrated weather_ratio and no sunshine data were supplied."
+          ],
+          "checks": [
+            {
+              "id": "DATA_COMPLETENESS",
+              "status": "PASS",
+              "metric": 1,
+              "threshold": 0.95,
+              "requirement": "Any missing interval inside the screening period holds the site, even above the minimum share. Regular spacing and full period coverage are required."
+            },
+            {
+              "id": "DAYLIGHT_FLATLINE",
+              "status": "PASS",
+              "metric": 1,
+              "threshold": 6
+            },
+            {
+              "id": "REPEATED_DAYS",
+              "status": "PASS",
+              "metric": 0,
+              "threshold": 0
+            },
+            {
+              "id": "NIGHT_OUTPUT",
+              "status": "HOLD",
+              "metric": 0.8,
+              "threshold": 0.026315789473684213
+            },
+            {
+              "id": "PEER_YIELD",
+              "status": "PASS",
+              "metric": 1.0687687828700223,
+              "threshold": 1.397
+            },
+            {
+              "id": "COPIED_SERIES",
+              "status": "PASS",
+              "metric": 0,
+              "threshold": 0
+            }
+          ],
+          "data_checks": {
+            "status": "findings",
+            "passed": 4,
+            "run": 5,
+            "total": 5,
+            "finding_count": 1,
+            "unavailable_checks": []
+          },
+          "peer_comparison": {
+            "status": "passed",
+            "neighbours": 11,
+            "required": 10
+          },
+          "evidence": {
+            "status": "sufficient",
+            "unavailable_checks": []
+          }
+        },
+        {
+          "site_id": "SYNTH-03",
+          "status": "PASS",
+          "reasons": [],
+          "findings": [],
+          "total_kwh": 59.62,
+          "whole_days": 4,
+          "partial_days": 0,
+          "not_checked": [],
+          "not_run": [
+            "WEATHER_YIELD: no calibrated weather_ratio and no sunshine data were supplied."
+          ],
+          "checks": [
+            {
+              "id": "DATA_COMPLETENESS",
+              "status": "PASS",
+              "metric": 1,
+              "threshold": 0.95,
+              "requirement": "Any missing interval inside the screening period holds the site, even above the minimum share. Regular spacing and full period coverage are required."
+            },
+            {
+              "id": "DAYLIGHT_FLATLINE",
+              "status": "PASS",
+              "metric": 1,
+              "threshold": 6
+            },
+            {
+              "id": "REPEATED_DAYS",
+              "status": "PASS",
+              "metric": 0,
+              "threshold": 0
+            },
+            {
+              "id": "NIGHT_OUTPUT",
+              "status": "PASS",
+              "metric": 0,
+              "threshold": 0.026315789473684213
+            },
+            {
+              "id": "PEER_YIELD",
+              "status": "PASS",
+              "metric": 0.9983622945960745,
+              "threshold": 1.397
+            },
+            {
+              "id": "COPIED_SERIES",
+              "status": "PASS",
+              "metric": 0,
+              "threshold": 0
+            }
+          ],
+          "data_checks": {
+            "status": "passed",
+            "passed": 5,
+            "run": 5,
+            "total": 5,
+            "finding_count": 0,
+            "unavailable_checks": []
+          },
+          "peer_comparison": {
+            "status": "passed",
+            "neighbours": 11,
+            "required": 10
+          },
+          "evidence": {
+            "status": "sufficient",
+            "unavailable_checks": []
+          }
+        },
+        {
+          "site_id": "SYNTH-04",
+          "status": "PASS",
+          "reasons": [],
+          "findings": [],
+          "total_kwh": 59.728,
+          "whole_days": 4,
+          "partial_days": 0,
+          "not_checked": [],
+          "not_run": [
+            "WEATHER_YIELD: no calibrated weather_ratio and no sunshine data were supplied."
+          ],
+          "checks": [
+            {
+              "id": "DATA_COMPLETENESS",
+              "status": "PASS",
+              "metric": 1,
+              "threshold": 0.95,
+              "requirement": "Any missing interval inside the screening period holds the site, even above the minimum share. Regular spacing and full period coverage are required."
+            },
+            {
+              "id": "DAYLIGHT_FLATLINE",
+              "status": "PASS",
+              "metric": 1,
+              "threshold": 6
+            },
+            {
+              "id": "REPEATED_DAYS",
+              "status": "PASS",
+              "metric": 0,
+              "threshold": 0
+            },
+            {
+              "id": "NIGHT_OUTPUT",
+              "status": "PASS",
+              "metric": 0,
+              "threshold": 0.026315789473684213
+            },
+            {
+              "id": "PEER_YIELD",
+              "status": "PASS",
+              "metric": 1.0016585945046685,
+              "threshold": 1.397
+            },
+            {
+              "id": "COPIED_SERIES",
+              "status": "PASS",
+              "metric": 0,
+              "threshold": 0
+            }
+          ],
+          "data_checks": {
+            "status": "passed",
+            "passed": 5,
+            "run": 5,
+            "total": 5,
+            "finding_count": 0,
+            "unavailable_checks": []
+          },
+          "peer_comparison": {
+            "status": "passed",
+            "neighbours": 11,
+            "required": 10
+          },
+          "evidence": {
+            "status": "sufficient",
+            "unavailable_checks": []
+          }
+        },
+        {
+          "site_id": "SYNTH-05",
+          "status": "PASS",
+          "reasons": [],
+          "findings": [],
+          "total_kwh": 59.622,
+          "whole_days": 4,
+          "partial_days": 0,
+          "not_checked": [],
+          "not_run": [
+            "WEATHER_YIELD: no calibrated weather_ratio and no sunshine data were supplied."
+          ],
+          "checks": [
+            {
+              "id": "DATA_COMPLETENESS",
+              "status": "PASS",
+              "metric": 1,
+              "threshold": 0.95,
+              "requirement": "Any missing interval inside the screening period holds the site, even above the minimum share. Regular spacing and full period coverage are required."
+            },
+            {
+              "id": "DAYLIGHT_FLATLINE",
+              "status": "PASS",
+              "metric": 1,
+              "threshold": 6
+            },
+            {
+              "id": "REPEATED_DAYS",
+              "status": "PASS",
+              "metric": 0,
+              "threshold": 0
+            },
+            {
+              "id": "NIGHT_OUTPUT",
+              "status": "PASS",
+              "metric": 0,
+              "threshold": 0.026315789473684213
+            },
+            {
+              "id": "PEER_YIELD",
+              "status": "PASS",
+              "metric": 0.998394110958728,
+              "threshold": 1.397
+            },
+            {
+              "id": "COPIED_SERIES",
+              "status": "PASS",
+              "metric": 0,
+              "threshold": 0
+            }
+          ],
+          "data_checks": {
+            "status": "passed",
+            "passed": 5,
+            "run": 5,
+            "total": 5,
+            "finding_count": 0,
+            "unavailable_checks": []
+          },
+          "peer_comparison": {
+            "status": "passed",
+            "neighbours": 11,
+            "required": 10
+          },
+          "evidence": {
+            "status": "sufficient",
+            "unavailable_checks": []
+          }
+        },
+        {
+          "site_id": "SYNTH-06",
+          "status": "PASS",
+          "reasons": [],
+          "findings": [],
+          "total_kwh": 59.725,
+          "whole_days": 4,
+          "partial_days": 0,
+          "not_checked": [],
+          "not_run": [
+            "WEATHER_YIELD: no calibrated weather_ratio and no sunshine data were supplied."
+          ],
+          "checks": [
+            {
+              "id": "DATA_COMPLETENESS",
+              "status": "PASS",
+              "metric": 1,
+              "threshold": 0.95,
+              "requirement": "Any missing interval inside the screening period holds the site, even above the minimum share. Regular spacing and full period coverage are required."
+            },
+            {
+              "id": "DAYLIGHT_FLATLINE",
+              "status": "PASS",
+              "metric": 1,
+              "threshold": 6
+            },
+            {
+              "id": "REPEATED_DAYS",
+              "status": "PASS",
+              "metric": 0,
+              "threshold": 0
+            },
+            {
+              "id": "NIGHT_OUTPUT",
+              "status": "PASS",
+              "metric": 0,
+              "threshold": 0.026315789473684213
+            },
+            {
+              "id": "PEER_YIELD",
+              "status": "PASS",
+              "metric": 1.0016216995814102,
+              "threshold": 1.397
+            },
+            {
+              "id": "COPIED_SERIES",
+              "status": "PASS",
+              "metric": 0,
+              "threshold": 0
+            }
+          ],
+          "data_checks": {
+            "status": "passed",
+            "passed": 5,
+            "run": 5,
+            "total": 5,
+            "finding_count": 0,
+            "unavailable_checks": []
+          },
+          "peer_comparison": {
+            "status": "passed",
+            "neighbours": 11,
+            "required": 10
+          },
+          "evidence": {
+            "status": "sufficient",
+            "unavailable_checks": []
+          }
+        },
+        {
+          "site_id": "SYNTH-07",
+          "status": "PASS",
+          "reasons": [],
+          "findings": [],
+          "total_kwh": 59.624,
+          "whole_days": 4,
+          "partial_days": 0,
+          "not_checked": [],
+          "not_run": [
+            "WEATHER_YIELD: no calibrated weather_ratio and no sunshine data were supplied."
+          ],
+          "checks": [
+            {
+              "id": "DATA_COMPLETENESS",
+              "status": "PASS",
+              "metric": 1,
+              "threshold": 0.95,
+              "requirement": "Any missing interval inside the screening period holds the site, even above the minimum share. Regular spacing and full period coverage are required."
+            },
+            {
+              "id": "DAYLIGHT_FLATLINE",
+              "status": "PASS",
+              "metric": 1,
+              "threshold": 6
+            },
+            {
+              "id": "REPEATED_DAYS",
+              "status": "PASS",
+              "metric": 0,
+              "threshold": 0
+            },
+            {
+              "id": "NIGHT_OUTPUT",
+              "status": "PASS",
+              "metric": 0,
+              "threshold": 0.026315789473684213
+            },
+            {
+              "id": "PEER_YIELD",
+              "status": "PASS",
+              "metric": 0.9984292764121863,
+              "threshold": 1.397
+            },
+            {
+              "id": "COPIED_SERIES",
+              "status": "PASS",
+              "metric": 0,
+              "threshold": 0
+            }
+          ],
+          "data_checks": {
+            "status": "passed",
+            "passed": 5,
+            "run": 5,
+            "total": 5,
+            "finding_count": 0,
+            "unavailable_checks": []
+          },
+          "peer_comparison": {
+            "status": "passed",
+            "neighbours": 11,
+            "required": 10
+          },
+          "evidence": {
+            "status": "sufficient",
+            "unavailable_checks": []
+          }
+        },
+        {
+          "site_id": "SYNTH-08",
+          "status": "PASS",
+          "reasons": [],
+          "findings": [],
+          "total_kwh": 59.723,
+          "whole_days": 4,
+          "partial_days": 0,
+          "not_checked": [],
+          "not_run": [
+            "WEATHER_YIELD: no calibrated weather_ratio and no sunshine data were supplied."
+          ],
+          "checks": [
+            {
+              "id": "DATA_COMPLETENESS",
+              "status": "PASS",
+              "metric": 1,
+              "threshold": 0.95,
+              "requirement": "Any missing interval inside the screening period holds the site, even above the minimum share. Regular spacing and full period coverage are required."
+            },
+            {
+              "id": "DAYLIGHT_FLATLINE",
+              "status": "PASS",
+              "metric": 1,
+              "threshold": 6
+            },
+            {
+              "id": "REPEATED_DAYS",
+              "status": "PASS",
+              "metric": 0,
+              "threshold": 0
+            },
+            {
+              "id": "NIGHT_OUTPUT",
+              "status": "PASS",
+              "metric": 0,
+              "threshold": 0.026315789473684213
+            },
+            {
+              "id": "PEER_YIELD",
+              "status": "PASS",
+              "metric": 1.0015864817001177,
+              "threshold": 1.397
+            },
+            {
+              "id": "COPIED_SERIES",
+              "status": "PASS",
+              "metric": 0,
+              "threshold": 0
+            }
+          ],
+          "data_checks": {
+            "status": "passed",
+            "passed": 5,
+            "run": 5,
+            "total": 5,
+            "finding_count": 0,
+            "unavailable_checks": []
+          },
+          "peer_comparison": {
+            "status": "passed",
+            "neighbours": 11,
+            "required": 10
+          },
+          "evidence": {
+            "status": "sufficient",
+            "unavailable_checks": []
+          }
+        },
+        {
+          "site_id": "SYNTH-09",
+          "status": "PASS",
+          "reasons": [],
+          "findings": [],
+          "total_kwh": 59.626,
+          "whole_days": 4,
+          "partial_days": 0,
+          "not_checked": [],
+          "not_run": [
+            "WEATHER_YIELD: no calibrated weather_ratio and no sunshine data were supplied."
+          ],
+          "checks": [
+            {
+              "id": "DATA_COMPLETENESS",
+              "status": "PASS",
+              "metric": 1,
+              "threshold": 0.95,
+              "requirement": "Any missing interval inside the screening period holds the site, even above the minimum share. Regular spacing and full period coverage are required."
+            },
+            {
+              "id": "DAYLIGHT_FLATLINE",
+              "status": "PASS",
+              "metric": 1,
+              "threshold": 6
+            },
+            {
+              "id": "REPEATED_DAYS",
+              "status": "PASS",
+              "metric": 0,
+              "threshold": 0
+            },
+            {
+              "id": "NIGHT_OUTPUT",
+              "status": "PASS",
+              "metric": 0,
+              "threshold": 0.026315789473684213
+            },
+            {
+              "id": "PEER_YIELD",
+              "status": "PASS",
+              "metric": 0.998469465501853,
+              "threshold": 1.397
+            },
+            {
+              "id": "COPIED_SERIES",
+              "status": "PASS",
+              "metric": 0,
+              "threshold": 0
+            }
+          ],
+          "data_checks": {
+            "status": "passed",
+            "passed": 5,
+            "run": 5,
+            "total": 5,
+            "finding_count": 0,
+            "unavailable_checks": []
+          },
+          "peer_comparison": {
+            "status": "passed",
+            "neighbours": 11,
+            "required": 10
+          },
+          "evidence": {
+            "status": "sufficient",
+            "unavailable_checks": []
+          }
+        },
+        {
+          "site_id": "SYNTH-10",
+          "status": "PASS",
+          "reasons": [],
+          "findings": [],
+          "total_kwh": 59.721,
+          "whole_days": 4,
+          "partial_days": 0,
+          "not_checked": [],
+          "not_run": [
+            "WEATHER_YIELD: no calibrated weather_ratio and no sunshine data were supplied."
+          ],
+          "checks": [
+            {
+              "id": "DATA_COMPLETENESS",
+              "status": "PASS",
+              "metric": 1,
+              "threshold": 0.95,
+              "requirement": "Any missing interval inside the screening period holds the site, even above the minimum share. Regular spacing and full period coverage are required."
+            },
+            {
+              "id": "DAYLIGHT_FLATLINE",
+              "status": "PASS",
+              "metric": 1,
+              "threshold": 6
+            },
+            {
+              "id": "REPEATED_DAYS",
+              "status": "PASS",
+              "metric": 0,
+              "threshold": 0
+            },
+            {
+              "id": "NIGHT_OUTPUT",
+              "status": "PASS",
+              "metric": 0,
+              "threshold": 0.026315789473684213
+            },
+            {
+              "id": "PEER_YIELD",
+              "status": "PASS",
+              "metric": 1.0015395245250616,
+              "threshold": 1.397
+            },
+            {
+              "id": "COPIED_SERIES",
+              "status": "PASS",
+              "metric": 0,
+              "threshold": 0
+            }
+          ],
+          "data_checks": {
+            "status": "passed",
+            "passed": 5,
+            "run": 5,
+            "total": 5,
+            "finding_count": 0,
+            "unavailable_checks": []
+          },
+          "peer_comparison": {
+            "status": "passed",
+            "neighbours": 11,
+            "required": 10
+          },
+          "evidence": {
+            "status": "sufficient",
+            "unavailable_checks": []
+          }
+        },
+        {
+          "site_id": "SYNTH-11",
+          "status": "PASS",
+          "reasons": [],
+          "findings": [],
+          "total_kwh": 59.629,
+          "whole_days": 4,
+          "partial_days": 0,
+          "not_checked": [],
+          "not_run": [
+            "WEATHER_YIELD: no calibrated weather_ratio and no sunshine data were supplied."
+          ],
+          "checks": [
+            {
+              "id": "DATA_COMPLETENESS",
+              "status": "PASS",
+              "metric": 1,
+              "threshold": 0.95,
+              "requirement": "Any missing interval inside the screening period holds the site, even above the minimum share. Regular spacing and full period coverage are required."
+            },
+            {
+              "id": "DAYLIGHT_FLATLINE",
+              "status": "PASS",
+              "metric": 1,
+              "threshold": 6
+            },
+            {
+              "id": "REPEATED_DAYS",
+              "status": "PASS",
+              "metric": 0,
+              "threshold": 0
+            },
+            {
+              "id": "NIGHT_OUTPUT",
+              "status": "PASS",
+              "metric": 0,
+              "threshold": 0.026315789473684213
+            },
+            {
+              "id": "PEER_YIELD",
+              "status": "PASS",
+              "metric": 0.9985113291369229,
+              "threshold": 1.397
+            },
+            {
+              "id": "COPIED_SERIES",
+              "status": "PASS",
+              "metric": 0,
+              "threshold": 0
+            }
+          ],
+          "data_checks": {
+            "status": "passed",
+            "passed": 5,
+            "run": 5,
+            "total": 5,
+            "finding_count": 0,
+            "unavailable_checks": []
+          },
+          "peer_comparison": {
+            "status": "passed",
+            "neighbours": 11,
+            "required": 10
+          },
+          "evidence": {
+            "status": "sufficient",
+            "unavailable_checks": []
+          }
+        },
+        {
+          "site_id": "SYNTH-12",
+          "status": "PASS",
+          "reasons": [],
+          "findings": [],
+          "total_kwh": 59.718,
+          "whole_days": 4,
+          "partial_days": 0,
+          "not_checked": [],
+          "not_run": [
+            "WEATHER_YIELD: no calibrated weather_ratio and no sunshine data were supplied."
+          ],
+          "checks": [
+            {
+              "id": "DATA_COMPLETENESS",
+              "status": "PASS",
+              "metric": 1,
+              "threshold": 0.95,
+              "requirement": "Any missing interval inside the screening period holds the site, even above the minimum share. Regular spacing and full period coverage are required."
+            },
+            {
+              "id": "DAYLIGHT_FLATLINE",
+              "status": "PASS",
+              "metric": 1,
+              "threshold": 6
+            },
+            {
+              "id": "REPEATED_DAYS",
+              "status": "PASS",
+              "metric": 0,
+              "threshold": 0
+            },
+            {
+              "id": "NIGHT_OUTPUT",
+              "status": "PASS",
+              "metric": 0,
+              "threshold": 0.026315789473684213
+            },
+            {
+              "id": "PEER_YIELD",
+              "status": "PASS",
+              "metric": 1.0014908903080388,
+              "threshold": 1.397
+            },
+            {
+              "id": "COPIED_SERIES",
+              "status": "PASS",
+              "metric": 0,
+              "threshold": 0
+            }
+          ],
+          "data_checks": {
+            "status": "passed",
+            "passed": 5,
+            "run": 5,
+            "total": 5,
+            "finding_count": 0,
+            "unavailable_checks": []
+          },
+          "peer_comparison": {
+            "status": "passed",
+            "neighbours": 11,
+            "required": 10
+          },
+          "evidence": {
+            "status": "sufficient",
+            "unavailable_checks": []
+          }
+        }
+      ]
+    },
+    {
+      "key": "2107-control",
+      "command": [
+        "npx",
+        "--no-install",
+        "policy-lab",
+        "screen",
+        "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-planted-faults/downloads/planted-faults/inputs/2107.csv",
+        "--out",
+        "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-planted-faults/downloads/planted-faults/reports/2107-control.json"
+      ],
+      "cwd": "downloads/planted-faults/installed",
+      "exit": 2,
+      "input": "downloads/planted-faults/inputs/2107.csv",
+      "input_sha256": "999e6c2bb2243209b42d51bd3458941bcf2a127d73a7e09e486632f3a5500905",
+      "report": "downloads/planted-faults/reports/2107-control.json",
+      "report_sha256": "13c992328b410d0547615acdfe4a72ea24641cebb478cac91276a645159fce67",
+      "log": "downloads/planted-faults/reports/2107-control.log",
+      "log_sha256": "f53265614259dc87d9e0c859dff8f5e265db1bc4df618dc6bfd5d4eb69e85762",
+      "thresholds": {
+        "source": "claim-readiness benchmark v2 calibration (300 Ausgrid homes, 2010-11, 99.5th percentile of honest months); calibrate on your own fleet for production use",
+        "night_kwh_per_kw_per_day": 0.006578947368421053,
+        "peer_ratio": 1.397,
+        "weather_ratio": null
+      },
+      "results": [
+        {
+          "site_id": "PVDAQ-2107",
+          "status": "HOLD",
+          "reasons": [
+            "Evidence unavailable: PEER_YIELD could not be checked, so it cannot clear this site. Only 0 neighbouring sites to compare with (at least 10 needed).",
+            "Evidence unavailable: COPIED_SERIES could not be checked, so it cannot clear this site. No other sites to compare with."
+          ],
+          "findings": [],
+          "total_kwh": 118036.96,
+          "whole_days": 31,
+          "partial_days": 0,
+          "not_checked": [
+            "PEER_YIELD: Only 0 neighbouring sites to compare with (at least 10 needed).",
+            "COPIED_SERIES: No other sites to compare with."
+          ],
+          "not_run": [
+            "WEATHER_YIELD: no calibrated weather_ratio and no sunshine data were supplied."
+          ],
+          "checks": [
+            {
+              "id": "DATA_COMPLETENESS",
+              "status": "PASS",
+              "metric": 1,
+              "threshold": 0.95,
+              "requirement": "Any missing interval inside the screening period holds the site, even above the minimum share. Regular spacing and full period coverage are required."
+            },
+            {
+              "id": "DAYLIGHT_FLATLINE",
+              "status": "PASS",
+              "metric": 3,
+              "threshold": 6
+            },
+            {
+              "id": "REPEATED_DAYS",
+              "status": "PASS",
+              "metric": 0,
+              "threshold": 0
+            },
+            {
+              "id": "NIGHT_OUTPUT",
+              "status": "PASS",
+              "metric": 0.001433370660694289,
+              "threshold": 0.20394736842105265
+            },
+            {
+              "id": "PEER_YIELD",
+              "status": "HOLD",
+              "metric": null,
+              "threshold": 1.397,
+              "could_not_check": true
+            },
+            {
+              "id": "COPIED_SERIES",
+              "status": "HOLD",
+              "metric": 0,
+              "threshold": 0,
+              "could_not_check": true
+            }
+          ],
+          "data_checks": {
+            "status": "incomplete",
+            "passed": 4,
+            "run": 4,
+            "total": 5,
+            "finding_count": 0,
+            "unavailable_checks": [
+              "COPIED_SERIES"
+            ]
+          },
+          "peer_comparison": {
+            "status": "not_possible",
+            "neighbours": 0,
+            "required": 10
+          },
+          "evidence": {
+            "status": "insufficient",
+            "unavailable_checks": [
+              "PEER_YIELD",
+              "COPIED_SERIES"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "4901-control",
+      "command": [
+        "npx",
+        "--no-install",
+        "policy-lab",
+        "screen",
+        "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-planted-faults/downloads/planted-faults/inputs/4901.csv",
+        "--out",
+        "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-planted-faults/downloads/planted-faults/reports/4901-control.json"
+      ],
+      "cwd": "downloads/planted-faults/installed",
+      "exit": 2,
+      "input": "downloads/planted-faults/inputs/4901.csv",
+      "input_sha256": "63cc62957d1468f35d0bdc47185361585ae96ac352b0163c035bc599e2c739a6",
+      "report": "downloads/planted-faults/reports/4901-control.json",
+      "report_sha256": "ca34f25f26ee990a77cac2b81d09fcb4a568c0616db3fa032a0eb830b4786640",
+      "log": "downloads/planted-faults/reports/4901-control.log",
+      "log_sha256": "341b2facb733674fde5a9f15808c99030b3f684b661159fa2b6ead8812746f4f",
+      "thresholds": {
+        "source": "claim-readiness benchmark v2 calibration (300 Ausgrid homes, 2010-11, 99.5th percentile of honest months); calibrate on your own fleet for production use",
+        "night_kwh_per_kw_per_day": 0.006578947368421053,
+        "peer_ratio": 1.397,
+        "weather_ratio": null
+      },
+      "results": [
+        {
+          "site_id": "PVDAQ-4901",
+          "status": "HOLD",
+          "reasons": [
+            "The file is incomplete: 51 internal interval readings are missing. Checks on missing readings cannot clear them.",
+            "Evidence unavailable: PEER_YIELD could not be checked, so it cannot clear this site. Only 0 neighbouring sites to compare with (at least 10 needed).",
+            "Evidence unavailable: COPIED_SERIES could not be checked, so it cannot clear this site. No other sites to compare with."
+          ],
+          "findings": [
+            "DATA_COMPLETENESS: The file is incomplete: 51 internal interval readings are missing. Checks on missing readings cannot clear them."
+          ],
+          "total_kwh": 26938.183,
+          "whole_days": 11,
+          "partial_days": 19,
+          "not_checked": [
+            "PEER_YIELD: Only 0 neighbouring sites to compare with (at least 10 needed).",
+            "COPIED_SERIES: No other sites to compare with."
+          ],
+          "not_run": [
+            "WEATHER_YIELD: no calibrated weather_ratio and no sunshine data were supplied."
+          ],
+          "checks": [
+            {
+              "id": "DATA_COMPLETENESS",
+              "status": "HOLD",
+              "metric": 0.9988194444444445,
+              "threshold": 0.95,
+              "requirement": "Any missing interval inside the screening period holds the site, even above the minimum share. Regular spacing and full period coverage are required."
+            },
+            {
+              "id": "DAYLIGHT_FLATLINE",
+              "status": "PASS",
+              "metric": 4,
+              "threshold": 6
+            },
+            {
+              "id": "REPEATED_DAYS",
+              "status": "PASS",
+              "metric": 0,
+              "threshold": 0
+            },
+            {
+              "id": "NIGHT_OUTPUT",
+              "status": "PASS",
+              "metric": 0,
+              "threshold": 0.19713541666666667
+            },
+            {
+              "id": "PEER_YIELD",
+              "status": "HOLD",
+              "metric": null,
+              "threshold": 1.397,
+              "could_not_check": true
+            },
+            {
+              "id": "COPIED_SERIES",
+              "status": "HOLD",
+              "metric": 0,
+              "threshold": 0,
+              "could_not_check": true
+            }
+          ],
+          "data_checks": {
+            "status": "findings",
+            "passed": 3,
+            "run": 4,
+            "total": 5,
+            "finding_count": 1,
+            "unavailable_checks": [
+              "COPIED_SERIES"
+            ]
+          },
+          "peer_comparison": {
+            "status": "not_possible",
+            "neighbours": 0,
+            "required": 10
+          },
+          "evidence": {
+            "status": "insufficient",
+            "unavailable_checks": [
+              "PEER_YIELD",
+              "COPIED_SERIES"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "4902-control",
+      "command": [
+        "npx",
+        "--no-install",
+        "policy-lab",
+        "screen",
+        "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-planted-faults/downloads/planted-faults/inputs/4902.csv",
+        "--out",
+        "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-planted-faults/downloads/planted-faults/reports/4902-control.json"
+      ],
+      "cwd": "downloads/planted-faults/installed",
+      "exit": 2,
+      "input": "downloads/planted-faults/inputs/4902.csv",
+      "input_sha256": "c6e205ddd82768592e752048b5571022c4137eb7d54bd004a333bb50c5faffb2",
+      "report": "downloads/planted-faults/reports/4902-control.json",
+      "report_sha256": "ff6d3ea79ecce29498949d30059154fb3cd97c3ce5daf44eb221a3c9965dc79b",
+      "log": "downloads/planted-faults/reports/4902-control.log",
+      "log_sha256": "3c7107202d8c949e0f0abed7567c32efdd4be48e9a5b9d6e53bb3a8c98ab88ba",
+      "thresholds": {
+        "source": "claim-readiness benchmark v2 calibration (300 Ausgrid homes, 2010-11, 99.5th percentile of honest months); calibrate on your own fleet for production use",
+        "night_kwh_per_kw_per_day": 0.006578947368421053,
+        "peer_ratio": 1.397,
+        "weather_ratio": null
+      },
+      "results_omitted": "Rejected base; see controls for metrics and ignored report for full row diagnostics."
+    },
+    {
+      "key": "4903-control",
+      "command": [
+        "npx",
+        "--no-install",
+        "policy-lab",
+        "screen",
+        "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-planted-faults/downloads/planted-faults/inputs/4903.csv",
+        "--out",
+        "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-planted-faults/downloads/planted-faults/reports/4903-control.json"
+      ],
+      "cwd": "downloads/planted-faults/installed",
+      "exit": 2,
+      "input": "downloads/planted-faults/inputs/4903.csv",
+      "input_sha256": "8357aa9db58d28d6d141711401621e97ed0ce0a6451eb6f0ca53d67e321fe33f",
+      "report": "downloads/planted-faults/reports/4903-control.json",
+      "report_sha256": "f9ebc976991775cf04539c8fa9d57519983ddb9ef5a2625193ff9cae0e1956bf",
+      "log": "downloads/planted-faults/reports/4903-control.log",
+      "log_sha256": "4475dc93fb680ade9fe8ebe742a6343c15380be5db82745d9a3a37807adae0bc",
+      "thresholds": {
+        "source": "claim-readiness benchmark v2 calibration (300 Ausgrid homes, 2010-11, 99.5th percentile of honest months); calibrate on your own fleet for production use",
+        "night_kwh_per_kw_per_day": 0.006578947368421053,
+        "peer_ratio": 1.397,
+        "weather_ratio": null
+      },
+      "results_omitted": "Rejected base; see controls for metrics and ignored report for full row diagnostics."
+    },
+    {
+      "key": "9068-control",
+      "command": [
+        "npx",
+        "--no-install",
+        "policy-lab",
+        "screen",
+        "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-planted-faults/downloads/planted-faults/inputs/9068.csv",
+        "--out",
+        "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-planted-faults/downloads/planted-faults/reports/9068-control.json"
+      ],
+      "cwd": "downloads/planted-faults/installed",
+      "exit": 2,
+      "input": "downloads/planted-faults/inputs/9068.csv",
+      "input_sha256": "1c433839c389176cf7ec47ff53c12737d5b4dccffa849cc28bbc6da7b8b37b37",
+      "report": "downloads/planted-faults/reports/9068-control.json",
+      "report_sha256": "16f30b585e606a1e696056afd29732326a3e070fcec5a787763f9d646cad2f6a",
+      "log": "downloads/planted-faults/reports/9068-control.log",
+      "log_sha256": "818e1b142426390657ca6179f3e72d85b7c8ab6ec24e4cf10658da74ba01730c",
+      "thresholds": {
+        "source": "claim-readiness benchmark v2 calibration (300 Ausgrid homes, 2010-11, 99.5th percentile of honest months); calibrate on your own fleet for production use",
+        "night_kwh_per_kw_per_day": 0.006578947368421053,
+        "peer_ratio": 1.397,
+        "weather_ratio": null
+      },
+      "results_omitted": "Rejected base; see controls for metrics and ignored report for full row diagnostics."
+    },
+    {
+      "key": "14200-control",
+      "command": [
+        "npx",
+        "--no-install",
+        "policy-lab",
+        "screen",
+        "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-planted-faults/downloads/planted-faults/inputs/14200.csv",
+        "--out",
+        "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-planted-faults/downloads/planted-faults/reports/14200-control.json"
+      ],
+      "cwd": "downloads/planted-faults/installed",
+      "exit": 2,
+      "input": "downloads/planted-faults/inputs/14200.csv",
+      "input_sha256": "a6ed53f0d9182b9192d14c5c951dfcf32fea0c82e29fb62b244e0b11ed2ffa35",
+      "report": "downloads/planted-faults/reports/14200-control.json",
+      "report_sha256": "c4eebbf62c9d3b000fff9e2ee75a502dffab80d4738e3f0c681a25b3c338b1bd",
+      "log": "downloads/planted-faults/reports/14200-control.log",
+      "log_sha256": "4467f51b177ba329304d29a10604bb6850a0355dc29e30d41a3f11fe38d5c01d",
+      "thresholds": {
+        "source": "claim-readiness benchmark v2 calibration (300 Ausgrid homes, 2010-11, 99.5th percentile of honest months); calibrate on your own fleet for production use",
+        "night_kwh_per_kw_per_day": 0.006578947368421053,
+        "peer_ratio": 1.397,
+        "weather_ratio": null
+      },
+      "results_omitted": "Rejected base; see controls for metrics and ignored report for full row diagnostics."
+    },
+    {
+      "key": "14201-control",
+      "command": [
+        "npx",
+        "--no-install",
+        "policy-lab",
+        "screen",
+        "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-planted-faults/downloads/planted-faults/inputs/14201.csv",
+        "--out",
+        "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-planted-faults/downloads/planted-faults/reports/14201-control.json"
+      ],
+      "cwd": "downloads/planted-faults/installed",
+      "exit": 2,
+      "input": "downloads/planted-faults/inputs/14201.csv",
+      "input_sha256": "cb174dc971fa90e1d63a11f42ac56d51a1a7b8fe91d1bcc4c77bbe1107ad48fd",
+      "report": "downloads/planted-faults/reports/14201-control.json",
+      "report_sha256": "23c28e1d637d7f5738c1bee9668754f882f00be45e3b068cefe18c9559dac9da",
+      "log": "downloads/planted-faults/reports/14201-control.log",
+      "log_sha256": "57cda5d1e44ca61f7b2e3154008c2c1c4f8077e667487d2af4975c7dd362a5a2",
+      "thresholds": {
+        "source": "claim-readiness benchmark v2 calibration (300 Ausgrid homes, 2010-11, 99.5th percentile of honest months); calibrate on your own fleet for production use",
+        "night_kwh_per_kw_per_day": 0.006578947368421053,
+        "peer_ratio": 1.397,
+        "weather_ratio": null
+      },
+      "results_omitted": "Rejected base; see controls for metrics and ignored report for full row diagnostics."
+    },
+    {
+      "key": "14596-control",
+      "command": [
+        "npx",
+        "--no-install",
+        "policy-lab",
+        "screen",
+        "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-planted-faults/downloads/planted-faults/inputs/14596.csv",
+        "--out",
+        "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-planted-faults/downloads/planted-faults/reports/14596-control.json"
+      ],
+      "cwd": "downloads/planted-faults/installed",
+      "exit": 2,
+      "input": "downloads/planted-faults/inputs/14596.csv",
+      "input_sha256": "0d7a670314b7b48dd9f9b533e97288edf369c2cd1057ede060c6b40eba418df4",
+      "report": "downloads/planted-faults/reports/14596-control.json",
+      "report_sha256": "3d223a7f218f66c1ab4424eeb270c16a9c979089800dec16189fb525ad651418",
+      "log": "downloads/planted-faults/reports/14596-control.log",
+      "log_sha256": "f1a766d23fb6d7d41e88514d4ea50c43ce234e988ff8ce05ea78cf50f7f7c3e1",
+      "thresholds": {
+        "source": "claim-readiness benchmark v2 calibration (300 Ausgrid homes, 2010-11, 99.5th percentile of honest months); calibrate on your own fleet for production use",
+        "night_kwh_per_kw_per_day": 0.006578947368421053,
+        "peer_ratio": 1.397,
+        "weather_ratio": null
+      },
+      "results_omitted": "Rejected base; see controls for metrics and ignored report for full row diagnostics."
+    },
+    {
+      "key": "14598-control",
+      "command": [
+        "npx",
+        "--no-install",
+        "policy-lab",
+        "screen",
+        "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-planted-faults/downloads/planted-faults/inputs/14598.csv",
+        "--out",
+        "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-planted-faults/downloads/planted-faults/reports/14598-control.json"
+      ],
+      "cwd": "downloads/planted-faults/installed",
+      "exit": 2,
+      "input": "downloads/planted-faults/inputs/14598.csv",
+      "input_sha256": "afb1c36d028ab7b00aaa8c4421130cdf49d8835db3f207972329488cfcc33438",
+      "report": "downloads/planted-faults/reports/14598-control.json",
+      "report_sha256": "8baa6a97e77c305aea8a51627adf26d89a2585acac289cb99b266af5d35463c9",
+      "log": "downloads/planted-faults/reports/14598-control.log",
+      "log_sha256": "f1fe0c6630b1d322fb596eeb229d9853ec5e8990704dbd7438b3a7f893d26a47",
+      "thresholds": {
+        "source": "claim-readiness benchmark v2 calibration (300 Ausgrid homes, 2010-11, 99.5th percentile of honest months); calibrate on your own fleet for production use",
+        "night_kwh_per_kw_per_day": 0.006578947368421053,
+        "peer_ratio": 1.397,
+        "weather_ratio": null
+      },
+      "results_omitted": "Rejected base; see controls for metrics and ignored report for full row diagnostics."
+    },
+    {
+      "key": "14602-control",
+      "command": [
+        "npx",
+        "--no-install",
+        "policy-lab",
+        "screen",
+        "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-planted-faults/downloads/planted-faults/inputs/14602.csv",
+        "--out",
+        "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-planted-faults/downloads/planted-faults/reports/14602-control.json"
+      ],
+      "cwd": "downloads/planted-faults/installed",
+      "exit": 2,
+      "input": "downloads/planted-faults/inputs/14602.csv",
+      "input_sha256": "e5cc6f30dc3569cbad0c87976f4e61a4e17c5b491430fd534f2ba92f4c10d9e6",
+      "report": "downloads/planted-faults/reports/14602-control.json",
+      "report_sha256": "d4911a1b9f4f086d7fb45b9e88a9e69c937d9587659976ed9a68dd82f2932d74",
+      "log": "downloads/planted-faults/reports/14602-control.log",
+      "log_sha256": "969f6f81c1e1ee0a8b8b3a381e7316aeb539bd5dc89fd4c700622091e1684bb4",
+      "thresholds": {
+        "source": "claim-readiness benchmark v2 calibration (300 Ausgrid homes, 2010-11, 99.5th percentile of honest months); calibrate on your own fleet for production use",
+        "night_kwh_per_kw_per_day": 0.006578947368421053,
+        "peer_ratio": 1.397,
+        "weather_ratio": null
+      },
+      "results_omitted": "Rejected base; see controls for metrics and ignored report for full row diagnostics."
+    },
+    {
+      "key": "14694-control",
+      "command": [
+        "npx",
+        "--no-install",
+        "policy-lab",
+        "screen",
+        "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-planted-faults/downloads/planted-faults/inputs/14694.csv",
+        "--out",
+        "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-planted-faults/downloads/planted-faults/reports/14694-control.json"
+      ],
+      "cwd": "downloads/planted-faults/installed",
+      "exit": 2,
+      "input": "downloads/planted-faults/inputs/14694.csv",
+      "input_sha256": "ff7b16216f768805148a6dfffe7639524ac149d18a8fabaf3b91c4c6d6cb832f",
+      "report": "downloads/planted-faults/reports/14694-control.json",
+      "report_sha256": "4fb58afb3866efe60c006520596799def9182e5dd77a5d8b91fce9e81af6bf2e",
+      "log": "downloads/planted-faults/reports/14694-control.log",
+      "log_sha256": "9f894e2b65ee11d7b32aac487f5702294494168906ed25809362c068b82ef8d5",
+      "thresholds": {
+        "source": "claim-readiness benchmark v2 calibration (300 Ausgrid homes, 2010-11, 99.5th percentile of honest months); calibrate on your own fleet for production use",
+        "night_kwh_per_kw_per_day": 0.006578947368421053,
+        "peer_ratio": 1.397,
+        "weather_ratio": null
+      },
+      "results_omitted": "Rejected base; see controls for metrics and ignored report for full row diagnostics."
+    },
+    {
+      "key": "14697-control",
+      "command": [
+        "npx",
+        "--no-install",
+        "policy-lab",
+        "screen",
+        "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-planted-faults/downloads/planted-faults/inputs/14697.csv",
+        "--out",
+        "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-planted-faults/downloads/planted-faults/reports/14697-control.json"
+      ],
+      "cwd": "downloads/planted-faults/installed",
+      "exit": 2,
+      "input": "downloads/planted-faults/inputs/14697.csv",
+      "input_sha256": "efe97414b308a667347b3bf3df842b6b56d726412d8492fa0ebca1d5762353c6",
+      "report": "downloads/planted-faults/reports/14697-control.json",
+      "report_sha256": "8a340cc140e2dab9fd108a117815a808fa654b5e278bc9bdcffa006ace40cf27",
+      "log": "downloads/planted-faults/reports/14697-control.log",
+      "log_sha256": "799b96997269a35c91bb5c8b55caf5ea07fa370daafa45ea13ab7b468e573684",
+      "thresholds": {
+        "source": "claim-readiness benchmark v2 calibration (300 Ausgrid homes, 2010-11, 99.5th percentile of honest months); calibrate on your own fleet for production use",
+        "night_kwh_per_kw_per_day": 0.006578947368421053,
+        "peer_ratio": 1.397,
+        "weather_ratio": null
+      },
+      "results_omitted": "Rejected base; see controls for metrics and ignored report for full row diagnostics."
+    },
+    {
+      "key": "2107-copied-day",
+      "command": [
+        "npx",
+        "--no-install",
+        "policy-lab",
+        "screen",
+        "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-planted-faults/downloads/planted-faults/plants/2107-copied-day.csv",
+        "--out",
+        "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-planted-faults/downloads/planted-faults/reports/2107-copied-day.json"
+      ],
+      "cwd": "downloads/planted-faults/installed",
+      "exit": 2,
+      "input": "downloads/planted-faults/plants/2107-copied-day.csv",
+      "input_sha256": "0a62f829b285baed877cd26cd0dc9905b768175eb676bc2858c8d43f11047e79",
+      "report": "downloads/planted-faults/reports/2107-copied-day.json",
+      "report_sha256": "1d3edad0c32c1184c80c740e519f63767e2291f7940e2057d4da4d153b763ee5",
+      "log": "downloads/planted-faults/reports/2107-copied-day.log",
+      "log_sha256": "73e7985c93c83bf43e60572f596fc265d3cf9e4641c1ac4a9fbe9bf2767adcd1",
+      "thresholds": {
+        "source": "claim-readiness benchmark v2 calibration (300 Ausgrid homes, 2010-11, 99.5th percentile of honest months); calibrate on your own fleet for production use",
+        "night_kwh_per_kw_per_day": 0.006578947368421053,
+        "peer_ratio": 1.397,
+        "weather_ratio": null
+      },
+      "results": [
+        {
+          "site_id": "PVDAQ-2107",
+          "status": "HOLD",
+          "reasons": [
+            "1 pair of days has identical interval readings (for example days 1 and 2). Check the source profiles and export process before relying on these readings.",
+            "Evidence unavailable: PEER_YIELD could not be checked, so it cannot clear this site. Only 0 neighbouring sites to compare with (at least 10 needed).",
+            "Evidence unavailable: COPIED_SERIES could not be checked, so it cannot clear this site. No other sites to compare with."
+          ],
+          "findings": [
+            "REPEATED_DAYS: 1 pair of days has identical interval readings (for example days 1 and 2). Check the source profiles and export process before relying on these readings."
+          ],
+          "total_kwh": 118158.56,
+          "whole_days": 31,
+          "partial_days": 0,
+          "not_checked": [
+            "PEER_YIELD: Only 0 neighbouring sites to compare with (at least 10 needed).",
+            "COPIED_SERIES: No other sites to compare with."
+          ],
+          "not_run": [
+            "WEATHER_YIELD: no calibrated weather_ratio and no sunshine data were supplied."
+          ],
+          "checks": [
+            {
+              "id": "DATA_COMPLETENESS",
+              "status": "PASS",
+              "metric": 1,
+              "threshold": 0.95,
+              "requirement": "Any missing interval inside the screening period holds the site, even above the minimum share. Regular spacing and full period coverage are required."
+            },
+            {
+              "id": "DAYLIGHT_FLATLINE",
+              "status": "PASS",
+              "metric": 3,
+              "threshold": 6
+            },
+            {
+              "id": "REPEATED_DAYS",
+              "status": "HOLD",
+              "metric": 1,
+              "threshold": 0
+            },
+            {
+              "id": "NIGHT_OUTPUT",
+              "status": "PASS",
+              "metric": 0.001433370660694289,
+              "threshold": 0.20394736842105265
+            },
+            {
+              "id": "PEER_YIELD",
+              "status": "HOLD",
+              "metric": null,
+              "threshold": 1.397,
+              "could_not_check": true
+            },
+            {
+              "id": "COPIED_SERIES",
+              "status": "HOLD",
+              "metric": 0,
+              "threshold": 0,
+              "could_not_check": true
+            }
+          ],
+          "data_checks": {
+            "status": "findings",
+            "passed": 3,
+            "run": 4,
+            "total": 5,
+            "finding_count": 1,
+            "unavailable_checks": [
+              "COPIED_SERIES"
+            ]
+          },
+          "peer_comparison": {
+            "status": "not_possible",
+            "neighbours": 0,
+            "required": 10
+          },
+          "evidence": {
+            "status": "insufficient",
+            "unavailable_checks": [
+              "PEER_YIELD",
+              "COPIED_SERIES"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "2107-stuck-2h",
+      "command": [
+        "npx",
+        "--no-install",
+        "policy-lab",
+        "screen",
+        "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-planted-faults/downloads/planted-faults/plants/2107-stuck-2h.csv",
+        "--out",
+        "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-planted-faults/downloads/planted-faults/reports/2107-stuck-2h.json"
+      ],
+      "cwd": "downloads/planted-faults/installed",
+      "exit": 2,
+      "input": "downloads/planted-faults/plants/2107-stuck-2h.csv",
+      "input_sha256": "021a2b224bee8a3af9c3274919ca66d5824ee36aff703d17745340d1e55009b0",
+      "report": "downloads/planted-faults/reports/2107-stuck-2h.json",
+      "report_sha256": "23bd5ba32b6d80a81262aafaa124800e05a3c36cf8588280add607a473d75a42",
+      "log": "downloads/planted-faults/reports/2107-stuck-2h.log",
+      "log_sha256": "279feda28971e8118445434795c185b86e5e3aa3089313fd4e5d680bf8967090",
+      "thresholds": {
+        "source": "claim-readiness benchmark v2 calibration (300 Ausgrid homes, 2010-11, 99.5th percentile of honest months); calibrate on your own fleet for production use",
+        "night_kwh_per_kw_per_day": 0.006578947368421053,
+        "peer_ratio": 1.397,
+        "weather_ratio": null
+      },
+      "results": [
+        {
+          "site_id": "PVDAQ-2107",
+          "status": "HOLD",
+          "reasons": [
+            "8 consecutive productive daytime readings have exactly equal parsed interval energy. Check for a frozen sensor, export truncation or legitimate inverter clipping before relying on the file; this is not proof of fraud.",
+            "Evidence unavailable: PEER_YIELD could not be checked, so it cannot clear this site. Only 0 neighbouring sites to compare with (at least 10 needed).",
+            "Evidence unavailable: COPIED_SERIES could not be checked, so it cannot clear this site. No other sites to compare with."
+          ],
+          "findings": [
+            "DAYLIGHT_FLATLINE: 8 consecutive productive daytime readings have exactly equal parsed interval energy. Check for a frozen sensor, export truncation or legitimate inverter clipping before relying on the file; this is not proof of fraud."
+          ],
+          "total_kwh": 117695.52,
+          "whole_days": 31,
+          "partial_days": 0,
+          "not_checked": [
+            "PEER_YIELD: Only 0 neighbouring sites to compare with (at least 10 needed).",
+            "COPIED_SERIES: No other sites to compare with."
+          ],
+          "not_run": [
+            "WEATHER_YIELD: no calibrated weather_ratio and no sunshine data were supplied."
+          ],
+          "checks": [
+            {
+              "id": "DATA_COMPLETENESS",
+              "status": "PASS",
+              "metric": 1,
+              "threshold": 0.95,
+              "requirement": "Any missing interval inside the screening period holds the site, even above the minimum share. Regular spacing and full period coverage are required."
+            },
+            {
+              "id": "DAYLIGHT_FLATLINE",
+              "status": "HOLD",
+              "metric": 8,
+              "threshold": 6
+            },
+            {
+              "id": "REPEATED_DAYS",
+              "status": "PASS",
+              "metric": 0,
+              "threshold": 0
+            },
+            {
+              "id": "NIGHT_OUTPUT",
+              "status": "PASS",
+              "metric": 0.001433370660694289,
+              "threshold": 0.20394736842105265
+            },
+            {
+              "id": "PEER_YIELD",
+              "status": "HOLD",
+              "metric": null,
+              "threshold": 1.397,
+              "could_not_check": true
+            },
+            {
+              "id": "COPIED_SERIES",
+              "status": "HOLD",
+              "metric": 0,
+              "threshold": 0,
+              "could_not_check": true
+            }
+          ],
+          "data_checks": {
+            "status": "findings",
+            "passed": 3,
+            "run": 4,
+            "total": 5,
+            "finding_count": 1,
+            "unavailable_checks": [
+              "COPIED_SERIES"
+            ]
+          },
+          "peer_comparison": {
+            "status": "not_possible",
+            "neighbours": 0,
+            "required": 10
+          },
+          "evidence": {
+            "status": "insufficient",
+            "unavailable_checks": [
+              "PEER_YIELD",
+              "COPIED_SERIES"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "2107-stuck-6h",
+      "command": [
+        "npx",
+        "--no-install",
+        "policy-lab",
+        "screen",
+        "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-planted-faults/downloads/planted-faults/plants/2107-stuck-6h.csv",
+        "--out",
+        "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-planted-faults/downloads/planted-faults/reports/2107-stuck-6h.json"
+      ],
+      "cwd": "downloads/planted-faults/installed",
+      "exit": 2,
+      "input": "downloads/planted-faults/plants/2107-stuck-6h.csv",
+      "input_sha256": "91d4581b5888b50a0b132f95c533cb2aee278c083b5aa02da00b0a2a1f7a7072",
+      "report": "downloads/planted-faults/reports/2107-stuck-6h.json",
+      "report_sha256": "3fc8d686784db37f3133465673045390f7066a7a74af783f0331e3fc5c46998b",
+      "log": "downloads/planted-faults/reports/2107-stuck-6h.log",
+      "log_sha256": "3838d9aa373dd4413ab006cbb313142df12ac70e069ced132d1ab66169eaf652",
+      "thresholds": {
+        "source": "claim-readiness benchmark v2 calibration (300 Ausgrid homes, 2010-11, 99.5th percentile of honest months); calibrate on your own fleet for production use",
+        "night_kwh_per_kw_per_day": 0.006578947368421053,
+        "peer_ratio": 1.397,
+        "weather_ratio": null
+      },
+      "results": [
+        {
+          "site_id": "PVDAQ-2107",
+          "status": "HOLD",
+          "reasons": [
+            "24 consecutive productive daytime readings have exactly equal parsed interval energy. Check for a frozen sensor, export truncation or legitimate inverter clipping before relying on the file; this is not proof of fraud.",
+            "Evidence unavailable: PEER_YIELD could not be checked, so it cannot clear this site. Only 0 neighbouring sites to compare with (at least 10 needed).",
+            "Evidence unavailable: COPIED_SERIES could not be checked, so it cannot clear this site. No other sites to compare with."
+          ],
+          "findings": [
+            "DAYLIGHT_FLATLINE: 24 consecutive productive daytime readings have exactly equal parsed interval energy. Check for a frozen sensor, export truncation or legitimate inverter clipping before relying on the file; this is not proof of fraud."
+          ],
+          "total_kwh": 115825.44,
+          "whole_days": 31,
+          "partial_days": 0,
+          "not_checked": [
+            "PEER_YIELD: Only 0 neighbouring sites to compare with (at least 10 needed).",
+            "COPIED_SERIES: No other sites to compare with."
+          ],
+          "not_run": [
+            "WEATHER_YIELD: no calibrated weather_ratio and no sunshine data were supplied."
+          ],
+          "checks": [
+            {
+              "id": "DATA_COMPLETENESS",
+              "status": "PASS",
+              "metric": 1,
+              "threshold": 0.95,
+              "requirement": "Any missing interval inside the screening period holds the site, even above the minimum share. Regular spacing and full period coverage are required."
+            },
+            {
+              "id": "DAYLIGHT_FLATLINE",
+              "status": "HOLD",
+              "metric": 24,
+              "threshold": 6
+            },
+            {
+              "id": "REPEATED_DAYS",
+              "status": "PASS",
+              "metric": 0,
+              "threshold": 0
+            },
+            {
+              "id": "NIGHT_OUTPUT",
+              "status": "PASS",
+              "metric": 0.001433370660694289,
+              "threshold": 0.20394736842105265
+            },
+            {
+              "id": "PEER_YIELD",
+              "status": "HOLD",
+              "metric": null,
+              "threshold": 1.397,
+              "could_not_check": true
+            },
+            {
+              "id": "COPIED_SERIES",
+              "status": "HOLD",
+              "metric": 0,
+              "threshold": 0,
+              "could_not_check": true
+            }
+          ],
+          "data_checks": {
+            "status": "findings",
+            "passed": 3,
+            "run": 4,
+            "total": 5,
+            "finding_count": 1,
+            "unavailable_checks": [
+              "COPIED_SERIES"
+            ]
+          },
+          "peer_comparison": {
+            "status": "not_possible",
+            "neighbours": 0,
+            "required": 10
+          },
+          "evidence": {
+            "status": "insufficient",
+            "unavailable_checks": [
+              "PEER_YIELD",
+              "COPIED_SERIES"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "2107-clock-30m",
+      "command": [
+        "npx",
+        "--no-install",
+        "policy-lab",
+        "screen",
+        "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-planted-faults/downloads/planted-faults/plants/2107-clock-30m.csv",
+        "--out",
+        "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-planted-faults/downloads/planted-faults/reports/2107-clock-30m.json"
+      ],
+      "cwd": "downloads/planted-faults/installed",
+      "exit": 2,
+      "input": "downloads/planted-faults/plants/2107-clock-30m.csv",
+      "input_sha256": "9a74d6035fa800c6bde290f107d10c1e4f9bfcfdfbd2ea48b36b6a400c6f7f92",
+      "report": "downloads/planted-faults/reports/2107-clock-30m.json",
+      "report_sha256": "a20eaa1d89c1eb614048828295bf0aba33e658f79ae023176c76869c92f70054",
+      "log": "downloads/planted-faults/reports/2107-clock-30m.log",
+      "log_sha256": "8ce5a703310e693e26824c694eaef4f4670e9829117d80968d90c9370532547e",
+      "thresholds": {
+        "source": "claim-readiness benchmark v2 calibration (300 Ausgrid homes, 2010-11, 99.5th percentile of honest months); calibrate on your own fleet for production use",
+        "night_kwh_per_kw_per_day": 0.006578947368421053,
+        "peer_ratio": 1.397,
+        "weather_ratio": null
+      },
+      "results": [
+        {
+          "site_id": "PVDAQ-2107",
+          "status": "HOLD",
+          "reasons": [
+            "Evidence unavailable: PEER_YIELD could not be checked, so it cannot clear this site. Only 0 neighbouring sites to compare with (at least 10 needed).",
+            "Evidence unavailable: COPIED_SERIES could not be checked, so it cannot clear this site. No other sites to compare with."
+          ],
+          "findings": [],
+          "total_kwh": 118036.96,
+          "whole_days": 30,
+          "partial_days": 2,
+          "not_checked": [
+            "PEER_YIELD: Only 0 neighbouring sites to compare with (at least 10 needed).",
+            "COPIED_SERIES: No other sites to compare with."
+          ],
+          "not_run": [
+            "WEATHER_YIELD: no calibrated weather_ratio and no sunshine data were supplied."
+          ],
+          "checks": [
+            {
+              "id": "DATA_COMPLETENESS",
+              "status": "PASS",
+              "metric": 1,
+              "threshold": 0.95,
+              "requirement": "Any missing interval inside the screening period holds the site, even above the minimum share. Regular spacing and full period coverage are required."
+            },
+            {
+              "id": "DAYLIGHT_FLATLINE",
+              "status": "PASS",
+              "metric": 3,
+              "threshold": 6
+            },
+            {
+              "id": "REPEATED_DAYS",
+              "status": "PASS",
+              "metric": 0,
+              "threshold": 0
+            },
+            {
+              "id": "NIGHT_OUTPUT",
+              "status": "PASS",
+              "metric": 0.001612541993281075,
+              "threshold": 0.20394736842105265
+            },
+            {
+              "id": "PEER_YIELD",
+              "status": "HOLD",
+              "metric": null,
+              "threshold": 1.397,
+              "could_not_check": true
+            },
+            {
+              "id": "COPIED_SERIES",
+              "status": "HOLD",
+              "metric": 0,
+              "threshold": 0,
+              "could_not_check": true
+            }
+          ],
+          "data_checks": {
+            "status": "incomplete",
+            "passed": 4,
+            "run": 4,
+            "total": 5,
+            "finding_count": 0,
+            "unavailable_checks": [
+              "COPIED_SERIES"
+            ]
+          },
+          "peer_comparison": {
+            "status": "not_possible",
+            "neighbours": 0,
+            "required": 10
+          },
+          "evidence": {
+            "status": "insufficient",
+            "unavailable_checks": [
+              "PEER_YIELD",
+              "COPIED_SERIES"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "2107-clock-60m",
+      "command": [
+        "npx",
+        "--no-install",
+        "policy-lab",
+        "screen",
+        "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-planted-faults/downloads/planted-faults/plants/2107-clock-60m.csv",
+        "--out",
+        "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-planted-faults/downloads/planted-faults/reports/2107-clock-60m.json"
+      ],
+      "cwd": "downloads/planted-faults/installed",
+      "exit": 2,
+      "input": "downloads/planted-faults/plants/2107-clock-60m.csv",
+      "input_sha256": "2a8db3069a35d7ccfce7684c05afd8a5034221aec986e3b101c295739c7613e7",
+      "report": "downloads/planted-faults/reports/2107-clock-60m.json",
+      "report_sha256": "93368568ffb023f2f4b8592858108d3fcbb4f0cc2c8cc7a2b29ebbb2664e66cd",
+      "log": "downloads/planted-faults/reports/2107-clock-60m.log",
+      "log_sha256": "482f905343ced88df5d9da8e4e26fb8c0536daaa0246441f186cccff582d77fb",
+      "thresholds": {
+        "source": "claim-readiness benchmark v2 calibration (300 Ausgrid homes, 2010-11, 99.5th percentile of honest months); calibrate on your own fleet for production use",
+        "night_kwh_per_kw_per_day": 0.006578947368421053,
+        "peer_ratio": 1.397,
+        "weather_ratio": null
+      },
+      "results": [
+        {
+          "site_id": "PVDAQ-2107",
+          "status": "HOLD",
+          "reasons": [
+            "Evidence unavailable: PEER_YIELD could not be checked, so it cannot clear this site. Only 0 neighbouring sites to compare with (at least 10 needed).",
+            "Evidence unavailable: COPIED_SERIES could not be checked, so it cannot clear this site. No other sites to compare with."
+          ],
+          "findings": [],
+          "total_kwh": 118036.96,
+          "whole_days": 30,
+          "partial_days": 2,
+          "not_checked": [
+            "PEER_YIELD: Only 0 neighbouring sites to compare with (at least 10 needed).",
+            "COPIED_SERIES: No other sites to compare with."
+          ],
+          "not_run": [
+            "WEATHER_YIELD: no calibrated weather_ratio and no sunshine data were supplied."
+          ],
+          "checks": [
+            {
+              "id": "DATA_COMPLETENESS",
+              "status": "PASS",
+              "metric": 1,
+              "threshold": 0.95,
+              "requirement": "Any missing interval inside the screening period holds the site, even above the minimum share. Regular spacing and full period coverage are required."
+            },
+            {
+              "id": "DAYLIGHT_FLATLINE",
+              "status": "PASS",
+              "metric": 3,
+              "threshold": 6
+            },
+            {
+              "id": "REPEATED_DAYS",
+              "status": "PASS",
+              "metric": 0,
+              "threshold": 0
+            },
+            {
+              "id": "NIGHT_OUTPUT",
+              "status": "PASS",
+              "metric": 0.11484882418812987,
+              "threshold": 0.20394736842105265
+            },
+            {
+              "id": "PEER_YIELD",
+              "status": "HOLD",
+              "metric": null,
+              "threshold": 1.397,
+              "could_not_check": true
+            },
+            {
+              "id": "COPIED_SERIES",
+              "status": "HOLD",
+              "metric": 0,
+              "threshold": 0,
+              "could_not_check": true
+            }
+          ],
+          "data_checks": {
+            "status": "incomplete",
+            "passed": 4,
+            "run": 4,
+            "total": 5,
+            "finding_count": 0,
+            "unavailable_checks": [
+              "COPIED_SERIES"
+            ]
+          },
+          "peer_comparison": {
+            "status": "not_possible",
+            "neighbours": 0,
+            "required": 10
+          },
+          "evidence": {
+            "status": "insufficient",
+            "unavailable_checks": [
+              "PEER_YIELD",
+              "COPIED_SERIES"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "2107-drop-50pct-5d",
+      "command": [
+        "npx",
+        "--no-install",
+        "policy-lab",
+        "screen",
+        "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-planted-faults/downloads/planted-faults/plants/2107-drop-50pct-5d.csv",
+        "--out",
+        "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-planted-faults/downloads/planted-faults/reports/2107-drop-50pct-5d.json"
+      ],
+      "cwd": "downloads/planted-faults/installed",
+      "exit": 2,
+      "input": "downloads/planted-faults/plants/2107-drop-50pct-5d.csv",
+      "input_sha256": "b9a1773137480994d56bc996219708d2685040c730c7fd497d37b284cdc6ae2c",
+      "report": "downloads/planted-faults/reports/2107-drop-50pct-5d.json",
+      "report_sha256": "5e6912fd163788de4a13d443cb1998b00be6771ba848c3f016dcec27edf658b6",
+      "log": "downloads/planted-faults/reports/2107-drop-50pct-5d.log",
+      "log_sha256": "fbba64488ace6efe826cfcf3a531b19be73b37017335d504144d1af30da2ffde",
+      "thresholds": {
+        "source": "claim-readiness benchmark v2 calibration (300 Ausgrid homes, 2010-11, 99.5th percentile of honest months); calibrate on your own fleet for production use",
+        "night_kwh_per_kw_per_day": 0.006578947368421053,
+        "peer_ratio": 1.397,
+        "weather_ratio": null
+      },
+      "results": [
+        {
+          "site_id": "PVDAQ-2107",
+          "status": "HOLD",
+          "reasons": [
+            "Evidence unavailable: PEER_YIELD could not be checked, so it cannot clear this site. Only 0 neighbouring sites to compare with (at least 10 needed).",
+            "Evidence unavailable: COPIED_SERIES could not be checked, so it cannot clear this site. No other sites to compare with."
+          ],
+          "findings": [],
+          "total_kwh": 106348.56,
+          "whole_days": 31,
+          "partial_days": 0,
+          "not_checked": [
+            "PEER_YIELD: Only 0 neighbouring sites to compare with (at least 10 needed).",
+            "COPIED_SERIES: No other sites to compare with."
+          ],
+          "not_run": [
+            "WEATHER_YIELD: no calibrated weather_ratio and no sunshine data were supplied."
+          ],
+          "checks": [
+            {
+              "id": "DATA_COMPLETENESS",
+              "status": "PASS",
+              "metric": 1,
+              "threshold": 0.95,
+              "requirement": "Any missing interval inside the screening period holds the site, even above the minimum share. Regular spacing and full period coverage are required."
+            },
+            {
+              "id": "DAYLIGHT_FLATLINE",
+              "status": "PASS",
+              "metric": 3,
+              "threshold": 6
+            },
+            {
+              "id": "REPEATED_DAYS",
+              "status": "PASS",
+              "metric": 0,
+              "threshold": 0
+            },
+            {
+              "id": "NIGHT_OUTPUT",
+              "status": "PASS",
+              "metric": 0.001433370660694289,
+              "threshold": 0.20394736842105265
+            },
+            {
+              "id": "PEER_YIELD",
+              "status": "HOLD",
+              "metric": null,
+              "threshold": 1.397,
+              "could_not_check": true
+            },
+            {
+              "id": "COPIED_SERIES",
+              "status": "HOLD",
+              "metric": 0,
+              "threshold": 0,
+              "could_not_check": true
+            }
+          ],
+          "data_checks": {
+            "status": "incomplete",
+            "passed": 4,
+            "run": 4,
+            "total": 5,
+            "finding_count": 0,
+            "unavailable_checks": [
+              "COPIED_SERIES"
+            ]
+          },
+          "peer_comparison": {
+            "status": "not_possible",
+            "neighbours": 0,
+            "required": 10
+          },
+          "evidence": {
+            "status": "insufficient",
+            "unavailable_checks": [
+              "PEER_YIELD",
+              "COPIED_SERIES"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "4901-copied-day",
+      "command": [
+        "npx",
+        "--no-install",
+        "policy-lab",
+        "screen",
+        "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-planted-faults/downloads/planted-faults/plants/4901-copied-day.csv",
+        "--out",
+        "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-planted-faults/downloads/planted-faults/reports/4901-copied-day.json"
+      ],
+      "cwd": "downloads/planted-faults/installed",
+      "exit": 2,
+      "input": "downloads/planted-faults/plants/4901-copied-day.csv",
+      "input_sha256": "c78049d2833943491a5a90a8a96231da5733595c3698c7f5fe766ded08364960",
+      "report": "downloads/planted-faults/reports/4901-copied-day.json",
+      "report_sha256": "99981183f26c85d2928309e5755cdf338129171bdbc2fbb4df44318143863312",
+      "log": "downloads/planted-faults/reports/4901-copied-day.log",
+      "log_sha256": "e8fe154d7057f0ecbdeb83322648494eeac3b5eafd212071f08792c2e4a6f8ab",
+      "thresholds": {
+        "source": "claim-readiness benchmark v2 calibration (300 Ausgrid homes, 2010-11, 99.5th percentile of honest months); calibrate on your own fleet for production use",
+        "night_kwh_per_kw_per_day": 0.006578947368421053,
+        "peer_ratio": 1.397,
+        "weather_ratio": null
+      },
+      "results": [
+        {
+          "site_id": "PVDAQ-4901",
+          "status": "HOLD",
+          "reasons": [
+            "The file is incomplete: 51 internal interval readings are missing. Checks on missing readings cannot clear them.",
+            "1 pair of days has identical interval readings (for example days 1 and 2). Check the source profiles and export process before relying on these readings.",
+            "Evidence unavailable: PEER_YIELD could not be checked, so it cannot clear this site. Only 0 neighbouring sites to compare with (at least 10 needed).",
+            "Evidence unavailable: COPIED_SERIES could not be checked, so it cannot clear this site. No other sites to compare with."
+          ],
+          "findings": [
+            "DATA_COMPLETENESS: The file is incomplete: 51 internal interval readings are missing. Checks on missing readings cannot clear them.",
+            "REPEATED_DAYS: 1 pair of days has identical interval readings (for example days 1 and 2). Check the source profiles and export process before relying on these readings."
+          ],
+          "total_kwh": 27019.518,
+          "whole_days": 11,
+          "partial_days": 19,
+          "not_checked": [
+            "PEER_YIELD: Only 0 neighbouring sites to compare with (at least 10 needed).",
+            "COPIED_SERIES: No other sites to compare with."
+          ],
+          "not_run": [
+            "WEATHER_YIELD: no calibrated weather_ratio and no sunshine data were supplied."
+          ],
+          "checks": [
+            {
+              "id": "DATA_COMPLETENESS",
+              "status": "HOLD",
+              "metric": 0.9988194444444445,
+              "threshold": 0.95,
+              "requirement": "Any missing interval inside the screening period holds the site, even above the minimum share. Regular spacing and full period coverage are required."
+            },
+            {
+              "id": "DAYLIGHT_FLATLINE",
+              "status": "PASS",
+              "metric": 4,
+              "threshold": 6
+            },
+            {
+              "id": "REPEATED_DAYS",
+              "status": "HOLD",
+              "metric": 1,
+              "threshold": 0
+            },
+            {
+              "id": "NIGHT_OUTPUT",
+              "status": "PASS",
+              "metric": 0,
+              "threshold": 0.19713541666666667
+            },
+            {
+              "id": "PEER_YIELD",
+              "status": "HOLD",
+              "metric": null,
+              "threshold": 1.397,
+              "could_not_check": true
+            },
+            {
+              "id": "COPIED_SERIES",
+              "status": "HOLD",
+              "metric": 0,
+              "threshold": 0,
+              "could_not_check": true
+            }
+          ],
+          "data_checks": {
+            "status": "findings",
+            "passed": 2,
+            "run": 4,
+            "total": 5,
+            "finding_count": 2,
+            "unavailable_checks": [
+              "COPIED_SERIES"
+            ]
+          },
+          "peer_comparison": {
+            "status": "not_possible",
+            "neighbours": 0,
+            "required": 10
+          },
+          "evidence": {
+            "status": "insufficient",
+            "unavailable_checks": [
+              "PEER_YIELD",
+              "COPIED_SERIES"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "4901-stuck-2h",
+      "command": [
+        "npx",
+        "--no-install",
+        "policy-lab",
+        "screen",
+        "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-planted-faults/downloads/planted-faults/plants/4901-stuck-2h.csv",
+        "--out",
+        "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-planted-faults/downloads/planted-faults/reports/4901-stuck-2h.json"
+      ],
+      "cwd": "downloads/planted-faults/installed",
+      "exit": 2,
+      "input": "downloads/planted-faults/plants/4901-stuck-2h.csv",
+      "input_sha256": "5bf5b005f60ab3b0fef97a843eeeac43ea3fb00a95f246a64808094562bb8eaf",
+      "report": "downloads/planted-faults/reports/4901-stuck-2h.json",
+      "report_sha256": "acb4406f4e4539ff59eb1d0c272f134c3c929b8814f1cbf35ad4847830c1da18",
+      "log": "downloads/planted-faults/reports/4901-stuck-2h.log",
+      "log_sha256": "8cbdd0172728c8cd8a318057d2244c56b04dbf7702d290773ccc29fa32a1ecd7",
+      "thresholds": {
+        "source": "claim-readiness benchmark v2 calibration (300 Ausgrid homes, 2010-11, 99.5th percentile of honest months); calibrate on your own fleet for production use",
+        "night_kwh_per_kw_per_day": 0.006578947368421053,
+        "peer_ratio": 1.397,
+        "weather_ratio": null
+      },
+      "results": [
+        {
+          "site_id": "PVDAQ-4901",
+          "status": "HOLD",
+          "reasons": [
+            "The file is incomplete: 51 internal interval readings are missing. Checks on missing readings cannot clear them.",
+            "120 consecutive productive daytime readings have exactly equal parsed interval energy. Check for a frozen sensor, export truncation or legitimate inverter clipping before relying on the file; this is not proof of fraud.",
+            "Evidence unavailable: PEER_YIELD could not be checked, so it cannot clear this site. Only 0 neighbouring sites to compare with (at least 10 needed).",
+            "Evidence unavailable: COPIED_SERIES could not be checked, so it cannot clear this site. No other sites to compare with."
+          ],
+          "findings": [
+            "DATA_COMPLETENESS: The file is incomplete: 51 internal interval readings are missing. Checks on missing readings cannot clear them.",
+            "DAYLIGHT_FLATLINE: 120 consecutive productive daytime readings have exactly equal parsed interval energy. Check for a frozen sensor, export truncation or legitimate inverter clipping before relying on the file; this is not proof of fraud."
+          ],
+          "total_kwh": 26855.671,
+          "whole_days": 11,
+          "partial_days": 19,
+          "not_checked": [
+            "PEER_YIELD: Only 0 neighbouring sites to compare with (at least 10 needed).",
+            "COPIED_SERIES: No other sites to compare with."
+          ],
+          "not_run": [
+            "WEATHER_YIELD: no calibrated weather_ratio and no sunshine data were supplied."
+          ],
+          "checks": [
+            {
+              "id": "DATA_COMPLETENESS",
+              "status": "HOLD",
+              "metric": 0.9988194444444445,
+              "threshold": 0.95,
+              "requirement": "Any missing interval inside the screening period holds the site, even above the minimum share. Regular spacing and full period coverage are required."
+            },
+            {
+              "id": "DAYLIGHT_FLATLINE",
+              "status": "HOLD",
+              "metric": 120,
+              "threshold": 6
+            },
+            {
+              "id": "REPEATED_DAYS",
+              "status": "PASS",
+              "metric": 0,
+              "threshold": 0
+            },
+            {
+              "id": "NIGHT_OUTPUT",
+              "status": "PASS",
+              "metric": 0,
+              "threshold": 0.19713541666666667
+            },
+            {
+              "id": "PEER_YIELD",
+              "status": "HOLD",
+              "metric": null,
+              "threshold": 1.397,
+              "could_not_check": true
+            },
+            {
+              "id": "COPIED_SERIES",
+              "status": "HOLD",
+              "metric": 0,
+              "threshold": 0,
+              "could_not_check": true
+            }
+          ],
+          "data_checks": {
+            "status": "findings",
+            "passed": 2,
+            "run": 4,
+            "total": 5,
+            "finding_count": 2,
+            "unavailable_checks": [
+              "COPIED_SERIES"
+            ]
+          },
+          "peer_comparison": {
+            "status": "not_possible",
+            "neighbours": 0,
+            "required": 10
+          },
+          "evidence": {
+            "status": "insufficient",
+            "unavailable_checks": [
+              "PEER_YIELD",
+              "COPIED_SERIES"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "4901-stuck-6h",
+      "command": [
+        "npx",
+        "--no-install",
+        "policy-lab",
+        "screen",
+        "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-planted-faults/downloads/planted-faults/plants/4901-stuck-6h.csv",
+        "--out",
+        "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-planted-faults/downloads/planted-faults/reports/4901-stuck-6h.json"
+      ],
+      "cwd": "downloads/planted-faults/installed",
+      "exit": 2,
+      "input": "downloads/planted-faults/plants/4901-stuck-6h.csv",
+      "input_sha256": "ac00469f54c66a0f70020cb1baedf68c854c14c4eb9d6f20b15e472c32addbab",
+      "report": "downloads/planted-faults/reports/4901-stuck-6h.json",
+      "report_sha256": "ca4a88bf070890b17a6fa062f80e92abc605f0a6812713ac70946882fcbe86c9",
+      "log": "downloads/planted-faults/reports/4901-stuck-6h.log",
+      "log_sha256": "bfac0cabb02ee3e1cfe3c5c2b6ae4d1bc321a3c2c2e41b22874aab591fad77a2",
+      "thresholds": {
+        "source": "claim-readiness benchmark v2 calibration (300 Ausgrid homes, 2010-11, 99.5th percentile of honest months); calibrate on your own fleet for production use",
+        "night_kwh_per_kw_per_day": 0.006578947368421053,
+        "peer_ratio": 1.397,
+        "weather_ratio": null
+      },
+      "results": [
+        {
+          "site_id": "PVDAQ-4901",
+          "status": "HOLD",
+          "reasons": [
+            "The file is incomplete: 51 internal interval readings are missing. Checks on missing readings cannot clear them.",
+            "360 consecutive productive daytime readings have exactly equal parsed interval energy. Check for a frozen sensor, export truncation or legitimate inverter clipping before relying on the file; this is not proof of fraud.",
+            "Evidence unavailable: PEER_YIELD could not be checked, so it cannot clear this site. Only 0 neighbouring sites to compare with (at least 10 needed).",
+            "Evidence unavailable: COPIED_SERIES could not be checked, so it cannot clear this site. No other sites to compare with."
+          ],
+          "findings": [
+            "DATA_COMPLETENESS: The file is incomplete: 51 internal interval readings are missing. Checks on missing readings cannot clear them.",
+            "DAYLIGHT_FLATLINE: 360 consecutive productive daytime readings have exactly equal parsed interval energy. Check for a frozen sensor, export truncation or legitimate inverter clipping before relying on the file; this is not proof of fraud."
+          ],
+          "total_kwh": 26312.271,
+          "whole_days": 11,
+          "partial_days": 19,
+          "not_checked": [
+            "PEER_YIELD: Only 0 neighbouring sites to compare with (at least 10 needed).",
+            "COPIED_SERIES: No other sites to compare with."
+          ],
+          "not_run": [
+            "WEATHER_YIELD: no calibrated weather_ratio and no sunshine data were supplied."
+          ],
+          "checks": [
+            {
+              "id": "DATA_COMPLETENESS",
+              "status": "HOLD",
+              "metric": 0.9988194444444445,
+              "threshold": 0.95,
+              "requirement": "Any missing interval inside the screening period holds the site, even above the minimum share. Regular spacing and full period coverage are required."
+            },
+            {
+              "id": "DAYLIGHT_FLATLINE",
+              "status": "HOLD",
+              "metric": 360,
+              "threshold": 6
+            },
+            {
+              "id": "REPEATED_DAYS",
+              "status": "PASS",
+              "metric": 0,
+              "threshold": 0
+            },
+            {
+              "id": "NIGHT_OUTPUT",
+              "status": "PASS",
+              "metric": 0,
+              "threshold": 0.19713541666666667
+            },
+            {
+              "id": "PEER_YIELD",
+              "status": "HOLD",
+              "metric": null,
+              "threshold": 1.397,
+              "could_not_check": true
+            },
+            {
+              "id": "COPIED_SERIES",
+              "status": "HOLD",
+              "metric": 0,
+              "threshold": 0,
+              "could_not_check": true
+            }
+          ],
+          "data_checks": {
+            "status": "findings",
+            "passed": 2,
+            "run": 4,
+            "total": 5,
+            "finding_count": 2,
+            "unavailable_checks": [
+              "COPIED_SERIES"
+            ]
+          },
+          "peer_comparison": {
+            "status": "not_possible",
+            "neighbours": 0,
+            "required": 10
+          },
+          "evidence": {
+            "status": "insufficient",
+            "unavailable_checks": [
+              "PEER_YIELD",
+              "COPIED_SERIES"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "4901-clock-30m",
+      "command": [
+        "npx",
+        "--no-install",
+        "policy-lab",
+        "screen",
+        "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-planted-faults/downloads/planted-faults/plants/4901-clock-30m.csv",
+        "--out",
+        "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-planted-faults/downloads/planted-faults/reports/4901-clock-30m.json"
+      ],
+      "cwd": "downloads/planted-faults/installed",
+      "exit": 2,
+      "input": "downloads/planted-faults/plants/4901-clock-30m.csv",
+      "input_sha256": "7c51c7fc38ee6d209d010045900b95ff5ac097002edbe3a582bfc2618fef3a30",
+      "report": "downloads/planted-faults/reports/4901-clock-30m.json",
+      "report_sha256": "26f4cb5daeb1edacc2bfa2196ad2062b260d924ff9c566aec4835290841c4754",
+      "log": "downloads/planted-faults/reports/4901-clock-30m.log",
+      "log_sha256": "b67070f049d4378d943c25e00a751318b2f101c37de884ee822fc1307804f696",
+      "thresholds": {
+        "source": "claim-readiness benchmark v2 calibration (300 Ausgrid homes, 2010-11, 99.5th percentile of honest months); calibrate on your own fleet for production use",
+        "night_kwh_per_kw_per_day": 0.006578947368421053,
+        "peer_ratio": 1.397,
+        "weather_ratio": null
+      },
+      "results": [
+        {
+          "site_id": "PVDAQ-4901",
+          "status": "HOLD",
+          "reasons": [
+            "The file is incomplete: 51 internal interval readings are missing. Checks on missing readings cannot clear them.",
+            "Evidence unavailable: PEER_YIELD could not be checked, so it cannot clear this site. Only 0 neighbouring sites to compare with (at least 10 needed).",
+            "Evidence unavailable: COPIED_SERIES could not be checked, so it cannot clear this site. No other sites to compare with."
+          ],
+          "findings": [
+            "DATA_COMPLETENESS: The file is incomplete: 51 internal interval readings are missing. Checks on missing readings cannot clear them."
+          ],
+          "total_kwh": 26938.183,
+          "whole_days": 11,
+          "partial_days": 20,
+          "not_checked": [
+            "PEER_YIELD: Only 0 neighbouring sites to compare with (at least 10 needed).",
+            "COPIED_SERIES: No other sites to compare with."
+          ],
+          "not_run": [
+            "WEATHER_YIELD: no calibrated weather_ratio and no sunshine data were supplied."
+          ],
+          "checks": [
+            {
+              "id": "DATA_COMPLETENESS",
+              "status": "HOLD",
+              "metric": 0.9988194444444445,
+              "threshold": 0.95,
+              "requirement": "Any missing interval inside the screening period holds the site, even above the minimum share. Regular spacing and full period coverage are required."
+            },
+            {
+              "id": "DAYLIGHT_FLATLINE",
+              "status": "PASS",
+              "metric": 4,
+              "threshold": 6
+            },
+            {
+              "id": "REPEATED_DAYS",
+              "status": "PASS",
+              "metric": 0,
+              "threshold": 0
+            },
+            {
+              "id": "NIGHT_OUTPUT",
+              "status": "PASS",
+              "metric": 0.00014343642611683842,
+              "threshold": 0.19713541666666667
+            },
+            {
+              "id": "PEER_YIELD",
+              "status": "HOLD",
+              "metric": null,
+              "threshold": 1.397,
+              "could_not_check": true
+            },
+            {
+              "id": "COPIED_SERIES",
+              "status": "HOLD",
+              "metric": 0,
+              "threshold": 0,
+              "could_not_check": true
+            }
+          ],
+          "data_checks": {
+            "status": "findings",
+            "passed": 3,
+            "run": 4,
+            "total": 5,
+            "finding_count": 1,
+            "unavailable_checks": [
+              "COPIED_SERIES"
+            ]
+          },
+          "peer_comparison": {
+            "status": "not_possible",
+            "neighbours": 0,
+            "required": 10
+          },
+          "evidence": {
+            "status": "insufficient",
+            "unavailable_checks": [
+              "PEER_YIELD",
+              "COPIED_SERIES"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "4901-clock-60m",
+      "command": [
+        "npx",
+        "--no-install",
+        "policy-lab",
+        "screen",
+        "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-planted-faults/downloads/planted-faults/plants/4901-clock-60m.csv",
+        "--out",
+        "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-planted-faults/downloads/planted-faults/reports/4901-clock-60m.json"
+      ],
+      "cwd": "downloads/planted-faults/installed",
+      "exit": 2,
+      "input": "downloads/planted-faults/plants/4901-clock-60m.csv",
+      "input_sha256": "40bfcc79dc363ea71acf4ad61805d6747a2dd08e3b4d685fac429f49a2c8bbf9",
+      "report": "downloads/planted-faults/reports/4901-clock-60m.json",
+      "report_sha256": "c9e93ed4fdbe61b5432ac1462df14b4d62aac078f510d97edbe5ec3f908a82f7",
+      "log": "downloads/planted-faults/reports/4901-clock-60m.log",
+      "log_sha256": "25bcc5df7d4548f1923fd2eac384f47751be76d8acbcf8ac8392a06d3e24ff59",
+      "thresholds": {
+        "source": "claim-readiness benchmark v2 calibration (300 Ausgrid homes, 2010-11, 99.5th percentile of honest months); calibrate on your own fleet for production use",
+        "night_kwh_per_kw_per_day": 0.006578947368421053,
+        "peer_ratio": 1.397,
+        "weather_ratio": null
+      },
+      "results": [
+        {
+          "site_id": "PVDAQ-4901",
+          "status": "HOLD",
+          "reasons": [
+            "The file is incomplete: 51 internal interval readings are missing. Checks on missing readings cannot clear them.",
+            "Evidence unavailable: PEER_YIELD could not be checked, so it cannot clear this site. Only 0 neighbouring sites to compare with (at least 10 needed).",
+            "Evidence unavailable: COPIED_SERIES could not be checked, so it cannot clear this site. No other sites to compare with."
+          ],
+          "findings": [
+            "DATA_COMPLETENESS: The file is incomplete: 51 internal interval readings are missing. Checks on missing readings cannot clear them."
+          ],
+          "total_kwh": 26938.183,
+          "whole_days": 11,
+          "partial_days": 20,
+          "not_checked": [
+            "PEER_YIELD: Only 0 neighbouring sites to compare with (at least 10 needed).",
+            "COPIED_SERIES: No other sites to compare with."
+          ],
+          "not_run": [
+            "WEATHER_YIELD: no calibrated weather_ratio and no sunshine data were supplied."
+          ],
+          "checks": [
+            {
+              "id": "DATA_COMPLETENESS",
+              "status": "HOLD",
+              "metric": 0.9988194444444445,
+              "threshold": 0.95,
+              "requirement": "Any missing interval inside the screening period holds the site, even above the minimum share. Regular spacing and full period coverage are required."
+            },
+            {
+              "id": "DAYLIGHT_FLATLINE",
+              "status": "PASS",
+              "metric": 4,
+              "threshold": 6
+            },
+            {
+              "id": "REPEATED_DAYS",
+              "status": "PASS",
+              "metric": 0,
+              "threshold": 0
+            },
+            {
+              "id": "NIGHT_OUTPUT",
+              "status": "PASS",
+              "metric": 0.08129628865979377,
+              "threshold": 0.19713541666666667
+            },
+            {
+              "id": "PEER_YIELD",
+              "status": "HOLD",
+              "metric": null,
+              "threshold": 1.397,
+              "could_not_check": true
+            },
+            {
+              "id": "COPIED_SERIES",
+              "status": "HOLD",
+              "metric": 0,
+              "threshold": 0,
+              "could_not_check": true
+            }
+          ],
+          "data_checks": {
+            "status": "findings",
+            "passed": 3,
+            "run": 4,
+            "total": 5,
+            "finding_count": 1,
+            "unavailable_checks": [
+              "COPIED_SERIES"
+            ]
+          },
+          "peer_comparison": {
+            "status": "not_possible",
+            "neighbours": 0,
+            "required": 10
+          },
+          "evidence": {
+            "status": "insufficient",
+            "unavailable_checks": [
+              "PEER_YIELD",
+              "COPIED_SERIES"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "4901-drop-50pct-5d",
+      "command": [
+        "npx",
+        "--no-install",
+        "policy-lab",
+        "screen",
+        "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-planted-faults/downloads/planted-faults/plants/4901-drop-50pct-5d.csv",
+        "--out",
+        "/home/phyrexian/.local/share/fable-dispatcher/worktrees/pl-planted-faults/downloads/planted-faults/reports/4901-drop-50pct-5d.json"
+      ],
+      "cwd": "downloads/planted-faults/installed",
+      "exit": 2,
+      "input": "downloads/planted-faults/plants/4901-drop-50pct-5d.csv",
+      "input_sha256": "03dc2aee37f0f8b8a47c97a43749c2a397ded1e412a95ed5f17881a29ea4d14d",
+      "report": "downloads/planted-faults/reports/4901-drop-50pct-5d.json",
+      "report_sha256": "f9c408a39134723b033e86c69da1f5b56a684d2c53cba3cc526616d896614376",
+      "log": "downloads/planted-faults/reports/4901-drop-50pct-5d.log",
+      "log_sha256": "f73600827516da38c4947802ef7206300de5f28201d383a7d1d8884a823f54d6",
+      "thresholds": {
+        "source": "claim-readiness benchmark v2 calibration (300 Ausgrid homes, 2010-11, 99.5th percentile of honest months); calibrate on your own fleet for production use",
+        "night_kwh_per_kw_per_day": 0.006578947368421053,
+        "peer_ratio": 1.397,
+        "weather_ratio": null
+      },
+      "results": [
+        {
+          "site_id": "PVDAQ-4901",
+          "status": "HOLD",
+          "reasons": [
+            "The file is incomplete: 51 internal interval readings are missing. Checks on missing readings cannot clear them.",
+            "Evidence unavailable: PEER_YIELD could not be checked, so it cannot clear this site. Only 0 neighbouring sites to compare with (at least 10 needed).",
+            "Evidence unavailable: COPIED_SERIES could not be checked, so it cannot clear this site. No other sites to compare with."
+          ],
+          "findings": [
+            "DATA_COMPLETENESS: The file is incomplete: 51 internal interval readings are missing. Checks on missing readings cannot clear them."
+          ],
+          "total_kwh": 24877.624,
+          "whole_days": 11,
+          "partial_days": 19,
+          "not_checked": [
+            "PEER_YIELD: Only 0 neighbouring sites to compare with (at least 10 needed).",
+            "COPIED_SERIES: No other sites to compare with."
+          ],
+          "not_run": [
+            "WEATHER_YIELD: no calibrated weather_ratio and no sunshine data were supplied."
+          ],
+          "checks": [
+            {
+              "id": "DATA_COMPLETENESS",
+              "status": "HOLD",
+              "metric": 0.9988194444444445,
+              "threshold": 0.95,
+              "requirement": "Any missing interval inside the screening period holds the site, even above the minimum share. Regular spacing and full period coverage are required."
+            },
+            {
+              "id": "DAYLIGHT_FLATLINE",
+              "status": "PASS",
+              "metric": 4,
+              "threshold": 6
+            },
+            {
+              "id": "REPEATED_DAYS",
+              "status": "PASS",
+              "metric": 0,
+              "threshold": 0
+            },
+            {
+              "id": "NIGHT_OUTPUT",
+              "status": "PASS",
+              "metric": 0,
+              "threshold": 0.19713541666666667
+            },
+            {
+              "id": "PEER_YIELD",
+              "status": "HOLD",
+              "metric": null,
+              "threshold": 1.397,
+              "could_not_check": true
+            },
+            {
+              "id": "COPIED_SERIES",
+              "status": "HOLD",
+              "metric": 0,
+              "threshold": 0,
+              "could_not_check": true
+            }
+          ],
+          "data_checks": {
+            "status": "findings",
+            "passed": 3,
+            "run": 4,
+            "total": 5,
+            "finding_count": 1,
+            "unavailable_checks": [
+              "COPIED_SERIES"
+            ]
+          },
+          "peer_comparison": {
+            "status": "not_possible",
+            "neighbours": 0,
+            "required": 10
+          },
+          "evidence": {
+            "status": "insufficient",
+            "unavailable_checks": [
+              "PEER_YIELD",
+              "COPIED_SERIES"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

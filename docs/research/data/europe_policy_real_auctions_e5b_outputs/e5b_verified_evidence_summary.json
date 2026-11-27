@@ -1,0 +1,127 @@
+{
+  "schema": "policylab.real_auction_e5b_evidence_summary.v0.1",
+  "as_of_date": "2026-10-19",
+  "source_digest_sha256": "fa84b418f26d8f3322317553ab4f304e4ec57e07248e28e2a09109655c9b0c2e",
+  "evidence_classes": {
+    "de_and_es_auction_results": "OFFICIAL_PUBLISHED_ALLOCATION_INFORMATION",
+    "Spanish_2025_REER_income_deficit": "PRIMARY_OPERATOR_ANNUAL_SETTLEMENT",
+    "German_total_2025_EEG_fiscal_transfers": "NOT_INCLUDED",
+    "Spanish_plant_level_REER_2025_generation": "NOT_INCLUDED",
+    "country_normalized_project_returns": "NOT_ESTABLISHED",
+    "policy_causal_effect_and_welfare": "NOT_ESTABLISHED"
+  },
+  "grouped_de": [
+    {
+      "year": 2025,
+      "segment": "ground_mounted",
+      "rounds": 3,
+      "awarded_capacity_mw": 7250.63,
+      "capacity_weighted_award_mean_eur_mwh": 48.26,
+      "min_round_weighted_award_eur_mwh": 46.6,
+      "max_round_weighted_award_eur_mwh": 50,
+      "computation_note": "Derived from capacity-weighting rounded official round means; not a raw winning-bid distribution or producer receipts"
+    },
+    {
+      "year": 2025,
+      "segment": "rooftop",
+      "rounds": 3,
+      "awarded_capacity_mw": 853.17,
+      "capacity_weighted_award_mean_eur_mwh": 93.2,
+      "min_round_weighted_award_eur_mwh": 91,
+      "max_round_weighted_award_eur_mwh": 96.6,
+      "computation_note": "Derived from capacity-weighting rounded official round means; not a raw winning-bid distribution or producer receipts"
+    },
+    {
+      "year": 2026,
+      "segment": "ground_mounted",
+      "rounds": 2,
+      "awarded_capacity_mw": 4433.94,
+      "capacity_weighted_award_mean_eur_mwh": 48.68,
+      "min_round_weighted_award_eur_mwh": 47.9,
+      "max_round_weighted_award_eur_mwh": 49.4,
+      "computation_note": "Derived from capacity-weighting rounded official round means; not a raw winning-bid distribution or producer receipts"
+    },
+    {
+      "year": 2026,
+      "segment": "rooftop",
+      "rounds": 2,
+      "awarded_capacity_mw": 363.65,
+      "capacity_weighted_award_mean_eur_mwh": 96.52,
+      "min_round_weighted_award_eur_mwh": 95.6,
+      "max_round_weighted_award_eur_mwh": 97.2,
+      "computation_note": "Derived from capacity-weighting rounded official round means; not a raw winning-bid distribution or producer receipts"
+    }
+  ],
+  "award_vintages_by_country": {
+    "DE": {
+      "earliest_award": "2025-02-01",
+      "latest_award": "2026-07-01",
+      "rounds": 10,
+      "country_scheme": "EEG sliding market premium"
+    },
+    "ES": {
+      "earliest_award": "2021-01-26",
+      "latest_award": "2021-10-19",
+      "rounds": 2,
+      "country_scheme": "REER market-settled auction price"
+    }
+  },
+  "es_2021_pv_auctions": [
+    {
+      "id": "ES_REER_SOLAR_2021_01",
+      "award_date": "2021-01-26",
+      "awarded_capacity_mw": 2036,
+      "auction_award_price_eur_mwh": 24.47,
+      "cohort_technology": "REER_2021_01_all_PV"
+    },
+    {
+      "id": "ES_REER_SOLAR_2021_10",
+      "award_date": "2021-10-19",
+      "awarded_capacity_mw": 866,
+      "auction_award_price_eur_mwh": 31.65,
+      "cohort_technology": "REER_2021_10_solar_multiple_reservations"
+    }
+  ],
+  "es_real_2025_settlement": {
+    "year": 2025,
+    "settlement_start_reported": "2025-03-15",
+    "producer_settlement_income_eur": 1391881,
+    "market_acquisition_units_allocated_deficit_eur": 335490,
+    "administrator": "OMIE market operator",
+    "scope": "2025 actual REER settlement for participating operational installations, not all awarded capacity",
+    "type": "REPORTED_ACTUAL_OPERATOR_SETTLEMENT_AGGREGATES",
+    "source_publisher": "OMIE",
+    "publication_source": "omie_2025",
+    "report_page_printed": 7,
+    "report_pdf_page_one_based": 9,
+    "fiscal_caution": "Deficit distributed across Spanish domestic acquisition units in final program; not described as direct tax-funded state expenditure."
+  },
+  "legislative_basis": [
+    {
+      "jurisdiction": "DE",
+      "law": "EEG 2023 Annex 1 (as amended) and §51; scheme is floating market premium, not straight two-way CfD",
+      "url": "https://www.gesetze-im-internet.de/eeg_2014/anlage_1.html",
+      "source_class": "ENACTED_WITH_VINTAGE_APPLICATION_CONDITIONS"
+    },
+    {
+      "jurisdiction": "ES",
+      "law": "Real Decreto 960/2020 Articles 18 and 23; REER participants settled by OMIE",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2020-13591",
+      "source_class": "ENACTED_WITH_AUCTION_AND_DELIVERY_CONDITIONS"
+    },
+    {
+      "jurisdiction": "EU",
+      "law": "2024/1747 Article 19d prospective two-way CfD requirement for certain new direct price support investment contracts from 2027",
+      "url": "https://eur-lex.europa.eu/eli/reg/2024/1747/oj/eng",
+      "source_class": "ENACTED_PROSPECTIVE_APPLICATION"
+    }
+  ],
+  "stop_rules": [
+    "Award averages never treated as observed realized generator receipts or public support expenditures",
+    "Do not combine Spain OMIE 2025 settled amounts with German awarded MW to produce €/MW country efficiency rankings",
+    "Do not compare Germany 2025–2026 versus Spain 2021 awards as simultaneous identical contract terms",
+    "Do not represent Spain REER market operator domestic acquiring-unit allocation as automatically direct tax-funded subsidy",
+    "Do not claim OMIE 2025 income and domestic deficit equal opposing ledger legs without the full accounting bridge",
+    "No causal or social-welfare or retail-customer bill estimate"
+  ]
+}

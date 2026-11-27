@@ -1,0 +1,671 @@
+{
+  "schema": "policylab.cfd_ppa_market_policy_incidence.v0.1",
+  "evidence_classification": {
+    "wholesale_prices_and_national_pv": "OBSERVED_SMARD_2025_DE_LU_PRICES_AND_DE_AGGREGATE_PV",
+    "local_plant_mwh": "MODELED_NATIONAL_MAX_NORMALIZED_NOT_METERED",
+    "ppa_and_cfd_terms": "ILLUSTRATIVE_NOT_EXECUTED_CONTRACTS",
+    "negative_hour_rules": "ASSUMED_DESIGNS_NOT_COUNTRY_SCHEME_2025",
+    "recipient_classes": "SIMULATED_UNTARGETED_TRANSFERS_NO_ACTUAL_BILLS",
+    "public_budget_and_net_welfare": "TRANSFER_LEDGER_ONLY_NO_SOCIAL_WELFARE"
+  },
+  "year": 2025,
+  "source_sha256": "0909f90dde2c09afe9285e89cfec5eb43c18f853ee83ab5e0a2356c8c94cf3b6",
+  "no_negative_cfd_90_generator_eur": 96636.63313748,
+  "hypothetical_negative_supported_extra_export_mwh": 341.58002501,
+  "hypothetical_negative_supported_extra_public_cost_eur": 35394.08150813,
+  "results": {
+    "merchant": {
+      "label": "Merchant unhedged, economic curtailment below EUR 0/MWh",
+      "scheme": "merchant",
+      "assumptions": {
+        "solar_nameplate_mw": 1,
+        "export_limit_mw": 1,
+        "strike_eur_mwh": 70,
+        "settlement_volume_fraction": 0,
+        "negative_hour_export": false,
+        "negative_hour_support": false,
+        "final_customer_rebate_fraction": 0,
+        "vulnerable_customer_rebate_share": 0.6,
+        "settlement_technology": "merchant"
+      },
+      "hours": 8760,
+      "possible_negative_market_export_mwh": 341.58002503,
+      "eligible_hedged_generation_mwh": 0,
+      "exported_mwh": 1073.74036794,
+      "producer_spot_receipt_eur": 69858.03432123,
+      "producer_total_receipt_eur": 69858.03432123,
+      "private_offtaker_net_cash_eur": 0,
+      "public_net_before_customer_rebate_eur": 0,
+      "public_gross_positive_hourly_collections_eur": 0,
+      "public_gross_support_hourly_payments_eur": 0,
+      "final_customer_total_lump_sum_rebate_eur": 0,
+      "vulnerable_final_customer_lump_sum_eur": 0,
+      "other_final_customer_lump_sum_eur": 0,
+      "public_net_after_rebate_eur": 0,
+      "final_settlement_ledger_sum_eur": 0,
+      "monthly": [
+        {
+          "month": "2025-01",
+          "exported_mwh": 30.13105594,
+          "producer_receipt_eur": 3607.87928889,
+          "spot_market_receipt_eur": 3607.87928889,
+          "public_cash_eur": 0,
+          "private_offtaker_net_cash_eur": 0
+        },
+        {
+          "month": "2025-02",
+          "exported_mwh": 57.90369637,
+          "producer_receipt_eur": 6419.89503297,
+          "spot_market_receipt_eur": 6419.89503297,
+          "public_cash_eur": 0,
+          "private_offtaker_net_cash_eur": 0
+        },
+        {
+          "month": "2025-03",
+          "exported_mwh": 114.73520059,
+          "producer_receipt_eur": 6807.07448972,
+          "spot_market_receipt_eur": 6807.07448972,
+          "public_cash_eur": 0,
+          "private_offtaker_net_cash_eur": 0
+        },
+        {
+          "month": "2025-04",
+          "exported_mwh": 115.74057799,
+          "producer_receipt_eur": 6514.20868874,
+          "spot_market_receipt_eur": 6514.20868874,
+          "public_cash_eur": 0,
+          "private_offtaker_net_cash_eur": 0
+        },
+        {
+          "month": "2025-05",
+          "exported_mwh": 110.41837816,
+          "producer_receipt_eur": 5982.60579469,
+          "spot_market_receipt_eur": 5982.60579469,
+          "public_cash_eur": 0,
+          "private_offtaker_net_cash_eur": 0
+        },
+        {
+          "month": "2025-06",
+          "exported_mwh": 107.23569847,
+          "producer_receipt_eur": 5241.35827684,
+          "spot_market_receipt_eur": 5241.35827684,
+          "public_cash_eur": 0,
+          "private_offtaker_net_cash_eur": 0
+        },
+        {
+          "month": "2025-07",
+          "exported_mwh": 164.73198308,
+          "producer_receipt_eur": 10403.06721821,
+          "spot_market_receipt_eur": 10403.06721821,
+          "public_cash_eur": 0,
+          "private_offtaker_net_cash_eur": 0
+        },
+        {
+          "month": "2025-08",
+          "exported_mwh": 144.43425763,
+          "producer_receipt_eur": 7514.59306564,
+          "spot_market_receipt_eur": 7514.59306564,
+          "public_cash_eur": 0,
+          "private_offtaker_net_cash_eur": 0
+        },
+        {
+          "month": "2025-09",
+          "exported_mwh": 93.23394479,
+          "producer_receipt_eur": 5709.05281515,
+          "spot_market_receipt_eur": 5709.05281515,
+          "public_cash_eur": 0,
+          "private_offtaker_net_cash_eur": 0
+        },
+        {
+          "month": "2025-10",
+          "exported_mwh": 63.81911177,
+          "producer_receipt_eur": 5018.81496765,
+          "spot_market_receipt_eur": 5018.81496765,
+          "public_cash_eur": 0,
+          "private_offtaker_net_cash_eur": 0
+        },
+        {
+          "month": "2025-11",
+          "exported_mwh": 42.40943693,
+          "producer_receipt_eur": 3903.57066037,
+          "spot_market_receipt_eur": 3903.57066037,
+          "public_cash_eur": 0,
+          "private_offtaker_net_cash_eur": 0
+        },
+        {
+          "month": "2025-12",
+          "exported_mwh": 28.94702622,
+          "producer_receipt_eur": 2735.91402236,
+          "spot_market_receipt_eur": 2735.91402236,
+          "public_cash_eur": 0,
+          "private_offtaker_net_cash_eur": 0
+        }
+      ]
+    },
+    "private_ppa_70": {
+      "label": "Stylized 70 EUR/MWh private as-produced financial hedge",
+      "scheme": "private_ppa",
+      "assumptions": {
+        "solar_nameplate_mw": 1,
+        "export_limit_mw": 1,
+        "strike_eur_mwh": 70,
+        "settlement_volume_fraction": 1,
+        "negative_hour_export": false,
+        "negative_hour_support": false,
+        "final_customer_rebate_fraction": 0,
+        "vulnerable_customer_rebate_share": 0.6,
+        "settlement_technology": "private_ppa"
+      },
+      "hours": 8760,
+      "possible_negative_market_export_mwh": 341.58002503,
+      "eligible_hedged_generation_mwh": 1073.7403682,
+      "exported_mwh": 1073.74036794,
+      "producer_spot_receipt_eur": 69858.03432123,
+      "producer_total_receipt_eur": 75161.82577372,
+      "private_offtaker_net_cash_eur": -5303.79145215,
+      "public_net_before_customer_rebate_eur": 0,
+      "public_gross_positive_hourly_collections_eur": 0,
+      "public_gross_support_hourly_payments_eur": 0,
+      "final_customer_total_lump_sum_rebate_eur": 0,
+      "vulnerable_final_customer_lump_sum_eur": 0,
+      "other_final_customer_lump_sum_eur": 0,
+      "public_net_after_rebate_eur": 0,
+      "final_settlement_ledger_sum_eur": 3.4e-7,
+      "monthly": [
+        {
+          "month": "2025-01",
+          "exported_mwh": 30.13105594,
+          "producer_receipt_eur": 2109.17392773,
+          "spot_market_receipt_eur": 3607.87928889,
+          "public_cash_eur": 0,
+          "private_offtaker_net_cash_eur": 1498.70536123
+        },
+        {
+          "month": "2025-02",
+          "exported_mwh": 57.90369637,
+          "producer_receipt_eur": 4053.25875247,
+          "spot_market_receipt_eur": 6419.89503297,
+          "public_cash_eur": 0,
+          "private_offtaker_net_cash_eur": 2366.63628043
+        },
+        {
+          "month": "2025-03",
+          "exported_mwh": 114.73520059,
+          "producer_receipt_eur": 8031.46404001,
+          "spot_market_receipt_eur": 6807.07448972,
+          "public_cash_eur": 0,
+          "private_offtaker_net_cash_eur": -1224.38955009
+        },
+        {
+          "month": "2025-04",
+          "exported_mwh": 115.74057799,
+          "producer_receipt_eur": 8101.84046315,
+          "spot_market_receipt_eur": 6514.20868874,
+          "public_cash_eur": 0,
+          "private_offtaker_net_cash_eur": -1587.63177466
+        },
+        {
+          "month": "2025-05",
+          "exported_mwh": 110.41837816,
+          "producer_receipt_eur": 7729.28647806,
+          "spot_market_receipt_eur": 5982.60579469,
+          "public_cash_eur": 0,
+          "private_offtaker_net_cash_eur": -1746.68068337
+        },
+        {
+          "month": "2025-06",
+          "exported_mwh": 107.23569847,
+          "producer_receipt_eur": 7506.49889087,
+          "spot_market_receipt_eur": 5241.35827684,
+          "public_cash_eur": 0,
+          "private_offtaker_net_cash_eur": -2265.14061407
+        },
+        {
+          "month": "2025-07",
+          "exported_mwh": 164.73198308,
+          "producer_receipt_eur": 11531.23880899,
+          "spot_market_receipt_eur": 10403.06721821,
+          "public_cash_eur": 0,
+          "private_offtaker_net_cash_eur": -1128.17159063
+        },
+        {
+          "month": "2025-08",
+          "exported_mwh": 144.43425763,
+          "producer_receipt_eur": 10110.39803771,
+          "spot_market_receipt_eur": 7514.59306564,
+          "public_cash_eur": 0,
+          "private_offtaker_net_cash_eur": -2595.80497192
+        },
+        {
+          "month": "2025-09",
+          "exported_mwh": 93.23394479,
+          "producer_receipt_eur": 6526.3761377,
+          "spot_market_receipt_eur": 5709.05281515,
+          "public_cash_eur": 0,
+          "private_offtaker_net_cash_eur": -817.32332248
+        },
+        {
+          "month": "2025-10",
+          "exported_mwh": 63.81911177,
+          "producer_receipt_eur": 4467.33782449,
+          "spot_market_receipt_eur": 5018.81496765,
+          "public_cash_eur": 0,
+          "private_offtaker_net_cash_eur": 551.47714311
+        },
+        {
+          "month": "2025-11",
+          "exported_mwh": 42.40943693,
+          "producer_receipt_eur": 2968.66058727,
+          "spot_market_receipt_eur": 3903.57066037,
+          "public_cash_eur": 0,
+          "private_offtaker_net_cash_eur": 934.91007294
+        },
+        {
+          "month": "2025-12",
+          "exported_mwh": 28.94702622,
+          "producer_receipt_eur": 2026.29182527,
+          "spot_market_receipt_eur": 2735.91402236,
+          "public_cash_eur": 0,
+          "private_offtaker_net_cash_eur": 709.62219736
+        }
+      ]
+    },
+    "cfd_90": {
+      "label": "Two-way CfD 90 EUR/MWh, negative price hours excluded",
+      "scheme": "cfd",
+      "assumptions": {
+        "solar_nameplate_mw": 1,
+        "export_limit_mw": 1,
+        "strike_eur_mwh": 90,
+        "settlement_volume_fraction": 1,
+        "negative_hour_export": false,
+        "negative_hour_support": false,
+        "final_customer_rebate_fraction": 0.8,
+        "vulnerable_customer_rebate_share": 0.6,
+        "settlement_technology": "cfd"
+      },
+      "hours": 8760,
+      "possible_negative_market_export_mwh": 341.58002503,
+      "eligible_hedged_generation_mwh": 1073.7403682,
+      "exported_mwh": 1073.74036794,
+      "producer_spot_receipt_eur": 69858.03432123,
+      "producer_total_receipt_eur": 96636.63313748,
+      "private_offtaker_net_cash_eur": 0,
+      "public_net_before_customer_rebate_eur": -26778.59881609,
+      "public_gross_positive_hourly_collections_eur": 7335.80906872,
+      "public_gross_support_hourly_payments_eur": 34114.40788474,
+      "final_customer_total_lump_sum_rebate_eur": 0,
+      "vulnerable_final_customer_lump_sum_eur": 0,
+      "other_final_customer_lump_sum_eur": 0,
+      "public_net_after_rebate_eur": -26778.59881609,
+      "final_settlement_ledger_sum_eur": 1.6e-7,
+      "monthly": [
+        {
+          "month": "2025-01",
+          "exported_mwh": 30.13105594,
+          "producer_receipt_eur": 2711.79505001,
+          "spot_market_receipt_eur": 3607.87928889,
+          "public_cash_eur": 896.08423895,
+          "private_offtaker_net_cash_eur": 0
+        },
+        {
+          "month": "2025-02",
+          "exported_mwh": 57.90369637,
+          "producer_receipt_eur": 5211.33268172,
+          "spot_market_receipt_eur": 6419.89503297,
+          "public_cash_eur": 1208.56235113,
+          "private_offtaker_net_cash_eur": 0
+        },
+        {
+          "month": "2025-03",
+          "exported_mwh": 114.73520059,
+          "producer_receipt_eur": 10326.16805142,
+          "spot_market_receipt_eur": 6807.07448972,
+          "public_cash_eur": -3519.0935616,
+          "private_offtaker_net_cash_eur": 0
+        },
+        {
+          "month": "2025-04",
+          "exported_mwh": 115.74057799,
+          "producer_receipt_eur": 10416.65202424,
+          "spot_market_receipt_eur": 6514.20868874,
+          "public_cash_eur": -3902.44333555,
+          "private_offtaker_net_cash_eur": 0
+        },
+        {
+          "month": "2025-05",
+          "exported_mwh": 110.41837816,
+          "producer_receipt_eur": 9937.65404326,
+          "spot_market_receipt_eur": 5982.60579469,
+          "public_cash_eur": -3955.04824851,
+          "private_offtaker_net_cash_eur": 0
+        },
+        {
+          "month": "2025-06",
+          "exported_mwh": 107.23569847,
+          "producer_receipt_eur": 9651.21285972,
+          "spot_market_receipt_eur": 5241.35827684,
+          "public_cash_eur": -4409.85458296,
+          "private_offtaker_net_cash_eur": 0
+        },
+        {
+          "month": "2025-07",
+          "exported_mwh": 164.73198308,
+          "producer_receipt_eur": 14825.8784687,
+          "spot_market_receipt_eur": 10403.06721821,
+          "public_cash_eur": -4422.81125044,
+          "private_offtaker_net_cash_eur": 0
+        },
+        {
+          "month": "2025-08",
+          "exported_mwh": 144.43425763,
+          "producer_receipt_eur": 12999.08319126,
+          "spot_market_receipt_eur": 7514.59306564,
+          "public_cash_eur": -5484.49012564,
+          "private_offtaker_net_cash_eur": 0
+        },
+        {
+          "month": "2025-09",
+          "exported_mwh": 93.23394479,
+          "producer_receipt_eur": 8391.05503404,
+          "spot_market_receipt_eur": 5709.05281515,
+          "public_cash_eur": -2682.00221883,
+          "private_offtaker_net_cash_eur": 0
+        },
+        {
+          "month": "2025-10",
+          "exported_mwh": 63.81911177,
+          "producer_receipt_eur": 5743.72006008,
+          "spot_market_receipt_eur": 5018.81496765,
+          "public_cash_eur": -724.90509241,
+          "private_offtaker_net_cash_eur": 0
+        },
+        {
+          "month": "2025-11",
+          "exported_mwh": 42.40943693,
+          "producer_receipt_eur": 3816.84932653,
+          "spot_market_receipt_eur": 3903.57066037,
+          "public_cash_eur": 86.72133385,
+          "private_offtaker_net_cash_eur": 0
+        },
+        {
+          "month": "2025-12",
+          "exported_mwh": 28.94702622,
+          "producer_receipt_eur": 2605.2323465,
+          "spot_market_receipt_eur": 2735.91402236,
+          "public_cash_eur": 130.68167592,
+          "private_offtaker_net_cash_eur": 0
+        }
+      ]
+    },
+    "cfd_50_rebate": {
+      "label": "Two-way CfD 50 EUR/MWh, rebate 80% net public collections (60% vulnerable)",
+      "scheme": "cfd",
+      "assumptions": {
+        "solar_nameplate_mw": 1,
+        "export_limit_mw": 1,
+        "strike_eur_mwh": 50,
+        "settlement_volume_fraction": 1,
+        "negative_hour_export": false,
+        "negative_hour_support": false,
+        "final_customer_rebate_fraction": 0.8,
+        "vulnerable_customer_rebate_share": 0.6,
+        "settlement_technology": "cfd"
+      },
+      "hours": 8760,
+      "possible_negative_market_export_mwh": 341.58002503,
+      "eligible_hedged_generation_mwh": 1073.7403682,
+      "exported_mwh": 1073.74036794,
+      "producer_spot_receipt_eur": 69858.03432123,
+      "producer_total_receipt_eur": 53687.01841001,
+      "private_offtaker_net_cash_eur": 0,
+      "public_net_before_customer_rebate_eur": 16171.01591165,
+      "public_gross_positive_hourly_collections_eur": 28943.92561765,
+      "public_gross_support_hourly_payments_eur": 12772.90970574,
+      "final_customer_total_lump_sum_rebate_eur": 12936.81272932,
+      "vulnerable_final_customer_lump_sum_eur": 7762.08763759,
+      "other_final_customer_lump_sum_eur": 5174.72509173,
+      "public_net_after_rebate_eur": 3234.20318233,
+      "final_settlement_ledger_sum_eur": 4.3e-7,
+      "monthly": [
+        {
+          "month": "2025-01",
+          "exported_mwh": 30.13105594,
+          "producer_receipt_eur": 1506.55280533,
+          "spot_market_receipt_eur": 3607.87928889,
+          "public_cash_eur": 2101.3264834,
+          "private_offtaker_net_cash_eur": 0
+        },
+        {
+          "month": "2025-02",
+          "exported_mwh": 57.90369637,
+          "producer_receipt_eur": 2895.1848232,
+          "spot_market_receipt_eur": 6419.89503297,
+          "public_cash_eur": 3524.71020965,
+          "private_offtaker_net_cash_eur": 0
+        },
+        {
+          "month": "2025-03",
+          "exported_mwh": 114.73520059,
+          "producer_receipt_eur": 5736.76002873,
+          "spot_market_receipt_eur": 6807.07448972,
+          "public_cash_eur": 1070.31446118,
+          "private_offtaker_net_cash_eur": 0
+        },
+        {
+          "month": "2025-04",
+          "exported_mwh": 115.74057799,
+          "producer_receipt_eur": 5787.02890268,
+          "spot_market_receipt_eur": 6514.20868874,
+          "public_cash_eur": 727.17978641,
+          "private_offtaker_net_cash_eur": 0
+        },
+        {
+          "month": "2025-05",
+          "exported_mwh": 110.41837816,
+          "producer_receipt_eur": 5520.91891309,
+          "spot_market_receipt_eur": 5982.60579469,
+          "public_cash_eur": 461.68688173,
+          "private_offtaker_net_cash_eur": 0
+        },
+        {
+          "month": "2025-06",
+          "exported_mwh": 107.23569847,
+          "producer_receipt_eur": 5361.78492193,
+          "spot_market_receipt_eur": 5241.35827684,
+          "public_cash_eur": -120.42664525,
+          "private_offtaker_net_cash_eur": 0
+        },
+        {
+          "month": "2025-07",
+          "exported_mwh": 164.73198308,
+          "producer_receipt_eur": 8236.59914939,
+          "spot_market_receipt_eur": 10403.06721821,
+          "public_cash_eur": 2166.46806907,
+          "private_offtaker_net_cash_eur": 0
+        },
+        {
+          "month": "2025-08",
+          "exported_mwh": 144.43425763,
+          "producer_receipt_eur": 7221.71288398,
+          "spot_market_receipt_eur": 7514.59306564,
+          "public_cash_eur": 292.88018171,
+          "private_offtaker_net_cash_eur": 0
+        },
+        {
+          "month": "2025-09",
+          "exported_mwh": 93.23394479,
+          "producer_receipt_eur": 4661.69724112,
+          "spot_market_receipt_eur": 5709.05281515,
+          "public_cash_eur": 1047.35557395,
+          "private_offtaker_net_cash_eur": 0
+        },
+        {
+          "month": "2025-10",
+          "exported_mwh": 63.81911177,
+          "producer_receipt_eur": 3190.95558902,
+          "spot_market_receipt_eur": 5018.81496765,
+          "public_cash_eur": 1827.85937873,
+          "private_offtaker_net_cash_eur": 0
+        },
+        {
+          "month": "2025-11",
+          "exported_mwh": 42.40943693,
+          "producer_receipt_eur": 2120.471848,
+          "spot_market_receipt_eur": 3903.57066037,
+          "public_cash_eur": 1783.09881225,
+          "private_offtaker_net_cash_eur": 0
+        },
+        {
+          "month": "2025-12",
+          "exported_mwh": 28.94702622,
+          "producer_receipt_eur": 1447.35130354,
+          "spot_market_receipt_eur": 2735.91402236,
+          "public_cash_eur": -11648.2500105,
+          "private_offtaker_net_cash_eur": 0
+        }
+      ]
+    },
+    "cfd_90_negative_perverse": {
+      "label": "Counterfactual all-hours 90 EUR/MWh CfD with negative-hour production supported (DISTORTION DIAGNOSTIC, not prescribed EU rule)",
+      "scheme": "cfd",
+      "assumptions": {
+        "solar_nameplate_mw": 1,
+        "export_limit_mw": 1,
+        "strike_eur_mwh": 90,
+        "settlement_volume_fraction": 1,
+        "negative_hour_export": true,
+        "negative_hour_support": true,
+        "final_customer_rebate_fraction": 0.8,
+        "vulnerable_customer_rebate_share": 0.6,
+        "settlement_technology": "cfd"
+      },
+      "hours": 8760,
+      "possible_negative_market_export_mwh": 341.58002503,
+      "eligible_hedged_generation_mwh": 1415.32039323,
+      "exported_mwh": 1415.32039295,
+      "producer_spot_receipt_eur": 65206.15506621,
+      "producer_total_receipt_eur": 127378.83539044,
+      "private_offtaker_net_cash_eur": 0,
+      "public_net_before_customer_rebate_eur": -62172.68032422,
+      "public_gross_positive_hourly_collections_eur": 7335.80906872,
+      "public_gross_support_hourly_payments_eur": 69508.48939272,
+      "final_customer_total_lump_sum_rebate_eur": 0,
+      "vulnerable_final_customer_lump_sum_eur": 0,
+      "other_final_customer_lump_sum_eur": 0,
+      "public_net_after_rebate_eur": -62172.68032422,
+      "final_settlement_ledger_sum_eur": 1e-8,
+      "monthly": [
+        {
+          "month": "2025-01",
+          "exported_mwh": 31.2179791,
+          "producer_receipt_eur": 2809.61813456,
+          "spot_market_receipt_eur": 3607.68099105,
+          "public_cash_eur": 798.06285654,
+          "private_offtaker_net_cash_eur": 0
+        },
+        {
+          "month": "2025-02",
+          "exported_mwh": 57.90369637,
+          "producer_receipt_eur": 5211.33268172,
+          "spot_market_receipt_eur": 6419.89503297,
+          "public_cash_eur": 1208.56235113,
+          "private_offtaker_net_cash_eur": 0
+        },
+        {
+          "month": "2025-03",
+          "exported_mwh": 132.47677632,
+          "producer_receipt_eur": 11922.90986477,
+          "spot_market_receipt_eur": 6729.24467066,
+          "public_cash_eur": -5193.66519404,
+          "private_offtaker_net_cash_eur": 0
+        },
+        {
+          "month": "2025-04",
+          "exported_mwh": 171.69847832,
+          "producer_receipt_eur": 15452.86305486,
+          "spot_market_receipt_eur": 5384.4327375,
+          "public_cash_eur": -10068.43031743,
+          "private_offtaker_net_cash_eur": 0
+        },
+        {
+          "month": "2025-05",
+          "exported_mwh": 195.98522017,
+          "producer_receipt_eur": 17638.66982529,
+          "spot_market_receipt_eur": 4246.18542172,
+          "public_cash_eur": -13392.48440345,
+          "private_offtaker_net_cash_eur": 0
+        },
+        {
+          "month": "2025-06",
+          "exported_mwh": 202.10508836,
+          "producer_receipt_eur": 18189.45794794,
+          "spot_market_receipt_eur": 4056.18720871,
+          "public_cash_eur": -14133.27073939,
+          "private_offtaker_net_cash_eur": 0
+        },
+        {
+          "month": "2025-07",
+          "exported_mwh": 173.7175379,
+          "producer_receipt_eur": 15634.57840203,
+          "spot_market_receipt_eur": 10393.82867942,
+          "public_cash_eur": -5240.74972256,
+          "private_offtaker_net_cash_eur": 0
+        },
+        {
+          "month": "2025-08",
+          "exported_mwh": 185.53333777,
+          "producer_receipt_eur": 16698.00040275,
+          "spot_market_receipt_eur": 7250.06687064,
+          "public_cash_eur": -9447.93353216,
+          "private_offtaker_net_cash_eur": 0
+        },
+        {
+          "month": "2025-09",
+          "exported_mwh": 123.45333487,
+          "producer_receipt_eur": 11110.80014387,
+          "spot_market_receipt_eur": 5467.52800901,
+          "public_cash_eur": -5643.27213478,
+          "private_offtaker_net_cash_eur": 0
+        },
+        {
+          "month": "2025-10",
+          "exported_mwh": 69.87248062,
+          "producer_receipt_eur": 6288.52325962,
+          "spot_market_receipt_eur": 5011.6207618,
+          "public_cash_eur": -1276.90249785,
+          "private_offtaker_net_cash_eur": 0
+        },
+        {
+          "month": "2025-11",
+          "exported_mwh": 42.40943693,
+          "producer_receipt_eur": 3816.84932653,
+          "spot_market_receipt_eur": 3903.57066037,
+          "public_cash_eur": 86.72133385,
+          "private_offtaker_net_cash_eur": 0
+        },
+        {
+          "month": "2025-12",
+          "exported_mwh": 28.94702622,
+          "producer_receipt_eur": 2605.2323465,
+          "spot_market_receipt_eur": 2735.91402236,
+          "public_cash_eur": 130.68167592,
+          "private_offtaker_net_cash_eur": 0
+        }
+      ]
+    }
+  },
+  "unsupported_claims": [
+    "No existing German policy contract inferred or public subsidy budget forecast",
+    "No actual plant output, meter or remuneration observed",
+    "The direct-law article 19d requirement applies only to specified new investment support contracts concluded from July 17 2027 (except offshore hybrids); it does not itself impose our assumed CfD strike or negative-hour settlement rules",
+    "CfD design principles require efficient dispatch; the deliberately unconditional negative-price model is a prohibited-risk demonstration, not an enacted scheme",
+    "Government CfD transfers and consumer rebates are accounting transfers, not system resource costs or net consumer bill estimates",
+    "PPA counterparty cash is a virtual settlement hedge, not observed physical buyer contracted delivery",
+    "No change in market-clearing spot prices, underlying load, carbon emissions, grid congestion, additionality, financing costs or investment decisions",
+    "No R4 monetary-performance evidence admission"
+  ],
+  "hourly_ledger_file": "incidence_hourly_ledger.csv",
+  "hourly_ledger_rows": 43800,
+  "hourly_ledger_sha256": "af8939a6c223ca44019f8ccbf823fab0cf3e996889a4a6276ca2a10ddac93296"
+}

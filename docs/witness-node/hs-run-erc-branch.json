@@ -1,0 +1,82 @@
+{
+ "hs_commit": "41e37d9d5bcb47c49b68c0611230460a835ea86d",
+ "kicad": "9.0.2",
+ "results": {
+  "dc_measurement_logger": {
+   "exit": 0,
+   "build_ready": true,
+   "fabrication_ready": false,
+   "circuit_readiness": "logical_preview",
+   "drc_errors": 0,
+   "internal_electrical_errors": 0,
+   "trust_level": "build_trusted",
+   "kicad_erc_errors": [],
+   "warnings": [
+    "I2C nets detected \u2014 confirm 4.7k pull-ups to VCC on SDA/SCL (often on breakout boards).",
+    "MCU without explicit decoupling capacitor in netlist \u2014 add 100nF near each IC power pin.",
+    "U5: ina219-current uses synthetic through-hole pads. Use the original native PCB source/edit path and verify its actual footprint geometry before fabrication.",
+    "U4: neo6m_gps uses synthetic through-hole pads. Use the original native PCB source/edit path and verify its actual footprint geometry before fabrication.",
+    "Unfamiliar component electrical contracts are unassessed; a generic ERC pass does not establish their voltage, current or pin-role compatibility."
+   ],
+   "firmware_lines": 13
+  },
+  "s0_pulse_gateway": {
+   "exit": 0,
+   "build_ready": true,
+   "fabrication_ready": false,
+   "circuit_readiness": "logical_preview",
+   "drc_errors": 0,
+   "internal_electrical_errors": 0,
+   "trust_level": "build_trusted",
+   "kicad_erc_errors": [],
+   "warnings": [
+    "I2C nets detected \u2014 confirm 4.7k pull-ups to VCC on SDA/SCL (often on breakout boards).",
+    "MCU without explicit decoupling capacitor in netlist \u2014 add 100nF near each IC power pin.",
+    "U5: 4n35-optocoupler uses synthetic through-hole pads. Use the original native PCB source/edit path and verify its actual footprint geometry before fabrication.",
+    "U4: neo6m_gps uses synthetic through-hole pads. Use the original native PCB source/edit path and verify its actual footprint geometry before fabrication.",
+    "Unfamiliar component electrical contracts are unassessed; a generic ERC pass does not establish their voltage, current or pin-role compatibility."
+   ],
+   "firmware_lines": 13
+  },
+  "stock:usb_esp_bme280": {
+   "exit": 0,
+   "build_ready": true,
+   "fabrication_ready": false,
+   "circuit_readiness": "build_ready",
+   "drc_errors": 0,
+   "internal_electrical_errors": 0,
+   "trust_level": "build_trusted",
+   "kicad_erc_errors": [],
+   "warnings": [
+    "I2C-class sensor detected \u2014 confirm 4.7k pull-ups to VCC on SDA/SCL."
+   ],
+   "firmware_lines": 13
+  },
+  "stock:usb_esp_dht22": {
+   "exit": 0,
+   "build_ready": true,
+   "fabrication_ready": false,
+   "circuit_readiness": "build_ready",
+   "drc_errors": 0,
+   "internal_electrical_errors": 0,
+   "trust_level": "build_trusted",
+   "kicad_erc_errors": [],
+   "warnings": [],
+   "firmware_lines": 24
+  },
+  "stock:usb_esp_oled": {
+   "exit": 0,
+   "build_ready": true,
+   "fabrication_ready": false,
+   "circuit_readiness": "build_ready",
+   "drc_errors": 0,
+   "internal_electrical_errors": 0,
+   "trust_level": "build_trusted",
+   "kicad_erc_errors": [],
+   "warnings": [
+    "I2C-class sensor detected \u2014 confirm 4.7k pull-ups to VCC on SDA/SCL."
+   ],
+   "firmware_lines": 13
+  }
+ }
+}

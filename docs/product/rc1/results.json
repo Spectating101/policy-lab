@@ -1,0 +1,220 @@
+{
+  "schema": "policylab.rc1_public_source_decision_benchmark.v1",
+  "frozen_protocol_sha256": "f2ef5399b20674e877046e9b4c0db673b27b4295aabf4bdd31264a183e1b52e0",
+  "selected_source_window_not_pristine_scientific_holdout": true,
+  "sources_preselected_before_this_scoring_run": true,
+  "external_human_decision_value_measured": false,
+  "measured_commercial_conversion": false,
+  "measured_customer_time_saved": false,
+  "claims_evaluated_inverter_per_site": 5,
+  "source_manifests": [
+    {
+      "site": "site_a",
+      "provider": "upb-nlp/PV-Generation-Dataset",
+      "revision": "a26efb4cb001618037602e1df571b5df0cf264e6",
+      "original_bytes": 1997620,
+      "original_sha256": "4999bf6c38c679528eaf014c6ba8c8dba76e375d6313f255e8fc49d34f31a749",
+      "excerpt_sha256": "c75822f7a7aa40bc690eeb7a75ecceeb5a1a2cafcb0257e3555067d768e8a319",
+      "source_file": "site_a/site_a_hourly_weather.csv",
+      "days": [
+        "2025-08-18",
+        "2025-08-19"
+      ],
+      "license": "Publisher declares CC BY 4.0",
+      "third_party_origin_not_operator_authenticated": true
+    },
+    {
+      "site": "site_b",
+      "provider": "upb-nlp/PV-Generation-Dataset",
+      "revision": "a26efb4cb001618037602e1df571b5df0cf264e6",
+      "original_bytes": 1460463,
+      "original_sha256": "65e760e8496d650be9e98b157b39ca4cc33fecdf085c2e6c13e7e16e31c27d4d",
+      "excerpt_sha256": "14fb51a4148e2029f98a92a7ff6d41d10e3c8fa013f4ed9b8b582f97cb591f64",
+      "source_file": "site_b/site_b_hourly_weather.csv",
+      "days": [
+        "2025-08-18",
+        "2025-08-19"
+      ],
+      "license": "Publisher declares CC BY 4.0",
+      "third_party_origin_not_operator_authenticated": true
+    }
+  ],
+  "site_results": [
+    {
+      "site": "site_a",
+      "original_sha256": "4999bf6c38c679528eaf014c6ba8c8dba76e375d6313f255e8fc49d34f31a749",
+      "extract_sha256": "c75822f7a7aa40bc690eeb7a75ecceeb5a1a2cafcb0257e3555067d768e8a319",
+      "actual_source_status": "PUBLISHED_INVERTER_HOURLY_SITE_DATA_NOT_AUTHENTICATED_METER",
+      "selected_window": [
+        "2025-08-18",
+        "2025-08-19"
+      ],
+      "rows": 48,
+      "selected_offsets": "+03:00",
+      "baseline": {
+        "tool": "SPREADSHEET_EQUIVALENT_DECLARED_RULES",
+        "approximate_gross_ac_kwh": 366.2526,
+        "rows": 48,
+        "detected_nonhourly_intervals": 0,
+        "nameplate_exceeding_rows": 0,
+        "inferred_grid_export": null,
+        "inferred_site_load": null,
+        "proves_meter_custody": false,
+        "policy_decisions_not_implemented": true
+      },
+      "product": {
+        "status": "ASSESSED",
+        "gross_ac_kwh": 366.2526,
+        "policy_outcomes": [
+          {
+            "policy": "LAB-CASE-OPEN-004",
+            "result": "BLOCKED",
+            "blocked": true,
+            "admitted_maximum_kwh": 0
+          },
+          {
+            "policy": "ENERGY-CASE-PILOT-005",
+            "result": "BLOCKED",
+            "blocked": true,
+            "admitted_maximum_kwh": 0
+          },
+          {
+            "policy": "ENERGY-CASE-STRICT-006",
+            "result": "BLOCKED",
+            "blocked": true,
+            "admitted_maximum_kwh": 0
+          }
+        ],
+        "same_source_counter_discrepancy_kwh": 0.71065,
+        "missing_counter_rows": 15,
+        "source_assurance": "L0",
+        "not_established": [
+          "Net surplus and utility grid export are UNKNOWN; generation must not be reinterpreted as exports.",
+          "Inverter source identity, owner, signatures, time zone during DST changes and physical metering remain unverified."
+        ],
+        "additional_decision_outputs": [
+          "3 versioned actual research-rule outcomes",
+          "source file/evidence fingerprints and decision receipts",
+          "explicit missing independent export and source-custody requirements"
+        ]
+      },
+      "mutations": [
+        {
+          "id": "unphysical_500kw_in_50kw",
+          "rejected": true,
+          "reason": "E12 inverter adapter: row 11 AC inverter power exceeds declared nameplate with 10% tolerance",
+          "synthetic_mutation": true
+        },
+        {
+          "id": "missing_hour",
+          "rejected": true,
+          "reason": "E12 inverter adapter: row 11 must be consecutive unique hourly inverter measurements (split DST/gaps)",
+          "synthetic_mutation": true
+        }
+      ],
+      "independent_grid_export_established": false,
+      "actual_revenue_established": false
+    },
+    {
+      "site": "site_b",
+      "original_sha256": "65e760e8496d650be9e98b157b39ca4cc33fecdf085c2e6c13e7e16e31c27d4d",
+      "extract_sha256": "14fb51a4148e2029f98a92a7ff6d41d10e3c8fa013f4ed9b8b582f97cb591f64",
+      "actual_source_status": "PUBLISHED_INVERTER_HOURLY_SITE_DATA_NOT_AUTHENTICATED_METER",
+      "selected_window": [
+        "2025-08-18",
+        "2025-08-19"
+      ],
+      "rows": 48,
+      "selected_offsets": "+03:00",
+      "baseline": {
+        "tool": "SPREADSHEET_EQUIVALENT_DECLARED_RULES",
+        "approximate_gross_ac_kwh": 354.4947,
+        "rows": 48,
+        "detected_nonhourly_intervals": 0,
+        "nameplate_exceeding_rows": 0,
+        "inferred_grid_export": null,
+        "inferred_site_load": null,
+        "proves_meter_custody": false,
+        "policy_decisions_not_implemented": true
+      },
+      "product": {
+        "status": "ASSESSED",
+        "gross_ac_kwh": 354.4947,
+        "policy_outcomes": [
+          {
+            "policy": "LAB-CASE-OPEN-004",
+            "result": "BLOCKED",
+            "blocked": true,
+            "admitted_maximum_kwh": 0
+          },
+          {
+            "policy": "ENERGY-CASE-PILOT-005",
+            "result": "BLOCKED",
+            "blocked": true,
+            "admitted_maximum_kwh": 0
+          },
+          {
+            "policy": "ENERGY-CASE-STRICT-006",
+            "result": "BLOCKED",
+            "blocked": true,
+            "admitted_maximum_kwh": 0
+          }
+        ],
+        "same_source_counter_discrepancy_kwh": 0.582021,
+        "missing_counter_rows": 15,
+        "source_assurance": "L0",
+        "not_established": [
+          "Net surplus and utility grid export are UNKNOWN; generation must not be reinterpreted as exports.",
+          "Inverter source identity, owner, signatures, time zone during DST changes and physical metering remain unverified."
+        ],
+        "additional_decision_outputs": [
+          "3 versioned actual research-rule outcomes",
+          "source file/evidence fingerprints and decision receipts",
+          "explicit missing independent export and source-custody requirements"
+        ]
+      },
+      "mutations": [
+        {
+          "id": "unphysical_500kw_in_50kw",
+          "rejected": true,
+          "reason": "E12 inverter adapter: row 11 AC inverter power exceeds declared nameplate with 10% tolerance",
+          "synthetic_mutation": true
+        },
+        {
+          "id": "missing_hour",
+          "rejected": true,
+          "reason": "E12 inverter adapter: row 11 must be consecutive unique hourly inverter measurements (split DST/gaps)",
+          "synthetic_mutation": true
+        }
+      ],
+      "independent_grid_export_established": false,
+      "actual_revenue_established": false
+    }
+  ],
+  "negative_source_type_control": {
+    "source": "OPSD_GERMAN_NATIONAL_AGGREGATE_2018",
+    "source_sha256": "1b7f535396c742bedf87d4f15544dc0d2192f0e67a62350e7d57c87c60c540bc",
+    "source_kind": "NATIONAL_AGGREGATE_CONTEXT_NOT_SITE_EXPORT",
+    "e19_rejected": true,
+    "rejection_reason": "E19: E19 requires explicit zone-qualified interval start and end columns\n",
+    "refuses_fake_installation_mapping": true
+  },
+  "key_scoring": {
+    "matched_baseline_arithmetic": 2,
+    "both_sources_evaluated": true,
+    "both_sources_refused_grid_export": true,
+    "mutations_rejected": 4,
+    "total_mutations": 4,
+    "national_aggregate_rejected": true,
+    "differentiated_spreadsheet_arithmetic": false,
+    "demonstrable_additional_product_output": "Explicit source-scoped versioned research-rule decisions and provenance/receipt/missing-evidence dossier—not better arithmetic or monetized outcomes."
+  },
+  "limits": [
+    "The original full-year source has been studied in previous E6d; dates are a newly selected downstream product check, not an independent site/hidden pretraining holdout.",
+    "Approximate gross AC is not signed grid export. Power x 1h is not a certified revenue-grade meter.",
+    "No separately signed utility export, site load, contract, tariff, receipt of cash or green certificate identity.",
+    "The E19 generic interval kWh dossier cannot accept native inverter input; current genuine source remains E12 browser assessment, not full E19 private dossier.",
+    "Naive baseline can integrate hourly power and detect gaps/capacity; added quality is procedural and traceability, not superior numeric accuracy.",
+    "New-source benefit and willingness to pay still require authorized separate reviewer benchmarking; E9 human cohort remains paused."
+  ]
+}

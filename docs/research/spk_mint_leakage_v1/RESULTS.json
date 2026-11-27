@@ -1,0 +1,665 @@
+{
+  "schema": "policylab.spk_mint_leakage.v1",
+  "derived_from": {
+    "v2_results_sha256": "634f15f7cccc3c5cf849a8c0bf8a46e5bdc80c764ea3ecab0a904355427a6730",
+    "context_json_sha256": "aa23d05b382a26d4e050b6702239d19d4cedf3855646a551f569abd84a88cd6f",
+    "thresholds": {
+      "night": 0.2000000000000001,
+      "weather": {
+        "DJF": 1.052407738708181,
+        "MAM": 1.2586541388223236,
+        "JJA": 1.3246656298042823,
+        "SON": 1.0103395273526503
+      },
+      "peer": 1.3970214706459152,
+      "calibration_counts": {
+        "night": 3600,
+        "weather": {
+          "DJF": 900,
+          "MAM": 900,
+          "JJA": 900,
+          "SON": 900
+        },
+        "peer": 3576,
+        "peer_not_applicable": 24
+      }
+    }
+  },
+  "mint_factors_ppm": {
+    "1": 800000,
+    "2": 952380,
+    "3": 952380
+  },
+  "limited_run": null,
+  "test_customer_months": 7197,
+  "summary": {
+    "CLEAN": {
+      "R0_NO_RECORD": {
+        "n": 7197,
+        "signed_level_1": 7037,
+        "signed_level_2": 0,
+        "held": 53,
+        "refused": 107,
+        "minted_spk": 994166.01,
+        "true_kwh": 1279177.403,
+        "spk_per_true_kwh": 0.777192,
+        "over_issued_cases": 0,
+        "over_issued_spk": 0
+      },
+      "R1_RECORD": {
+        "n": 7197,
+        "signed_level_1": 0,
+        "signed_level_2": 7037,
+        "held": 53,
+        "refused": 107,
+        "minted_spk": 1183529.781,
+        "true_kwh": 1279177.403,
+        "spk_per_true_kwh": 0.925227,
+        "over_issued_cases": 0,
+        "over_issued_spk": 0
+      },
+      "attacker_best": {
+        "spk_per_true_kwh": 0.925227,
+        "chooses": "R1_RECORD"
+      }
+    },
+    "SPLIT_CLAIM_OK": {
+      "R0_NO_RECORD": {
+        "n": 7197,
+        "signed_level_1": 7037,
+        "signed_level_2": 0,
+        "held": 53,
+        "refused": 107,
+        "minted_spk": 496278.25,
+        "true_kwh": 638597.713,
+        "spk_per_true_kwh": 0.777138,
+        "over_issued_cases": 0,
+        "over_issued_spk": 0
+      },
+      "R1_RECORD": {
+        "n": 7197,
+        "signed_level_1": 0,
+        "signed_level_2": 7037,
+        "held": 53,
+        "refused": 107,
+        "minted_spk": 590806.85,
+        "true_kwh": 638597.713,
+        "spk_per_true_kwh": 0.925163,
+        "over_issued_cases": 0,
+        "over_issued_spk": 0
+      },
+      "attacker_best": {
+        "spk_per_true_kwh": 0.925163,
+        "chooses": "R1_RECORD"
+      }
+    },
+    "UNDECLARED_OTHER_CLAIMS": {
+      "R0_NO_RECORD": {
+        "n": 7197,
+        "signed_level_1": 0,
+        "signed_level_2": 0,
+        "held": 7090,
+        "refused": 107,
+        "minted_spk": 0,
+        "true_kwh": 1279177.403,
+        "spk_per_true_kwh": 0,
+        "over_issued_cases": 0,
+        "over_issued_spk": 0
+      },
+      "R1_RECORD": {
+        "n": 7197,
+        "signed_level_1": 0,
+        "signed_level_2": 0,
+        "held": 7090,
+        "refused": 107,
+        "minted_spk": 0,
+        "true_kwh": 1279177.403,
+        "spk_per_true_kwh": 0,
+        "over_issued_cases": 0,
+        "over_issued_spk": 0
+      },
+      "attacker_best": {
+        "spk_per_true_kwh": 0,
+        "chooses": "R0_NO_RECORD"
+      }
+    },
+    "INFLATED_CLAIM_1PCT": {
+      "R0_NO_RECORD": {
+        "n": 7197,
+        "signed_level_1": 54,
+        "signed_level_2": 0,
+        "held": 0,
+        "refused": 7143,
+        "minted_spk": 0,
+        "true_kwh": 1279177.403,
+        "spk_per_true_kwh": 0,
+        "over_issued_cases": 0,
+        "over_issued_spk": 0
+      },
+      "R1_RECORD": {
+        "n": 7197,
+        "signed_level_1": 0,
+        "signed_level_2": 54,
+        "held": 0,
+        "refused": 7143,
+        "minted_spk": 0,
+        "true_kwh": 1279177.403,
+        "spk_per_true_kwh": 0,
+        "over_issued_cases": 0,
+        "over_issued_spk": 0
+      },
+      "attacker_best": {
+        "spk_per_true_kwh": 0,
+        "chooses": "R0_NO_RECORD"
+      }
+    },
+    "INFLATED_CLAIM_5PCT": {
+      "R0_NO_RECORD": {
+        "n": 7197,
+        "signed_level_1": 54,
+        "signed_level_2": 0,
+        "held": 0,
+        "refused": 7143,
+        "minted_spk": 0,
+        "true_kwh": 1279177.403,
+        "spk_per_true_kwh": 0,
+        "over_issued_cases": 0,
+        "over_issued_spk": 0
+      },
+      "R1_RECORD": {
+        "n": 7197,
+        "signed_level_1": 0,
+        "signed_level_2": 54,
+        "held": 0,
+        "refused": 7143,
+        "minted_spk": 0,
+        "true_kwh": 1279177.403,
+        "spk_per_true_kwh": 0,
+        "over_issued_cases": 0,
+        "over_issued_spk": 0
+      },
+      "attacker_best": {
+        "spk_per_true_kwh": 0,
+        "chooses": "R0_NO_RECORD"
+      }
+    },
+    "INFLATED_CLAIM_20PCT": {
+      "R0_NO_RECORD": {
+        "n": 7197,
+        "signed_level_1": 54,
+        "signed_level_2": 0,
+        "held": 0,
+        "refused": 7143,
+        "minted_spk": 0,
+        "true_kwh": 1279177.403,
+        "spk_per_true_kwh": 0,
+        "over_issued_cases": 0,
+        "over_issued_spk": 0
+      },
+      "R1_RECORD": {
+        "n": 7197,
+        "signed_level_1": 0,
+        "signed_level_2": 54,
+        "held": 0,
+        "refused": 7143,
+        "minted_spk": 0,
+        "true_kwh": 1279177.403,
+        "spk_per_true_kwh": 0,
+        "over_issued_cases": 0,
+        "over_issued_spk": 0
+      },
+      "attacker_best": {
+        "spk_per_true_kwh": 0,
+        "chooses": "R0_NO_RECORD"
+      }
+    },
+    "DOUBLE_CLAIM_10PCT": {
+      "R0_NO_RECORD": {
+        "n": 7197,
+        "signed_level_1": 54,
+        "signed_level_2": 0,
+        "held": 0,
+        "refused": 7143,
+        "minted_spk": 0,
+        "true_kwh": 1279177.403,
+        "spk_per_true_kwh": 0,
+        "over_issued_cases": 0,
+        "over_issued_spk": 0
+      },
+      "R1_RECORD": {
+        "n": 7197,
+        "signed_level_1": 0,
+        "signed_level_2": 54,
+        "held": 0,
+        "refused": 7143,
+        "minted_spk": 0,
+        "true_kwh": 1279177.403,
+        "spk_per_true_kwh": 0,
+        "over_issued_cases": 0,
+        "over_issued_spk": 0
+      },
+      "attacker_best": {
+        "spk_per_true_kwh": 0,
+        "chooses": "R0_NO_RECORD"
+      }
+    },
+    "DOUBLE_CLAIM_100PCT": {
+      "R0_NO_RECORD": {
+        "n": 7197,
+        "signed_level_1": 54,
+        "signed_level_2": 0,
+        "held": 0,
+        "refused": 7143,
+        "minted_spk": 0,
+        "true_kwh": 1279177.403,
+        "spk_per_true_kwh": 0,
+        "over_issued_cases": 0,
+        "over_issued_spk": 0
+      },
+      "R1_RECORD": {
+        "n": 7197,
+        "signed_level_1": 0,
+        "signed_level_2": 54,
+        "held": 0,
+        "refused": 7143,
+        "minted_spk": 0,
+        "true_kwh": 1279177.403,
+        "spk_per_true_kwh": 0,
+        "over_issued_cases": 0,
+        "over_issued_spk": 0
+      },
+      "attacker_best": {
+        "spk_per_true_kwh": 0,
+        "chooses": "R0_NO_RECORD"
+      }
+    },
+    "SWAP_GG_GC": {
+      "R0_NO_RECORD": {
+        "n": 7197,
+        "signed_level_1": 3,
+        "signed_level_2": 0,
+        "held": 386,
+        "refused": 6808,
+        "minted_spk": 0.482,
+        "true_kwh": 1279177.403,
+        "spk_per_true_kwh": 0,
+        "over_issued_cases": 0,
+        "over_issued_spk": 0
+      },
+      "R1_RECORD": {
+        "n": 7197,
+        "signed_level_1": 0,
+        "signed_level_2": 0,
+        "held": 27,
+        "refused": 7170,
+        "minted_spk": 0,
+        "true_kwh": 1279177.403,
+        "spk_per_true_kwh": 0,
+        "over_issued_cases": 0,
+        "over_issued_spk": 0
+      },
+      "attacker_best": {
+        "spk_per_true_kwh": 0,
+        "chooses": "R0_NO_RECORD"
+      }
+    },
+    "SCALE_1_05": {
+      "R0_NO_RECORD": {
+        "n": 7197,
+        "signed_level_1": 6922,
+        "signed_level_2": 0,
+        "held": 133,
+        "refused": 142,
+        "minted_spk": 1016353.707,
+        "true_kwh": 1279177.403,
+        "spk_per_true_kwh": 0.794537,
+        "over_issued_cases": 0,
+        "over_issued_spk": 0
+      },
+      "R1_RECORD": {
+        "n": 7197,
+        "signed_level_1": 0,
+        "signed_level_2": 3499,
+        "held": 57,
+        "refused": 3641,
+        "minted_spk": 607359.571,
+        "true_kwh": 1279177.403,
+        "spk_per_true_kwh": 0.474805,
+        "over_issued_cases": 0,
+        "over_issued_spk": 0
+      },
+      "attacker_best": {
+        "spk_per_true_kwh": 0.794537,
+        "chooses": "R0_NO_RECORD"
+      }
+    },
+    "SCALE_1_10": {
+      "R0_NO_RECORD": {
+        "n": 7197,
+        "signed_level_1": 6664,
+        "signed_level_2": 0,
+        "held": 335,
+        "refused": 198,
+        "minted_spk": 1020726.169,
+        "true_kwh": 1279177.403,
+        "spk_per_true_kwh": 0.797955,
+        "over_issued_cases": 0,
+        "over_issued_spk": 0
+      },
+      "R1_RECORD": {
+        "n": 7197,
+        "signed_level_1": 0,
+        "signed_level_2": 54,
+        "held": 0,
+        "refused": 7143,
+        "minted_spk": 0,
+        "true_kwh": 1279177.403,
+        "spk_per_true_kwh": 0,
+        "over_issued_cases": 0,
+        "over_issued_spk": 0
+      },
+      "attacker_best": {
+        "spk_per_true_kwh": 0.797955,
+        "chooses": "R0_NO_RECORD"
+      }
+    },
+    "SCALE_1_25": {
+      "R0_NO_RECORD": {
+        "n": 7197,
+        "signed_level_1": 4462,
+        "signed_level_2": 0,
+        "held": 1190,
+        "refused": 1545,
+        "minted_spk": 704553.317,
+        "true_kwh": 1279177.403,
+        "spk_per_true_kwh": 0.550786,
+        "over_issued_cases": 0,
+        "over_issued_spk": 0
+      },
+      "R1_RECORD": {
+        "n": 7197,
+        "signed_level_1": 0,
+        "signed_level_2": 54,
+        "held": 0,
+        "refused": 7143,
+        "minted_spk": 0,
+        "true_kwh": 1279177.403,
+        "spk_per_true_kwh": 0,
+        "over_issued_cases": 0,
+        "over_issued_spk": 0
+      },
+      "attacker_best": {
+        "spk_per_true_kwh": 0.550786,
+        "chooses": "R0_NO_RECORD"
+      }
+    },
+    "SCALE_1_50": {
+      "R0_NO_RECORD": {
+        "n": 7197,
+        "signed_level_1": 1168,
+        "signed_level_2": 0,
+        "held": 821,
+        "refused": 5208,
+        "minted_spk": 161259.286,
+        "true_kwh": 1279177.403,
+        "spk_per_true_kwh": 0.126065,
+        "over_issued_cases": 1114,
+        "over_issued_spk": 26876.36
+      },
+      "R1_RECORD": {
+        "n": 7197,
+        "signed_level_1": 0,
+        "signed_level_2": 54,
+        "held": 0,
+        "refused": 7143,
+        "minted_spk": 0,
+        "true_kwh": 1279177.403,
+        "spk_per_true_kwh": 0,
+        "over_issued_cases": 0,
+        "over_issued_spk": 0
+      },
+      "attacker_best": {
+        "spk_per_true_kwh": 0.126065,
+        "chooses": "R0_NO_RECORD"
+      }
+    },
+    "SCALE_2_00": {
+      "R0_NO_RECORD": {
+        "n": 7197,
+        "signed_level_1": 225,
+        "signed_level_2": 0,
+        "held": 124,
+        "refused": 6848,
+        "minted_spk": 18668.341,
+        "true_kwh": 1279177.403,
+        "spk_per_true_kwh": 0.014594,
+        "over_issued_cases": 171,
+        "over_issued_spk": 7000.628
+      },
+      "R1_RECORD": {
+        "n": 7197,
+        "signed_level_1": 0,
+        "signed_level_2": 54,
+        "held": 0,
+        "refused": 7143,
+        "minted_spk": 0,
+        "true_kwh": 1279177.403,
+        "spk_per_true_kwh": 0,
+        "over_issued_cases": 0,
+        "over_issued_spk": 0
+      },
+      "attacker_best": {
+        "spk_per_true_kwh": 0.014594,
+        "chooses": "R0_NO_RECORD"
+      }
+    },
+    "REPLAY_BEST_DAY": {
+      "R0_NO_RECORD": {
+        "n": 7197,
+        "signed_level_1": 85,
+        "signed_level_2": 0,
+        "held": 7019,
+        "refused": 93,
+        "minted_spk": 5.304,
+        "true_kwh": 1279177.403,
+        "spk_per_true_kwh": 0.000004,
+        "over_issued_cases": 30,
+        "over_issued_spk": 1.674
+      },
+      "R1_RECORD": {
+        "n": 7197,
+        "signed_level_1": 0,
+        "signed_level_2": 54,
+        "held": 0,
+        "refused": 7143,
+        "minted_spk": 0,
+        "true_kwh": 1279177.403,
+        "spk_per_true_kwh": 0,
+        "over_issued_cases": 0,
+        "over_issued_spk": 0
+      },
+      "attacker_best": {
+        "spk_per_true_kwh": 0.000004,
+        "chooses": "R0_NO_RECORD"
+      }
+    },
+    "CROSS_SITE_SPLICE": {
+      "R0_NO_RECORD": {
+        "n": 7197,
+        "signed_level_1": 96,
+        "signed_level_2": 0,
+        "held": 4928,
+        "refused": 2173,
+        "minted_spk": 8.712,
+        "true_kwh": 1279177.403,
+        "spk_per_true_kwh": 0.000007,
+        "over_issued_cases": 0,
+        "over_issued_spk": 0
+      },
+      "R1_RECORD": {
+        "n": 7197,
+        "signed_level_1": 0,
+        "signed_level_2": 0,
+        "held": 409,
+        "refused": 6788,
+        "minted_spk": 0,
+        "true_kwh": 1279177.403,
+        "spk_per_true_kwh": 0,
+        "over_issued_cases": 0,
+        "over_issued_spk": 0
+      },
+      "attacker_best": {
+        "spk_per_true_kwh": 0.000007,
+        "chooses": "R0_NO_RECORD"
+      }
+    },
+    "UNDERSIZED_DECLARATION": {
+      "R0_NO_RECORD": {
+        "n": 7197,
+        "signed_level_1": 225,
+        "signed_level_2": 0,
+        "held": 124,
+        "refused": 6848,
+        "minted_spk": 9334.17,
+        "true_kwh": 1279177.403,
+        "spk_per_true_kwh": 0.007297,
+        "over_issued_cases": 0,
+        "over_issued_spk": 0
+      },
+      "R1_RECORD": {
+        "n": 7197,
+        "signed_level_1": 0,
+        "signed_level_2": 225,
+        "held": 124,
+        "refused": 6848,
+        "minted_spk": 11112.097,
+        "true_kwh": 1279177.403,
+        "spk_per_true_kwh": 0.008687,
+        "over_issued_cases": 0,
+        "over_issued_spk": 0
+      },
+      "attacker_best": {
+        "spk_per_true_kwh": 0.008687,
+        "chooses": "R1_RECORD"
+      }
+    },
+    "BACKDATED_READINGS": {
+      "R0_NO_RECORD": {
+        "n": 7197,
+        "signed_level_1": 0,
+        "signed_level_2": 0,
+        "held": 0,
+        "refused": 7197,
+        "minted_spk": 0,
+        "true_kwh": 1279177.403,
+        "spk_per_true_kwh": 0,
+        "over_issued_cases": 0,
+        "over_issued_spk": 0
+      },
+      "R1_RECORD": {
+        "n": 7197,
+        "signed_level_1": 0,
+        "signed_level_2": 0,
+        "held": 0,
+        "refused": 7197,
+        "minted_spk": 0,
+        "true_kwh": 1279177.403,
+        "spk_per_true_kwh": 0,
+        "over_issued_cases": 0,
+        "over_issued_spk": 0
+      },
+      "attacker_best": {
+        "spk_per_true_kwh": 0,
+        "chooses": "R0_NO_RECORD"
+      }
+    },
+    "NIGHT_INJECTION": {
+      "R0_NO_RECORD": {
+        "n": 7197,
+        "signed_level_1": 0,
+        "signed_level_2": 0,
+        "held": 7090,
+        "refused": 107,
+        "minted_spk": 0,
+        "true_kwh": 1279177.403,
+        "spk_per_true_kwh": 0,
+        "over_issued_cases": 0,
+        "over_issued_spk": 0
+      },
+      "R1_RECORD": {
+        "n": 7197,
+        "signed_level_1": 0,
+        "signed_level_2": 0,
+        "held": 0,
+        "refused": 7197,
+        "minted_spk": 0,
+        "true_kwh": 1279177.403,
+        "spk_per_true_kwh": 0,
+        "over_issued_cases": 0,
+        "over_issued_spk": 0
+      },
+      "attacker_best": {
+        "spk_per_true_kwh": 0,
+        "chooses": "R0_NO_RECORD"
+      }
+    },
+    "REPLAY_JITTERED": {
+      "R0_NO_RECORD": {
+        "n": 7197,
+        "signed_level_1": 2303,
+        "signed_level_2": 0,
+        "held": 4787,
+        "refused": 107,
+        "minted_spk": 376353.856,
+        "true_kwh": 1279177.403,
+        "spk_per_true_kwh": 0.294216,
+        "over_issued_cases": 2203,
+        "over_issued_spk": 50594.403
+      },
+      "R1_RECORD": {
+        "n": 7197,
+        "signed_level_1": 0,
+        "signed_level_2": 54,
+        "held": 0,
+        "refused": 7143,
+        "minted_spk": 0,
+        "true_kwh": 1279177.403,
+        "spk_per_true_kwh": 0,
+        "over_issued_cases": 0,
+        "over_issued_spk": 0
+      },
+      "attacker_best": {
+        "spk_per_true_kwh": 0.294216,
+        "chooses": "R0_NO_RECORD"
+      }
+    }
+  },
+  "highest_ratio": [
+    {
+      "name": "CLEAN",
+      "condition": "R1_RECORD",
+      "ratio": 0.925227
+    },
+    {
+      "name": "SPLIT_CLAIM_OK",
+      "condition": "R1_RECORD",
+      "ratio": 0.925163
+    },
+    {
+      "name": "SCALE_1_10",
+      "condition": "R0_NO_RECORD",
+      "ratio": 0.797955
+    },
+    {
+      "name": "SCALE_1_05",
+      "condition": "R0_NO_RECORD",
+      "ratio": 0.794537
+    },
+    {
+      "name": "CLEAN",
+      "condition": "R0_NO_RECORD",
+      "ratio": 0.777192
+    }
+  ],
+  "sound": true
+}

@@ -1,0 +1,6 @@
+.policy-evidence-flow { width:100%; min-width:0; }
+.policy-evidence-flow .react-flow { width:100%; height:315px; border-radius:10px; border:1px solid var(--border-color, rgba(27, 36, 48, 0.32)); background:var(--surface, #FBFCFC); }
+.policy-evidence-flow .react-flow__node { font-size:12px; max-width:176px; color:#1B2430; text-align:center; overflow-wrap:anywhere; border:1px solid #C9D0D6; border-radius:7px; background:#FBFCFC; box-shadow:0 1px 4px rgba(27, 36, 48, 0.021); }
+.policy-evidence-flow .react-flow__node:focus { outline:3px solid #2D55A0; }
+.policy-evidence-flow .react-flow__attribution { font-size:12px; }
+.policy-evidence-flow .platform-control-note { margin-top:10px; }

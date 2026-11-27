@@ -1,0 +1,990 @@
+{
+  "schema": "policylab.e6c_weather_price_contract_evidence_v0.1",
+  "evidence_class": "SOURCE_PINNED_REANALYSIS_BASED_MODEL_NOT_METER_OR_FINANCIAL_PROOF",
+  "recorded_source_hashes": {
+    "weather_sha256": "c04dd6c1be5f94a97d2c8e4a0544d8497cb711a7892bd46709c7b04946e1ed85",
+    "smard_sha256": "0909f90dde2c09afe9285e89cfec5eb43c18f853ee83ab5e0a2356c8c94cf3b6",
+    "executable_sha256": "25961a6ec08840c6dbad816e07f52f263257c4a70a99900f38614f6f0c91cd16",
+    "model_report_sha256": "52aae524308452c96c2a46bed6eb51f7e4df22c92e1f91ae5b8949ed05514a36"
+  },
+  "source_evidence": {
+    "schema": "solarpunk.constraint.evidence_envelope.v1",
+    "adapter": {
+      "id": "era5-reanalysis-nonmetered-pv",
+      "version": "0.1.0"
+    },
+    "source": {
+      "kind": "weather_reanalysis_based_external_model",
+      "evidence_class": "MODELED_CONTEXT_NOT_OPERATOR_METER_DATA",
+      "weather": "ERA5 via Open-Meteo; source is historical reconstructed grid weather",
+      "location": "UNNAMED_50N_10E_GRID_CELL",
+      "model": "PySAM PVWatts8",
+      "weather_interval_semantics": "trailing-hour irradiance shifted to price interval start",
+      "weather_sha256": "c04dd6c1be5f94a97d2c8e4a0544d8497cb711a7892bd46709c7b04946e1ed85",
+      "smard_sha256": "0909f90dde2c09afe9285e89cfec5eb43c18f853ee83ab5e0a2356c8c94cf3b6",
+      "executable_sha256": "25961a6ec08840c6dbad816e07f52f263257c4a70a99900f38614f6f0c91cd16",
+      "model_report_sha256": "52aae524308452c96c2a46bed6eb51f7e4df22c92e1f91ae5b8949ed05514a36"
+    },
+    "intervals": [],
+    "summary": {
+      "interval_count": 0,
+      "total_eligible_surplus_kwh": 0,
+      "blocker_count": 1,
+      "warning_count": 0,
+      "rejected_input_records": 0
+    },
+    "capabilities": {
+      "signed": false,
+      "cryptographically_verified": false,
+      "external_corroboration": false,
+      "browser_local": true,
+      "modeled_only": true,
+      "live_gateway_candidate": false
+    },
+    "diagnostics": [
+      {
+        "status": "BLOCK",
+        "scope": "envelope",
+        "code": "HISTORICAL_REANALYSIS_NOT_METER",
+        "message": "ERA5 grid reanalysis and modeled PV/PPA cash flows do not establish actual site production, receipts or metered energy surplus."
+      }
+    ],
+    "meta": {
+      "source_label": "2025 ERA5 modeled German solar installation",
+      "browser_local": true
+    },
+    "evidence_hash": "7d85024042e6144455872c5c9efe6d0c9b074951faf0c70a866e2858faf9d938",
+    "hash_algorithm": "SHA-256"
+  },
+  "provenance": {
+    "schema": "solarpunk.constraint.provenance_decision.v1",
+    "level": "L0",
+    "rank": 0,
+    "label": "Adapter sample or fixture",
+    "stage": "public_lab_only",
+    "default_haircut_pct": 100,
+    "default_cap_kwh_day": 0,
+    "closed_pilot_candidate": false,
+    "paid_launch_hardware_candidate": false,
+    "cryptographically_verified": false,
+    "trusted_operator_context": false,
+    "reasons": [
+      "Sample, fixture, browser-local, or otherwise uncorroborated evidence remains public-lab only."
+    ],
+    "missing_for_next_level": [
+      "named real operator source",
+      "device or gateway identity anchored outside the uploaded registry",
+      "signed operator evidence under a documented custody process"
+    ],
+    "explicit_boundary": "Provenance class is an evidence-assurance classification, not proof of legal ownership, environmental-attribute ownership, redemption enforceability, or production audit completion."
+  },
+  "contexts": [
+    {
+      "schema": "solarpunk.constraint.context_manifest.v1",
+      "context_id": "era5_2025:50N10E:PVWATTS_1MW",
+      "context_type": "external_model",
+      "label": "2025 ERA5-weather PVWatts 1MW modeled power and German spot exposure",
+      "source": {
+        "provider": "Open-Meteo ERA5 + SMARD + PySAM PVWatts8",
+        "version": "7.1.1.post1",
+        "weather_sha256": "c04dd6c1be5f94a97d2c8e4a0544d8497cb711a7892bd46709c7b04946e1ed85",
+        "smard_sha256": "0909f90dde2c09afe9285e89cfec5eb43c18f853ee83ab5e0a2356c8c94cf3b6",
+        "executable_sha256": "25961a6ec08840c6dbad816e07f52f263257c4a70a99900f38614f6f0c91cd16",
+        "model_report_sha256": "52aae524308452c96c2a46bed6eb51f7e4df22c92e1f91ae5b8949ed05514a36"
+      },
+      "spatial_identity": {
+        "latitude": 50,
+        "longitude": 10,
+        "spatial_reference": "WGS84"
+      },
+      "temporal_semantics": {
+        "kind": "2025_ERA5_REANALYSIS_MATCHED_2025_HOURLY_SPOT",
+        "actual_site_observation": false,
+        "weather_is_station_measurement": false,
+        "paired_hours": 8760,
+        "trailing_irradiance_shift_hours": 1
+      },
+      "values": {
+        "annual_ac_kwh": 1088742.51125,
+        "modeled_spot_exposure_eur": 51247.157337,
+        "modeled_capture_eur_mwh": 47.070043,
+        "modeled_negative_hour_energy_fraction": 0.244426
+      },
+      "hash_algorithm": "SHA-256",
+      "boundary": "2025 reconstruction-based 1MW model of unnamed geographic cell; NOT a measured power plant or actual compensated export.",
+      "context_hash": "91966b46a0a21458827e694fbfe1091a3e309b51f58ffba17db6770f32eac215"
+    },
+    {
+      "schema": "solarpunk.constraint.context_manifest.v1",
+      "context_id": "era5_2025:50N10E:FCR_PPA_SENSITIVITY",
+      "context_type": "external_model",
+      "label": "Hypothetical fixed-charge cost and take-as-produced fixed-price sensitivities",
+      "source": {
+        "provider": "PySAM PVWatts8 and transparent FCR/PPA scenario arithmetic",
+        "weather_sha256": "c04dd6c1be5f94a97d2c8e4a0544d8497cb711a7892bd46709c7b04946e1ed85",
+        "smard_sha256": "0909f90dde2c09afe9285e89cfec5eb43c18f853ee83ab5e0a2356c8c94cf3b6",
+        "executable_sha256": "25961a6ec08840c6dbad816e07f52f263257c4a70a99900f38614f6f0c91cd16",
+        "model_report_sha256": "52aae524308452c96c2a46bed6eb51f7e4df22c92e1f91ae5b8949ed05514a36"
+      },
+      "spatial_identity": {
+        "latitude": 50,
+        "longitude": 10,
+        "spatial_reference": "WGS84"
+      },
+      "temporal_semantics": {
+        "kind": "ONE_YEAR_2025_MODELED_ECONOMICS",
+        "pricing_contract_verified": false
+      },
+      "values": {
+        "fcr_annual_cost_eur": 111000,
+        "cost_eur_mwh": 101.952481,
+        "merchant_delta_vs_fcr_eur": -59752.842663,
+        "illustrative_ppas": [
+          {
+            "assumes_all_produced_energy_contracted": true,
+            "fixed_offtake_eur_mwh": 35,
+            "gross_revenue_less_simple_annual_fcr_om_eur": -72894.012106,
+            "hypothetical_gross_revenue_eur": 38105.987894,
+            "realized_contract_income": false,
+            "verified_market_quote": false
+          },
+          {
+            "assumes_all_produced_energy_contracted": true,
+            "fixed_offtake_eur_mwh": 55,
+            "gross_revenue_less_simple_annual_fcr_om_eur": -51119.161881,
+            "hypothetical_gross_revenue_eur": 59880.838119,
+            "realized_contract_income": false,
+            "verified_market_quote": false
+          },
+          {
+            "assumes_all_produced_energy_contracted": true,
+            "fixed_offtake_eur_mwh": 75,
+            "gross_revenue_less_simple_annual_fcr_om_eur": -29344.311656,
+            "hypothetical_gross_revenue_eur": 81655.688344,
+            "realized_contract_income": false,
+            "verified_market_quote": false
+          }
+        ],
+        "weather_shift_sensitivity_eur_mwh": 0.634485
+      },
+      "hash_algorithm": "SHA-256",
+      "boundary": "Fixed-charge cost and illustrative contract-price sensitivity, not actual financing NPV, quotes, bank receipts or social welfare.",
+      "context_hash": "cb7411c209d88dc19c153faf7aecd2e024ba4340d6d840a640ff697e23477aa3"
+    }
+  ],
+  "case_manifest": {
+    "case_id": "E6C-ERA5-50N10E-2025",
+    "subject": "Observed 2025 market prices with reanalysis-weather hypothetical PV and cost scenario",
+    "case_type": "historical_reanalysis_site_economics_research",
+    "spatial_identity": {
+      "site_id": "HYPOTHETICAL_ERA5_GRID_CELL_50N10E",
+      "latitude": 50,
+      "longitude": 10
+    },
+    "measurement_window": {
+      "start": "2025-01-01T00:00:00Z",
+      "end": "2026-01-01T00:00:00Z"
+    },
+    "evidence_refs": [
+      "7d85024042e6144455872c5c9efe6d0c9b074951faf0c70a866e2858faf9d938"
+    ],
+    "context_refs": [
+      "era5_2025:50N10E:PVWATTS_1MW",
+      "era5_2025:50N10E:FCR_PPA_SENSITIVITY"
+    ],
+    "default_policy_ref": {
+      "id": "ENERGY-CASE-PILOT-005",
+      "version": "1.0.0"
+    },
+    "boundaries": [
+      "2025 ERA5 reanalysis is modeled/reconstructed weather, not onsite irradiance measurement.",
+      "No signed PV operator, physical meter, actual negotiated PPA, or customer cash receipt.",
+      "Financial sensitivities use illustrative EUR prices and simple FCR, not bankable project finance."
+    ]
+  },
+  "evaluated_policies": [
+    {
+      "policy": "LAB-CASE-OPEN-004",
+      "decision": {
+        "schema": "solarpunk.constraint.decision_result.v1",
+        "case_id": "E6C-ERA5-50N10E-2025",
+        "case_hash": "be1b018e0a6222d989f64711309170bf8a9cb66a35fb5feb14c93f5362071376",
+        "policy_id": "LAB-CASE-OPEN-004",
+        "policy_version": "1.0.0",
+        "policy_manifest_hash": "223dbb9a41e9362dc898fbf5d0ccffca8f1ac263279e1fbaa379c30b78c1aca8",
+        "evidence_hashes": [
+          "7d85024042e6144455872c5c9efe6d0c9b074951faf0c70a866e2858faf9d938"
+        ],
+        "context_refs": [
+          {
+            "context_id": "era5_2025:50N10E:FCR_PPA_SENSITIVITY",
+            "context_hash": "cb7411c209d88dc19c153faf7aecd2e024ba4340d6d840a640ff697e23477aa3"
+          },
+          {
+            "context_id": "era5_2025:50N10E:PVWATTS_1MW",
+            "context_hash": "91966b46a0a21458827e694fbfe1091a3e309b51f58ffba17db6770f32eac215"
+          }
+        ],
+        "admission": {
+          "result": "BLOCK",
+          "evaluations": [
+            {
+              "schema": "solarpunk.constraint.constraint_evaluation.v1",
+              "calculator_id": "POSITIVE_SURPLUS",
+              "calculator_version": "1.0.0",
+              "constraint_class": "ADMISSION_GATE",
+              "policy_rule_id": "case.open.positive-surplus.v1",
+              "status": "BLOCK",
+              "unit": null,
+              "quantity_decimals": null,
+              "capacity": null,
+              "input_refs": [
+                "7d85024042e6144455872c5c9efe6d0c9b074951faf0c70a866e2858faf9d938"
+              ],
+              "observed_inputs": {
+                "total_eligible_surplus_kwh": 0
+              },
+              "parameters": {},
+              "assumptions": [],
+              "warnings": [],
+              "explanation": "Evidence does not contain positive eligible surplus.",
+              "boundary": "Eligible surplus is an evidence-derived quantity and does not itself establish claim authority.",
+              "evaluation_id": "678d338c42a87073c6b7f6b64583d723debcf7f1b0c07a3b51cf1e13671dec55"
+            },
+            {
+              "schema": "solarpunk.constraint.constraint_evaluation.v1",
+              "calculator_id": "ZERO_BLOCKERS",
+              "calculator_version": "1.0.0",
+              "constraint_class": "ADMISSION_GATE",
+              "policy_rule_id": "case.open.zero-blockers.v1",
+              "status": "BLOCK",
+              "unit": null,
+              "quantity_decimals": null,
+              "capacity": null,
+              "input_refs": [
+                "7d85024042e6144455872c5c9efe6d0c9b074951faf0c70a866e2858faf9d938"
+              ],
+              "observed_inputs": {
+                "blocker_count": 1
+              },
+              "parameters": {},
+              "assumptions": [],
+              "warnings": [],
+              "explanation": "Evidence contains 1 envelope-level blocking diagnostic(s).",
+              "boundary": "Envelope diagnostics are deterministic checks; passing them does not prove source truth.",
+              "evaluation_id": "bb1f783d41f43b8aa1143002387e8445f6f1b6395fda30a528563d9f43d73a6d"
+            }
+          ],
+          "blocking_rules": [
+            "POSITIVE_SURPLUS",
+            "ZERO_BLOCKERS"
+          ]
+        },
+        "capacity": {
+          "evaluated": false,
+          "unit": null,
+          "quantity_decimals": null,
+          "evaluations": [],
+          "admitted_maximum": 0,
+          "binding_constraints": []
+        },
+        "decision": "BLOCKED",
+        "warnings": [
+          "Policy evaluation does not create legal redemption rights or prove named settlement capacity."
+        ],
+        "boundary": "Research decision under declared evidence, context, and policy inputs; not legal issuance authority.",
+        "decision_id": "2cb68729596ffcd9b66dff0dbd78c5ee4e29154f051a55a55209af8e9faeb83c"
+      },
+      "receipt": {
+        "schema": "solarpunk.constraint.decision_receipt.v1",
+        "decision_id": "2cb68729596ffcd9b66dff0dbd78c5ee4e29154f051a55a55209af8e9faeb83c",
+        "case_id": "E6C-ERA5-50N10E-2025",
+        "evaluated_at": "2026-10-20T00:00:00Z",
+        "policy": {
+          "id": "LAB-CASE-OPEN-004",
+          "version": "1.0.0",
+          "manifest_hash": "223dbb9a41e9362dc898fbf5d0ccffca8f1ac263279e1fbaa379c30b78c1aca8"
+        },
+        "evidence": [
+          {
+            "hash": "7d85024042e6144455872c5c9efe6d0c9b074951faf0c70a866e2858faf9d938",
+            "raw_included": false
+          }
+        ],
+        "contexts": [
+          {
+            "id": "era5_2025:50N10E:FCR_PPA_SENSITIVITY",
+            "hash": "cb7411c209d88dc19c153faf7aecd2e024ba4340d6d840a640ff697e23477aa3"
+          },
+          {
+            "id": "era5_2025:50N10E:PVWATTS_1MW",
+            "hash": "91966b46a0a21458827e694fbfe1091a3e309b51f58ffba17db6770f32eac215"
+          }
+        ],
+        "runtime": {
+          "package": "@solarpunk/constraint-core",
+          "package_version": "0.1.0-alpha.1",
+          "source_revision": "policylab.era5_pv_model_evidence.v0.1"
+        },
+        "evaluated_rules": [
+          {
+            "evaluation_id": "678d338c42a87073c6b7f6b64583d723debcf7f1b0c07a3b51cf1e13671dec55",
+            "calculator_id": "POSITIVE_SURPLUS",
+            "calculator_version": "1.0.0",
+            "policy_rule_id": "case.open.positive-surplus.v1",
+            "constraint_class": "ADMISSION_GATE",
+            "status": "BLOCK"
+          },
+          {
+            "evaluation_id": "bb1f783d41f43b8aa1143002387e8445f6f1b6395fda30a528563d9f43d73a6d",
+            "calculator_id": "ZERO_BLOCKERS",
+            "calculator_version": "1.0.0",
+            "policy_rule_id": "case.open.zero-blockers.v1",
+            "constraint_class": "ADMISSION_GATE",
+            "status": "BLOCK"
+          }
+        ],
+        "blocking_rules": [
+          "POSITIVE_SURPLUS",
+          "ZERO_BLOCKERS"
+        ],
+        "binding_constraints": [],
+        "result": "BLOCKED",
+        "data_boundary": "Frozen research calculation of reconstructed weather and hypothetical economics; zero meter-backed energy and no actual project cash receipts."
+      }
+    },
+    {
+      "policy": "ENERGY-CASE-PILOT-005",
+      "decision": {
+        "schema": "solarpunk.constraint.decision_result.v1",
+        "case_id": "E6C-ERA5-50N10E-2025",
+        "case_hash": "be1b018e0a6222d989f64711309170bf8a9cb66a35fb5feb14c93f5362071376",
+        "policy_id": "ENERGY-CASE-PILOT-005",
+        "policy_version": "1.0.0",
+        "policy_manifest_hash": "5d2037af61021d4fe9560389793975d633e13ad07c21743ab92e4bd6abf3cd5d",
+        "evidence_hashes": [
+          "7d85024042e6144455872c5c9efe6d0c9b074951faf0c70a866e2858faf9d938"
+        ],
+        "context_refs": [
+          {
+            "context_id": "era5_2025:50N10E:FCR_PPA_SENSITIVITY",
+            "context_hash": "cb7411c209d88dc19c153faf7aecd2e024ba4340d6d840a640ff697e23477aa3"
+          },
+          {
+            "context_id": "era5_2025:50N10E:PVWATTS_1MW",
+            "context_hash": "91966b46a0a21458827e694fbfe1091a3e309b51f58ffba17db6770f32eac215"
+          }
+        ],
+        "admission": {
+          "result": "BLOCK",
+          "evaluations": [
+            {
+              "schema": "solarpunk.constraint.constraint_evaluation.v1",
+              "calculator_id": "POSITIVE_SURPLUS",
+              "calculator_version": "1.0.0",
+              "constraint_class": "ADMISSION_GATE",
+              "policy_rule_id": "energy.pilot.positive-surplus.v1",
+              "status": "BLOCK",
+              "unit": null,
+              "quantity_decimals": null,
+              "capacity": null,
+              "input_refs": [
+                "7d85024042e6144455872c5c9efe6d0c9b074951faf0c70a866e2858faf9d938"
+              ],
+              "observed_inputs": {
+                "total_eligible_surplus_kwh": 0
+              },
+              "parameters": {},
+              "assumptions": [],
+              "warnings": [],
+              "explanation": "Evidence does not contain positive eligible surplus.",
+              "boundary": "Eligible surplus is an evidence-derived quantity and does not itself establish claim authority.",
+              "evaluation_id": "49968ea4d81167bb8df1c82a3eb5a4ea7a33714328f0b1306452702868af834a"
+            },
+            {
+              "schema": "solarpunk.constraint.constraint_evaluation.v1",
+              "calculator_id": "ZERO_BLOCKERS",
+              "calculator_version": "1.0.0",
+              "constraint_class": "ADMISSION_GATE",
+              "policy_rule_id": "energy.pilot.zero-blockers.v1",
+              "status": "BLOCK",
+              "unit": null,
+              "quantity_decimals": null,
+              "capacity": null,
+              "input_refs": [
+                "7d85024042e6144455872c5c9efe6d0c9b074951faf0c70a866e2858faf9d938"
+              ],
+              "observed_inputs": {
+                "blocker_count": 1
+              },
+              "parameters": {},
+              "assumptions": [],
+              "warnings": [],
+              "explanation": "Evidence contains 1 envelope-level blocking diagnostic(s).",
+              "boundary": "Envelope diagnostics are deterministic checks; passing them does not prove source truth.",
+              "evaluation_id": "f4f8f250f5583cc0e3e5cabdae8c2dc0c7c733de84f241634db4f1b841260f7f"
+            },
+            {
+              "schema": "solarpunk.constraint.constraint_evaluation.v1",
+              "calculator_id": "SIGNED_EVIDENCE",
+              "calculator_version": "1.0.0",
+              "constraint_class": "ADMISSION_GATE",
+              "policy_rule_id": "energy.pilot.signed-evidence.v1",
+              "status": "BLOCK",
+              "unit": null,
+              "quantity_decimals": null,
+              "capacity": null,
+              "input_refs": [
+                "7d85024042e6144455872c5c9efe6d0c9b074951faf0c70a866e2858faf9d938"
+              ],
+              "observed_inputs": {
+                "signed": false
+              },
+              "parameters": {},
+              "assumptions": [],
+              "warnings": [],
+              "explanation": "The evidence envelope does not declare signed evidence capability.",
+              "boundary": "A signed capability establishes cryptographic evidence metadata only; it does not prove physical measurement truth or trusted operator identity.",
+              "evaluation_id": "2cee897369d17a2eb05cb03e5da2292f2d07f917617f49ab2e0b512695327b7d"
+            },
+            {
+              "schema": "solarpunk.constraint.constraint_evaluation.v1",
+              "calculator_id": "MIN_PROVENANCE",
+              "calculator_version": "1.0.0",
+              "constraint_class": "ADMISSION_GATE",
+              "policy_rule_id": "energy.pilot.minimum-provenance.v1",
+              "status": "BLOCK",
+              "unit": null,
+              "quantity_decimals": null,
+              "capacity": null,
+              "input_refs": [],
+              "observed_inputs": {
+                "observed": "L0",
+                "required": "L2"
+              },
+              "parameters": {
+                "minimum": "L2"
+              },
+              "assumptions": [],
+              "warnings": [],
+              "explanation": "Policy requires provenance L2 or better; received L0.",
+              "boundary": "Provenance level is an evidence-assurance classification, not proof of legal ownership or redemption rights.",
+              "evaluation_id": "7cf8437024b0f8fbf5f07b21e365a37b237acde4e15d2dd9978e809bf52cb7fb"
+            }
+          ],
+          "blocking_rules": [
+            "POSITIVE_SURPLUS",
+            "ZERO_BLOCKERS",
+            "SIGNED_EVIDENCE",
+            "MIN_PROVENANCE"
+          ]
+        },
+        "capacity": {
+          "evaluated": false,
+          "unit": null,
+          "quantity_decimals": null,
+          "evaluations": [],
+          "admitted_maximum": 0,
+          "binding_constraints": []
+        },
+        "decision": "BLOCKED",
+        "warnings": [
+          "Policy evaluation does not create legal redemption rights or prove named settlement capacity."
+        ],
+        "boundary": "Research decision under declared evidence, context, and policy inputs; not legal issuance authority.",
+        "decision_id": "67e32300a1accf78cbd3504df9bc333a18f35280761d970a5cc2699620e74d89"
+      },
+      "receipt": {
+        "schema": "solarpunk.constraint.decision_receipt.v1",
+        "decision_id": "67e32300a1accf78cbd3504df9bc333a18f35280761d970a5cc2699620e74d89",
+        "case_id": "E6C-ERA5-50N10E-2025",
+        "evaluated_at": "2026-10-20T00:00:00Z",
+        "policy": {
+          "id": "ENERGY-CASE-PILOT-005",
+          "version": "1.0.0",
+          "manifest_hash": "5d2037af61021d4fe9560389793975d633e13ad07c21743ab92e4bd6abf3cd5d"
+        },
+        "evidence": [
+          {
+            "hash": "7d85024042e6144455872c5c9efe6d0c9b074951faf0c70a866e2858faf9d938",
+            "raw_included": false
+          }
+        ],
+        "contexts": [
+          {
+            "id": "era5_2025:50N10E:FCR_PPA_SENSITIVITY",
+            "hash": "cb7411c209d88dc19c153faf7aecd2e024ba4340d6d840a640ff697e23477aa3"
+          },
+          {
+            "id": "era5_2025:50N10E:PVWATTS_1MW",
+            "hash": "91966b46a0a21458827e694fbfe1091a3e309b51f58ffba17db6770f32eac215"
+          }
+        ],
+        "runtime": {
+          "package": "@solarpunk/constraint-core",
+          "package_version": "0.1.0-alpha.1",
+          "source_revision": "policylab.era5_pv_model_evidence.v0.1"
+        },
+        "evaluated_rules": [
+          {
+            "evaluation_id": "49968ea4d81167bb8df1c82a3eb5a4ea7a33714328f0b1306452702868af834a",
+            "calculator_id": "POSITIVE_SURPLUS",
+            "calculator_version": "1.0.0",
+            "policy_rule_id": "energy.pilot.positive-surplus.v1",
+            "constraint_class": "ADMISSION_GATE",
+            "status": "BLOCK"
+          },
+          {
+            "evaluation_id": "f4f8f250f5583cc0e3e5cabdae8c2dc0c7c733de84f241634db4f1b841260f7f",
+            "calculator_id": "ZERO_BLOCKERS",
+            "calculator_version": "1.0.0",
+            "policy_rule_id": "energy.pilot.zero-blockers.v1",
+            "constraint_class": "ADMISSION_GATE",
+            "status": "BLOCK"
+          },
+          {
+            "evaluation_id": "2cee897369d17a2eb05cb03e5da2292f2d07f917617f49ab2e0b512695327b7d",
+            "calculator_id": "SIGNED_EVIDENCE",
+            "calculator_version": "1.0.0",
+            "policy_rule_id": "energy.pilot.signed-evidence.v1",
+            "constraint_class": "ADMISSION_GATE",
+            "status": "BLOCK"
+          },
+          {
+            "evaluation_id": "7cf8437024b0f8fbf5f07b21e365a37b237acde4e15d2dd9978e809bf52cb7fb",
+            "calculator_id": "MIN_PROVENANCE",
+            "calculator_version": "1.0.0",
+            "policy_rule_id": "energy.pilot.minimum-provenance.v1",
+            "constraint_class": "ADMISSION_GATE",
+            "status": "BLOCK"
+          }
+        ],
+        "blocking_rules": [
+          "POSITIVE_SURPLUS",
+          "ZERO_BLOCKERS",
+          "SIGNED_EVIDENCE",
+          "MIN_PROVENANCE"
+        ],
+        "binding_constraints": [],
+        "result": "BLOCKED",
+        "data_boundary": "Frozen research calculation of reconstructed weather and hypothetical economics; zero meter-backed energy and no actual project cash receipts."
+      }
+    },
+    {
+      "policy": "ENERGY-CASE-STRICT-006",
+      "decision": {
+        "schema": "solarpunk.constraint.decision_result.v1",
+        "case_id": "E6C-ERA5-50N10E-2025",
+        "case_hash": "be1b018e0a6222d989f64711309170bf8a9cb66a35fb5feb14c93f5362071376",
+        "policy_id": "ENERGY-CASE-STRICT-006",
+        "policy_version": "1.0.0",
+        "policy_manifest_hash": "2e77e159bcddd9bf1791f5651634dd2e3ee9f0512bf162769051a84069e2bf13",
+        "evidence_hashes": [
+          "7d85024042e6144455872c5c9efe6d0c9b074951faf0c70a866e2858faf9d938"
+        ],
+        "context_refs": [
+          {
+            "context_id": "era5_2025:50N10E:FCR_PPA_SENSITIVITY",
+            "context_hash": "cb7411c209d88dc19c153faf7aecd2e024ba4340d6d840a640ff697e23477aa3"
+          },
+          {
+            "context_id": "era5_2025:50N10E:PVWATTS_1MW",
+            "context_hash": "91966b46a0a21458827e694fbfe1091a3e309b51f58ffba17db6770f32eac215"
+          }
+        ],
+        "admission": {
+          "result": "BLOCK",
+          "evaluations": [
+            {
+              "schema": "solarpunk.constraint.constraint_evaluation.v1",
+              "calculator_id": "POSITIVE_SURPLUS",
+              "calculator_version": "1.0.0",
+              "constraint_class": "ADMISSION_GATE",
+              "policy_rule_id": "energy.strict.positive-surplus.v1",
+              "status": "BLOCK",
+              "unit": null,
+              "quantity_decimals": null,
+              "capacity": null,
+              "input_refs": [
+                "7d85024042e6144455872c5c9efe6d0c9b074951faf0c70a866e2858faf9d938"
+              ],
+              "observed_inputs": {
+                "total_eligible_surplus_kwh": 0
+              },
+              "parameters": {},
+              "assumptions": [],
+              "warnings": [],
+              "explanation": "Evidence does not contain positive eligible surplus.",
+              "boundary": "Eligible surplus is an evidence-derived quantity and does not itself establish claim authority.",
+              "evaluation_id": "c10a1e6808cc011b17da56bc89483df00d409fac8d5b82c2b1a1f0f79d60257c"
+            },
+            {
+              "schema": "solarpunk.constraint.constraint_evaluation.v1",
+              "calculator_id": "ZERO_BLOCKERS",
+              "calculator_version": "1.0.0",
+              "constraint_class": "ADMISSION_GATE",
+              "policy_rule_id": "energy.strict.zero-blockers.v1",
+              "status": "BLOCK",
+              "unit": null,
+              "quantity_decimals": null,
+              "capacity": null,
+              "input_refs": [
+                "7d85024042e6144455872c5c9efe6d0c9b074951faf0c70a866e2858faf9d938"
+              ],
+              "observed_inputs": {
+                "blocker_count": 1
+              },
+              "parameters": {},
+              "assumptions": [],
+              "warnings": [],
+              "explanation": "Evidence contains 1 envelope-level blocking diagnostic(s).",
+              "boundary": "Envelope diagnostics are deterministic checks; passing them does not prove source truth.",
+              "evaluation_id": "d9a58899ecd4e315d33cd36d5b316cec3f361d1213d2cd009134e37edb773134"
+            },
+            {
+              "schema": "solarpunk.constraint.constraint_evaluation.v1",
+              "calculator_id": "SIGNED_EVIDENCE",
+              "calculator_version": "1.0.0",
+              "constraint_class": "ADMISSION_GATE",
+              "policy_rule_id": "energy.strict.signed-evidence.v1",
+              "status": "BLOCK",
+              "unit": null,
+              "quantity_decimals": null,
+              "capacity": null,
+              "input_refs": [
+                "7d85024042e6144455872c5c9efe6d0c9b074951faf0c70a866e2858faf9d938"
+              ],
+              "observed_inputs": {
+                "signed": false
+              },
+              "parameters": {},
+              "assumptions": [],
+              "warnings": [],
+              "explanation": "The evidence envelope does not declare signed evidence capability.",
+              "boundary": "A signed capability establishes cryptographic evidence metadata only; it does not prove physical measurement truth or trusted operator identity.",
+              "evaluation_id": "d49af92b2102f6946a171c3a7aaba4137b8dff4c6b8d24a82fc62d0319099ce8"
+            },
+            {
+              "schema": "solarpunk.constraint.constraint_evaluation.v1",
+              "calculator_id": "MIN_PROVENANCE",
+              "calculator_version": "1.0.0",
+              "constraint_class": "ADMISSION_GATE",
+              "policy_rule_id": "energy.strict.minimum-provenance.v1",
+              "status": "BLOCK",
+              "unit": null,
+              "quantity_decimals": null,
+              "capacity": null,
+              "input_refs": [],
+              "observed_inputs": {
+                "observed": "L0",
+                "required": "L4"
+              },
+              "parameters": {
+                "minimum": "L4"
+              },
+              "assumptions": [],
+              "warnings": [],
+              "explanation": "Policy requires provenance L4 or better; received L0.",
+              "boundary": "Provenance level is an evidence-assurance classification, not proof of legal ownership or redemption rights.",
+              "evaluation_id": "b71b0990b5a97cbd0b3fdbc3bf64e8ed5114cbcfa39557859de18630128a9af5"
+            },
+            {
+              "schema": "solarpunk.constraint.constraint_evaluation.v1",
+              "calculator_id": "EXTERNAL_CORROBORATION",
+              "calculator_version": "1.0.0",
+              "constraint_class": "ADMISSION_GATE",
+              "policy_rule_id": "energy.strict.external-corroboration.v1",
+              "status": "BLOCK",
+              "unit": null,
+              "quantity_decimals": null,
+              "capacity": null,
+              "input_refs": [
+                "7d85024042e6144455872c5c9efe6d0c9b074951faf0c70a866e2858faf9d938"
+              ],
+              "observed_inputs": {
+                "evidence_external_corroboration": false,
+                "provenance_level": "L0"
+              },
+              "parameters": {},
+              "assumptions": [],
+              "warnings": [],
+              "explanation": "External utility or settlement corroboration is not established.",
+              "boundary": "Corroboration is an evidence-assurance property and does not create environmental-attribute ownership or legal settlement rights.",
+              "evaluation_id": "2cc439dd23846206550742e4ba3bea87ef8cb01cb47856d3e2a88528572ca9ec"
+            }
+          ],
+          "blocking_rules": [
+            "POSITIVE_SURPLUS",
+            "ZERO_BLOCKERS",
+            "SIGNED_EVIDENCE",
+            "MIN_PROVENANCE",
+            "EXTERNAL_CORROBORATION"
+          ]
+        },
+        "capacity": {
+          "evaluated": false,
+          "unit": null,
+          "quantity_decimals": null,
+          "evaluations": [],
+          "admitted_maximum": 0,
+          "binding_constraints": []
+        },
+        "decision": "BLOCKED",
+        "warnings": [
+          "Policy evaluation does not create legal redemption rights or prove named settlement capacity."
+        ],
+        "boundary": "Research decision under declared evidence, context, and policy inputs; not legal issuance authority.",
+        "decision_id": "aeea2eb60f98fa8be15644443ff42ab87a1411f107dd3f94a0496d4225306e87"
+      },
+      "receipt": {
+        "schema": "solarpunk.constraint.decision_receipt.v1",
+        "decision_id": "aeea2eb60f98fa8be15644443ff42ab87a1411f107dd3f94a0496d4225306e87",
+        "case_id": "E6C-ERA5-50N10E-2025",
+        "evaluated_at": "2026-10-20T00:00:00Z",
+        "policy": {
+          "id": "ENERGY-CASE-STRICT-006",
+          "version": "1.0.0",
+          "manifest_hash": "2e77e159bcddd9bf1791f5651634dd2e3ee9f0512bf162769051a84069e2bf13"
+        },
+        "evidence": [
+          {
+            "hash": "7d85024042e6144455872c5c9efe6d0c9b074951faf0c70a866e2858faf9d938",
+            "raw_included": false
+          }
+        ],
+        "contexts": [
+          {
+            "id": "era5_2025:50N10E:FCR_PPA_SENSITIVITY",
+            "hash": "cb7411c209d88dc19c153faf7aecd2e024ba4340d6d840a640ff697e23477aa3"
+          },
+          {
+            "id": "era5_2025:50N10E:PVWATTS_1MW",
+            "hash": "91966b46a0a21458827e694fbfe1091a3e309b51f58ffba17db6770f32eac215"
+          }
+        ],
+        "runtime": {
+          "package": "@solarpunk/constraint-core",
+          "package_version": "0.1.0-alpha.1",
+          "source_revision": "policylab.era5_pv_model_evidence.v0.1"
+        },
+        "evaluated_rules": [
+          {
+            "evaluation_id": "c10a1e6808cc011b17da56bc89483df00d409fac8d5b82c2b1a1f0f79d60257c",
+            "calculator_id": "POSITIVE_SURPLUS",
+            "calculator_version": "1.0.0",
+            "policy_rule_id": "energy.strict.positive-surplus.v1",
+            "constraint_class": "ADMISSION_GATE",
+            "status": "BLOCK"
+          },
+          {
+            "evaluation_id": "d9a58899ecd4e315d33cd36d5b316cec3f361d1213d2cd009134e37edb773134",
+            "calculator_id": "ZERO_BLOCKERS",
+            "calculator_version": "1.0.0",
+            "policy_rule_id": "energy.strict.zero-blockers.v1",
+            "constraint_class": "ADMISSION_GATE",
+            "status": "BLOCK"
+          },
+          {
+            "evaluation_id": "d49af92b2102f6946a171c3a7aaba4137b8dff4c6b8d24a82fc62d0319099ce8",
+            "calculator_id": "SIGNED_EVIDENCE",
+            "calculator_version": "1.0.0",
+            "policy_rule_id": "energy.strict.signed-evidence.v1",
+            "constraint_class": "ADMISSION_GATE",
+            "status": "BLOCK"
+          },
+          {
+            "evaluation_id": "b71b0990b5a97cbd0b3fdbc3bf64e8ed5114cbcfa39557859de18630128a9af5",
+            "calculator_id": "MIN_PROVENANCE",
+            "calculator_version": "1.0.0",
+            "policy_rule_id": "energy.strict.minimum-provenance.v1",
+            "constraint_class": "ADMISSION_GATE",
+            "status": "BLOCK"
+          },
+          {
+            "evaluation_id": "2cc439dd23846206550742e4ba3bea87ef8cb01cb47856d3e2a88528572ca9ec",
+            "calculator_id": "EXTERNAL_CORROBORATION",
+            "calculator_version": "1.0.0",
+            "policy_rule_id": "energy.strict.external-corroboration.v1",
+            "constraint_class": "ADMISSION_GATE",
+            "status": "BLOCK"
+          }
+        ],
+        "blocking_rules": [
+          "POSITIVE_SURPLUS",
+          "ZERO_BLOCKERS",
+          "SIGNED_EVIDENCE",
+          "MIN_PROVENANCE",
+          "EXTERNAL_CORROBORATION"
+        ],
+        "binding_constraints": [],
+        "result": "BLOCKED",
+        "data_boundary": "Frozen research calculation of reconstructed weather and hypothetical economics; zero meter-backed energy and no actual project cash receipts."
+      }
+    }
+  ],
+  "inspection": {
+    "solar": {
+      "by_month": {
+        "2025-01": {
+          "modeled_pv_kwh": 37667.862101,
+          "modeled_pv_price_weighted_eur_mwh": 117.766657,
+          "negative_hour_fraction": 0.043057,
+          "negative_hour_pv_kwh": 1621.856433,
+          "negative_hours": 14
+        },
+        "2025-02": {
+          "modeled_pv_kwh": 59296.520124,
+          "modeled_pv_price_weighted_eur_mwh": 114.373579,
+          "negative_hour_fraction": 0,
+          "negative_hour_pv_kwh": 0,
+          "negative_hours": 0
+        },
+        "2025-03": {
+          "modeled_pv_kwh": 108533.775974,
+          "modeled_pv_price_weighted_eur_mwh": 51.438845,
+          "negative_hour_fraction": 0.129786,
+          "negative_hour_pv_kwh": 14086.196097,
+          "negative_hours": 30
+        },
+        "2025-04": {
+          "modeled_pv_kwh": 131825.587526,
+          "modeled_pv_price_weighted_eur_mwh": 27.663264,
+          "negative_hour_fraction": 0.348166,
+          "negative_hour_pv_kwh": 45897.241785,
+          "negative_hours": 75
+        },
+        "2025-05": {
+          "modeled_pv_kwh": 142055.53471,
+          "modeled_pv_price_weighted_eur_mwh": 17.39077,
+          "negative_hour_fraction": 0.475533,
+          "negative_hour_pv_kwh": 67552.065064,
+          "negative_hours": 129
+        },
+        "2025-06": {
+          "modeled_pv_kwh": 146901.959941,
+          "modeled_pv_price_weighted_eur_mwh": 16.490742,
+          "negative_hour_fraction": 0.499667,
+          "negative_hour_pv_kwh": 73402.032767,
+          "negative_hours": 141
+        },
+        "2025-07": {
+          "modeled_pv_kwh": 126360.555238,
+          "modeled_pv_price_weighted_eur_mwh": 57.554106,
+          "negative_hour_fraction": 0.059309,
+          "negative_hour_pv_kwh": 7494.306203,
+          "negative_hours": 12
+        },
+        "2025-08": {
+          "modeled_pv_kwh": 131995.575513,
+          "modeled_pv_price_weighted_eur_mwh": 37.464814,
+          "negative_hour_fraction": 0.223307,
+          "negative_hour_pv_kwh": 29475.547247,
+          "negative_hours": 64
+        },
+        "2025-09": {
+          "modeled_pv_kwh": 78497.579445,
+          "modeled_pv_price_weighted_eur_mwh": 40.114733,
+          "negative_hour_fraction": 0.276783,
+          "negative_hour_pv_kwh": 21726.818182,
+          "negative_hours": 60
+        },
+        "2025-10": {
+          "modeled_pv_kwh": 55228.050284,
+          "modeled_pv_price_weighted_eur_mwh": 68.703935,
+          "negative_hour_fraction": 0.088013,
+          "negative_hour_pv_kwh": 4860.797756,
+          "negative_hours": 48
+        },
+        "2025-11": {
+          "modeled_pv_kwh": 36373.484563,
+          "modeled_pv_price_weighted_eur_mwh": 95.560075,
+          "negative_hour_fraction": 0,
+          "negative_hour_pv_kwh": 0,
+          "negative_hours": 0
+        },
+        "2025-12": {
+          "modeled_pv_kwh": 34006.025831,
+          "modeled_pv_price_weighted_eur_mwh": 96.151288,
+          "negative_hour_fraction": 0,
+          "negative_hour_pv_kwh": 0,
+          "negative_hours": 0
+        }
+      },
+      "negative_hour_modeled_energy_fraction": 0.244426,
+      "negative_hour_modeled_pv_kwh": 266116.861534,
+      "negative_hour_pv_times_price_eur": -3864.774345,
+      "pv_energy_kwh": 1088742.51125,
+      "pv_price_weighted_eur_mwh": 47.070043,
+      "unhedged_spot_price_times_modeled_pv_eur": 51247.157337
+    },
+    "model": {
+      "arbitrary_grid_latitude": 50,
+      "arbitrary_grid_longitude": 10,
+      "assumed_utc_timezone_for_solar_model": 0,
+      "capacity_kw": 1000,
+      "engine": "PySAM.Pvwattsv8",
+      "pvwatts_default_module_loss_orientations_unchanged": true,
+      "real_plant_equipment_or_performance_calibration": false,
+      "version": "7.1.1.post1"
+    },
+    "finance": {
+      "actual_feed_in_tariff_or_subsidy_modeled": false,
+      "annualized_simple_fcr_capex_plus_fixed_om_eur": 111000,
+      "contract_hedge_bearing_and_shape_risk_modeled": false,
+      "financial_return_npv_irr_tax_loan_modeled": false,
+      "fixed_price_offtake_sensitivities": [
+        {
+          "assumes_all_produced_energy_contracted": true,
+          "fixed_offtake_eur_mwh": 35,
+          "gross_revenue_less_simple_annual_fcr_om_eur": -72894.012106,
+          "hypothetical_gross_revenue_eur": 38105.987894,
+          "realized_contract_income": false,
+          "verified_market_quote": false
+        },
+        {
+          "assumes_all_produced_energy_contracted": true,
+          "fixed_offtake_eur_mwh": 55,
+          "gross_revenue_less_simple_annual_fcr_om_eur": -51119.161881,
+          "hypothetical_gross_revenue_eur": 59880.838119,
+          "realized_contract_income": false,
+          "verified_market_quote": false
+        },
+        {
+          "assumes_all_produced_energy_contracted": true,
+          "fixed_offtake_eur_mwh": 75,
+          "gross_revenue_less_simple_annual_fcr_om_eur": -29344.311656,
+          "hypothetical_gross_revenue_eur": 81655.688344,
+          "realized_contract_income": false,
+          "verified_market_quote": false
+        }
+      ],
+      "merchant_spot_gross_exposure_less_fcr_om_eur": -59752.842663,
+      "simple_fcr_cost_eur_mwh": 101.952481
+    },
+    "time_alignment_sensitivity": {
+      "misaligned_time_interpretation_not_preferred": true,
+      "pv_energy_kwh": 1094541.801964,
+      "pv_weighted_price_difference_unshifted_minus_aligned_eur_mwh": 0.634485,
+      "pv_weighted_price_eur_mwh": 47.704528
+    },
+    "limitations": [
+      "ERA5 reanalysis interpolates/model-assimilates historic weather, not local irradiance measured at an actual installation.",
+      "Grid reference coordinates 50N 10E represent a hypothetical installation, not a named German project.",
+      "PVWatts default fixed tilt/orientation, loss and module temperature choices were not calibrated with real plant production.",
+      "Historical wholesale spot times modeled PV energy is an ex-post wholesale exposure, not signed PPA, EEG settlement, actual merchant dispatch or bank receipts.",
+      "Negative spot exposure is not a realized negative payment or proof curtailment would be profitable.",
+      "Fixed-price cases €35/€55/€75 per MWh are manually specified sensitivities, NOT confirmed PPA quotes.",
+      "Simple FCR cost is neither 25-year project NPV nor financing with income taxes, depreciation, loans or dispatch-related charges.",
+      "Weather is trailing-hour means shifted by one hour; sensitivity to the alternative convention is reported.",
+      "Open-Meteo free API is for non-commercial use; third-party source data rights and commercial access require separate approval."
+    ]
+  },
+  "gates": {
+    "meter_surplus_proven": false,
+    "actual_financial_contract_proven": false,
+    "physical_plant_calibration_proven": false,
+    "actual_project_income_proven": false,
+    "available_for_claim_creation": false,
+    "model_reexecution_not_performed_in_node": true
+  }
+}

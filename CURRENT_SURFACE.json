@@ -1,0 +1,140 @@
+{
+  "schema": "solarpunk.policy_lab.current_surface.v1",
+  "identity": {
+    "primary_name": "Policy Lab",
+    "description": "Case-based constraint research workbench",
+    "root_package_name": "policy-lab-research-workbench",
+    "historical_programme": "SolarPunk / Energy Standard",
+    "public_url": "https://spectating101.github.io/solarpunk-coin/demo/"
+  },
+  "executable_truth": {
+    "public_entrypoint": "README.md",
+    "agent_instructions": "AGENTS.md",
+    "handoff_redirect": "HANDOFF.md",
+    "claude_handoff_redirect": ".claude/HANDOFF.md",
+    "documentation_index": "DOCS.md",
+    "root_package": "package.json",
+    "csv_screen_importer": "packages/constraint-core/src/screenCsv.js",
+    "csv_screen_cli": "packages/policy-lab/bin/screen.mjs",
+    "csv_screen_demo": "packages/policy-lab/demo/index.html",
+    "csv_screen_guide": "docs/TRY_IT.md",
+    "pilot_kit_builder": "scripts/pilot_kit.mjs",
+    "pilot_kit_guide": "docs/pilot/README.md",
+    "pilot_public_builder": "scripts/build_pilot_public.mjs",
+    "research_public_builder": "scripts/build_research_public.mjs",
+    "frontend_entry": "frontend/src/App.jsx",
+    "frontend_routes": "frontend/src/app/routes.js",
+    "frontend_state": "frontend/src/app/CaseWorkbenchProvider.jsx",
+    "interactive_case_pack": "protocol/cases/energy-v1/case-pack.json",
+    "interactive_runtime": "frontend/src/lib/caseWorkbenchRuntime.js",
+    "constraint_core": "packages/constraint-core/src/workbench.js",
+    "schemas": "protocol/schema",
+    "policies": "protocol/policies-v2",
+    "public_case_script": "scripts/external_case_001p_ausgrid.mjs",
+    "public_case_workflow": ".github/workflows/external-case-001p-ausgrid.yml",
+    "claim_assessment_package_schema": "protocol/schema/claim-assessment-package.v0.1.schema.json",
+    "claim_assessment_package_library": "scripts/lib/claim_assessment_package_v0_1.mjs",
+    "claim_assessment_package_builder": "scripts/build_claim_assessment_package.mjs",
+    "claim_assessment_package_verifier": "scripts/verify_claim_assessment_package.mjs",
+    "deployment_preflight": "scripts/policy_lab_preflight.mjs",
+    "pages_publish_script": "scripts/publish_demo_to_docs.sh",
+    "pages_publish_workflow": ".github/workflows/deploy.yml",
+    "live_smoke_workflow": ".github/workflows/policy-lab-live-smoke.yml",
+    "surface_integrity_workflow": ".github/workflows/current-surface.yml",
+    "application_foundation": "packages/policy-foundation/src/index.js",
+    "hardware_policy_module": "applications/hardware-policy/review.mjs",
+    "hardware_policy_cli": "applications/hardware-policy/run.mjs",
+    "hardware_policy_guide": "applications/hardware-policy/README.md",
+    "hardware_job_store": "applications/owned-jobs/store.mjs"
+  },
+  "interactive_pack": {
+    "case_pack_id": "energy-reference-cases-v1",
+    "case_ids": [
+      "TYN-001",
+      "AUS-001",
+      "PHX-001",
+      "OPS-001",
+      "CPT-001"
+    ],
+    "policy_ids": [
+      "LAB-CASE-OPEN-004",
+      "ENERGY-CASE-PILOT-005",
+      "ENERGY-CASE-STRICT-006"
+    ],
+    "classification": "controlled mechanism / decision-structure cases"
+  },
+  "outside_data_checkpoint": {
+    "case_id": "PUB-AUSGRID-001P",
+    "machine_surface": "frontend/src/data/publicEvidenceCheckpoint.js",
+    "workflow_run_id": 31899863661,
+    "artifact_id": 9250779743,
+    "classification": "outside public-data operability checkpoint at actual L0; not owner/operator validation"
+  },
+  "portable_assessment_package": {
+    "schema": "policylab.claim_assessment_package.v0.1",
+    "profile": "policylab.energy_linked_claim.v0",
+    "source_case": "PUB-AUSGRID-001P",
+    "role": "Portable machine-readable rendering of closed Policy Lab case artifacts; it does not alter decision authority or promote evidence status."
+  },
+  "public_governance": {
+    "owner": "Christopher Ongko",
+    "governance": "GOVERNANCE.md",
+    "privacy": "PRIVACY.md",
+    "security": "SECURITY.md",
+    "code_of_conduct": "CODE_OF_CONDUCT.md",
+    "public_interest": "PUBLIC_INTEREST.md",
+    "dpg_application_draft": "docs/submission/opportunities-2026/dpg-registry/DPG_APPLICATION_DRAFT.md",
+    "boundary": "These artifacts describe the current Policy Lab research-software surface. They do not promote historical SolarPunk/SPK reference code into current production authority or claim Digital Public Good recognition before external review."
+  },
+  "historical_reference": {
+    "active_but_secondary_routes": [
+      "reference",
+      "legacy-protocol",
+      "evidence",
+      "currency"
+    ],
+    "domains": [
+      "SPK",
+      "Sepolia",
+      "SolarPunk Public Lab",
+      "Energy Standard"
+    ],
+    "archived_workflows": [
+      "archive/github-workflows/foundation_autosync.yml",
+      "archive/github-workflows/spk_v1_operator.yml",
+      "archive/github-workflows/publish-pypi.yml",
+      "archive/github-workflows/nasa_keeper.yml",
+      "archive/github-workflows/hardhat-deploy.yml",
+      "archive/github-workflows/deploy_constraint_protocol_alpha_sepolia.yml"
+    ],
+    "forbidden_active_workflows": [
+      ".github/workflows/foundation_autosync.yml",
+      ".github/workflows/spk_v1_operator.yml",
+      ".github/workflows/publish.yml",
+      ".github/workflows/nasa_keeper.yml",
+      ".github/workflows/hardhat-deploy.yml",
+      ".github/workflows/deploy_constraint_protocol_alpha_sepolia.yml"
+    ],
+    "rule": "Historical/reference surfaces remain inspectable but must not define the current Policy Lab identity, mutate current state on a schedule, deploy legacy contracts, or trigger legacy package publication."
+  },
+  "hardware_policy_layer": {
+    "status": "backend integration candidate",
+    "application_id": "hardware-design-review",
+    "input_schema": "hardware_splicer.policy_evidence.v1",
+    "review_schema": "policylab.hardware_policy_review.v1",
+    "foundation": "@policylab/application-foundation",
+    "evidence_kind": "digital_design",
+    "physical_authority_granted": false,
+    "source_boundary": "Exact exported HS revision and declared model facts; not independent physical-source authentication.",
+    "interfaces": [
+      "finite CLI",
+      "JavaScript module",
+      "revision proposal for HS"
+    ],
+    "source_snapshot": {
+      "repository_base": "68e7ac2279129b036038db009ca2195cef7040b5",
+      "foundation_sha256": "3fcb5225faa646e5eefdeeb1a3e925779c1075dddfa9b2b8dab851319faced17",
+      "origin": "Existing owner-product foundation from policy-lab-tonight working tree on 2026-11-19; copied unchanged."
+    }
+  }
+}

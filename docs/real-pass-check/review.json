@@ -1,0 +1,2307 @@
+[
+  {
+    "system_id": 4901,
+    "family": "nist",
+    "month": "2017-09",
+    "verdict": "true problem",
+    "verdict_scope": "Real source gaps/unusable observations for a nonnegative generation claim; not proof of a physical fault",
+    "fleet_checks": [
+      {
+        "id": "DATA_COMPLETENESS",
+        "status": "HOLD",
+        "metric": 0.9988194444444445,
+        "threshold": 0.95
+      },
+      {
+        "id": "DAYLIGHT_FLATLINE",
+        "status": "PASS",
+        "metric": 4,
+        "threshold": 6
+      },
+      {
+        "id": "REPEATED_DAYS",
+        "status": "PASS",
+        "metric": 0,
+        "threshold": 0
+      },
+      {
+        "id": "NIGHT_OUTPUT",
+        "status": "PASS",
+        "metric": 0,
+        "threshold": 0.19713541666666667
+      },
+      {
+        "id": "PEER_YIELD",
+        "status": "HOLD",
+        "metric": null,
+        "threshold": 1.397,
+        "could_not_check": true
+      },
+      {
+        "id": "COPIED_SERIES",
+        "status": "PASS",
+        "metric": 0,
+        "threshold": 0
+      }
+    ],
+    "individual_checks": [
+      {
+        "id": "DATA_COMPLETENESS",
+        "status": "HOLD",
+        "metric": 0.9988194444444445,
+        "threshold": 0.95
+      },
+      {
+        "id": "DAYLIGHT_FLATLINE",
+        "status": "PASS",
+        "metric": 4,
+        "threshold": 6
+      },
+      {
+        "id": "REPEATED_DAYS",
+        "status": "PASS",
+        "metric": 0,
+        "threshold": 0
+      },
+      {
+        "id": "NIGHT_OUTPUT",
+        "status": "PASS",
+        "metric": 0,
+        "threshold": 0.19713541666666667
+      },
+      {
+        "id": "PEER_YIELD",
+        "status": "HOLD",
+        "metric": null,
+        "threshold": 1.397,
+        "could_not_check": true
+      },
+      {
+        "id": "COPIED_SERIES",
+        "status": "HOLD",
+        "metric": 0,
+        "threshold": 0,
+        "could_not_check": true
+      }
+    ],
+    "source_timestamp_rows": 43149,
+    "expected": 43200,
+    "absent_timestamp_count": 51,
+    "source_values_and_timestamps_verified": 43149,
+    "availability_share": 0.9988194444444445,
+    "usable_nonnegative_count": 43149,
+    "negative_cell_count": 0,
+    "bad_or_placeholder_count": 0,
+    "negative_min_kw": null,
+    "negative_max_kw": null,
+    "negative_examples": [],
+    "bad_examples": [],
+    "missing_runs": [
+      {
+        "first_missing": "2017-09-01T05:30:00-05:00",
+        "last_missing": "2017-09-01T05:30:00-05:00",
+        "missing_count": 1,
+        "before": {
+          "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=1/system_4901__date_2017_09_01.csv",
+          "sha256": "f2e39cec6143e1ead8c3fefe79e8077dc397c78a166b2290d7ecc5394eb37199",
+          "source_line": 331,
+          "mapped_timestamp": "2017-09-01T05:29:00-05:00",
+          "column": "ac_power_inv_14537"
+        },
+        "after": {
+          "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=1/system_4901__date_2017_09_01.csv",
+          "sha256": "f2e39cec6143e1ead8c3fefe79e8077dc397c78a166b2290d7ecc5394eb37199",
+          "source_line": 332,
+          "mapped_timestamp": "2017-09-01T05:31:00-05:00",
+          "column": "ac_power_inv_14537"
+        }
+      },
+      {
+        "first_missing": "2017-09-01T05:35:00-05:00",
+        "last_missing": "2017-09-01T05:35:00-05:00",
+        "missing_count": 1,
+        "before": {
+          "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=1/system_4901__date_2017_09_01.csv",
+          "sha256": "f2e39cec6143e1ead8c3fefe79e8077dc397c78a166b2290d7ecc5394eb37199",
+          "source_line": 335,
+          "mapped_timestamp": "2017-09-01T05:34:00-05:00",
+          "column": "ac_power_inv_14537"
+        },
+        "after": {
+          "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=1/system_4901__date_2017_09_01.csv",
+          "sha256": "f2e39cec6143e1ead8c3fefe79e8077dc397c78a166b2290d7ecc5394eb37199",
+          "source_line": 336,
+          "mapped_timestamp": "2017-09-01T05:36:00-05:00",
+          "column": "ac_power_inv_14537"
+        }
+      },
+      {
+        "first_missing": "2017-09-01T05:39:00-05:00",
+        "last_missing": "2017-09-01T05:39:00-05:00",
+        "missing_count": 1,
+        "before": {
+          "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=1/system_4901__date_2017_09_01.csv",
+          "sha256": "f2e39cec6143e1ead8c3fefe79e8077dc397c78a166b2290d7ecc5394eb37199",
+          "source_line": 338,
+          "mapped_timestamp": "2017-09-01T05:38:00-05:00",
+          "column": "ac_power_inv_14537"
+        },
+        "after": {
+          "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4901/year=2017/month=9/day=1/system_4901__date_2017_09_01.csv",
+          "sha256": "f2e39cec6143e1ead8c3fefe79e8077dc397c78a166b2290d7ecc5394eb37199",
+          "source_line": 339,
+          "mapped_timestamp": "2017-09-01T05:40:00-05:00",
+          "column": "ac_power_inv_14537"
+        }
+      }
+    ],
+    "missing_run_count": 47,
+    "dark_diagnostics": [
+      {
+        "timestamp_shift_hours": 0,
+        "method": "independent fractional-year NOAA approximation, all three interval points below -6 degrees",
+        "dark_intervals": 19101,
+        "negative_dark_intervals": 0,
+        "positive_dark_kwh": 0,
+        "signed_dark_kwh": 0.0,
+        "largest_positive_dark_references": []
+      }
+    ],
+    "maximum_kw": 224.7,
+    "daily_observed_nonnegative_kwh_range": [
+      140.76105000000013,
+      1282.7761500000001
+    ],
+    "source_row_lineage_sha256": "04394cd6483127eb3b66e73a0229c4e797aef42bf79baaeae94673868be29553"
+  },
+  {
+    "system_id": 4902,
+    "family": "nist",
+    "month": "2017-09",
+    "verdict": "true problem",
+    "verdict_scope": "Real source gaps/unusable observations for a nonnegative generation claim; not proof of a physical fault",
+    "fleet_checks": [
+      {
+        "id": "DATA_COMPLETENESS",
+        "status": "HOLD",
+        "metric": 0.999375,
+        "threshold": 0.95
+      },
+      {
+        "id": "DAYLIGHT_FLATLINE",
+        "status": "PASS",
+        "metric": 4,
+        "threshold": 6
+      },
+      {
+        "id": "REPEATED_DAYS",
+        "status": "PASS",
+        "metric": 0,
+        "threshold": 0
+      },
+      {
+        "id": "NIGHT_OUTPUT",
+        "status": "PASS",
+        "metric": 0,
+        "threshold": 0.1972450657894737
+      },
+      {
+        "id": "PEER_YIELD",
+        "status": "HOLD",
+        "metric": null,
+        "threshold": 1.397,
+        "could_not_check": true
+      },
+      {
+        "id": "COPIED_SERIES",
+        "status": "PASS",
+        "metric": 0,
+        "threshold": 0
+      }
+    ],
+    "individual_checks": [
+      {
+        "id": "DATA_COMPLETENESS",
+        "status": "HOLD",
+        "metric": 0.999375,
+        "threshold": 0.95
+      },
+      {
+        "id": "DAYLIGHT_FLATLINE",
+        "status": "PASS",
+        "metric": 4,
+        "threshold": 6
+      },
+      {
+        "id": "REPEATED_DAYS",
+        "status": "PASS",
+        "metric": 0,
+        "threshold": 0
+      },
+      {
+        "id": "NIGHT_OUTPUT",
+        "status": "PASS",
+        "metric": 0,
+        "threshold": 0.1972450657894737
+      },
+      {
+        "id": "PEER_YIELD",
+        "status": "HOLD",
+        "metric": null,
+        "threshold": 1.397,
+        "could_not_check": true
+      },
+      {
+        "id": "COPIED_SERIES",
+        "status": "HOLD",
+        "metric": 0,
+        "threshold": 0,
+        "could_not_check": true
+      }
+    ],
+    "source_timestamp_rows": 43178,
+    "expected": 43200,
+    "absent_timestamp_count": 22,
+    "source_values_and_timestamps_verified": 43178,
+    "availability_share": 0.999375,
+    "usable_nonnegative_count": 43173,
+    "negative_cell_count": 5,
+    "bad_or_placeholder_count": 5,
+    "negative_min_kw": -999.0,
+    "negative_max_kw": -468.3,
+    "negative_examples": [
+      {
+        "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4902/year=2017/month=9/day=19/system_4902__date_2017_09_19.csv",
+        "sha256": "4fe0867850345a8b4c1f2cd895a4ff6d49d973878bbe5a5868aa41171663fb07",
+        "source_line": 417,
+        "mapped_timestamp": "2017-09-19T06:55:00-05:00",
+        "column": "ac_power_inv_14538"
+      },
+      {
+        "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4902/year=2017/month=9/day=19/system_4902__date_2017_09_19.csv",
+        "sha256": "4fe0867850345a8b4c1f2cd895a4ff6d49d973878bbe5a5868aa41171663fb07",
+        "source_line": 418,
+        "mapped_timestamp": "2017-09-19T06:56:00-05:00",
+        "column": "ac_power_inv_14538"
+      }
+    ],
+    "bad_examples": [
+      {
+        "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4902/year=2017/month=9/day=19/system_4902__date_2017_09_19.csv",
+        "sha256": "4fe0867850345a8b4c1f2cd895a4ff6d49d973878bbe5a5868aa41171663fb07",
+        "source_line": 417,
+        "mapped_timestamp": "2017-09-19T06:55:00-05:00",
+        "column": "ac_power_inv_14538"
+      },
+      {
+        "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4902/year=2017/month=9/day=19/system_4902__date_2017_09_19.csv",
+        "sha256": "4fe0867850345a8b4c1f2cd895a4ff6d49d973878bbe5a5868aa41171663fb07",
+        "source_line": 418,
+        "mapped_timestamp": "2017-09-19T06:56:00-05:00",
+        "column": "ac_power_inv_14538"
+      }
+    ],
+    "missing_runs": [
+      {
+        "first_missing": "2017-09-05T09:12:00-05:00",
+        "last_missing": "2017-09-05T09:12:00-05:00",
+        "missing_count": 1,
+        "before": {
+          "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4902/year=2017/month=9/day=5/system_4902__date_2017_09_05.csv",
+          "sha256": "f0db4236eae88227f5c170be8d2f8c408546a32d50118b3f01eafa13a37913a0",
+          "source_line": 553,
+          "mapped_timestamp": "2017-09-05T09:11:00-05:00",
+          "column": "ac_power_inv_14538"
+        },
+        "after": {
+          "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4902/year=2017/month=9/day=5/system_4902__date_2017_09_05.csv",
+          "sha256": "f0db4236eae88227f5c170be8d2f8c408546a32d50118b3f01eafa13a37913a0",
+          "source_line": 554,
+          "mapped_timestamp": "2017-09-05T09:13:00-05:00",
+          "column": "ac_power_inv_14538"
+        }
+      },
+      {
+        "first_missing": "2017-09-06T09:51:00-05:00",
+        "last_missing": "2017-09-06T09:51:00-05:00",
+        "missing_count": 1,
+        "before": {
+          "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4902/year=2017/month=9/day=6/system_4902__date_2017_09_06.csv",
+          "sha256": "51ae395cd274500d2f0d62a994a794675cce42f932e4e397ad31a64c5c0ed400",
+          "source_line": 592,
+          "mapped_timestamp": "2017-09-06T09:50:00-05:00",
+          "column": "ac_power_inv_14538"
+        },
+        "after": {
+          "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4902/year=2017/month=9/day=6/system_4902__date_2017_09_06.csv",
+          "sha256": "51ae395cd274500d2f0d62a994a794675cce42f932e4e397ad31a64c5c0ed400",
+          "source_line": 593,
+          "mapped_timestamp": "2017-09-06T09:52:00-05:00",
+          "column": "ac_power_inv_14538"
+        }
+      },
+      {
+        "first_missing": "2017-09-07T16:50:00-05:00",
+        "last_missing": "2017-09-07T16:50:00-05:00",
+        "missing_count": 1,
+        "before": {
+          "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4902/year=2017/month=9/day=7/system_4902__date_2017_09_07.csv",
+          "sha256": "f5932b0d1458b951268bb5202aa9ed90d5ace282df4f3b9cd41e8c8f81af4590",
+          "source_line": 1011,
+          "mapped_timestamp": "2017-09-07T16:49:00-05:00",
+          "column": "ac_power_inv_14538"
+        },
+        "after": {
+          "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4902/year=2017/month=9/day=7/system_4902__date_2017_09_07.csv",
+          "sha256": "f5932b0d1458b951268bb5202aa9ed90d5ace282df4f3b9cd41e8c8f81af4590",
+          "source_line": 1012,
+          "mapped_timestamp": "2017-09-07T16:51:00-05:00",
+          "column": "ac_power_inv_14538"
+        }
+      }
+    ],
+    "missing_run_count": 22,
+    "dark_diagnostics": [
+      {
+        "timestamp_shift_hours": 0,
+        "method": "independent fractional-year NOAA approximation, all three interval points below -6 degrees",
+        "dark_intervals": 19103,
+        "negative_dark_intervals": 0,
+        "positive_dark_kwh": 0,
+        "signed_dark_kwh": 0.0,
+        "largest_positive_dark_references": []
+      }
+    ],
+    "maximum_kw": 255.9,
+    "daily_observed_nonnegative_kwh_range": [
+      149.10183333333336,
+      1615.6786833333322
+    ],
+    "source_row_lineage_sha256": "fb7683a25fce5bd75e88839d59d8beb96bbe0f0a80615e5451d37a8d8999c5bd"
+  },
+  {
+    "system_id": 4903,
+    "family": "nist",
+    "month": "2017-09",
+    "verdict": "true problem",
+    "verdict_scope": "Real source gaps/unusable observations for a nonnegative generation claim; not proof of a physical fault",
+    "fleet_checks": [
+      {
+        "id": "DATA_COMPLETENESS",
+        "status": "HOLD",
+        "metric": 0.4863425925925926,
+        "threshold": 0.95
+      },
+      {
+        "id": "DAYLIGHT_FLATLINE",
+        "status": "HOLD",
+        "metric": 10,
+        "threshold": 6
+      },
+      {
+        "id": "REPEATED_DAYS",
+        "status": "HOLD",
+        "metric": 0,
+        "threshold": 0,
+        "could_not_check": true
+      },
+      {
+        "id": "NIGHT_OUTPUT",
+        "status": "HOLD",
+        "metric": null,
+        "threshold": 0.09598866959064328,
+        "could_not_check": true
+      },
+      {
+        "id": "PEER_YIELD",
+        "status": "HOLD",
+        "metric": null,
+        "threshold": 1.397,
+        "could_not_check": true
+      },
+      {
+        "id": "COPIED_SERIES",
+        "status": "PASS",
+        "metric": 0,
+        "threshold": 0
+      }
+    ],
+    "individual_checks": [
+      {
+        "id": "DATA_COMPLETENESS",
+        "status": "HOLD",
+        "metric": 0.4863425925925926,
+        "threshold": 0.95
+      },
+      {
+        "id": "DAYLIGHT_FLATLINE",
+        "status": "HOLD",
+        "metric": 10,
+        "threshold": 6
+      },
+      {
+        "id": "REPEATED_DAYS",
+        "status": "HOLD",
+        "metric": 0,
+        "threshold": 0,
+        "could_not_check": true
+      },
+      {
+        "id": "NIGHT_OUTPUT",
+        "status": "HOLD",
+        "metric": null,
+        "threshold": 0.09598866959064328,
+        "could_not_check": true
+      },
+      {
+        "id": "PEER_YIELD",
+        "status": "HOLD",
+        "metric": null,
+        "threshold": 1.397,
+        "could_not_check": true
+      },
+      {
+        "id": "COPIED_SERIES",
+        "status": "HOLD",
+        "metric": 0,
+        "threshold": 0,
+        "could_not_check": true
+      }
+    ],
+    "source_timestamp_rows": 42714,
+    "expected": 43200,
+    "absent_timestamp_count": 486,
+    "source_values_and_timestamps_verified": 42714,
+    "availability_share": 0.9872685185185185,
+    "usable_nonnegative_count": 21010,
+    "negative_cell_count": 21704,
+    "bad_or_placeholder_count": 64,
+    "negative_min_kw": -99.9,
+    "negative_max_kw": -0.002,
+    "negative_examples": [
+      {
+        "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4903/year=2017/month=9/day=1/system_4903__date_2017_09_01.csv",
+        "sha256": "917dcb842089f0d6f79a8b0841466b3eb050c8512797bcf519347b34e8e610e4",
+        "source_line": 2,
+        "mapped_timestamp": "2017-09-01T00:00:00-05:00",
+        "column": "ac_power_inv_14539"
+      },
+      {
+        "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4903/year=2017/month=9/day=1/system_4903__date_2017_09_01.csv",
+        "sha256": "917dcb842089f0d6f79a8b0841466b3eb050c8512797bcf519347b34e8e610e4",
+        "source_line": 3,
+        "mapped_timestamp": "2017-09-01T00:01:00-05:00",
+        "column": "ac_power_inv_14539"
+      }
+    ],
+    "bad_examples": [
+      {
+        "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4903/year=2017/month=9/day=9/system_4903__date_2017_09_09.csv",
+        "sha256": "78aa7a29e8c896fc00f38e787e404e085afe219f08242c6fc3348de997fd7be9",
+        "source_line": 318,
+        "mapped_timestamp": "2017-09-09T05:22:00-05:00",
+        "column": "ac_power_inv_14539"
+      },
+      {
+        "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4903/year=2017/month=9/day=9/system_4903__date_2017_09_09.csv",
+        "sha256": "78aa7a29e8c896fc00f38e787e404e085afe219f08242c6fc3348de997fd7be9",
+        "source_line": 319,
+        "mapped_timestamp": "2017-09-09T05:24:00-05:00",
+        "column": "ac_power_inv_14539"
+      }
+    ],
+    "missing_runs": [
+      {
+        "first_missing": "2017-09-01T05:02:00-05:00",
+        "last_missing": "2017-09-01T05:02:00-05:00",
+        "missing_count": 1,
+        "before": {
+          "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4903/year=2017/month=9/day=1/system_4903__date_2017_09_01.csv",
+          "sha256": "917dcb842089f0d6f79a8b0841466b3eb050c8512797bcf519347b34e8e610e4",
+          "source_line": 303,
+          "mapped_timestamp": "2017-09-01T05:01:00-05:00",
+          "column": "ac_power_inv_14539"
+        },
+        "after": {
+          "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4903/year=2017/month=9/day=1/system_4903__date_2017_09_01.csv",
+          "sha256": "917dcb842089f0d6f79a8b0841466b3eb050c8512797bcf519347b34e8e610e4",
+          "source_line": 304,
+          "mapped_timestamp": "2017-09-01T05:03:00-05:00",
+          "column": "ac_power_inv_14539"
+        }
+      },
+      {
+        "first_missing": "2017-09-01T05:04:00-05:00",
+        "last_missing": "2017-09-01T05:04:00-05:00",
+        "missing_count": 1,
+        "before": {
+          "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4903/year=2017/month=9/day=1/system_4903__date_2017_09_01.csv",
+          "sha256": "917dcb842089f0d6f79a8b0841466b3eb050c8512797bcf519347b34e8e610e4",
+          "source_line": 304,
+          "mapped_timestamp": "2017-09-01T05:03:00-05:00",
+          "column": "ac_power_inv_14539"
+        },
+        "after": {
+          "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4903/year=2017/month=9/day=1/system_4903__date_2017_09_01.csv",
+          "sha256": "917dcb842089f0d6f79a8b0841466b3eb050c8512797bcf519347b34e8e610e4",
+          "source_line": 305,
+          "mapped_timestamp": "2017-09-01T05:05:00-05:00",
+          "column": "ac_power_inv_14539"
+        }
+      },
+      {
+        "first_missing": "2017-09-01T05:07:00-05:00",
+        "last_missing": "2017-09-01T05:07:00-05:00",
+        "missing_count": 1,
+        "before": {
+          "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4903/year=2017/month=9/day=1/system_4903__date_2017_09_01.csv",
+          "sha256": "917dcb842089f0d6f79a8b0841466b3eb050c8512797bcf519347b34e8e610e4",
+          "source_line": 306,
+          "mapped_timestamp": "2017-09-01T05:06:00-05:00",
+          "column": "ac_power_inv_14539"
+        },
+        "after": {
+          "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4903/year=2017/month=9/day=1/system_4903__date_2017_09_01.csv",
+          "sha256": "917dcb842089f0d6f79a8b0841466b3eb050c8512797bcf519347b34e8e610e4",
+          "source_line": 307,
+          "mapped_timestamp": "2017-09-01T05:08:00-05:00",
+          "column": "ac_power_inv_14539"
+        }
+      }
+    ],
+    "missing_run_count": 406,
+    "dark_diagnostics": [
+      {
+        "timestamp_shift_hours": 0,
+        "method": "independent fractional-year NOAA approximation, all three interval points below -6 degrees",
+        "dark_intervals": 18938,
+        "negative_dark_intervals": 18938,
+        "positive_dark_kwh": 0,
+        "signed_dark_kwh": -32.204049999992016,
+        "largest_positive_dark_references": []
+      }
+    ],
+    "maximum_kw": 68.92,
+    "daily_observed_nonnegative_kwh_range": [
+      34.357066666666654,
+      385.19588333333337
+    ],
+    "source_row_lineage_sha256": "aa7932083eee1f1d01809086b203be4ac89bd91aecf8de530b800dae21192fbe",
+    "flatline_verdict": "false alarm for a frozen/unchanged meter: distinct raw readings collapse into one rounded energy bucket",
+    "flatline_evidence": {
+      "intervals": 10,
+      "start_utc": "2017-09-12T13:10:00.000Z",
+      "end_utc": "2017-09-12T13:19:00.000Z",
+      "raw_kw_range": [
+        11.13,
+        11.18
+      ],
+      "distinct_power_values": 4,
+      "rounded_interval_kwh": 0.186,
+      "source_refs": [
+        {
+          "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4903/year=2017/month=9/day=12/system_4903__date_2017_09_12.csv",
+          "sha256": "2ba4c66e9876b4fdb34b794e1acaee5c6e74df9fad0801189bd1f5fd68cf88a4",
+          "source_line": 485
+        },
+        {
+          "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4903/year=2017/month=9/day=12/system_4903__date_2017_09_12.csv",
+          "sha256": "2ba4c66e9876b4fdb34b794e1acaee5c6e74df9fad0801189bd1f5fd68cf88a4",
+          "source_line": 494
+        }
+      ]
+    }
+  },
+  {
+    "system_id": 2107,
+    "family": "bounty",
+    "month": "2023-10",
+    "verdict": "unclear",
+    "verdict_scope": "Evidence-only HOLD; no measured data fault found",
+    "fleet_checks": [
+      {
+        "id": "DATA_COMPLETENESS",
+        "status": "PASS",
+        "metric": 1,
+        "threshold": 0.95
+      },
+      {
+        "id": "DAYLIGHT_FLATLINE",
+        "status": "PASS",
+        "metric": 3,
+        "threshold": 6
+      },
+      {
+        "id": "REPEATED_DAYS",
+        "status": "PASS",
+        "metric": 0,
+        "threshold": 0
+      },
+      {
+        "id": "NIGHT_OUTPUT",
+        "status": "PASS",
+        "metric": 0.001433370660694289,
+        "threshold": 0.20394736842105265
+      },
+      {
+        "id": "PEER_YIELD",
+        "status": "HOLD",
+        "metric": null,
+        "threshold": 1.397,
+        "could_not_check": true
+      },
+      {
+        "id": "COPIED_SERIES",
+        "status": "PASS",
+        "metric": 0,
+        "threshold": 0
+      }
+    ],
+    "individual_checks": [
+      {
+        "id": "DATA_COMPLETENESS",
+        "status": "PASS",
+        "metric": 1,
+        "threshold": 0.95
+      },
+      {
+        "id": "DAYLIGHT_FLATLINE",
+        "status": "PASS",
+        "metric": 3,
+        "threshold": 6
+      },
+      {
+        "id": "REPEATED_DAYS",
+        "status": "PASS",
+        "metric": 0,
+        "threshold": 0
+      },
+      {
+        "id": "NIGHT_OUTPUT",
+        "status": "PASS",
+        "metric": 0.001433370660694289,
+        "threshold": 0.20394736842105265
+      },
+      {
+        "id": "PEER_YIELD",
+        "status": "HOLD",
+        "metric": null,
+        "threshold": 1.397,
+        "could_not_check": true
+      },
+      {
+        "id": "COPIED_SERIES",
+        "status": "HOLD",
+        "metric": 0,
+        "threshold": 0,
+        "could_not_check": true
+      }
+    ],
+    "source_timestamp_rows": 2976,
+    "expected": 2976,
+    "absent_timestamp_count": 0,
+    "source_values_and_timestamps_verified": 2976,
+    "availability_share": 1.0,
+    "usable_nonnegative_count": 2976,
+    "negative_cell_count": 0,
+    "bad_or_placeholder_count": 0,
+    "negative_min_kw": null,
+    "negative_max_kw": null,
+    "negative_examples": [],
+    "bad_examples": [],
+    "missing_runs": [],
+    "missing_run_count": 0,
+    "dark_diagnostics": [
+      {
+        "timestamp_shift_hours": 0,
+        "method": "independent fractional-year NOAA approximation, all three interval points below -6 degrees",
+        "dark_intervals": 1444,
+        "negative_dark_intervals": 0,
+        "positive_dark_kwh": 1.28,
+        "signed_dark_kwh": 1.28,
+        "largest_positive_dark_references": [
+          {
+            "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/2023-solar-data-prize/2107_OEDI/data/2107_meter_15m_data.csv",
+            "sha256": "7f6c7cf80aae5dd8dd3687a7df95e35d03ffdc5bc0848256a1d76147bce9eb47",
+            "source_line": 239086,
+            "mapped_timestamp": "2023-10-30T19:15:00-07:00",
+            "column": "meter_revenue_grade_ac_output_meter_149578"
+          },
+          {
+            "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/2023-solar-data-prize/2107_OEDI/data/2107_meter_15m_data.csv",
+            "sha256": "7f6c7cf80aae5dd8dd3687a7df95e35d03ffdc5bc0848256a1d76147bce9eb47",
+            "source_line": 238701,
+            "mapped_timestamp": "2023-10-26T19:00:00-07:00",
+            "column": "meter_revenue_grade_ac_output_meter_149578"
+          }
+        ]
+      }
+    ],
+    "maximum_kw": 684.16,
+    "daily_observed_nonnegative_kwh_range": [
+      539.36,
+      4887.040000000001
+    ],
+    "source_row_lineage_sha256": "762fc62c50de34f3669ac26fedd688827b61ecd63a52d3fed9e4e9d21de7e192"
+  },
+  {
+    "system_id": 9068,
+    "family": "bounty",
+    "month": "2023-10",
+    "verdict": "true problem",
+    "verdict_scope": "Real source gaps/unusable observations for a nonnegative generation claim; not proof of a physical fault",
+    "fleet_checks": [
+      {
+        "id": "DATA_COMPLETENESS",
+        "status": "HOLD",
+        "metric": 0.4577732974910394,
+        "threshold": 0.95
+      },
+      {
+        "id": "DAYLIGHT_FLATLINE",
+        "status": "PASS",
+        "metric": 2,
+        "threshold": 6
+      },
+      {
+        "id": "REPEATED_DAYS",
+        "status": "HOLD",
+        "metric": 0,
+        "threshold": 0,
+        "could_not_check": true
+      },
+      {
+        "id": "NIGHT_OUTPUT",
+        "status": "HOLD",
+        "metric": 0.3342479245813986,
+        "threshold": 0.09336165935672515
+      },
+      {
+        "id": "PEER_YIELD",
+        "status": "HOLD",
+        "metric": null,
+        "threshold": 1.397,
+        "could_not_check": true
+      },
+      {
+        "id": "COPIED_SERIES",
+        "status": "PASS",
+        "metric": 0,
+        "threshold": 0
+      }
+    ],
+    "individual_checks": [
+      {
+        "id": "DATA_COMPLETENESS",
+        "status": "HOLD",
+        "metric": 0.4577732974910394,
+        "threshold": 0.95
+      },
+      {
+        "id": "DAYLIGHT_FLATLINE",
+        "status": "PASS",
+        "metric": 2,
+        "threshold": 6
+      },
+      {
+        "id": "REPEATED_DAYS",
+        "status": "HOLD",
+        "metric": 0,
+        "threshold": 0,
+        "could_not_check": true
+      },
+      {
+        "id": "NIGHT_OUTPUT",
+        "status": "HOLD",
+        "metric": 0.3342479245813986,
+        "threshold": 0.09336165935672515
+      },
+      {
+        "id": "PEER_YIELD",
+        "status": "HOLD",
+        "metric": null,
+        "threshold": 1.397,
+        "could_not_check": true
+      },
+      {
+        "id": "COPIED_SERIES",
+        "status": "HOLD",
+        "metric": 0,
+        "threshold": 0,
+        "could_not_check": true
+      }
+    ],
+    "source_timestamp_rows": 8928,
+    "expected": 8928,
+    "absent_timestamp_count": 0,
+    "source_values_and_timestamps_verified": 8928,
+    "availability_share": 1.0,
+    "usable_nonnegative_count": 4087,
+    "negative_cell_count": 4841,
+    "bad_or_placeholder_count": 0,
+    "negative_min_kw": -23.0,
+    "negative_max_kw": -1.0,
+    "negative_examples": [
+      {
+        "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/2023-solar-data-prize/9068_OEDI/data/9068_ac_power_data.csv",
+        "sha256": "d0f7381abfaad9f53ae74fca7c6761aecbc344e595faf316406c3b081f0d1548",
+        "source_line": 642023,
+        "mapped_timestamp": "2023-10-01T00:00:00-07:00",
+        "column": "meter_ac_power_(kw)_meter_150150"
+      },
+      {
+        "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/2023-solar-data-prize/9068_OEDI/data/9068_ac_power_data.csv",
+        "sha256": "d0f7381abfaad9f53ae74fca7c6761aecbc344e595faf316406c3b081f0d1548",
+        "source_line": 642024,
+        "mapped_timestamp": "2023-10-01T00:05:00-07:00",
+        "column": "meter_ac_power_(kw)_meter_150150"
+      }
+    ],
+    "bad_examples": [],
+    "missing_runs": [],
+    "missing_run_count": 0,
+    "dark_diagnostics": [
+      {
+        "timestamp_shift_hours": 0,
+        "method": "independent fractional-year NOAA approximation, all three interval points below -6 degrees",
+        "dark_intervals": 4405,
+        "negative_dark_intervals": 4144,
+        "positive_dark_kwh": 1403.2499999999998,
+        "signed_dark_kwh": -966.8333333334006,
+        "largest_positive_dark_references": [
+          {
+            "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/2023-solar-data-prize/9068_OEDI/data/9068_ac_power_data.csv",
+            "sha256": "d0f7381abfaad9f53ae74fca7c6761aecbc344e595faf316406c3b081f0d1548",
+            "source_line": 645693,
+            "mapped_timestamp": "2023-10-13T17:50:00-07:00",
+            "column": "meter_ac_power_(kw)_meter_150150"
+          },
+          {
+            "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/2023-solar-data-prize/9068_OEDI/data/9068_ac_power_data.csv",
+            "sha256": "d0f7381abfaad9f53ae74fca7c6761aecbc344e595faf316406c3b081f0d1548",
+            "source_line": 647707,
+            "mapped_timestamp": "2023-10-20T17:40:00-07:00",
+            "column": "meter_ac_power_(kw)_meter_150150"
+          }
+        ]
+      }
+    ],
+    "maximum_kw": 3487.0,
+    "daily_observed_nonnegative_kwh_range": [
+      2138.0833333333335,
+      26835.416666666664
+    ],
+    "source_row_lineage_sha256": "9de696fa0c0ba8f1f4031bf92d47bf65134015574a4b946b582b5db82c27f2c8"
+  },
+  {
+    "system_id": 14200,
+    "family": "sas",
+    "month": "2022-10",
+    "verdict": "true problem",
+    "verdict_scope": "Real source gaps/unusable observations for a nonnegative generation claim; not proof of a physical fault",
+    "fleet_checks": [
+      {
+        "id": "DATA_COMPLETENESS",
+        "status": "HOLD",
+        "metric": 0.4362679211469534,
+        "threshold": 0.95
+      },
+      {
+        "id": "DAYLIGHT_FLATLINE",
+        "status": "PASS",
+        "metric": 2,
+        "threshold": 6
+      },
+      {
+        "id": "REPEATED_DAYS",
+        "status": "HOLD",
+        "metric": 0,
+        "threshold": 0,
+        "could_not_check": true
+      },
+      {
+        "id": "NIGHT_OUTPUT",
+        "status": "HOLD",
+        "metric": null,
+        "threshold": 0.08897569444444445,
+        "could_not_check": true
+      },
+      {
+        "id": "PEER_YIELD",
+        "status": "HOLD",
+        "metric": null,
+        "threshold": 1.397,
+        "could_not_check": true
+      },
+      {
+        "id": "COPIED_SERIES",
+        "status": "PASS",
+        "metric": 0,
+        "threshold": 0
+      }
+    ],
+    "individual_checks": [
+      {
+        "id": "DATA_COMPLETENESS",
+        "status": "HOLD",
+        "metric": 0.4362679211469534,
+        "threshold": 0.95
+      },
+      {
+        "id": "DAYLIGHT_FLATLINE",
+        "status": "PASS",
+        "metric": 2,
+        "threshold": 6
+      },
+      {
+        "id": "REPEATED_DAYS",
+        "status": "HOLD",
+        "metric": 0,
+        "threshold": 0,
+        "could_not_check": true
+      },
+      {
+        "id": "NIGHT_OUTPUT",
+        "status": "HOLD",
+        "metric": null,
+        "threshold": 0.08897569444444445,
+        "could_not_check": true
+      },
+      {
+        "id": "PEER_YIELD",
+        "status": "HOLD",
+        "metric": null,
+        "threshold": 1.397,
+        "could_not_check": true
+      },
+      {
+        "id": "COPIED_SERIES",
+        "status": "HOLD",
+        "metric": 0,
+        "threshold": 0,
+        "could_not_check": true
+      }
+    ],
+    "source_timestamp_rows": 8920,
+    "expected": 8928,
+    "absent_timestamp_count": 8,
+    "source_values_and_timestamps_verified": 8920,
+    "availability_share": 0.9991039426523297,
+    "usable_nonnegative_count": 3895,
+    "negative_cell_count": 5025,
+    "bad_or_placeholder_count": 0,
+    "negative_min_kw": -9.121,
+    "negative_max_kw": -0.02,
+    "negative_examples": [
+      {
+        "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14200/year=2022/14200_all_channels_20220101_20221231.csv",
+        "sha256": "5eba94e980390a3a313422e5491be267140c07f45f35084054b21d2d4688a90f",
+        "source_line": 78674,
+        "mapped_timestamp": "2022-10-01T00:00:00-04:00",
+        "column": "ac_power_meter_3105"
+      },
+      {
+        "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14200/year=2022/14200_all_channels_20220101_20221231.csv",
+        "sha256": "5eba94e980390a3a313422e5491be267140c07f45f35084054b21d2d4688a90f",
+        "source_line": 78675,
+        "mapped_timestamp": "2022-10-01T00:05:00-04:00",
+        "column": "ac_power_meter_3105"
+      }
+    ],
+    "bad_examples": [],
+    "missing_runs": [
+      {
+        "first_missing": "2022-10-27T23:35:00-04:00",
+        "last_missing": "2022-10-28T00:05:00-04:00",
+        "missing_count": 7,
+        "before": {
+          "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14200/year=2022/14200_all_channels_20220101_20221231.csv",
+          "sha256": "5eba94e980390a3a313422e5491be267140c07f45f35084054b21d2d4688a90f",
+          "source_line": 86444,
+          "mapped_timestamp": "2022-10-27T23:30:00-04:00",
+          "column": "ac_power_meter_3105"
+        },
+        "after": {
+          "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14200/year=2022/14200_all_channels_20220101_20221231.csv",
+          "sha256": "5eba94e980390a3a313422e5491be267140c07f45f35084054b21d2d4688a90f",
+          "source_line": 86445,
+          "mapped_timestamp": "2022-10-28T00:10:00-04:00",
+          "column": "ac_power_meter_3105"
+        }
+      },
+      {
+        "first_missing": "2022-10-28T18:00:00-04:00",
+        "last_missing": "2022-10-28T18:00:00-04:00",
+        "missing_count": 1,
+        "before": {
+          "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14200/year=2022/14200_all_channels_20220101_20221231.csv",
+          "sha256": "5eba94e980390a3a313422e5491be267140c07f45f35084054b21d2d4688a90f",
+          "source_line": 86658,
+          "mapped_timestamp": "2022-10-28T17:55:00-04:00",
+          "column": "ac_power_meter_3105"
+        },
+        "after": {
+          "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14200/year=2022/14200_all_channels_20220101_20221231.csv",
+          "sha256": "5eba94e980390a3a313422e5491be267140c07f45f35084054b21d2d4688a90f",
+          "source_line": 86659,
+          "mapped_timestamp": "2022-10-28T18:05:00-04:00",
+          "column": "ac_power_meter_3105"
+        }
+      }
+    ],
+    "missing_run_count": 2,
+    "dark_diagnostics": [
+      {
+        "timestamp_shift_hours": 0,
+        "method": "independent fractional-year NOAA approximation, all three interval points below -6 degrees",
+        "dark_intervals": 4366,
+        "negative_dark_intervals": 4366,
+        "positive_dark_kwh": 0,
+        "signed_dark_kwh": -1116.170333333343,
+        "largest_positive_dark_references": []
+      }
+    ],
+    "maximum_kw": 656.233,
+    "daily_observed_nonnegative_kwh_range": [
+      348.78875000000005,
+      4018.5990833333326
+    ],
+    "source_row_lineage_sha256": "e9791d3cedcda7837901847e8d6593b79ee778257a33416cd26fde70f9b4bb82"
+  },
+  {
+    "system_id": 14201,
+    "family": "sas",
+    "month": "2022-10",
+    "verdict": "true problem",
+    "verdict_scope": "Real source gaps/unusable observations for a nonnegative generation claim; not proof of a physical fault",
+    "fleet_checks": [
+      {
+        "id": "DATA_COMPLETENESS",
+        "status": "HOLD",
+        "metric": 0.4483646953405018,
+        "threshold": 0.95
+      },
+      {
+        "id": "DAYLIGHT_FLATLINE",
+        "status": "PASS",
+        "metric": 2,
+        "threshold": 6
+      },
+      {
+        "id": "REPEATED_DAYS",
+        "status": "HOLD",
+        "metric": 0,
+        "threshold": 0,
+        "could_not_check": true
+      },
+      {
+        "id": "NIGHT_OUTPUT",
+        "status": "HOLD",
+        "metric": null,
+        "threshold": 0.09144279970760234,
+        "could_not_check": true
+      },
+      {
+        "id": "PEER_YIELD",
+        "status": "HOLD",
+        "metric": null,
+        "threshold": 1.397,
+        "could_not_check": true
+      },
+      {
+        "id": "COPIED_SERIES",
+        "status": "PASS",
+        "metric": 0,
+        "threshold": 0
+      }
+    ],
+    "individual_checks": [
+      {
+        "id": "DATA_COMPLETENESS",
+        "status": "HOLD",
+        "metric": 0.4483646953405018,
+        "threshold": 0.95
+      },
+      {
+        "id": "DAYLIGHT_FLATLINE",
+        "status": "PASS",
+        "metric": 2,
+        "threshold": 6
+      },
+      {
+        "id": "REPEATED_DAYS",
+        "status": "HOLD",
+        "metric": 0,
+        "threshold": 0,
+        "could_not_check": true
+      },
+      {
+        "id": "NIGHT_OUTPUT",
+        "status": "HOLD",
+        "metric": null,
+        "threshold": 0.09144279970760234,
+        "could_not_check": true
+      },
+      {
+        "id": "PEER_YIELD",
+        "status": "HOLD",
+        "metric": null,
+        "threshold": 1.397,
+        "could_not_check": true
+      },
+      {
+        "id": "COPIED_SERIES",
+        "status": "HOLD",
+        "metric": 0,
+        "threshold": 0,
+        "could_not_check": true
+      }
+    ],
+    "source_timestamp_rows": 8920,
+    "expected": 8928,
+    "absent_timestamp_count": 8,
+    "source_values_and_timestamps_verified": 8920,
+    "availability_share": 0.9991039426523297,
+    "usable_nonnegative_count": 4003,
+    "negative_cell_count": 4917,
+    "bad_or_placeholder_count": 0,
+    "negative_min_kw": -2.327,
+    "negative_max_kw": -0.004,
+    "negative_examples": [
+      {
+        "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14201/year=2022/14201_all_channels_20220101_20221231.csv",
+        "sha256": "5c24eb2114b9fc9533ef2fe904bc0af17e1de3d759d905c9cbf398d75e631785",
+        "source_line": 78674,
+        "mapped_timestamp": "2022-10-01T00:00:00-04:00",
+        "column": "ac_power_meter_3106"
+      },
+      {
+        "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14201/year=2022/14201_all_channels_20220101_20221231.csv",
+        "sha256": "5c24eb2114b9fc9533ef2fe904bc0af17e1de3d759d905c9cbf398d75e631785",
+        "source_line": 78675,
+        "mapped_timestamp": "2022-10-01T00:05:00-04:00",
+        "column": "ac_power_meter_3106"
+      }
+    ],
+    "bad_examples": [],
+    "missing_runs": [
+      {
+        "first_missing": "2022-10-27T23:35:00-04:00",
+        "last_missing": "2022-10-28T00:05:00-04:00",
+        "missing_count": 7,
+        "before": {
+          "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14201/year=2022/14201_all_channels_20220101_20221231.csv",
+          "sha256": "5c24eb2114b9fc9533ef2fe904bc0af17e1de3d759d905c9cbf398d75e631785",
+          "source_line": 86444,
+          "mapped_timestamp": "2022-10-27T23:30:00-04:00",
+          "column": "ac_power_meter_3106"
+        },
+        "after": {
+          "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14201/year=2022/14201_all_channels_20220101_20221231.csv",
+          "sha256": "5c24eb2114b9fc9533ef2fe904bc0af17e1de3d759d905c9cbf398d75e631785",
+          "source_line": 86445,
+          "mapped_timestamp": "2022-10-28T00:10:00-04:00",
+          "column": "ac_power_meter_3106"
+        }
+      },
+      {
+        "first_missing": "2022-10-28T18:00:00-04:00",
+        "last_missing": "2022-10-28T18:00:00-04:00",
+        "missing_count": 1,
+        "before": {
+          "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14201/year=2022/14201_all_channels_20220101_20221231.csv",
+          "sha256": "5c24eb2114b9fc9533ef2fe904bc0af17e1de3d759d905c9cbf398d75e631785",
+          "source_line": 86658,
+          "mapped_timestamp": "2022-10-28T17:55:00-04:00",
+          "column": "ac_power_meter_3106"
+        },
+        "after": {
+          "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14201/year=2022/14201_all_channels_20220101_20221231.csv",
+          "sha256": "5c24eb2114b9fc9533ef2fe904bc0af17e1de3d759d905c9cbf398d75e631785",
+          "source_line": 86659,
+          "mapped_timestamp": "2022-10-28T18:05:00-04:00",
+          "column": "ac_power_meter_3106"
+        }
+      }
+    ],
+    "missing_run_count": 2,
+    "dark_diagnostics": [
+      {
+        "timestamp_shift_hours": 0,
+        "method": "independent fractional-year NOAA approximation, all three interval points below -6 degrees",
+        "dark_intervals": 4366,
+        "negative_dark_intervals": 4366,
+        "positive_dark_kwh": 0,
+        "signed_dark_kwh": -427.30075000000096,
+        "largest_positive_dark_references": []
+      }
+    ],
+    "maximum_kw": 985.562,
+    "daily_observed_nonnegative_kwh_range": [
+      1226.8990000000001,
+      7551.940583333333
+    ],
+    "source_row_lineage_sha256": "5afd9e6865b835bba8f2edafb8dc214027bfed6e88e3c82014020d63739ba42f"
+  },
+  {
+    "system_id": 14596,
+    "family": "pvdb",
+    "month": "2017-05",
+    "verdict": "true problem",
+    "verdict_scope": "Real source gaps/unusable observations for a nonnegative generation claim; not proof of a physical fault",
+    "fleet_checks": [
+      {
+        "id": "DATA_COMPLETENESS",
+        "status": "HOLD",
+        "metric": 0.9817428315412187,
+        "threshold": 0.95
+      },
+      {
+        "id": "DAYLIGHT_FLATLINE",
+        "status": "PASS",
+        "metric": 2,
+        "threshold": 6
+      },
+      {
+        "id": "REPEATED_DAYS",
+        "status": "PASS",
+        "metric": 0,
+        "threshold": 0
+      },
+      {
+        "id": "NIGHT_OUTPUT",
+        "status": "HOLD",
+        "metric": 89.30251267491374,
+        "threshold": 0.20022386695906436
+      },
+      {
+        "id": "PEER_YIELD",
+        "status": "HOLD",
+        "metric": null,
+        "threshold": 1.397,
+        "could_not_check": true
+      },
+      {
+        "id": "COPIED_SERIES",
+        "status": "PASS",
+        "metric": 0,
+        "threshold": 0
+      }
+    ],
+    "individual_checks": [
+      {
+        "id": "DATA_COMPLETENESS",
+        "status": "HOLD",
+        "metric": 0.9817428315412187,
+        "threshold": 0.95
+      },
+      {
+        "id": "DAYLIGHT_FLATLINE",
+        "status": "PASS",
+        "metric": 2,
+        "threshold": 6
+      },
+      {
+        "id": "REPEATED_DAYS",
+        "status": "PASS",
+        "metric": 0,
+        "threshold": 0
+      },
+      {
+        "id": "NIGHT_OUTPUT",
+        "status": "HOLD",
+        "metric": 89.30251267491374,
+        "threshold": 0.20022386695906436
+      },
+      {
+        "id": "PEER_YIELD",
+        "status": "HOLD",
+        "metric": null,
+        "threshold": 1.397,
+        "could_not_check": true
+      },
+      {
+        "id": "COPIED_SERIES",
+        "status": "HOLD",
+        "metric": 0,
+        "threshold": 0,
+        "could_not_check": true
+      }
+    ],
+    "source_timestamp_rows": 8765,
+    "expected": 8928,
+    "absent_timestamp_count": 163,
+    "source_values_and_timestamps_verified": 8765,
+    "availability_share": 0.9817428315412187,
+    "usable_nonnegative_count": 8765,
+    "negative_cell_count": 0,
+    "bad_or_placeholder_count": 0,
+    "negative_min_kw": null,
+    "negative_max_kw": null,
+    "negative_examples": [],
+    "bad_examples": [],
+    "missing_runs": [
+      {
+        "first_missing": "2017-05-13T15:05:00-07:00",
+        "last_missing": "2017-05-13T15:05:00-07:00",
+        "missing_count": 1,
+        "before": {
+          "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14596/year=2017/14596_ac_20170101_20171231_corrected.csv",
+          "sha256": "b8819996fd06057fd8b8b8355f828a2a6f7d4f2c9a6f82e9d88c3855803257f5",
+          "source_line": 37662,
+          "mapped_timestamp": "2017-05-13T15:00:00-07:00",
+          "column": "ac_power_inv_30286"
+        },
+        "after": {
+          "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14596/year=2017/14596_ac_20170101_20171231_corrected.csv",
+          "sha256": "b8819996fd06057fd8b8b8355f828a2a6f7d4f2c9a6f82e9d88c3855803257f5",
+          "source_line": 37663,
+          "mapped_timestamp": "2017-05-13T15:10:00-07:00",
+          "column": "ac_power_inv_30286"
+        }
+      },
+      {
+        "first_missing": "2017-05-13T15:35:00-07:00",
+        "last_missing": "2017-05-13T15:40:00-07:00",
+        "missing_count": 2,
+        "before": {
+          "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14596/year=2017/14596_ac_20170101_20171231_corrected.csv",
+          "sha256": "b8819996fd06057fd8b8b8355f828a2a6f7d4f2c9a6f82e9d88c3855803257f5",
+          "source_line": 37667,
+          "mapped_timestamp": "2017-05-13T15:30:00-07:00",
+          "column": "ac_power_inv_30286"
+        },
+        "after": {
+          "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14596/year=2017/14596_ac_20170101_20171231_corrected.csv",
+          "sha256": "b8819996fd06057fd8b8b8355f828a2a6f7d4f2c9a6f82e9d88c3855803257f5",
+          "source_line": 37668,
+          "mapped_timestamp": "2017-05-13T15:45:00-07:00",
+          "column": "ac_power_inv_30286"
+        }
+      },
+      {
+        "first_missing": "2017-05-13T15:55:00-07:00",
+        "last_missing": "2017-05-13T15:55:00-07:00",
+        "missing_count": 1,
+        "before": {
+          "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14596/year=2017/14596_ac_20170101_20171231_corrected.csv",
+          "sha256": "b8819996fd06057fd8b8b8355f828a2a6f7d4f2c9a6f82e9d88c3855803257f5",
+          "source_line": 37669,
+          "mapped_timestamp": "2017-05-13T15:50:00-07:00",
+          "column": "ac_power_inv_30286"
+        },
+        "after": {
+          "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14596/year=2017/14596_ac_20170101_20171231_corrected.csv",
+          "sha256": "b8819996fd06057fd8b8b8355f828a2a6f7d4f2c9a6f82e9d88c3855803257f5",
+          "source_line": 37670,
+          "mapped_timestamp": "2017-05-13T16:00:00-07:00",
+          "column": "ac_power_inv_30286"
+        }
+      }
+    ],
+    "missing_run_count": 75,
+    "dark_diagnostics": [
+      {
+        "timestamp_shift_hours": 0,
+        "method": "independent fractional-year NOAA approximation, all three interval points below -6 degrees",
+        "dark_intervals": 3300,
+        "negative_dark_intervals": 0,
+        "positive_dark_kwh": 8856.125049999993,
+        "signed_dark_kwh": 8856.125049999993,
+        "largest_positive_dark_references": [
+          {
+            "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14596/year=2017/14596_ac_20170101_20171231_corrected.csv",
+            "sha256": "b8819996fd06057fd8b8b8355f828a2a6f7d4f2c9a6f82e9d88c3855803257f5",
+            "source_line": 36002,
+            "mapped_timestamp": "2017-05-07T20:40:00-07:00",
+            "column": "ac_power_inv_30286"
+          },
+          {
+            "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14596/year=2017/14596_ac_20170101_20171231_corrected.csv",
+            "sha256": "b8819996fd06057fd8b8b8355f828a2a6f7d4f2c9a6f82e9d88c3855803257f5",
+            "source_line": 36010,
+            "mapped_timestamp": "2017-05-07T21:20:00-07:00",
+            "column": "ac_power_inv_30286"
+          }
+        ]
+      },
+      {
+        "timestamp_shift_hours": -7,
+        "method": "independent fractional-year NOAA approximation, all three interval points below -6 degrees",
+        "dark_intervals": 3390,
+        "negative_dark_intervals": 0,
+        "positive_dark_kwh": 0,
+        "signed_dark_kwh": 0.0,
+        "largest_positive_dark_references": []
+      }
+    ],
+    "maximum_kw": 102.005,
+    "daily_observed_nonnegative_kwh_range": [
+      205.5608333333333,
+      820.5000000000001
+    ],
+    "source_row_lineage_sha256": "e0e586b37b066e0427428011c6dd5d6f175daad6914965619f64d8ddb7a95d18"
+  },
+  {
+    "system_id": 14598,
+    "family": "pvdb",
+    "month": "2017-05",
+    "verdict": "true problem",
+    "verdict_scope": "Real source gaps/unusable observations for a nonnegative generation claim; not proof of a physical fault",
+    "fleet_checks": [
+      {
+        "id": "DATA_COMPLETENESS",
+        "status": "HOLD",
+        "metric": 0.5329301075268817,
+        "threshold": 0.95
+      },
+      {
+        "id": "DAYLIGHT_FLATLINE",
+        "status": "PASS",
+        "metric": 1,
+        "threshold": 6
+      },
+      {
+        "id": "REPEATED_DAYS",
+        "status": "HOLD",
+        "metric": 0,
+        "threshold": 0,
+        "could_not_check": true
+      },
+      {
+        "id": "NIGHT_OUTPUT",
+        "status": "HOLD",
+        "metric": 82.88507252159033,
+        "threshold": 0.10868969298245613
+      },
+      {
+        "id": "PEER_YIELD",
+        "status": "HOLD",
+        "metric": null,
+        "threshold": 1.397,
+        "could_not_check": true
+      },
+      {
+        "id": "COPIED_SERIES",
+        "status": "PASS",
+        "metric": 0,
+        "threshold": 0
+      }
+    ],
+    "individual_checks": [
+      {
+        "id": "DATA_COMPLETENESS",
+        "status": "HOLD",
+        "metric": 0.5329301075268817,
+        "threshold": 0.95
+      },
+      {
+        "id": "DAYLIGHT_FLATLINE",
+        "status": "PASS",
+        "metric": 1,
+        "threshold": 6
+      },
+      {
+        "id": "REPEATED_DAYS",
+        "status": "HOLD",
+        "metric": 0,
+        "threshold": 0,
+        "could_not_check": true
+      },
+      {
+        "id": "NIGHT_OUTPUT",
+        "status": "HOLD",
+        "metric": 82.88507252159033,
+        "threshold": 0.10868969298245613
+      },
+      {
+        "id": "PEER_YIELD",
+        "status": "HOLD",
+        "metric": null,
+        "threshold": 1.397,
+        "could_not_check": true
+      },
+      {
+        "id": "COPIED_SERIES",
+        "status": "HOLD",
+        "metric": 0,
+        "threshold": 0,
+        "could_not_check": true
+      }
+    ],
+    "source_timestamp_rows": 8766,
+    "expected": 8928,
+    "absent_timestamp_count": 162,
+    "source_values_and_timestamps_verified": 8766,
+    "availability_share": 0.9818548387096774,
+    "usable_nonnegative_count": 4758,
+    "negative_cell_count": 4008,
+    "bad_or_placeholder_count": 0,
+    "negative_min_kw": -0.5949999999999999,
+    "negative_max_kw": -0.01,
+    "negative_examples": [
+      {
+        "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14598/year=2017/14598_ac_20170101_20171231_corrected.csv",
+        "sha256": "25c92a0a895d753b1e5a0d11356f42d4c2def9d915a44fe516559d89b0b2bf85",
+        "source_line": 34063,
+        "mapped_timestamp": "2017-05-01T02:30:00-07:00",
+        "column": "ac_power_inv_30289"
+      },
+      {
+        "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14598/year=2017/14598_ac_20170101_20171231_corrected.csv",
+        "sha256": "25c92a0a895d753b1e5a0d11356f42d4c2def9d915a44fe516559d89b0b2bf85",
+        "source_line": 34064,
+        "mapped_timestamp": "2017-05-01T02:35:00-07:00",
+        "column": "ac_power_inv_30289"
+      }
+    ],
+    "bad_examples": [],
+    "missing_runs": [
+      {
+        "first_missing": "2017-05-13T15:20:00-07:00",
+        "last_missing": "2017-05-13T15:20:00-07:00",
+        "missing_count": 1,
+        "before": {
+          "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14598/year=2017/14598_ac_20170101_20171231_corrected.csv",
+          "sha256": "25c92a0a895d753b1e5a0d11356f42d4c2def9d915a44fe516559d89b0b2bf85",
+          "source_line": 37672,
+          "mapped_timestamp": "2017-05-13T15:15:00-07:00",
+          "column": "ac_power_inv_30289"
+        },
+        "after": {
+          "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14598/year=2017/14598_ac_20170101_20171231_corrected.csv",
+          "sha256": "25c92a0a895d753b1e5a0d11356f42d4c2def9d915a44fe516559d89b0b2bf85",
+          "source_line": 37673,
+          "mapped_timestamp": "2017-05-13T15:25:00-07:00",
+          "column": "ac_power_inv_30289"
+        }
+      },
+      {
+        "first_missing": "2017-05-13T15:35:00-07:00",
+        "last_missing": "2017-05-13T15:40:00-07:00",
+        "missing_count": 2,
+        "before": {
+          "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14598/year=2017/14598_ac_20170101_20171231_corrected.csv",
+          "sha256": "25c92a0a895d753b1e5a0d11356f42d4c2def9d915a44fe516559d89b0b2bf85",
+          "source_line": 37674,
+          "mapped_timestamp": "2017-05-13T15:30:00-07:00",
+          "column": "ac_power_inv_30289"
+        },
+        "after": {
+          "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14598/year=2017/14598_ac_20170101_20171231_corrected.csv",
+          "sha256": "25c92a0a895d753b1e5a0d11356f42d4c2def9d915a44fe516559d89b0b2bf85",
+          "source_line": 37675,
+          "mapped_timestamp": "2017-05-13T15:45:00-07:00",
+          "column": "ac_power_inv_30289"
+        }
+      },
+      {
+        "first_missing": "2017-05-13T15:50:00-07:00",
+        "last_missing": "2017-05-13T15:50:00-07:00",
+        "missing_count": 1,
+        "before": {
+          "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14598/year=2017/14598_ac_20170101_20171231_corrected.csv",
+          "sha256": "25c92a0a895d753b1e5a0d11356f42d4c2def9d915a44fe516559d89b0b2bf85",
+          "source_line": 37675,
+          "mapped_timestamp": "2017-05-13T15:45:00-07:00",
+          "column": "ac_power_inv_30289"
+        },
+        "after": {
+          "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14598/year=2017/14598_ac_20170101_20171231_corrected.csv",
+          "sha256": "25c92a0a895d753b1e5a0d11356f42d4c2def9d915a44fe516559d89b0b2bf85",
+          "source_line": 37676,
+          "mapped_timestamp": "2017-05-13T15:55:00-07:00",
+          "column": "ac_power_inv_30289"
+        }
+      }
+    ],
+    "missing_run_count": 75,
+    "dark_diagnostics": [
+      {
+        "timestamp_shift_hours": 0,
+        "method": "independent fractional-year NOAA approximation, all three interval points below -6 degrees",
+        "dark_intervals": 3309,
+        "negative_dark_intervals": 1021,
+        "positive_dark_kwh": 20945.75592166667,
+        "signed_dark_kwh": 20917.26175500003,
+        "largest_positive_dark_references": [
+          {
+            "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14598/year=2017/14598_ac_20170101_20171231_corrected.csv",
+            "sha256": "25c92a0a895d753b1e5a0d11356f42d4c2def9d915a44fe516559d89b0b2bf85",
+            "source_line": 36017,
+            "mapped_timestamp": "2017-05-07T21:20:00-07:00",
+            "column": "ac_power_inv_30289"
+          },
+          {
+            "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14598/year=2017/14598_ac_20170101_20171231_corrected.csv",
+            "sha256": "25c92a0a895d753b1e5a0d11356f42d4c2def9d915a44fe516559d89b0b2bf85",
+            "source_line": 36014,
+            "mapped_timestamp": "2017-05-07T21:05:00-07:00",
+            "column": "ac_power_inv_30289"
+          }
+        ]
+      },
+      {
+        "timestamp_shift_hours": -7,
+        "method": "independent fractional-year NOAA approximation, all three interval points below -6 degrees",
+        "dark_intervals": 3390,
+        "negative_dark_intervals": 3390,
+        "positive_dark_kwh": 0,
+        "signed_dark_kwh": -94.87624999999828,
+        "largest_positive_dark_references": []
+      }
+    ],
+    "maximum_kw": 250.485,
+    "daily_observed_nonnegative_kwh_range": [
+      510.6954166666667,
+      1862.3312550000003
+    ],
+    "source_row_lineage_sha256": "cb8542b1d7a6611cfb459a34c55d8a8fded30e2c7971cea3528d8ad31a88f6b5"
+  },
+  {
+    "system_id": 14602,
+    "family": "pvdb",
+    "month": "2017-05",
+    "verdict": "true problem",
+    "verdict_scope": "Real source gaps/unusable observations for a nonnegative generation claim; not proof of a physical fault",
+    "fleet_checks": [
+      {
+        "id": "DATA_COMPLETENESS",
+        "status": "HOLD",
+        "metric": 0.9800627240143369,
+        "threshold": 0.95
+      },
+      {
+        "id": "DAYLIGHT_FLATLINE",
+        "status": "PASS",
+        "metric": 1,
+        "threshold": 6
+      },
+      {
+        "id": "REPEATED_DAYS",
+        "status": "PASS",
+        "metric": 0,
+        "threshold": 0
+      },
+      {
+        "id": "NIGHT_OUTPUT",
+        "status": "HOLD",
+        "metric": 80.52872293256364,
+        "threshold": 0.1998812134502924
+      },
+      {
+        "id": "PEER_YIELD",
+        "status": "HOLD",
+        "metric": null,
+        "threshold": 1.397,
+        "could_not_check": true
+      },
+      {
+        "id": "COPIED_SERIES",
+        "status": "PASS",
+        "metric": 0,
+        "threshold": 0
+      }
+    ],
+    "individual_checks": [
+      {
+        "id": "DATA_COMPLETENESS",
+        "status": "HOLD",
+        "metric": 0.9800627240143369,
+        "threshold": 0.95
+      },
+      {
+        "id": "DAYLIGHT_FLATLINE",
+        "status": "PASS",
+        "metric": 1,
+        "threshold": 6
+      },
+      {
+        "id": "REPEATED_DAYS",
+        "status": "PASS",
+        "metric": 0,
+        "threshold": 0
+      },
+      {
+        "id": "NIGHT_OUTPUT",
+        "status": "HOLD",
+        "metric": 80.52872293256364,
+        "threshold": 0.1998812134502924
+      },
+      {
+        "id": "PEER_YIELD",
+        "status": "HOLD",
+        "metric": null,
+        "threshold": 1.397,
+        "could_not_check": true
+      },
+      {
+        "id": "COPIED_SERIES",
+        "status": "HOLD",
+        "metric": 0,
+        "threshold": 0,
+        "could_not_check": true
+      }
+    ],
+    "source_timestamp_rows": 8750,
+    "expected": 8928,
+    "absent_timestamp_count": 178,
+    "source_values_and_timestamps_verified": 8750,
+    "availability_share": 0.9800627240143369,
+    "usable_nonnegative_count": 8750,
+    "negative_cell_count": 0,
+    "bad_or_placeholder_count": 0,
+    "negative_min_kw": null,
+    "negative_max_kw": null,
+    "negative_examples": [],
+    "bad_examples": [],
+    "missing_runs": [
+      {
+        "first_missing": "2017-05-13T15:00:00-07:00",
+        "last_missing": "2017-05-13T15:00:00-07:00",
+        "missing_count": 1,
+        "before": {
+          "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14602/year=2017/14602_ac_20170101_20171231_corrected.csv",
+          "sha256": "3236a37c64f1eab021a23d4cf08e797a93478c6cc92c14e30149c57f3c3aac9f",
+          "source_line": 30891,
+          "mapped_timestamp": "2017-05-13T14:55:00-07:00",
+          "column": "ac_power_inv_30296"
+        },
+        "after": {
+          "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14602/year=2017/14602_ac_20170101_20171231_corrected.csv",
+          "sha256": "3236a37c64f1eab021a23d4cf08e797a93478c6cc92c14e30149c57f3c3aac9f",
+          "source_line": 30892,
+          "mapped_timestamp": "2017-05-13T15:05:00-07:00",
+          "column": "ac_power_inv_30296"
+        }
+      },
+      {
+        "first_missing": "2017-05-13T15:10:00-07:00",
+        "last_missing": "2017-05-13T15:30:00-07:00",
+        "missing_count": 5,
+        "before": {
+          "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14602/year=2017/14602_ac_20170101_20171231_corrected.csv",
+          "sha256": "3236a37c64f1eab021a23d4cf08e797a93478c6cc92c14e30149c57f3c3aac9f",
+          "source_line": 30892,
+          "mapped_timestamp": "2017-05-13T15:05:00-07:00",
+          "column": "ac_power_inv_30296"
+        },
+        "after": {
+          "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14602/year=2017/14602_ac_20170101_20171231_corrected.csv",
+          "sha256": "3236a37c64f1eab021a23d4cf08e797a93478c6cc92c14e30149c57f3c3aac9f",
+          "source_line": 30893,
+          "mapped_timestamp": "2017-05-13T15:35:00-07:00",
+          "column": "ac_power_inv_30296"
+        }
+      },
+      {
+        "first_missing": "2017-05-13T15:45:00-07:00",
+        "last_missing": "2017-05-13T15:45:00-07:00",
+        "missing_count": 1,
+        "before": {
+          "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14602/year=2017/14602_ac_20170101_20171231_corrected.csv",
+          "sha256": "3236a37c64f1eab021a23d4cf08e797a93478c6cc92c14e30149c57f3c3aac9f",
+          "source_line": 30894,
+          "mapped_timestamp": "2017-05-13T15:40:00-07:00",
+          "column": "ac_power_inv_30296"
+        },
+        "after": {
+          "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14602/year=2017/14602_ac_20170101_20171231_corrected.csv",
+          "sha256": "3236a37c64f1eab021a23d4cf08e797a93478c6cc92c14e30149c57f3c3aac9f",
+          "source_line": 30895,
+          "mapped_timestamp": "2017-05-13T15:50:00-07:00",
+          "column": "ac_power_inv_30296"
+        }
+      }
+    ],
+    "missing_run_count": 80,
+    "dark_diagnostics": [
+      {
+        "timestamp_shift_hours": 0,
+        "method": "independent fractional-year NOAA approximation, all three interval points below -6 degrees",
+        "dark_intervals": 3304,
+        "negative_dark_intervals": 0,
+        "positive_dark_kwh": 7854.872633333356,
+        "signed_dark_kwh": 7854.872633333356,
+        "largest_positive_dark_references": [
+          {
+            "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14602/year=2017/14602_ac_20170101_20171231_corrected.csv",
+            "sha256": "3236a37c64f1eab021a23d4cf08e797a93478c6cc92c14e30149c57f3c3aac9f",
+            "source_line": 29241,
+            "mapped_timestamp": "2017-05-07T21:25:00-07:00",
+            "column": "ac_power_inv_30296"
+          },
+          {
+            "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14602/year=2017/14602_ac_20170101_20171231_corrected.csv",
+            "sha256": "3236a37c64f1eab021a23d4cf08e797a93478c6cc92c14e30149c57f3c3aac9f",
+            "source_line": 34586,
+            "mapped_timestamp": "2017-05-26T20:45:00-07:00",
+            "column": "ac_power_inv_30296"
+          }
+        ]
+      },
+      {
+        "timestamp_shift_hours": -7,
+        "method": "independent fractional-year NOAA approximation, all three interval points below -6 degrees",
+        "dark_intervals": 3390,
+        "negative_dark_intervals": 0,
+        "positive_dark_kwh": 0.5895833333333343,
+        "signed_dark_kwh": 0.5895833333333343,
+        "largest_positive_dark_references": [
+          {
+            "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14602/year=2017/14602_ac_20170101_20171231_corrected.csv",
+            "sha256": "3236a37c64f1eab021a23d4cf08e797a93478c6cc92c14e30149c57f3c3aac9f",
+            "source_line": 33240,
+            "mapped_timestamp": "2017-05-22T04:35:00-07:00",
+            "column": "ac_power_inv_30296"
+          },
+          {
+            "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14602/year=2017/14602_ac_20170101_20171231_corrected.csv",
+            "sha256": "3236a37c64f1eab021a23d4cf08e797a93478c6cc92c14e30149c57f3c3aac9f",
+            "source_line": 32457,
+            "mapped_timestamp": "2017-05-19T06:00:00-07:00",
+            "column": "ac_power_inv_30296"
+          }
+        ]
+      }
+    ],
+    "maximum_kw": 91.41,
+    "daily_observed_nonnegative_kwh_range": [
+      185.47679999999997,
+      705.2041666666669
+    ],
+    "source_row_lineage_sha256": "303385b623532ee95563b39c9e164e7e412432f5d9ee1d21d13c249f0ff878c4"
+  },
+  {
+    "system_id": 14694,
+    "family": "pvdb",
+    "month": "2017-05",
+    "verdict": "true problem",
+    "verdict_scope": "Real source gaps/unusable observations for a nonnegative generation claim; not proof of a physical fault",
+    "fleet_checks": [
+      {
+        "id": "DATA_COMPLETENESS",
+        "status": "HOLD",
+        "metric": 0.9604614695340502,
+        "threshold": 0.95
+      },
+      {
+        "id": "DAYLIGHT_FLATLINE",
+        "status": "PASS",
+        "metric": 2,
+        "threshold": 6
+      },
+      {
+        "id": "REPEATED_DAYS",
+        "status": "HOLD",
+        "metric": 0,
+        "threshold": 0,
+        "could_not_check": true
+      },
+      {
+        "id": "NIGHT_OUTPUT",
+        "status": "HOLD",
+        "metric": 91.8687493932268,
+        "threshold": 0.19588358918128657
+      },
+      {
+        "id": "PEER_YIELD",
+        "status": "HOLD",
+        "metric": null,
+        "threshold": 1.397,
+        "could_not_check": true
+      },
+      {
+        "id": "COPIED_SERIES",
+        "status": "PASS",
+        "metric": 0,
+        "threshold": 0
+      }
+    ],
+    "individual_checks": [
+      {
+        "id": "DATA_COMPLETENESS",
+        "status": "HOLD",
+        "metric": 0.9604614695340502,
+        "threshold": 0.95
+      },
+      {
+        "id": "DAYLIGHT_FLATLINE",
+        "status": "PASS",
+        "metric": 2,
+        "threshold": 6
+      },
+      {
+        "id": "REPEATED_DAYS",
+        "status": "HOLD",
+        "metric": 0,
+        "threshold": 0,
+        "could_not_check": true
+      },
+      {
+        "id": "NIGHT_OUTPUT",
+        "status": "HOLD",
+        "metric": 91.8687493932268,
+        "threshold": 0.19588358918128657
+      },
+      {
+        "id": "PEER_YIELD",
+        "status": "HOLD",
+        "metric": null,
+        "threshold": 1.397,
+        "could_not_check": true
+      },
+      {
+        "id": "COPIED_SERIES",
+        "status": "HOLD",
+        "metric": 0,
+        "threshold": 0,
+        "could_not_check": true
+      }
+    ],
+    "source_timestamp_rows": 8769,
+    "expected": 8928,
+    "absent_timestamp_count": 159,
+    "source_values_and_timestamps_verified": 8769,
+    "availability_share": 0.9821908602150538,
+    "usable_nonnegative_count": 8575,
+    "negative_cell_count": 194,
+    "bad_or_placeholder_count": 0,
+    "negative_min_kw": -4.165,
+    "negative_max_kw": -0.01,
+    "negative_examples": [
+      {
+        "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14694/year=2017/14694_ac_20170101_20171231_corrected.csv",
+        "sha256": "37e6f441c18a064faf8559c653b93ae0acfcdee5d0b183fbd4140fb0d77043fa",
+        "source_line": 33915,
+        "mapped_timestamp": "2017-05-01T02:25:00-07:00",
+        "column": "ac_power_inv_31111"
+      },
+      {
+        "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14694/year=2017/14694_ac_20170101_20171231_corrected.csv",
+        "sha256": "37e6f441c18a064faf8559c653b93ae0acfcdee5d0b183fbd4140fb0d77043fa",
+        "source_line": 33916,
+        "mapped_timestamp": "2017-05-01T02:30:00-07:00",
+        "column": "ac_power_inv_31111"
+      }
+    ],
+    "bad_examples": [],
+    "missing_runs": [
+      {
+        "first_missing": "2017-05-13T15:15:00-07:00",
+        "last_missing": "2017-05-13T15:15:00-07:00",
+        "missing_count": 1,
+        "before": {
+          "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14694/year=2017/14694_ac_20170101_20171231_corrected.csv",
+          "sha256": "37e6f441c18a064faf8559c653b93ae0acfcdee5d0b183fbd4140fb0d77043fa",
+          "source_line": 37524,
+          "mapped_timestamp": "2017-05-13T15:10:00-07:00",
+          "column": "ac_power_inv_31111"
+        },
+        "after": {
+          "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14694/year=2017/14694_ac_20170101_20171231_corrected.csv",
+          "sha256": "37e6f441c18a064faf8559c653b93ae0acfcdee5d0b183fbd4140fb0d77043fa",
+          "source_line": 37525,
+          "mapped_timestamp": "2017-05-13T15:20:00-07:00",
+          "column": "ac_power_inv_31111"
+        }
+      },
+      {
+        "first_missing": "2017-05-13T15:40:00-07:00",
+        "last_missing": "2017-05-13T15:40:00-07:00",
+        "missing_count": 1,
+        "before": {
+          "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14694/year=2017/14694_ac_20170101_20171231_corrected.csv",
+          "sha256": "37e6f441c18a064faf8559c653b93ae0acfcdee5d0b183fbd4140fb0d77043fa",
+          "source_line": 37528,
+          "mapped_timestamp": "2017-05-13T15:35:00-07:00",
+          "column": "ac_power_inv_31111"
+        },
+        "after": {
+          "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14694/year=2017/14694_ac_20170101_20171231_corrected.csv",
+          "sha256": "37e6f441c18a064faf8559c653b93ae0acfcdee5d0b183fbd4140fb0d77043fa",
+          "source_line": 37529,
+          "mapped_timestamp": "2017-05-13T15:45:00-07:00",
+          "column": "ac_power_inv_31111"
+        }
+      },
+      {
+        "first_missing": "2017-05-13T16:15:00-07:00",
+        "last_missing": "2017-05-13T16:25:00-07:00",
+        "missing_count": 3,
+        "before": {
+          "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14694/year=2017/14694_ac_20170101_20171231_corrected.csv",
+          "sha256": "37e6f441c18a064faf8559c653b93ae0acfcdee5d0b183fbd4140fb0d77043fa",
+          "source_line": 37534,
+          "mapped_timestamp": "2017-05-13T16:10:00-07:00",
+          "column": "ac_power_inv_31111"
+        },
+        "after": {
+          "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14694/year=2017/14694_ac_20170101_20171231_corrected.csv",
+          "sha256": "37e6f441c18a064faf8559c653b93ae0acfcdee5d0b183fbd4140fb0d77043fa",
+          "source_line": 37535,
+          "mapped_timestamp": "2017-05-13T16:30:00-07:00",
+          "column": "ac_power_inv_31111"
+        }
+      }
+    ],
+    "missing_run_count": 67,
+    "dark_diagnostics": [
+      {
+        "timestamp_shift_hours": 0,
+        "method": "independent fractional-year NOAA approximation, all three interval points below -6 degrees",
+        "dark_intervals": 3312,
+        "negative_dark_intervals": 191,
+        "positive_dark_kwh": 32605.074202500004,
+        "signed_dark_kwh": 32566.559619166677,
+        "largest_positive_dark_references": [
+          {
+            "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14694/year=2017/14694_ac_20170101_20171231_corrected.csv",
+            "sha256": "37e6f441c18a064faf8559c653b93ae0acfcdee5d0b183fbd4140fb0d77043fa",
+            "source_line": 35862,
+            "mapped_timestamp": "2017-05-07T20:40:00-07:00",
+            "column": "ac_power_inv_31111"
+          },
+          {
+            "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14694/year=2017/14694_ac_20170101_20171231_corrected.csv",
+            "sha256": "37e6f441c18a064faf8559c653b93ae0acfcdee5d0b183fbd4140fb0d77043fa",
+            "source_line": 41241,
+            "mapped_timestamp": "2017-05-26T21:30:00-07:00",
+            "column": "ac_power_inv_31111"
+          }
+        ]
+      },
+      {
+        "timestamp_shift_hours": -7,
+        "method": "independent fractional-year NOAA approximation, all three interval points below -6 degrees",
+        "dark_intervals": 3390,
+        "negative_dark_intervals": 0,
+        "positive_dark_kwh": 0,
+        "signed_dark_kwh": 0.0,
+        "largest_positive_dark_references": []
+      }
+    ],
+    "maximum_kw": 472.60519,
+    "daily_observed_nonnegative_kwh_range": [
+      785.052500833333,
+      2918.8375783333327
+    ],
+    "source_row_lineage_sha256": "b09cca855732917e45af3d0eba75774a786219948194e2c0b245c53abb92beef"
+  },
+  {
+    "system_id": 14697,
+    "family": "pvdb",
+    "month": "2017-05",
+    "verdict": "true problem",
+    "verdict_scope": "Real source gaps/unusable observations for a nonnegative generation claim; not proof of a physical fault",
+    "fleet_checks": [
+      {
+        "id": "DATA_COMPLETENESS",
+        "status": "HOLD",
+        "metric": 0.9624775985663082,
+        "threshold": 0.95
+      },
+      {
+        "id": "DAYLIGHT_FLATLINE",
+        "status": "PASS",
+        "metric": 1,
+        "threshold": 6
+      },
+      {
+        "id": "REPEATED_DAYS",
+        "status": "HOLD",
+        "metric": 0,
+        "threshold": 0,
+        "could_not_check": true
+      },
+      {
+        "id": "NIGHT_OUTPUT",
+        "status": "HOLD",
+        "metric": 84.44023347683816,
+        "threshold": 0.1962947733918129
+      },
+      {
+        "id": "PEER_YIELD",
+        "status": "HOLD",
+        "metric": null,
+        "threshold": 1.397,
+        "could_not_check": true
+      },
+      {
+        "id": "COPIED_SERIES",
+        "status": "PASS",
+        "metric": 0,
+        "threshold": 0
+      }
+    ],
+    "individual_checks": [
+      {
+        "id": "DATA_COMPLETENESS",
+        "status": "HOLD",
+        "metric": 0.9624775985663082,
+        "threshold": 0.95
+      },
+      {
+        "id": "DAYLIGHT_FLATLINE",
+        "status": "PASS",
+        "metric": 1,
+        "threshold": 6
+      },
+      {
+        "id": "REPEATED_DAYS",
+        "status": "HOLD",
+        "metric": 0,
+        "threshold": 0,
+        "could_not_check": true
+      },
+      {
+        "id": "NIGHT_OUTPUT",
+        "status": "HOLD",
+        "metric": 84.44023347683816,
+        "threshold": 0.1962947733918129
+      },
+      {
+        "id": "PEER_YIELD",
+        "status": "HOLD",
+        "metric": null,
+        "threshold": 1.397,
+        "could_not_check": true
+      },
+      {
+        "id": "COPIED_SERIES",
+        "status": "HOLD",
+        "metric": 0,
+        "threshold": 0,
+        "could_not_check": true
+      }
+    ],
+    "source_timestamp_rows": 8765,
+    "expected": 8928,
+    "absent_timestamp_count": 163,
+    "source_values_and_timestamps_verified": 8765,
+    "availability_share": 0.9817428315412187,
+    "usable_nonnegative_count": 8593,
+    "negative_cell_count": 172,
+    "bad_or_placeholder_count": 0,
+    "negative_min_kw": -3.94,
+    "negative_max_kw": -0.05,
+    "negative_examples": [
+      {
+        "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14697/year=2017/14697_ac_20170101_20171231_corrected.csv",
+        "sha256": "a52fc104461f26d31757219679c771e71a2a1c3e2c591ee424363ac4a0a628c3",
+        "source_line": 22078,
+        "mapped_timestamp": "2017-05-01T02:25:00-07:00",
+        "column": "ac_power_inv_31116"
+      },
+      {
+        "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14697/year=2017/14697_ac_20170101_20171231_corrected.csv",
+        "sha256": "a52fc104461f26d31757219679c771e71a2a1c3e2c591ee424363ac4a0a628c3",
+        "source_line": 22079,
+        "mapped_timestamp": "2017-05-01T02:30:00-07:00",
+        "column": "ac_power_inv_31116"
+      }
+    ],
+    "bad_examples": [],
+    "missing_runs": [
+      {
+        "first_missing": "2017-05-13T15:15:00-07:00",
+        "last_missing": "2017-05-13T15:20:00-07:00",
+        "missing_count": 2,
+        "before": {
+          "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14697/year=2017/14697_ac_20170101_20171231_corrected.csv",
+          "sha256": "a52fc104461f26d31757219679c771e71a2a1c3e2c591ee424363ac4a0a628c3",
+          "source_line": 25687,
+          "mapped_timestamp": "2017-05-13T15:10:00-07:00",
+          "column": "ac_power_inv_31116"
+        },
+        "after": {
+          "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14697/year=2017/14697_ac_20170101_20171231_corrected.csv",
+          "sha256": "a52fc104461f26d31757219679c771e71a2a1c3e2c591ee424363ac4a0a628c3",
+          "source_line": 25688,
+          "mapped_timestamp": "2017-05-13T15:25:00-07:00",
+          "column": "ac_power_inv_31116"
+        }
+      },
+      {
+        "first_missing": "2017-05-13T15:45:00-07:00",
+        "last_missing": "2017-05-13T15:45:00-07:00",
+        "missing_count": 1,
+        "before": {
+          "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14697/year=2017/14697_ac_20170101_20171231_corrected.csv",
+          "sha256": "a52fc104461f26d31757219679c771e71a2a1c3e2c591ee424363ac4a0a628c3",
+          "source_line": 25691,
+          "mapped_timestamp": "2017-05-13T15:40:00-07:00",
+          "column": "ac_power_inv_31116"
+        },
+        "after": {
+          "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14697/year=2017/14697_ac_20170101_20171231_corrected.csv",
+          "sha256": "a52fc104461f26d31757219679c771e71a2a1c3e2c591ee424363ac4a0a628c3",
+          "source_line": 25692,
+          "mapped_timestamp": "2017-05-13T15:50:00-07:00",
+          "column": "ac_power_inv_31116"
+        }
+      },
+      {
+        "first_missing": "2017-05-13T16:00:00-07:00",
+        "last_missing": "2017-05-13T16:00:00-07:00",
+        "missing_count": 1,
+        "before": {
+          "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14697/year=2017/14697_ac_20170101_20171231_corrected.csv",
+          "sha256": "a52fc104461f26d31757219679c771e71a2a1c3e2c591ee424363ac4a0a628c3",
+          "source_line": 25693,
+          "mapped_timestamp": "2017-05-13T15:55:00-07:00",
+          "column": "ac_power_inv_31116"
+        },
+        "after": {
+          "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14697/year=2017/14697_ac_20170101_20171231_corrected.csv",
+          "sha256": "a52fc104461f26d31757219679c771e71a2a1c3e2c591ee424363ac4a0a628c3",
+          "source_line": 25694,
+          "mapped_timestamp": "2017-05-13T16:05:00-07:00",
+          "column": "ac_power_inv_31116"
+        }
+      }
+    ],
+    "missing_run_count": 80,
+    "dark_diagnostics": [
+      {
+        "timestamp_shift_hours": 0,
+        "method": "independent fractional-year NOAA approximation, all three interval points below -6 degrees",
+        "dark_intervals": 3307,
+        "negative_dark_intervals": 171,
+        "positive_dark_kwh": 38693.87517916679,
+        "signed_dark_kwh": 38661.558512500094,
+        "largest_positive_dark_references": [
+          {
+            "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14697/year=2017/14697_ac_20170101_20171231_corrected.csv",
+            "sha256": "a52fc104461f26d31757219679c771e71a2a1c3e2c591ee424363ac4a0a628c3",
+            "source_line": 24595,
+            "mapped_timestamp": "2017-05-09T20:10:00-07:00",
+            "column": "ac_power_inv_31116"
+          },
+          {
+            "url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=14697/year=2017/14697_ac_20170101_20171231_corrected.csv",
+            "sha256": "a52fc104461f26d31757219679c771e71a2a1c3e2c591ee424363ac4a0a628c3",
+            "source_line": 24031,
+            "mapped_timestamp": "2017-05-07T21:10:00-07:00",
+            "column": "ac_power_inv_31116"
+          }
+        ]
+      },
+      {
+        "timestamp_shift_hours": -7,
+        "method": "independent fractional-year NOAA approximation, all three interval points below -6 degrees",
+        "dark_intervals": 3390,
+        "negative_dark_intervals": 0,
+        "positive_dark_kwh": 0,
+        "signed_dark_kwh": 0.0,
+        "largest_positive_dark_references": []
+      }
+    ],
+    "maximum_kw": 501.185,
+    "daily_observed_nonnegative_kwh_range": [
+      1004.2400008333335,
+      3440.2978933333334
+    ],
+    "source_row_lineage_sha256": "f5664d2900e38cf0302d0daa82c46c43477d6719cc2ff62eba142369b8b15a3c"
+  }
+]

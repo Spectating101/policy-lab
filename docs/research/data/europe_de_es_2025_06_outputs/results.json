@@ -1,0 +1,69 @@
+{
+  "schema": "policylab.europe_market_comparison.v0.1",
+  "classification": {
+    "observed_market": "SOURCED_PUBLIC_MARKET_AGGREGATE",
+    "comparisons": "DESCRIPTIVE_DERIVED",
+    "financial_inference": "NOT_EVALUATED"
+  },
+  "period_start_inclusive_utc": "2025-06-01T00:00:00.000Z",
+  "period_end_exclusive_utc": "2025-07-01T00:00:00.000Z",
+  "synchronized_hours": 720,
+  "markets": {
+    "DE": {
+      "label": "Germany DE solar generation / Germany–Luxembourg DE-LU day-ahead",
+      "input_sha256": "ae6e2e2a6d5d2c6083eea0624f59facd93708eeb422f739ade6548a7ccc6b96b",
+      "observed": {
+        "hours": 720,
+        "start_utc": "2025-06-01T00:00:00.000Z",
+        "end_exclusive_utc": "2025-07-01T00:00:00.000Z",
+        "negative_price_hours": 141,
+        "negative_price_hour_share": 0.19583333,
+        "negative_price_hours_with_solar": 141,
+        "average_day_ahead_eur_mwh": 64.02752778,
+        "generation_weighted_solar_capture_eur_mwh": 20.06969366,
+        "solar_capture_to_average_ratio": 0.31345414,
+        "solar_generation_total_mwh": 10536192.99,
+        "solar_generation_share_in_negative_hours": 0.46940624
+      },
+      "composition": "German national solar photovoltaic production, as labeled SMARD 4068"
+    },
+    "ES": {
+      "label": "Spain OMIE ES day-ahead / Energy-Charts ES aggregated solar",
+      "input_sha256": "b00f483ac23cf0dedab82836bd5c363ea8fc2a70816c054123908afc9bff0225",
+      "observed": {
+        "hours": 720,
+        "start_utc": "2025-06-01T00:00:00.000Z",
+        "end_exclusive_utc": "2025-07-01T00:00:00.000Z",
+        "negative_price_hours": 55,
+        "negative_price_hour_share": 0.07638889,
+        "negative_price_hours_with_solar": 55,
+        "average_day_ahead_eur_mwh": 72.80863889,
+        "generation_weighted_solar_capture_eur_mwh": 37.76479547,
+        "solar_capture_to_average_ratio": 0.51868564,
+        "solar_generation_total_mwh": 6351632,
+        "solar_generation_share_in_negative_hours": 0.14285824
+      },
+      "composition": "Fraunhofer Energy-Charts solar aggregate; not independently shown PV-only"
+    }
+  },
+  "synchronized_price_descriptives": {
+    "pearson_hourly_day_ahead_price": 0.68628943,
+    "both_negative_price_hours": 45,
+    "germany_only_negative_hours": 96,
+    "spain_only_negative_hours": 10,
+    "neither_negative_hours": 569,
+    "same_negative_price_sign_hours": 614
+  },
+  "provenance": {
+    "germany_manifest_schema": "policylab.smard_snapshot.v0.1",
+    "spain_manifest_schema": "policylab.spain_market_snapshot.v0.1",
+    "spanish_price_source": "OMIE historical MARGINALPDBC day-ahead ES column",
+    "spanish_generation_source": "Fraunhofer ISE Energy-Charts v2/public_power Spain solar, 15-minute MW integrated to hourly MWh"
+  },
+  "non_claims": [
+    "No apples-to-apples photovoltaic-specific capture comparison because ES uses general solar aggregate and DE uses PV",
+    "No causal identification of energy policies, tariffs or market-design effects",
+    "No investment rank, asset profitability, plant-level realization, or annual inference",
+    "No physical evidence assurance upgrade or monetary performance evidence"
+  ]
+}

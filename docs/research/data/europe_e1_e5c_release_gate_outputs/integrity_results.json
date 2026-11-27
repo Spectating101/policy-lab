@@ -1,0 +1,261 @@
+{
+  "schema": "policylab.europe_e1_e5c_integrity_gate.v0.1",
+  "source_scope": "COMMITTED_INPUTS_AND_DETERMINISTIC_MODEL_REPLAY_NOT_INDEPENDENT_PRIMARY_DOCUMENT_CERTIFICATION",
+  "stage_ids": [
+    "E1",
+    "E2",
+    "E3",
+    "E4a",
+    "E4b",
+    "E5a",
+    "E5b",
+    "E5c"
+  ],
+  "source_snapshot_hashes": {
+    "june": {
+      "rows": 720,
+      "hash": "ae6e2e2a6d5d2c6083eea0624f59facd93708eeb422f739ade6548a7ccc6b96b"
+    },
+    "annual": {
+      "rows": 8760,
+      "hash": "0909f90dde2c09afe9285e89cfec5eb43c18f853ee83ab5e0a2356c8c94cf3b6"
+    },
+    "spain": {
+      "rows": 720,
+      "hash": "b00f483ac23cf0dedab82836bd5c363ea8fc2a70816c054123908afc9bff0225"
+    },
+    "opsd": {
+      "rows": 8730,
+      "hash": "716ccb416f03578bd184737788bf90b25b352386df83e9d6823f6f042c647bef"
+    }
+  },
+  "cross_case_checks": {
+    "passed": 12,
+    "total": 12,
+    "checks": [
+      "Source snapshots have 720 June, 8760 calendar-year, 720 Spanish and 8730 OPSD measured-derived hours",
+      "E1 June and E2 Germany are identical observed hourly-market metrics",
+      "E1 entire June UTC observation set matches June subset of annual Germany without changing time zones",
+      "E3, E4a, E4b and E5a all replay identical 2025 German annual price snapshot",
+      "E4b OPSD measured 2016 series distinct from synthetic 2025 price series",
+      "E3 year-one merchant PV scenario and E5a merchant settlement use same shaped solar asset",
+      "E4a battery is grid-charged fixed-load service and cannot be added to E3 solar-only investment return",
+      "E5a CfD and PPA are hypothetical transfers and hourly ledger has all expected rows",
+      "E5b observed 2025 OMIE settlement amounts exactly match E5c annual operator accounting",
+      "E5b Spain 2021 awards cannot be passed off as 2025 operational eligible generation",
+      "E5c fiscal and technical payment categories have mathematically consistent units but different accounting scope",
+      "E5c Spain actual REER cost allocation is divided by purchasers’ demand, not generators’ energy"
+    ]
+  },
+  "june_within_year": {
+    "hours": 720,
+    "result": "IDENTICAL_EXACT_HOURLY_VALUES"
+  },
+  "replay": {
+    "performed": true,
+    "stages": 8,
+    "files": 17,
+    "matched": [
+      {
+        "stage": "E1",
+        "file": "docs/research/data/smard_de_2025_06_outputs/report.md",
+        "sha256": "6b8b03fc4965a66da559a5b83f9faa98683516e85cc607f62b1d583b6cbac72e",
+        "bytes": 3064
+      },
+      {
+        "stage": "E1",
+        "file": "docs/research/data/smard_de_2025_06_outputs/results.json",
+        "sha256": "d67d0294db109a3732ef86f1ccd7076f97e215a4f22195d9c9634a8114b8438b",
+        "bytes": 4602
+      },
+      {
+        "stage": "E2",
+        "file": "docs/research/data/europe_de_es_2025_06_outputs/report.md",
+        "sha256": "59795ed323fae2cf9e39aadbdf231f13bd2aacf5628644cd75a8613ce4f02646",
+        "bytes": 2568
+      },
+      {
+        "stage": "E2",
+        "file": "docs/research/data/europe_de_es_2025_06_outputs/results.json",
+        "sha256": "5460008e6b845528ec029bb18457a561cf18bcbbe9e9e1b7d23328c5cd9b519a",
+        "bytes": 3161
+      },
+      {
+        "stage": "E3",
+        "file": "docs/research/data/europe_de_2025_e3_outputs/finance_report.md",
+        "sha256": "7550d00e88fcfb36da895bec83bf8c0625127ad81fb3589e83e5c95f5a04adc0",
+        "bytes": 5899
+      },
+      {
+        "stage": "E3",
+        "file": "docs/research/data/europe_de_2025_e3_outputs/finance_results.json",
+        "sha256": "f9c92e790318a0a36a2c7517b6e82a31fac0111d8f8d157960f7f603639e926c",
+        "bytes": 36234
+      },
+      {
+        "stage": "E4a",
+        "file": "docs/research/data/europe_de_2025_e4a_outputs/flexibility_report.md",
+        "sha256": "0af106258695acbc0aba067508256b75cbde9cbad70bdfb2485ac3864d3b3cfe",
+        "bytes": 6520
+      },
+      {
+        "stage": "E4a",
+        "file": "docs/research/data/europe_de_2025_e4a_outputs/flexibility_results.json",
+        "sha256": "70adb757303ea2ec56e92bebc40628ddd190977046aac7f70f9cbb2599ed07de",
+        "bytes": 912965
+      },
+      {
+        "stage": "E4b",
+        "file": "docs/research/data/europe_de_2016_measured_shape_2025_e4b_outputs/industrial_flex_report.md",
+        "sha256": "e84f2f40f215be02f4f1bbf37fb3367a4fb702d1e4f4d96f2af797eb3534df8d",
+        "bytes": 6948
+      },
+      {
+        "stage": "E4b",
+        "file": "docs/research/data/europe_de_2016_measured_shape_2025_e4b_outputs/industrial_flex_results.json",
+        "sha256": "7288367adfb80c70bb6ab776e4637575aac10a600ba9e4194c9d698497985b69",
+        "bytes": 3746449
+      },
+      {
+        "stage": "E5a",
+        "file": "docs/research/data/europe_de_2025_e5a_policy_incidence_outputs/incidence_hourly_ledger.csv",
+        "sha256": "af8939a6c223ca44019f8ccbf823fab0cf3e996889a4a6276ca2a10ddac93296",
+        "bytes": 5393650
+      },
+      {
+        "stage": "E5a",
+        "file": "docs/research/data/europe_de_2025_e5a_policy_incidence_outputs/incidence_report.md",
+        "sha256": "a82d15ecba0a4c18de707e2ab619a949e249ebeeec7200585f4fb7b72e416928",
+        "bytes": 7086
+      },
+      {
+        "stage": "E5a",
+        "file": "docs/research/data/europe_de_2025_e5a_policy_incidence_outputs/incidence_results.json",
+        "sha256": "7e068d9782124ab634c330e4fd6552c2fe9e6c2c97c63a1e57741597ca480490",
+        "bytes": 25337
+      },
+      {
+        "stage": "E5b",
+        "file": "docs/research/data/europe_policy_real_auctions_e5b_outputs/e5b_real_auctions_report.md",
+        "sha256": "afa61ed82d2fa27bd4760c4accb4113fff3df468010e701ca83bc2dba1c6c684",
+        "bytes": 7717
+      },
+      {
+        "stage": "E5b",
+        "file": "docs/research/data/europe_policy_real_auctions_e5b_outputs/e5b_verified_evidence_summary.json",
+        "sha256": "6b59773e402c1839627ef910030970aa22ecb0ca27159139f65c975d15710911",
+        "bytes": 5461
+      },
+      {
+        "stage": "E5c",
+        "file": "docs/research/data/europe_policy_actual_settlement_2025_e5c_outputs/e5c_account_reconciliation.json",
+        "sha256": "d8845a33d2eae25ef993540a542d3ede6882c165f95596feb142cc9438cb8130",
+        "bytes": 6970
+      },
+      {
+        "stage": "E5c",
+        "file": "docs/research/data/europe_policy_actual_settlement_2025_e5c_outputs/e5c_actual_settlement_report.md",
+        "sha256": "7cd519e824b8160e7ede4b0db8239485c65d4726d798a946387f532c16b5b49a",
+        "bytes": 8609
+      }
+    ]
+  },
+  "gates": [
+    {
+      "gate": "G1 source and coverage SHA-256",
+      "status": "PASS",
+      "notes": "All eight pinned research stages have corresponding frozen inputs; raw publisher legal/source authentication remains separate"
+    },
+    {
+      "gate": "G2 cross-case integrity",
+      "status": "PASS",
+      "notes": "Shares German price dataset, validates unit denominators, requires modeled claim labels and consistent observed OMIE figures"
+    },
+    {
+      "gate": "G3 independent output regeneration",
+      "status": "PASS",
+      "notes": "All eight scripts replay locally into isolated temporary directories and byte-match frozen CSV/JSON/Markdown"
+    },
+    {
+      "gate": "G4 actual reported payment categories",
+      "status": "QUALIFIED",
+      "notes": "Germany TSO PDF source totals; Spain OMIE 2025 source monthly table visually rechecked against official PDF page 37 on 20 Oct 2026; independent external review still required"
+    },
+    {
+      "gate": "G5 site-specific investor viability",
+      "status": "BLOCKED",
+      "notes": "No actual project cash-flow metering, 25-year price forecast, CAPEX, lender DSCR or bankable PPA"
+    },
+    {
+      "gate": "G6 final consumer/taxpayer cost incidence",
+      "status": "BLOCKED",
+      "notes": "No purchasing-unit to retail pass-through, household income or full public fiscal reconciliation"
+    },
+    {
+      "gate": "G7 causal societal welfare",
+      "status": "BLOCKED",
+      "notes": "No counterfactual market clearing, grid, emissions, induced investment or distributional analysis"
+    },
+    {
+      "gate": "G8 external CI/review/licensing",
+      "status": "UNVERIFIED",
+      "notes": "GitHub Actions cloud CI and independent code/data-licensing audit not established"
+    }
+  ],
+  "classifications": [
+    {
+      "stage": "E1",
+      "observed": "Observed German June spot price and PV system output",
+      "limits": "PV+storage and project values modeled"
+    },
+    {
+      "stage": "E2",
+      "observed": "Observed German/Spanish June spot and aggregate solar",
+      "limits": "PV-versus-aggregate-solar technology comparability unverified"
+    },
+    {
+      "stage": "E3",
+      "observed": "Observed German full-2025 spot and system PV",
+      "limits": "System max-normalized PV is not site yield; 25-year repeated-market finance is illustrative"
+    },
+    {
+      "stage": "E4a",
+      "observed": "Observed German 2025 wholesale prices",
+      "limits": "Synthetic 1 MWh/day task and hindsight battery/flex dispatch are not observed customer savings"
+    },
+    {
+      "stage": "E4b",
+      "observed": "Observed German 2016 OPSD equipment submeter data",
+      "limits": "2016 shapes transplanted onto 2025 prices; process controllability and tariffs hypothetical"
+    },
+    {
+      "stage": "E5a",
+      "observed": "Observed German market inputs",
+      "limits": "CfD and PPA terms, public cash and household recipient allocations modeled"
+    },
+    {
+      "stage": "E5b",
+      "observed": "Official DE/ES auction awards and actual OMIE 2025 annual settlement",
+      "limits": "Award vintages mismatched; no contemporaneous comparable investment outcome"
+    },
+    {
+      "stage": "E5c",
+      "observed": "Actual German 2025 EEG payment categories and Spain REER 2025 monthly settlements",
+      "limits": "Financing recipients and denominators differ; no customer bills; monthly PDF manually transcribed"
+    }
+  ],
+  "release_decision": "INTERNAL_RESEARCH_REPLAY_PASS_WITH_SEMANTIC_AND_SOURCE_REVIEW_BLOCKERS",
+  "visual_primary_source_review": {
+    "source": "OMIE Informe anual 2025, section 4.5, PDF page 37, printed page 35",
+    "url": "https://www.omie.es/sites/default/files/2026-03/informe-anual-2025_2.pdf",
+    "review_date": "2026-10-20",
+    "reviewed_months": 10,
+    "monthly_cells": "source printed table reviewed for settled energy, eligibility/exemption, receipts, acquiring allocation, demand denominators and unit cost",
+    "outcome": "VISUAL_SOURCE_TABLE_MATCHES_E5C_REGISTERED_MONTHS_AND_ANNUAL_TOTAL",
+    "authority": "ASSISTANT_INTERNAL_VISUAL_CROSSCHECK_NOT_EXTERNAL_INDEPENDENT_AUDIT",
+    "remaining_limitation": "Independent human/source review and Germany XLSX cell-by-cell comparison not yet performed"
+  },
+  "investment_recommendation_authorized": false,
+  "policy_causal_claim_authorized": false,
+  "merge_main_authorized": false
+}

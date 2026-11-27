@@ -1,0 +1,20 @@
+{
+  "_note": "Fictional. A licensed renewable retailer that buys the generation of SYNTH-03 to SYNTH-06 under delivery contracts for 1-4 June 2026, and so stands ready to redeem the SPK minted from that energy for kWh it delivers. Three redemption requests arrive in order; the third names a retailer that does not exist.",
+  "retailers": [
+    {
+      "id": "demo-green-retailer-nsw",
+      "licence_reference": "fictional renewable electricity retail licence NSW-DEMO-01",
+      "delivery_contracts": [
+        { "site_key": "AU-NSW-SYNTH-03", "covers": "generation", "period_start": "2026-06-01T00:00:00+10:00", "period_end": "2026-06-05T00:00:00+10:00" },
+        { "site_key": "AU-NSW-SYNTH-04", "covers": "generation", "period_start": "2026-06-01T00:00:00+10:00", "period_end": "2026-06-05T00:00:00+10:00" },
+        { "site_key": "AU-NSW-SYNTH-05", "covers": "generation", "period_start": "2026-06-01T00:00:00+10:00", "period_end": "2026-06-05T00:00:00+10:00" },
+        { "site_key": "AU-NSW-SYNTH-06", "covers": "generation", "period_start": "2026-06-01T00:00:00+10:00", "period_end": "2026-06-05T00:00:00+10:00" }
+      ]
+    }
+  ],
+  "redemptions": [
+    { "request_id": "redeem-001", "retailer_id": "demo-green-retailer-nsw", "spk": 120, "holder_spk": 200 },
+    { "request_id": "redeem-002", "retailer_id": "demo-green-retailer-nsw", "spk": 150, "holder_spk": 150 },
+    { "request_id": "redeem-003", "retailer_id": "no-such-retailer", "spk": 10, "holder_spk": 10 }
+  ]
+}

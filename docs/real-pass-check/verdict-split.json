@@ -1,0 +1,1547 @@
+{
+  "schema": "policylab.verdict_split_check.v1",
+  "base_commit": "40f9435ad1ad2f2ea3f41c6f17b4c4eed3a9fcf0",
+  "input_verification": [
+    {
+      "path": "downloads/real-pass-check/prepared/2017-09/nist-fleet.csv",
+      "sha256": "84fd6e28757f75992be4855bd651bc2d1cede187c72daabd473a9620efdc63d4"
+    },
+    {
+      "path": "downloads/real-pass-check/prepared/2017-09/4901.csv",
+      "sha256": "63cc62957d1468f35d0bdc47185361585ae96ac352b0163c035bc599e2c739a6"
+    },
+    {
+      "path": "downloads/real-pass-check/prepared/2017-09/4901.lineage.json",
+      "sha256": "04394cd6483127eb3b66e73a0229c4e797aef42bf79baaeae94673868be29553"
+    },
+    {
+      "path": "downloads/real-pass-check/prepared/2017-09/4902.csv",
+      "sha256": "c6e205ddd82768592e752048b5571022c4137eb7d54bd004a333bb50c5faffb2"
+    },
+    {
+      "path": "downloads/real-pass-check/prepared/2017-09/4902.lineage.json",
+      "sha256": "fb7683a25fce5bd75e88839d59d8beb96bbe0f0a80615e5451d37a8d8999c5bd"
+    },
+    {
+      "path": "downloads/real-pass-check/prepared/2017-09/4903.csv",
+      "sha256": "8357aa9db58d28d6d141711401621e97ed0ce0a6451eb6f0ca53d67e321fe33f"
+    },
+    {
+      "path": "downloads/real-pass-check/prepared/2017-09/4903.lineage.json",
+      "sha256": "aa7932083eee1f1d01809086b203be4ac89bd91aecf8de530b800dae21192fbe"
+    },
+    {
+      "path": "downloads/real-pass-check/prepared/2023-10/bounty-fleet.csv",
+      "sha256": "2a92bd47c67435e245d634d8ebaf55a59daebf54faaf7a1386e181053b80d4cc"
+    },
+    {
+      "path": "downloads/real-pass-check/prepared/2023-10/2107.csv",
+      "sha256": "999e6c2bb2243209b42d51bd3458941bcf2a127d73a7e09e486632f3a5500905"
+    },
+    {
+      "path": "downloads/real-pass-check/prepared/2023-10/2107.lineage.json",
+      "sha256": "762fc62c50de34f3669ac26fedd688827b61ecd63a52d3fed9e4e9d21de7e192"
+    },
+    {
+      "path": "downloads/real-pass-check/prepared/2023-10/9068.csv",
+      "sha256": "1c433839c389176cf7ec47ff53c12737d5b4dccffa849cc28bbc6da7b8b37b37"
+    },
+    {
+      "path": "downloads/real-pass-check/prepared/2023-10/9068.lineage.json",
+      "sha256": "9de696fa0c0ba8f1f4031bf92d47bf65134015574a4b946b582b5db82c27f2c8"
+    },
+    {
+      "path": "downloads/real-pass-check/prepared/2022-10/sas-fleet.csv",
+      "sha256": "08f787b6c83f136002096ed210465c3293a1eafd87de08cb78865b1d2e235474"
+    },
+    {
+      "path": "downloads/real-pass-check/prepared/2022-10/14200.csv",
+      "sha256": "a6ed53f0d9182b9192d14c5c951dfcf32fea0c82e29fb62b244e0b11ed2ffa35"
+    },
+    {
+      "path": "downloads/real-pass-check/prepared/2022-10/14200.lineage.json",
+      "sha256": "e9791d3cedcda7837901847e8d6593b79ee778257a33416cd26fde70f9b4bb82"
+    },
+    {
+      "path": "downloads/real-pass-check/prepared/2022-10/14201.csv",
+      "sha256": "cb174dc971fa90e1d63a11f42ac56d51a1a7b8fe91d1bcc4c77bbe1107ad48fd"
+    },
+    {
+      "path": "downloads/real-pass-check/prepared/2022-10/14201.lineage.json",
+      "sha256": "5afd9e6865b835bba8f2edafb8dc214027bfed6e88e3c82014020d63739ba42f"
+    },
+    {
+      "path": "downloads/real-pass-check/prepared/2017-05/pvdb-fleet.csv",
+      "sha256": "1b67b9239c05973b59454d60d0b6081ab2d7b508318b7f4ba2c82cb345c963cb"
+    },
+    {
+      "path": "downloads/real-pass-check/prepared/2017-05/14596.csv",
+      "sha256": "0d7a670314b7b48dd9f9b533e97288edf369c2cd1057ede060c6b40eba418df4"
+    },
+    {
+      "path": "downloads/real-pass-check/prepared/2017-05/14596.lineage.json",
+      "sha256": "e0e586b37b066e0427428011c6dd5d6f175daad6914965619f64d8ddb7a95d18"
+    },
+    {
+      "path": "downloads/real-pass-check/prepared/2017-05/14598.csv",
+      "sha256": "afb1c36d028ab7b00aaa8c4421130cdf49d8835db3f207972329488cfcc33438"
+    },
+    {
+      "path": "downloads/real-pass-check/prepared/2017-05/14598.lineage.json",
+      "sha256": "cb8542b1d7a6611cfb459a34c55d8a8fded30e2c7971cea3528d8ad31a88f6b5"
+    },
+    {
+      "path": "downloads/real-pass-check/prepared/2017-05/14602.csv",
+      "sha256": "e5cc6f30dc3569cbad0c87976f4e61a4e17c5b491430fd534f2ba92f4c10d9e6"
+    },
+    {
+      "path": "downloads/real-pass-check/prepared/2017-05/14602.lineage.json",
+      "sha256": "303385b623532ee95563b39c9e164e7e412432f5d9ee1d21d13c249f0ff878c4"
+    },
+    {
+      "path": "downloads/real-pass-check/prepared/2017-05/14694.csv",
+      "sha256": "ff7b16216f768805148a6dfffe7639524ac149d18a8fabaf3b91c4c6d6cb832f"
+    },
+    {
+      "path": "downloads/real-pass-check/prepared/2017-05/14694.lineage.json",
+      "sha256": "b09cca855732917e45af3d0eba75774a786219948194e2c0b245c53abb92beef"
+    },
+    {
+      "path": "downloads/real-pass-check/prepared/2017-05/14697.csv",
+      "sha256": "efe97414b308a667347b3bf3df842b6b56d726412d8492fa0ebca1d5762353c6"
+    },
+    {
+      "path": "downloads/real-pass-check/prepared/2017-05/14697.lineage.json",
+      "sha256": "f5664d2900e38cf0302d0daa82c46c43477d6719cc2ff62eba142369b8b15a3c"
+    }
+  ],
+  "runs": [
+    {
+      "family": "nist",
+      "scope": "fleet",
+      "input": "downloads/real-pass-check/prepared/2017-09/nist-fleet.csv",
+      "input_sha256": "84fd6e28757f75992be4855bd651bc2d1cede187c72daabd473a9620efdc63d4",
+      "exit_before": 2,
+      "exit_after": 2,
+      "sites": [
+        {
+          "site_id": "PVDAQ-4901",
+          "overall_before": "HOLD",
+          "overall_after": "HOLD",
+          "total_kwh": 26938.183,
+          "data_checks": {
+            "status": "findings",
+            "passed": 4,
+            "run": 5,
+            "total": 5,
+            "finding_count": 1,
+            "unavailable_checks": []
+          },
+          "peer_comparison": {
+            "status": "not_possible",
+            "neighbours": 2,
+            "required": 10
+          },
+          "evidence": {
+            "status": "insufficient",
+            "unavailable_checks": [
+              "PEER_YIELD"
+            ]
+          },
+          "findings_before": 1,
+          "findings_after": 1,
+          "flatline_before": {
+            "id": "DAYLIGHT_FLATLINE",
+            "status": "PASS",
+            "metric": 4,
+            "threshold": 6
+          },
+          "flatline_after": {
+            "id": "DAYLIGHT_FLATLINE",
+            "status": "PASS",
+            "metric": 4,
+            "threshold": 6
+          },
+          "changed_checks": [],
+          "added_findings": [],
+          "removed_findings": [],
+          "added_reasons": [],
+          "removed_reasons": [],
+          "completeness_requirement_added": "Any missing interval inside the screening period holds the site, even above the minimum share. Regular spacing and full period coverage are required."
+        },
+        {
+          "site_id": "PVDAQ-4902",
+          "overall_before": "HOLD",
+          "overall_after": "HOLD",
+          "total_kwh": 34706.743,
+          "data_checks": {
+            "status": "findings",
+            "passed": 4,
+            "run": 5,
+            "total": 5,
+            "finding_count": 2,
+            "unavailable_checks": []
+          },
+          "peer_comparison": {
+            "status": "not_possible",
+            "neighbours": 2,
+            "required": 10
+          },
+          "evidence": {
+            "status": "insufficient",
+            "unavailable_checks": [
+              "PEER_YIELD"
+            ]
+          },
+          "findings_before": 2,
+          "findings_after": 2,
+          "flatline_before": {
+            "id": "DAYLIGHT_FLATLINE",
+            "status": "PASS",
+            "metric": 4,
+            "threshold": 6
+          },
+          "flatline_after": {
+            "id": "DAYLIGHT_FLATLINE",
+            "status": "PASS",
+            "metric": 4,
+            "threshold": 6
+          },
+          "changed_checks": [],
+          "added_findings": [],
+          "removed_findings": [],
+          "added_reasons": [],
+          "removed_reasons": [],
+          "completeness_requirement_added": "Any missing interval inside the screening period holds the site, even above the minimum share. Regular spacing and full period coverage are required."
+        },
+        {
+          "site_id": "PVDAQ-4903",
+          "overall_before": "HOLD",
+          "overall_after": "HOLD",
+          "total_kwh": 8011.806,
+          "data_checks": {
+            "status": "findings",
+            "passed": 2,
+            "run": 3,
+            "total": 5,
+            "finding_count": 2,
+            "unavailable_checks": [
+              "REPEATED_DAYS",
+              "NIGHT_OUTPUT"
+            ]
+          },
+          "peer_comparison": {
+            "status": "not_possible",
+            "neighbours": 2,
+            "required": 10
+          },
+          "evidence": {
+            "status": "insufficient",
+            "unavailable_checks": [
+              "REPEATED_DAYS",
+              "NIGHT_OUTPUT",
+              "PEER_YIELD"
+            ]
+          },
+          "findings_before": 3,
+          "findings_after": 2,
+          "flatline_before": {
+            "id": "DAYLIGHT_FLATLINE",
+            "status": "HOLD",
+            "metric": 10,
+            "threshold": 6
+          },
+          "flatline_after": {
+            "id": "DAYLIGHT_FLATLINE",
+            "status": "PASS",
+            "metric": 3,
+            "threshold": 6
+          },
+          "changed_checks": [
+            {
+              "id": "DAYLIGHT_FLATLINE",
+              "before": {
+                "id": "DAYLIGHT_FLATLINE",
+                "status": "HOLD",
+                "metric": 10,
+                "threshold": 6
+              },
+              "after": {
+                "id": "DAYLIGHT_FLATLINE",
+                "status": "PASS",
+                "metric": 3,
+                "threshold": 6
+              }
+            }
+          ],
+          "added_findings": [],
+          "removed_findings": [
+            "DAYLIGHT_FLATLINE: 10 consecutive productive daytime readings have unchanged energy at 0.001 kWh precision. Check for a frozen sensor, export truncation or legitimate inverter clipping before relying on the file; this is not proof of fraud."
+          ],
+          "added_reasons": [],
+          "removed_reasons": [
+            "10 consecutive productive daytime readings have unchanged energy at 0.001 kWh precision. Check for a frozen sensor, export truncation or legitimate inverter clipping before relying on the file; this is not proof of fraud."
+          ],
+          "completeness_requirement_added": "Any missing interval inside the screening period holds the site, even above the minimum share. Regular spacing and full period coverage are required."
+        }
+      ]
+    },
+    {
+      "family": "nist",
+      "scope": "4901",
+      "input": "downloads/real-pass-check/prepared/2017-09/4901.csv",
+      "input_sha256": "63cc62957d1468f35d0bdc47185361585ae96ac352b0163c035bc599e2c739a6",
+      "exit_before": 2,
+      "exit_after": 2,
+      "sites": [
+        {
+          "site_id": "PVDAQ-4901",
+          "overall_before": "HOLD",
+          "overall_after": "HOLD",
+          "total_kwh": 26938.183,
+          "data_checks": {
+            "status": "findings",
+            "passed": 3,
+            "run": 4,
+            "total": 5,
+            "finding_count": 1,
+            "unavailable_checks": [
+              "COPIED_SERIES"
+            ]
+          },
+          "peer_comparison": {
+            "status": "not_possible",
+            "neighbours": 0,
+            "required": 10
+          },
+          "evidence": {
+            "status": "insufficient",
+            "unavailable_checks": [
+              "PEER_YIELD",
+              "COPIED_SERIES"
+            ]
+          },
+          "findings_before": 1,
+          "findings_after": 1,
+          "flatline_before": {
+            "id": "DAYLIGHT_FLATLINE",
+            "status": "PASS",
+            "metric": 4,
+            "threshold": 6
+          },
+          "flatline_after": {
+            "id": "DAYLIGHT_FLATLINE",
+            "status": "PASS",
+            "metric": 4,
+            "threshold": 6
+          },
+          "changed_checks": [],
+          "added_findings": [],
+          "removed_findings": [],
+          "added_reasons": [],
+          "removed_reasons": [],
+          "completeness_requirement_added": "Any missing interval inside the screening period holds the site, even above the minimum share. Regular spacing and full period coverage are required."
+        }
+      ]
+    },
+    {
+      "family": "nist",
+      "scope": "4902",
+      "input": "downloads/real-pass-check/prepared/2017-09/4902.csv",
+      "input_sha256": "c6e205ddd82768592e752048b5571022c4137eb7d54bd004a333bb50c5faffb2",
+      "exit_before": 2,
+      "exit_after": 2,
+      "sites": [
+        {
+          "site_id": "PVDAQ-4902",
+          "overall_before": "HOLD",
+          "overall_after": "HOLD",
+          "total_kwh": 34706.743,
+          "data_checks": {
+            "status": "findings",
+            "passed": 3,
+            "run": 4,
+            "total": 5,
+            "finding_count": 2,
+            "unavailable_checks": [
+              "COPIED_SERIES"
+            ]
+          },
+          "peer_comparison": {
+            "status": "not_possible",
+            "neighbours": 0,
+            "required": 10
+          },
+          "evidence": {
+            "status": "insufficient",
+            "unavailable_checks": [
+              "PEER_YIELD",
+              "COPIED_SERIES"
+            ]
+          },
+          "findings_before": 2,
+          "findings_after": 2,
+          "flatline_before": {
+            "id": "DAYLIGHT_FLATLINE",
+            "status": "PASS",
+            "metric": 4,
+            "threshold": 6
+          },
+          "flatline_after": {
+            "id": "DAYLIGHT_FLATLINE",
+            "status": "PASS",
+            "metric": 4,
+            "threshold": 6
+          },
+          "changed_checks": [],
+          "added_findings": [],
+          "removed_findings": [],
+          "added_reasons": [],
+          "removed_reasons": [],
+          "completeness_requirement_added": "Any missing interval inside the screening period holds the site, even above the minimum share. Regular spacing and full period coverage are required."
+        }
+      ]
+    },
+    {
+      "family": "nist",
+      "scope": "4903",
+      "input": "downloads/real-pass-check/prepared/2017-09/4903.csv",
+      "input_sha256": "8357aa9db58d28d6d141711401621e97ed0ce0a6451eb6f0ca53d67e321fe33f",
+      "exit_before": 2,
+      "exit_after": 2,
+      "sites": [
+        {
+          "site_id": "PVDAQ-4903",
+          "overall_before": "HOLD",
+          "overall_after": "HOLD",
+          "total_kwh": 8011.806,
+          "data_checks": {
+            "status": "findings",
+            "passed": 1,
+            "run": 2,
+            "total": 5,
+            "finding_count": 2,
+            "unavailable_checks": [
+              "REPEATED_DAYS",
+              "NIGHT_OUTPUT",
+              "COPIED_SERIES"
+            ]
+          },
+          "peer_comparison": {
+            "status": "not_possible",
+            "neighbours": 0,
+            "required": 10
+          },
+          "evidence": {
+            "status": "insufficient",
+            "unavailable_checks": [
+              "REPEATED_DAYS",
+              "NIGHT_OUTPUT",
+              "PEER_YIELD",
+              "COPIED_SERIES"
+            ]
+          },
+          "findings_before": 3,
+          "findings_after": 2,
+          "flatline_before": {
+            "id": "DAYLIGHT_FLATLINE",
+            "status": "HOLD",
+            "metric": 10,
+            "threshold": 6
+          },
+          "flatline_after": {
+            "id": "DAYLIGHT_FLATLINE",
+            "status": "PASS",
+            "metric": 3,
+            "threshold": 6
+          },
+          "changed_checks": [
+            {
+              "id": "DAYLIGHT_FLATLINE",
+              "before": {
+                "id": "DAYLIGHT_FLATLINE",
+                "status": "HOLD",
+                "metric": 10,
+                "threshold": 6
+              },
+              "after": {
+                "id": "DAYLIGHT_FLATLINE",
+                "status": "PASS",
+                "metric": 3,
+                "threshold": 6
+              }
+            }
+          ],
+          "added_findings": [],
+          "removed_findings": [
+            "DAYLIGHT_FLATLINE: 10 consecutive productive daytime readings have unchanged energy at 0.001 kWh precision. Check for a frozen sensor, export truncation or legitimate inverter clipping before relying on the file; this is not proof of fraud."
+          ],
+          "added_reasons": [],
+          "removed_reasons": [
+            "10 consecutive productive daytime readings have unchanged energy at 0.001 kWh precision. Check for a frozen sensor, export truncation or legitimate inverter clipping before relying on the file; this is not proof of fraud."
+          ],
+          "completeness_requirement_added": "Any missing interval inside the screening period holds the site, even above the minimum share. Regular spacing and full period coverage are required."
+        }
+      ]
+    },
+    {
+      "family": "bounty",
+      "scope": "fleet",
+      "input": "downloads/real-pass-check/prepared/2023-10/bounty-fleet.csv",
+      "input_sha256": "2a92bd47c67435e245d634d8ebaf55a59daebf54faaf7a1386e181053b80d4cc",
+      "exit_before": 2,
+      "exit_after": 2,
+      "sites": [
+        {
+          "site_id": "PVDAQ-2107",
+          "overall_before": "HOLD",
+          "overall_after": "HOLD",
+          "total_kwh": 118036.96,
+          "data_checks": {
+            "status": "passed",
+            "passed": 5,
+            "run": 5,
+            "total": 5,
+            "finding_count": 0,
+            "unavailable_checks": []
+          },
+          "peer_comparison": {
+            "status": "not_possible",
+            "neighbours": 0,
+            "required": 10
+          },
+          "evidence": {
+            "status": "insufficient",
+            "unavailable_checks": [
+              "PEER_YIELD"
+            ]
+          },
+          "findings_before": 0,
+          "findings_after": 0,
+          "flatline_before": {
+            "id": "DAYLIGHT_FLATLINE",
+            "status": "PASS",
+            "metric": 3,
+            "threshold": 6
+          },
+          "flatline_after": {
+            "id": "DAYLIGHT_FLATLINE",
+            "status": "PASS",
+            "metric": 3,
+            "threshold": 6
+          },
+          "changed_checks": [],
+          "added_findings": [],
+          "removed_findings": [],
+          "added_reasons": [],
+          "removed_reasons": [],
+          "completeness_requirement_added": "Any missing interval inside the screening period holds the site, even above the minimum share. Regular spacing and full period coverage are required."
+        },
+        {
+          "site_id": "PVDAQ-9068",
+          "overall_before": "HOLD",
+          "overall_after": "HOLD",
+          "total_kwh": 521681.333,
+          "data_checks": {
+            "status": "findings",
+            "passed": 2,
+            "run": 4,
+            "total": 5,
+            "finding_count": 3,
+            "unavailable_checks": [
+              "REPEATED_DAYS"
+            ]
+          },
+          "peer_comparison": {
+            "status": "not_possible",
+            "neighbours": 0,
+            "required": 10
+          },
+          "evidence": {
+            "status": "insufficient",
+            "unavailable_checks": [
+              "REPEATED_DAYS",
+              "PEER_YIELD"
+            ]
+          },
+          "findings_before": 3,
+          "findings_after": 3,
+          "flatline_before": {
+            "id": "DAYLIGHT_FLATLINE",
+            "status": "PASS",
+            "metric": 2,
+            "threshold": 6
+          },
+          "flatline_after": {
+            "id": "DAYLIGHT_FLATLINE",
+            "status": "PASS",
+            "metric": 2,
+            "threshold": 6
+          },
+          "changed_checks": [],
+          "added_findings": [],
+          "removed_findings": [],
+          "added_reasons": [],
+          "removed_reasons": [],
+          "completeness_requirement_added": "Any missing interval inside the screening period holds the site, even above the minimum share. Regular spacing and full period coverage are required."
+        }
+      ]
+    },
+    {
+      "family": "bounty",
+      "scope": "2107",
+      "input": "downloads/real-pass-check/prepared/2023-10/2107.csv",
+      "input_sha256": "999e6c2bb2243209b42d51bd3458941bcf2a127d73a7e09e486632f3a5500905",
+      "exit_before": 2,
+      "exit_after": 2,
+      "sites": [
+        {
+          "site_id": "PVDAQ-2107",
+          "overall_before": "HOLD",
+          "overall_after": "HOLD",
+          "total_kwh": 118036.96,
+          "data_checks": {
+            "status": "incomplete",
+            "passed": 4,
+            "run": 4,
+            "total": 5,
+            "finding_count": 0,
+            "unavailable_checks": [
+              "COPIED_SERIES"
+            ]
+          },
+          "peer_comparison": {
+            "status": "not_possible",
+            "neighbours": 0,
+            "required": 10
+          },
+          "evidence": {
+            "status": "insufficient",
+            "unavailable_checks": [
+              "PEER_YIELD",
+              "COPIED_SERIES"
+            ]
+          },
+          "findings_before": 0,
+          "findings_after": 0,
+          "flatline_before": {
+            "id": "DAYLIGHT_FLATLINE",
+            "status": "PASS",
+            "metric": 3,
+            "threshold": 6
+          },
+          "flatline_after": {
+            "id": "DAYLIGHT_FLATLINE",
+            "status": "PASS",
+            "metric": 3,
+            "threshold": 6
+          },
+          "changed_checks": [],
+          "added_findings": [],
+          "removed_findings": [],
+          "added_reasons": [],
+          "removed_reasons": [],
+          "completeness_requirement_added": "Any missing interval inside the screening period holds the site, even above the minimum share. Regular spacing and full period coverage are required."
+        }
+      ]
+    },
+    {
+      "family": "bounty",
+      "scope": "9068",
+      "input": "downloads/real-pass-check/prepared/2023-10/9068.csv",
+      "input_sha256": "1c433839c389176cf7ec47ff53c12737d5b4dccffa849cc28bbc6da7b8b37b37",
+      "exit_before": 2,
+      "exit_after": 2,
+      "sites": [
+        {
+          "site_id": "PVDAQ-9068",
+          "overall_before": "HOLD",
+          "overall_after": "HOLD",
+          "total_kwh": 521681.333,
+          "data_checks": {
+            "status": "findings",
+            "passed": 1,
+            "run": 3,
+            "total": 5,
+            "finding_count": 3,
+            "unavailable_checks": [
+              "REPEATED_DAYS",
+              "COPIED_SERIES"
+            ]
+          },
+          "peer_comparison": {
+            "status": "not_possible",
+            "neighbours": 0,
+            "required": 10
+          },
+          "evidence": {
+            "status": "insufficient",
+            "unavailable_checks": [
+              "REPEATED_DAYS",
+              "PEER_YIELD",
+              "COPIED_SERIES"
+            ]
+          },
+          "findings_before": 3,
+          "findings_after": 3,
+          "flatline_before": {
+            "id": "DAYLIGHT_FLATLINE",
+            "status": "PASS",
+            "metric": 2,
+            "threshold": 6
+          },
+          "flatline_after": {
+            "id": "DAYLIGHT_FLATLINE",
+            "status": "PASS",
+            "metric": 2,
+            "threshold": 6
+          },
+          "changed_checks": [],
+          "added_findings": [],
+          "removed_findings": [],
+          "added_reasons": [],
+          "removed_reasons": [],
+          "completeness_requirement_added": "Any missing interval inside the screening period holds the site, even above the minimum share. Regular spacing and full period coverage are required."
+        }
+      ]
+    },
+    {
+      "family": "sas",
+      "scope": "fleet",
+      "input": "downloads/real-pass-check/prepared/2022-10/sas-fleet.csv",
+      "input_sha256": "08f787b6c83f136002096ed210465c3293a1eafd87de08cb78865b1d2e235474",
+      "exit_before": 2,
+      "exit_after": 2,
+      "sites": [
+        {
+          "site_id": "PVDAQ-14200",
+          "overall_before": "HOLD",
+          "overall_after": "HOLD",
+          "total_kwh": 58970.401,
+          "data_checks": {
+            "status": "findings",
+            "passed": 2,
+            "run": 3,
+            "total": 5,
+            "finding_count": 2,
+            "unavailable_checks": [
+              "REPEATED_DAYS",
+              "NIGHT_OUTPUT"
+            ]
+          },
+          "peer_comparison": {
+            "status": "not_possible",
+            "neighbours": 1,
+            "required": 10
+          },
+          "evidence": {
+            "status": "insufficient",
+            "unavailable_checks": [
+              "REPEATED_DAYS",
+              "NIGHT_OUTPUT",
+              "PEER_YIELD"
+            ]
+          },
+          "findings_before": 2,
+          "findings_after": 2,
+          "flatline_before": {
+            "id": "DAYLIGHT_FLATLINE",
+            "status": "PASS",
+            "metric": 2,
+            "threshold": 6
+          },
+          "flatline_after": {
+            "id": "DAYLIGHT_FLATLINE",
+            "status": "PASS",
+            "metric": 1,
+            "threshold": 6
+          },
+          "changed_checks": [
+            {
+              "id": "DAYLIGHT_FLATLINE",
+              "before": {
+                "id": "DAYLIGHT_FLATLINE",
+                "status": "PASS",
+                "metric": 2,
+                "threshold": 6
+              },
+              "after": {
+                "id": "DAYLIGHT_FLATLINE",
+                "status": "PASS",
+                "metric": 1,
+                "threshold": 6
+              }
+            }
+          ],
+          "added_findings": [],
+          "removed_findings": [],
+          "added_reasons": [],
+          "removed_reasons": [],
+          "completeness_requirement_added": "Any missing interval inside the screening period holds the site, even above the minimum share. Regular spacing and full period coverage are required."
+        },
+        {
+          "site_id": "PVDAQ-14201",
+          "overall_before": "HOLD",
+          "overall_after": "HOLD",
+          "total_kwh": 154676.081,
+          "data_checks": {
+            "status": "findings",
+            "passed": 2,
+            "run": 3,
+            "total": 5,
+            "finding_count": 2,
+            "unavailable_checks": [
+              "REPEATED_DAYS",
+              "NIGHT_OUTPUT"
+            ]
+          },
+          "peer_comparison": {
+            "status": "not_possible",
+            "neighbours": 1,
+            "required": 10
+          },
+          "evidence": {
+            "status": "insufficient",
+            "unavailable_checks": [
+              "REPEATED_DAYS",
+              "NIGHT_OUTPUT",
+              "PEER_YIELD"
+            ]
+          },
+          "findings_before": 2,
+          "findings_after": 2,
+          "flatline_before": {
+            "id": "DAYLIGHT_FLATLINE",
+            "status": "PASS",
+            "metric": 2,
+            "threshold": 6
+          },
+          "flatline_after": {
+            "id": "DAYLIGHT_FLATLINE",
+            "status": "PASS",
+            "metric": 1,
+            "threshold": 6
+          },
+          "changed_checks": [
+            {
+              "id": "DAYLIGHT_FLATLINE",
+              "before": {
+                "id": "DAYLIGHT_FLATLINE",
+                "status": "PASS",
+                "metric": 2,
+                "threshold": 6
+              },
+              "after": {
+                "id": "DAYLIGHT_FLATLINE",
+                "status": "PASS",
+                "metric": 1,
+                "threshold": 6
+              }
+            }
+          ],
+          "added_findings": [],
+          "removed_findings": [],
+          "added_reasons": [],
+          "removed_reasons": [],
+          "completeness_requirement_added": "Any missing interval inside the screening period holds the site, even above the minimum share. Regular spacing and full period coverage are required."
+        }
+      ]
+    },
+    {
+      "family": "sas",
+      "scope": "14200",
+      "input": "downloads/real-pass-check/prepared/2022-10/14200.csv",
+      "input_sha256": "a6ed53f0d9182b9192d14c5c951dfcf32fea0c82e29fb62b244e0b11ed2ffa35",
+      "exit_before": 2,
+      "exit_after": 2,
+      "sites": [
+        {
+          "site_id": "PVDAQ-14200",
+          "overall_before": "HOLD",
+          "overall_after": "HOLD",
+          "total_kwh": 58970.401,
+          "data_checks": {
+            "status": "findings",
+            "passed": 1,
+            "run": 2,
+            "total": 5,
+            "finding_count": 2,
+            "unavailable_checks": [
+              "REPEATED_DAYS",
+              "NIGHT_OUTPUT",
+              "COPIED_SERIES"
+            ]
+          },
+          "peer_comparison": {
+            "status": "not_possible",
+            "neighbours": 0,
+            "required": 10
+          },
+          "evidence": {
+            "status": "insufficient",
+            "unavailable_checks": [
+              "REPEATED_DAYS",
+              "NIGHT_OUTPUT",
+              "PEER_YIELD",
+              "COPIED_SERIES"
+            ]
+          },
+          "findings_before": 2,
+          "findings_after": 2,
+          "flatline_before": {
+            "id": "DAYLIGHT_FLATLINE",
+            "status": "PASS",
+            "metric": 2,
+            "threshold": 6
+          },
+          "flatline_after": {
+            "id": "DAYLIGHT_FLATLINE",
+            "status": "PASS",
+            "metric": 1,
+            "threshold": 6
+          },
+          "changed_checks": [
+            {
+              "id": "DAYLIGHT_FLATLINE",
+              "before": {
+                "id": "DAYLIGHT_FLATLINE",
+                "status": "PASS",
+                "metric": 2,
+                "threshold": 6
+              },
+              "after": {
+                "id": "DAYLIGHT_FLATLINE",
+                "status": "PASS",
+                "metric": 1,
+                "threshold": 6
+              }
+            }
+          ],
+          "added_findings": [],
+          "removed_findings": [],
+          "added_reasons": [],
+          "removed_reasons": [],
+          "completeness_requirement_added": "Any missing interval inside the screening period holds the site, even above the minimum share. Regular spacing and full period coverage are required."
+        }
+      ]
+    },
+    {
+      "family": "sas",
+      "scope": "14201",
+      "input": "downloads/real-pass-check/prepared/2022-10/14201.csv",
+      "input_sha256": "cb174dc971fa90e1d63a11f42ac56d51a1a7b8fe91d1bcc4c77bbe1107ad48fd",
+      "exit_before": 2,
+      "exit_after": 2,
+      "sites": [
+        {
+          "site_id": "PVDAQ-14201",
+          "overall_before": "HOLD",
+          "overall_after": "HOLD",
+          "total_kwh": 154676.081,
+          "data_checks": {
+            "status": "findings",
+            "passed": 1,
+            "run": 2,
+            "total": 5,
+            "finding_count": 2,
+            "unavailable_checks": [
+              "REPEATED_DAYS",
+              "NIGHT_OUTPUT",
+              "COPIED_SERIES"
+            ]
+          },
+          "peer_comparison": {
+            "status": "not_possible",
+            "neighbours": 0,
+            "required": 10
+          },
+          "evidence": {
+            "status": "insufficient",
+            "unavailable_checks": [
+              "REPEATED_DAYS",
+              "NIGHT_OUTPUT",
+              "PEER_YIELD",
+              "COPIED_SERIES"
+            ]
+          },
+          "findings_before": 2,
+          "findings_after": 2,
+          "flatline_before": {
+            "id": "DAYLIGHT_FLATLINE",
+            "status": "PASS",
+            "metric": 2,
+            "threshold": 6
+          },
+          "flatline_after": {
+            "id": "DAYLIGHT_FLATLINE",
+            "status": "PASS",
+            "metric": 1,
+            "threshold": 6
+          },
+          "changed_checks": [
+            {
+              "id": "DAYLIGHT_FLATLINE",
+              "before": {
+                "id": "DAYLIGHT_FLATLINE",
+                "status": "PASS",
+                "metric": 2,
+                "threshold": 6
+              },
+              "after": {
+                "id": "DAYLIGHT_FLATLINE",
+                "status": "PASS",
+                "metric": 1,
+                "threshold": 6
+              }
+            }
+          ],
+          "added_findings": [],
+          "removed_findings": [],
+          "added_reasons": [],
+          "removed_reasons": [],
+          "completeness_requirement_added": "Any missing interval inside the screening period holds the site, even above the minimum share. Regular spacing and full period coverage are required."
+        }
+      ]
+    },
+    {
+      "family": "pvdb",
+      "scope": "fleet",
+      "input": "downloads/real-pass-check/prepared/2017-05/pvdb-fleet.csv",
+      "input_sha256": "1b67b9239c05973b59454d60d0b6081ab2d7b508318b7f4ba2c82cb345c963cb",
+      "exit_before": 2,
+      "exit_after": 2,
+      "sites": [
+        {
+          "site_id": "PVDAQ-14596",
+          "overall_before": "HOLD",
+          "overall_after": "HOLD",
+          "total_kwh": 17666.681,
+          "data_checks": {
+            "status": "findings",
+            "passed": 3,
+            "run": 5,
+            "total": 5,
+            "finding_count": 2,
+            "unavailable_checks": []
+          },
+          "peer_comparison": {
+            "status": "not_possible",
+            "neighbours": 4,
+            "required": 10
+          },
+          "evidence": {
+            "status": "insufficient",
+            "unavailable_checks": [
+              "PEER_YIELD"
+            ]
+          },
+          "findings_before": 2,
+          "findings_after": 2,
+          "flatline_before": {
+            "id": "DAYLIGHT_FLATLINE",
+            "status": "PASS",
+            "metric": 2,
+            "threshold": 6
+          },
+          "flatline_after": {
+            "id": "DAYLIGHT_FLATLINE",
+            "status": "PASS",
+            "metric": 2,
+            "threshold": 6
+          },
+          "changed_checks": [],
+          "added_findings": [],
+          "removed_findings": [],
+          "added_reasons": [],
+          "removed_reasons": [],
+          "completeness_requirement_added": "Any missing interval inside the screening period holds the site, even above the minimum share. Regular spacing and full period coverage are required."
+        },
+        {
+          "site_id": "PVDAQ-14598",
+          "overall_before": "HOLD",
+          "overall_after": "HOLD",
+          "total_kwh": 43780.005,
+          "data_checks": {
+            "status": "findings",
+            "passed": 2,
+            "run": 4,
+            "total": 5,
+            "finding_count": 3,
+            "unavailable_checks": [
+              "REPEATED_DAYS"
+            ]
+          },
+          "peer_comparison": {
+            "status": "not_possible",
+            "neighbours": 4,
+            "required": 10
+          },
+          "evidence": {
+            "status": "insufficient",
+            "unavailable_checks": [
+              "REPEATED_DAYS",
+              "PEER_YIELD"
+            ]
+          },
+          "findings_before": 3,
+          "findings_after": 3,
+          "flatline_before": {
+            "id": "DAYLIGHT_FLATLINE",
+            "status": "PASS",
+            "metric": 1,
+            "threshold": 6
+          },
+          "flatline_after": {
+            "id": "DAYLIGHT_FLATLINE",
+            "status": "PASS",
+            "metric": 1,
+            "threshold": 6
+          },
+          "changed_checks": [],
+          "added_findings": [],
+          "removed_findings": [],
+          "added_reasons": [],
+          "removed_reasons": [],
+          "completeness_requirement_added": "Any missing interval inside the screening period holds the site, even above the minimum share. Regular spacing and full period coverage are required."
+        },
+        {
+          "site_id": "PVDAQ-14602",
+          "overall_before": "HOLD",
+          "overall_after": "HOLD",
+          "total_kwh": 16458.304,
+          "data_checks": {
+            "status": "findings",
+            "passed": 3,
+            "run": 5,
+            "total": 5,
+            "finding_count": 2,
+            "unavailable_checks": []
+          },
+          "peer_comparison": {
+            "status": "not_possible",
+            "neighbours": 4,
+            "required": 10
+          },
+          "evidence": {
+            "status": "insufficient",
+            "unavailable_checks": [
+              "PEER_YIELD"
+            ]
+          },
+          "findings_before": 2,
+          "findings_after": 2,
+          "flatline_before": {
+            "id": "DAYLIGHT_FLATLINE",
+            "status": "PASS",
+            "metric": 1,
+            "threshold": 6
+          },
+          "flatline_after": {
+            "id": "DAYLIGHT_FLATLINE",
+            "status": "PASS",
+            "metric": 1,
+            "threshold": 6
+          },
+          "changed_checks": [],
+          "added_findings": [],
+          "removed_findings": [],
+          "added_reasons": [],
+          "removed_reasons": [],
+          "completeness_requirement_added": "Any missing interval inside the screening period holds the site, even above the minimum share. Regular spacing and full period coverage are required."
+        },
+        {
+          "site_id": "PVDAQ-14694",
+          "overall_before": "HOLD",
+          "overall_after": "HOLD",
+          "total_kwh": 67897.266,
+          "data_checks": {
+            "status": "findings",
+            "passed": 2,
+            "run": 4,
+            "total": 5,
+            "finding_count": 3,
+            "unavailable_checks": [
+              "REPEATED_DAYS"
+            ]
+          },
+          "peer_comparison": {
+            "status": "not_possible",
+            "neighbours": 4,
+            "required": 10
+          },
+          "evidence": {
+            "status": "insufficient",
+            "unavailable_checks": [
+              "REPEATED_DAYS",
+              "PEER_YIELD"
+            ]
+          },
+          "findings_before": 3,
+          "findings_after": 3,
+          "flatline_before": {
+            "id": "DAYLIGHT_FLATLINE",
+            "status": "PASS",
+            "metric": 2,
+            "threshold": 6
+          },
+          "flatline_after": {
+            "id": "DAYLIGHT_FLATLINE",
+            "status": "PASS",
+            "metric": 2,
+            "threshold": 6
+          },
+          "changed_checks": [],
+          "added_findings": [],
+          "removed_findings": [],
+          "added_reasons": [],
+          "removed_reasons": [],
+          "completeness_requirement_added": "Any missing interval inside the screening period holds the site, even above the minimum share. Regular spacing and full period coverage are required."
+        },
+        {
+          "site_id": "PVDAQ-14697",
+          "overall_before": "HOLD",
+          "overall_after": "HOLD",
+          "total_kwh": 79748.297,
+          "data_checks": {
+            "status": "findings",
+            "passed": 2,
+            "run": 4,
+            "total": 5,
+            "finding_count": 3,
+            "unavailable_checks": [
+              "REPEATED_DAYS"
+            ]
+          },
+          "peer_comparison": {
+            "status": "not_possible",
+            "neighbours": 4,
+            "required": 10
+          },
+          "evidence": {
+            "status": "insufficient",
+            "unavailable_checks": [
+              "REPEATED_DAYS",
+              "PEER_YIELD"
+            ]
+          },
+          "findings_before": 3,
+          "findings_after": 3,
+          "flatline_before": {
+            "id": "DAYLIGHT_FLATLINE",
+            "status": "PASS",
+            "metric": 1,
+            "threshold": 6
+          },
+          "flatline_after": {
+            "id": "DAYLIGHT_FLATLINE",
+            "status": "PASS",
+            "metric": 1,
+            "threshold": 6
+          },
+          "changed_checks": [],
+          "added_findings": [],
+          "removed_findings": [],
+          "added_reasons": [],
+          "removed_reasons": [],
+          "completeness_requirement_added": "Any missing interval inside the screening period holds the site, even above the minimum share. Regular spacing and full period coverage are required."
+        }
+      ]
+    },
+    {
+      "family": "pvdb",
+      "scope": "14596",
+      "input": "downloads/real-pass-check/prepared/2017-05/14596.csv",
+      "input_sha256": "0d7a670314b7b48dd9f9b533e97288edf369c2cd1057ede060c6b40eba418df4",
+      "exit_before": 2,
+      "exit_after": 2,
+      "sites": [
+        {
+          "site_id": "PVDAQ-14596",
+          "overall_before": "HOLD",
+          "overall_after": "HOLD",
+          "total_kwh": 17666.681,
+          "data_checks": {
+            "status": "findings",
+            "passed": 2,
+            "run": 4,
+            "total": 5,
+            "finding_count": 2,
+            "unavailable_checks": [
+              "COPIED_SERIES"
+            ]
+          },
+          "peer_comparison": {
+            "status": "not_possible",
+            "neighbours": 0,
+            "required": 10
+          },
+          "evidence": {
+            "status": "insufficient",
+            "unavailable_checks": [
+              "PEER_YIELD",
+              "COPIED_SERIES"
+            ]
+          },
+          "findings_before": 2,
+          "findings_after": 2,
+          "flatline_before": {
+            "id": "DAYLIGHT_FLATLINE",
+            "status": "PASS",
+            "metric": 2,
+            "threshold": 6
+          },
+          "flatline_after": {
+            "id": "DAYLIGHT_FLATLINE",
+            "status": "PASS",
+            "metric": 2,
+            "threshold": 6
+          },
+          "changed_checks": [],
+          "added_findings": [],
+          "removed_findings": [],
+          "added_reasons": [],
+          "removed_reasons": [],
+          "completeness_requirement_added": "Any missing interval inside the screening period holds the site, even above the minimum share. Regular spacing and full period coverage are required."
+        }
+      ]
+    },
+    {
+      "family": "pvdb",
+      "scope": "14598",
+      "input": "downloads/real-pass-check/prepared/2017-05/14598.csv",
+      "input_sha256": "afb1c36d028ab7b00aaa8c4421130cdf49d8835db3f207972329488cfcc33438",
+      "exit_before": 2,
+      "exit_after": 2,
+      "sites": [
+        {
+          "site_id": "PVDAQ-14598",
+          "overall_before": "HOLD",
+          "overall_after": "HOLD",
+          "total_kwh": 43780.005,
+          "data_checks": {
+            "status": "findings",
+            "passed": 1,
+            "run": 3,
+            "total": 5,
+            "finding_count": 3,
+            "unavailable_checks": [
+              "REPEATED_DAYS",
+              "COPIED_SERIES"
+            ]
+          },
+          "peer_comparison": {
+            "status": "not_possible",
+            "neighbours": 0,
+            "required": 10
+          },
+          "evidence": {
+            "status": "insufficient",
+            "unavailable_checks": [
+              "REPEATED_DAYS",
+              "PEER_YIELD",
+              "COPIED_SERIES"
+            ]
+          },
+          "findings_before": 3,
+          "findings_after": 3,
+          "flatline_before": {
+            "id": "DAYLIGHT_FLATLINE",
+            "status": "PASS",
+            "metric": 1,
+            "threshold": 6
+          },
+          "flatline_after": {
+            "id": "DAYLIGHT_FLATLINE",
+            "status": "PASS",
+            "metric": 1,
+            "threshold": 6
+          },
+          "changed_checks": [],
+          "added_findings": [],
+          "removed_findings": [],
+          "added_reasons": [],
+          "removed_reasons": [],
+          "completeness_requirement_added": "Any missing interval inside the screening period holds the site, even above the minimum share. Regular spacing and full period coverage are required."
+        }
+      ]
+    },
+    {
+      "family": "pvdb",
+      "scope": "14602",
+      "input": "downloads/real-pass-check/prepared/2017-05/14602.csv",
+      "input_sha256": "e5cc6f30dc3569cbad0c87976f4e61a4e17c5b491430fd534f2ba92f4c10d9e6",
+      "exit_before": 2,
+      "exit_after": 2,
+      "sites": [
+        {
+          "site_id": "PVDAQ-14602",
+          "overall_before": "HOLD",
+          "overall_after": "HOLD",
+          "total_kwh": 16458.304,
+          "data_checks": {
+            "status": "findings",
+            "passed": 2,
+            "run": 4,
+            "total": 5,
+            "finding_count": 2,
+            "unavailable_checks": [
+              "COPIED_SERIES"
+            ]
+          },
+          "peer_comparison": {
+            "status": "not_possible",
+            "neighbours": 0,
+            "required": 10
+          },
+          "evidence": {
+            "status": "insufficient",
+            "unavailable_checks": [
+              "PEER_YIELD",
+              "COPIED_SERIES"
+            ]
+          },
+          "findings_before": 2,
+          "findings_after": 2,
+          "flatline_before": {
+            "id": "DAYLIGHT_FLATLINE",
+            "status": "PASS",
+            "metric": 1,
+            "threshold": 6
+          },
+          "flatline_after": {
+            "id": "DAYLIGHT_FLATLINE",
+            "status": "PASS",
+            "metric": 1,
+            "threshold": 6
+          },
+          "changed_checks": [],
+          "added_findings": [],
+          "removed_findings": [],
+          "added_reasons": [],
+          "removed_reasons": [],
+          "completeness_requirement_added": "Any missing interval inside the screening period holds the site, even above the minimum share. Regular spacing and full period coverage are required."
+        }
+      ]
+    },
+    {
+      "family": "pvdb",
+      "scope": "14694",
+      "input": "downloads/real-pass-check/prepared/2017-05/14694.csv",
+      "input_sha256": "ff7b16216f768805148a6dfffe7639524ac149d18a8fabaf3b91c4c6d6cb832f",
+      "exit_before": 2,
+      "exit_after": 2,
+      "sites": [
+        {
+          "site_id": "PVDAQ-14694",
+          "overall_before": "HOLD",
+          "overall_after": "HOLD",
+          "total_kwh": 67897.266,
+          "data_checks": {
+            "status": "findings",
+            "passed": 1,
+            "run": 3,
+            "total": 5,
+            "finding_count": 3,
+            "unavailable_checks": [
+              "REPEATED_DAYS",
+              "COPIED_SERIES"
+            ]
+          },
+          "peer_comparison": {
+            "status": "not_possible",
+            "neighbours": 0,
+            "required": 10
+          },
+          "evidence": {
+            "status": "insufficient",
+            "unavailable_checks": [
+              "REPEATED_DAYS",
+              "PEER_YIELD",
+              "COPIED_SERIES"
+            ]
+          },
+          "findings_before": 3,
+          "findings_after": 3,
+          "flatline_before": {
+            "id": "DAYLIGHT_FLATLINE",
+            "status": "PASS",
+            "metric": 2,
+            "threshold": 6
+          },
+          "flatline_after": {
+            "id": "DAYLIGHT_FLATLINE",
+            "status": "PASS",
+            "metric": 2,
+            "threshold": 6
+          },
+          "changed_checks": [],
+          "added_findings": [],
+          "removed_findings": [],
+          "added_reasons": [],
+          "removed_reasons": [],
+          "completeness_requirement_added": "Any missing interval inside the screening period holds the site, even above the minimum share. Regular spacing and full period coverage are required."
+        }
+      ]
+    },
+    {
+      "family": "pvdb",
+      "scope": "14697",
+      "input": "downloads/real-pass-check/prepared/2017-05/14697.csv",
+      "input_sha256": "efe97414b308a667347b3bf3df842b6b56d726412d8492fa0ebca1d5762353c6",
+      "exit_before": 2,
+      "exit_after": 2,
+      "sites": [
+        {
+          "site_id": "PVDAQ-14697",
+          "overall_before": "HOLD",
+          "overall_after": "HOLD",
+          "total_kwh": 79748.297,
+          "data_checks": {
+            "status": "findings",
+            "passed": 1,
+            "run": 3,
+            "total": 5,
+            "finding_count": 3,
+            "unavailable_checks": [
+              "REPEATED_DAYS",
+              "COPIED_SERIES"
+            ]
+          },
+          "peer_comparison": {
+            "status": "not_possible",
+            "neighbours": 0,
+            "required": 10
+          },
+          "evidence": {
+            "status": "insufficient",
+            "unavailable_checks": [
+              "REPEATED_DAYS",
+              "PEER_YIELD",
+              "COPIED_SERIES"
+            ]
+          },
+          "findings_before": 3,
+          "findings_after": 3,
+          "flatline_before": {
+            "id": "DAYLIGHT_FLATLINE",
+            "status": "PASS",
+            "metric": 1,
+            "threshold": 6
+          },
+          "flatline_after": {
+            "id": "DAYLIGHT_FLATLINE",
+            "status": "PASS",
+            "metric": 1,
+            "threshold": 6
+          },
+          "changed_checks": [],
+          "added_findings": [],
+          "removed_findings": [],
+          "added_reasons": [],
+          "removed_reasons": [],
+          "completeness_requirement_added": "Any missing interval inside the screening period holds the site, even above the minimum share. Regular spacing and full period coverage are required."
+        }
+      ]
+    }
+  ]
+}
