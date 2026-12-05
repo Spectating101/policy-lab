@@ -40,9 +40,11 @@ The design, the evidence behind it and its limits are in [`docs/economics/SPK_EC
 
 ## What the screen catches and misses
 
-Results on real and planted data, with each study's numbers, are in [`docs/PROJECT_MAP.md`](docs/PROJECT_MAP.md#the-layers) and the linked research folders. Two limits are still open:
-- **S2:** REPEATED_DAYS skips partial local days, so a copied partial day can be missed.
-- **S3:** a missing last day can pass when most files omit it.
+Results on real and planted data, with each study's numbers, are in [`docs/PROJECT_MAP.md`](docs/PROJECT_MAP.md#the-layers) and the linked research folders. Two limits found earlier were closed on 2026-11-28:
+- **S2 (closed):** REPEATED_DAYS compared whole local days only, so a copied partial day could be missed. Partial days are now compared slot by slot with every other day (`findPartialDayCopies`); output flattened at the inverter limit is not counted as evidence.
+- **S3 (closed):** the screen examines the fleet's common period, so a day most files lack was never checked. Each result now names its `screened_period`, and the pipeline holds a claim that reaches outside it.
+
+The free checks screen; they do not prove a site exists. A fabricated site built from public sunshine data passes them, which is why issuance needs an authenticated record or a signed meter (evidence level 2 or 3).
 
 PASS does not certify measurements or capacity metadata. The bundled example gives **10 PASS / 2 HOLD**, a controlled regression result rather than measured field detection performance.
 

@@ -1,5 +1,6 @@
-# Build and publish the current Policy Lab research surface to the repository's
-# GitHub Pages source: /docs on main.
+# Build the current Policy Lab research surface, mirror it into docs/demo on main, and publish
+# the GitHub Pages site. The site is an uploaded artifact staged by scripts/stage_pages_site.mjs
+# (Pages source: GitHub Actions), so only the demo and public documents are served, not all of docs/.
 #
 # Live path: https://spectating101.github.io/solarpunk-coin/demo/
 #
@@ -16,6 +17,8 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency:
   group: "pages"
@@ -24,6 +27,9 @@ concurrency:
 jobs:
   build-and-publish:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -82,3 +88,19 @@ jobs:
           git add docs/demo
           git commit -m "Publish Policy Lab research surface [skip ci]"
           git push origin HEAD:main
+
+      # Only this repository has a Pages site; the public release carries the same workflow without one.
+      - name: Stage the public site
+        if: github.repository == 'Spectating101/solarpunk-coin'
+        run: node scripts/stage_pages_site.mjs "$RUNNER_TEMP/pages-site"
+
+      - name: Upload the public site
+        if: github.repository == 'Spectating101/solarpunk-coin'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/pages-site
+
+      - name: Publish the public site
+        id: deployment
+        if: github.repository == 'Spectating101/solarpunk-coin'
+        uses: actions/deploy-pages@v4

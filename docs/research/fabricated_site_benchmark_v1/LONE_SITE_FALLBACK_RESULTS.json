@@ -1,0 +1,370 @@
+{
+  "schema": "policylab.fabricated_site_lone_screen.v1",
+  "status": "exploratory, not pre-registered",
+  "setting": "fewer neighbours than the peer check needs; claim-readiness v2 seasonal weather thresholds; strict zero-gap completeness",
+  "fakes_verified_against_FAKE_HASHES": 3600,
+  "settings": {
+    "alone": {
+      "honest_home_months": {
+        "strict": {
+          "n": 7197,
+          "passed": 0,
+          "pass_rate": 0,
+          "wilson95": [
+            0,
+            0.000533
+          ]
+        },
+        "weather_fallback": {
+          "n": 7197,
+          "passed": 0,
+          "pass_rate": 0,
+          "wilson95": [
+            0,
+            0.000533
+          ]
+        }
+      },
+      "fakes_all": {
+        "strict": {
+          "n": 3600,
+          "passed": 0,
+          "pass_rate": 0,
+          "wilson95": [
+            0,
+            0.001066
+          ]
+        },
+        "weather_fallback": {
+          "n": 3600,
+          "passed": 0,
+          "pass_rate": 0,
+          "wilson95": [
+            0,
+            0.001066
+          ]
+        }
+      },
+      "fakes_G2_to_G5": {
+        "strict": {
+          "n": 2880,
+          "passed": 0,
+          "pass_rate": 0,
+          "wilson95": [
+            0,
+            0.001332
+          ]
+        },
+        "weather_fallback": {
+          "n": 2880,
+          "passed": 0,
+          "pass_rate": 0,
+          "wilson95": [
+            0,
+            0.001332
+          ]
+        }
+      },
+      "by_generator": {
+        "G1_CLEAR_SKY": {
+          "strict": {
+            "n": 720,
+            "passed": 0,
+            "pass_rate": 0,
+            "wilson95": [
+              0,
+              0.005307
+            ]
+          },
+          "weather_fallback": {
+            "n": 720,
+            "passed": 0,
+            "pass_rate": 0,
+            "wilson95": [
+              0,
+              0.005307
+            ]
+          }
+        },
+        "G2_SUNSHINE_SCALED": {
+          "strict": {
+            "n": 720,
+            "passed": 0,
+            "pass_rate": 0,
+            "wilson95": [
+              0,
+              0.005307
+            ]
+          },
+          "weather_fallback": {
+            "n": 720,
+            "passed": 0,
+            "pass_rate": 0,
+            "wilson95": [
+              0,
+              0.005307
+            ]
+          }
+        },
+        "G3_NEIGHBOUR_TEMPLATE": {
+          "strict": {
+            "n": 720,
+            "passed": 0,
+            "pass_rate": 0,
+            "wilson95": [
+              0,
+              0.005307
+            ]
+          },
+          "weather_fallback": {
+            "n": 720,
+            "passed": 0,
+            "pass_rate": 0,
+            "wilson95": [
+              0,
+              0.005307
+            ]
+          }
+        },
+        "G4_NEIGHBOUR_BLEND": {
+          "strict": {
+            "n": 720,
+            "passed": 0,
+            "pass_rate": 0,
+            "wilson95": [
+              0,
+              0.005307
+            ]
+          },
+          "weather_fallback": {
+            "n": 720,
+            "passed": 0,
+            "pass_rate": 0,
+            "wilson95": [
+              0,
+              0.005307
+            ]
+          }
+        },
+        "G5_HISTORICAL_REPLAY": {
+          "strict": {
+            "n": 720,
+            "passed": 0,
+            "pass_rate": 0,
+            "wilson95": [
+              0,
+              0.005307
+            ]
+          },
+          "weather_fallback": {
+            "n": 720,
+            "passed": 0,
+            "pass_rate": 0,
+            "wilson95": [
+              0,
+              0.005307
+            ]
+          }
+        }
+      },
+      "holds_under_fallback": {
+        "honest": {
+          "CAPACITY_BOUND": 0.000556,
+          "COPIED_SERIES": 1,
+          "DAYLIGHT_FLATLINE": 0.001806,
+          "NIGHT_OUTPUT": 0.002084,
+          "PEER_YIELD": 0.008059,
+          "REPEATED_DAYS": 0.012366,
+          "WEATHER_YIELD": 0.008059
+        },
+        "fakes": {
+          "COPIED_SERIES": 1,
+          "NIGHT_OUTPUT": 0.001111,
+          "PEER_YIELD": 0.002222,
+          "REPEATED_DAYS": 0.006111,
+          "WEATHER_YIELD": 0.002222
+        }
+      }
+    },
+    "with_one_other_file": {
+      "honest_home_months": {
+        "strict": {
+          "n": 7149,
+          "passed": 0,
+          "pass_rate": 0,
+          "wilson95": [
+            0,
+            0.000537
+          ]
+        },
+        "weather_fallback": {
+          "n": 7149,
+          "passed": 6977,
+          "pass_rate": 0.975941,
+          "wilson95": [
+            0.972125,
+            0.979245
+          ]
+        }
+      },
+      "fakes_all": {
+        "strict": {
+          "n": 3600,
+          "passed": 0,
+          "pass_rate": 0,
+          "wilson95": [
+            0,
+            0.001066
+          ]
+        },
+        "weather_fallback": {
+          "n": 3600,
+          "passed": 3566,
+          "pass_rate": 0.990556,
+          "wilson95": [
+            0.986832,
+            0.993234
+          ]
+        }
+      },
+      "fakes_G2_to_G5": {
+        "strict": {
+          "n": 2880,
+          "passed": 0,
+          "pass_rate": 0,
+          "wilson95": [
+            0,
+            0.001332
+          ]
+        },
+        "weather_fallback": {
+          "n": 2880,
+          "passed": 2856,
+          "pass_rate": 0.991667,
+          "wilson95": [
+            0.98763,
+            0.994394
+          ]
+        }
+      },
+      "by_generator": {
+        "G1_CLEAR_SKY": {
+          "strict": {
+            "n": 720,
+            "passed": 0,
+            "pass_rate": 0,
+            "wilson95": [
+              0,
+              0.005307
+            ]
+          },
+          "weather_fallback": {
+            "n": 720,
+            "passed": 710,
+            "pass_rate": 0.986111,
+            "wilson95": [
+              0.974624,
+              0.992439
+            ]
+          }
+        },
+        "G2_SUNSHINE_SCALED": {
+          "strict": {
+            "n": 720,
+            "passed": 0,
+            "pass_rate": 0,
+            "wilson95": [
+              0,
+              0.005307
+            ]
+          },
+          "weather_fallback": {
+            "n": 720,
+            "passed": 720,
+            "pass_rate": 1,
+            "wilson95": [
+              0.994693,
+              1
+            ]
+          }
+        },
+        "G3_NEIGHBOUR_TEMPLATE": {
+          "strict": {
+            "n": 720,
+            "passed": 0,
+            "pass_rate": 0,
+            "wilson95": [
+              0,
+              0.005307
+            ]
+          },
+          "weather_fallback": {
+            "n": 720,
+            "passed": 704,
+            "pass_rate": 0.977778,
+            "wilson95": [
+              0.964208,
+              0.986276
+            ]
+          }
+        },
+        "G4_NEIGHBOUR_BLEND": {
+          "strict": {
+            "n": 720,
+            "passed": 0,
+            "pass_rate": 0,
+            "wilson95": [
+              0,
+              0.005307
+            ]
+          },
+          "weather_fallback": {
+            "n": 720,
+            "passed": 720,
+            "pass_rate": 1,
+            "wilson95": [
+              0.994693,
+              1
+            ]
+          }
+        },
+        "G5_HISTORICAL_REPLAY": {
+          "strict": {
+            "n": 720,
+            "passed": 0,
+            "pass_rate": 0,
+            "wilson95": [
+              0,
+              0.005307
+            ]
+          },
+          "weather_fallback": {
+            "n": 720,
+            "passed": 712,
+            "pass_rate": 0.988889,
+            "wilson95": [
+              0.978229,
+              0.994359
+            ]
+          }
+        }
+      },
+      "holds_under_fallback": {
+        "honest": {
+          "CAPACITY_BOUND": 0.00056,
+          "DAYLIGHT_FLATLINE": 0.001818,
+          "NIGHT_OUTPUT": 0.002098,
+          "PEER_YIELD": 0.008113,
+          "REPEATED_DAYS": 0.01161,
+          "WEATHER_YIELD": 0.008113
+        },
+        "fakes": {
+          "NIGHT_OUTPUT": 0.001111,
+          "PEER_YIELD": 0.002222,
+          "REPEATED_DAYS": 0.006111,
+          "WEATHER_YIELD": 0.002222
+        }
+      }
+    }
+  }
+}

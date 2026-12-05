@@ -301,6 +301,8 @@ function registerTools(server) {
         matching: z.enum(['hourly', 'daily', 'annual']).default('hourly'),
         ledger: jsonObject.optional().describe('A policylab.spk_ledger.v1 ledger of earlier runs; omit for a fresh one.'),
         attestations: jsonObject.default({}).describe('Signed-meter evidence per site id: { registry, payload, site_verification } (evidence level 3).'),
+        record_issuers: z.array(jsonObject).default([]).describe('Registered issuers of independent records: issuer_id, kind (utility | grid_operator | licensed_retailer | metering_authority), address, custodian. A record lifts a claim to evidence level 2 only if one of these keys signed it; level 1 is screening only and mints nothing.'),
+        reconciliations: z.array(jsonObject).default([]).describe('Signed reconciliation statements (annual or quarterly, from a registered issuer): issuer_id, site_key, period_start, period_end, generation_kwh, readiness_ids, read_quality, meter_id, signature. Each releases the SPK held back at mint for the claims it names, up to the energy it confirms; one showing over-issuance flags the site.'),
         storage: z.array(jsonObject).default([]).describe('Batteries that shift backing in time: storage_id, site_key, capacity_wh, round_trip_ppm, reference, flows [{ hour, charge_wh, discharge_wh }].'),
         retailers: z.array(jsonObject).default([]).describe('Licensed retailers: id, licence_reference, delivery_contracts [{ site_key, covers, period_start, period_end }].'),
         redemptions: z.array(jsonObject).default([]).describe('Redemption requests in order: request_id, retailer_id, spk, holder_spk.'),
@@ -310,7 +312,7 @@ function registerTools(server) {
       }),
     },
     async (input) => guarded(() => runSpkPipeline({ fleetCsv: input.fleet_csv, claims: input.claims, workloads: input.workloads,
-      matching: input.matching, ledger: input.ledger, irradiance: input.irradiance, attestations: input.attestations, storage: input.storage, retailers: input.retailers, redemptions: input.redemptions, evaluatedAt: input.evaluated_at, includeBundle: input.include_bundle })),
+      matching: input.matching, ledger: input.ledger, irradiance: input.irradiance, attestations: input.attestations, recordIssuers: input.record_issuers, reconciliations: input.reconciliations, storage: input.storage, retailers: input.retailers, redemptions: input.redemptions, evaluatedAt: input.evaluated_at, includeBundle: input.include_bundle })),
   );
 
   server.registerTool(

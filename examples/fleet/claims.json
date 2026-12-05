@@ -1,5 +1,5 @@
 {
-  "_note": "Fictional. Claims for the 12 synthetic sites in packages/policy-lab/demo/example.csv (half-hourly, 1-4 June 2026, UTC+10). SYNTH-03..07 add a matching second-meter statement (evidence level 2); SYNTH-08..11 have none (level 1); SYNTH-04 also holds a T-REC on the same energy (the green claim; SPK coexists); SYNTH-12 has another token already issued on the same energy (blocks); COPY-DAY and NIGHT-OUTPUT carry planted faults that the fleet screen holds.",
+  "_note": "Fictional. Claims for the 12 synthetic sites in packages/policy-lab/demo/example.csv (half-hourly, 1-4 June 2026, UTC+10). SYNTH-03..07 add a second-meter statement (actual read) signed by the fictional network operator DEMO-DNSP, or for SYNTH-06 by the fictional retailer DEMO-RETAILER with a P-256 key (evidence level 2); SYNTH-08 adds a bill its owner typed in, unsigned (level 1: screening only, mints nothing); SYNTH-09..11 have no record (level 1); SYNTH-04 also holds a T-REC on the same energy (the green claim; SPK coexists); SYNTH-12 has another token already issued on the same energy (blocks); COPY-DAY and NIGHT-OUTPUT carry planted faults that the fleet screen holds. Signatures: scripts/build_fleet_record_signatures.mjs.",
   "fleet_csv": "packages/policy-lab/demo/example.csv",
   "claims": {
     "COPY-DAY": {
@@ -73,7 +73,11 @@
           "period_start": "2026-05-31T14:00:00Z",
           "period_end": "2026-06-04T14:00:00Z",
           "generation_kwh": 59.619,
-          "reference": "fictional second-meter statement SYNTH-03"
+          "reference": "fictional second-meter statement SYNTH-03",
+          "issuer_id": "DEMO-DNSP",
+          "read_quality": "actual",
+          "meter_id": "NMI-SYNTH-03",
+          "signature": "0xd6190db84439baa3dcfebfb813919fd7c918ccfbeecb43861b72f37d1abc22d2528dad2da830ce09033c10e685399a110ac02586bf7d3a72ab7a6458dcbe0b3d1b"
         }
       ]
     },
@@ -108,7 +112,11 @@
           "period_start": "2026-05-31T14:00:00Z",
           "period_end": "2026-06-04T14:00:00Z",
           "generation_kwh": 59.727,
-          "reference": "fictional second-meter statement SYNTH-04"
+          "reference": "fictional second-meter statement SYNTH-04",
+          "issuer_id": "DEMO-DNSP",
+          "read_quality": "actual",
+          "meter_id": "NMI-SYNTH-04",
+          "signature": "0x144427bec3321ac3807656a968cae6fe5644a9a3fa7d86da65606f7dc8162d8c6bd05c094d550adcc9ff37749a51e82bfcafeac6267656c7f6546c14935414331b"
         }
       ]
     },
@@ -133,7 +141,11 @@
           "period_start": "2026-05-31T14:00:00Z",
           "period_end": "2026-06-04T14:00:00Z",
           "generation_kwh": 59.621,
-          "reference": "fictional second-meter statement SYNTH-05"
+          "reference": "fictional second-meter statement SYNTH-05",
+          "issuer_id": "DEMO-DNSP",
+          "read_quality": "actual",
+          "meter_id": "NMI-SYNTH-05",
+          "signature": "0x545e8eb91f12a57e1fbb1c8e8cca103dd2f293e419564c15a7bd66d8ec4d14057f686549b40595e37b0225f1ff658b417fd1307ce4177646a3e644a322e66c571b"
         }
       ]
     },
@@ -158,7 +170,12 @@
           "period_start": "2026-05-31T14:00:00Z",
           "period_end": "2026-06-04T14:00:00Z",
           "generation_kwh": 59.725,
-          "reference": "fictional second-meter statement SYNTH-06"
+          "reference": "fictional second-meter statement SYNTH-06",
+          "issuer_id": "DEMO-RETAILER",
+          "signature_scheme": "p256-sha256",
+          "read_quality": "actual",
+          "meter_id": "NMI-SYNTH-06",
+          "signature": "lYOWInjCz8dOigFhs4sa9I1kbeMSEBBZBBp9dcgm2Caiy3xBEuxNMCZW9WHr2JfPCDCgjK6gL4WvTpse005CNA"
         }
       ]
     },
@@ -183,7 +200,11 @@
           "period_start": "2026-05-31T14:00:00Z",
           "period_end": "2026-06-04T14:00:00Z",
           "generation_kwh": 59.623,
-          "reference": "fictional second-meter statement SYNTH-07"
+          "reference": "fictional second-meter statement SYNTH-07",
+          "issuer_id": "DEMO-DNSP",
+          "read_quality": "actual",
+          "meter_id": "NMI-SYNTH-07",
+          "signature": "0xf2191549576f361e8d94255643aae82a77e32856cc25657ff478179969b5f58a3eb78b85fbcf24f10abf6d81f3625377213550e2a31110cb914cb42eb2085ead1c"
         }
       ]
     },
@@ -202,7 +223,15 @@
         "capacity_evidence_reference": "fictional inverter datasheet SYNTH-08"
       },
       "other_claims": [],
-      "independent_records": []
+      "independent_records": [
+        {
+          "kind": "self_declared_bill",
+          "period_start": "2026-05-31T14:00:00Z",
+          "period_end": "2026-06-04T14:00:00Z",
+          "generation_kwh": 59.723,
+          "reference": "fictional bill typed in by the SYNTH-08 owner"
+        }
+      ]
     },
     "SYNTH-09": {
       "site_key": "AU-NSW-SYNTH-09",

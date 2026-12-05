@@ -25,7 +25,8 @@ function declaredClaims(read) {
 }
 
 // Mint factors from the SPK mint v4 specification (claim-readiness benchmark v2), in ppm.
-export const DEFAULT_MINT_FACTOR_PPM = Object.freeze({ 0: 0, 1: 800000, 2: 952380, 3: 952380 });
+// Level 1 is screening only (2026-11-28): a fabricated site passes every free check, so it mints nothing.
+export const DEFAULT_MINT_FACTOR_PPM = Object.freeze({ 0: 0, 1: 0, 2: 952380, 3: 952380 });
 
 // Readiness whose only gap is a missing independent record: everything else passed.
 export function onlyRecordMissing(readiness) {
@@ -124,7 +125,7 @@ const spkIssuance = {
         { id: 'evidence-mintable', pass: factor > 0,
           explanation: factor > 0
             ? `Evidence level ${level} mints ${(factor / 10_000).toFixed(4)}% of proven kWh.`
-            : `Evidence level ${level ?? 'missing'} is not mintable: the claimant's file alone does not back issuance.` },
+            : `Evidence level ${level ?? 'missing'} is not mintable: without an authenticated record or a signed meter, a fabricated site could make the same claim.` },
         { id: 'no-other-value-issuance', pass: valueConflicts.length === 0,
           explanation: valueConflicts.length
             ? `Already issued against by ${valueConflicts.map((item) => item.scheme).join(', ')} for overlapping energy.`
@@ -325,12 +326,16 @@ const retailerRedemption = {
  * storage-shift  Night-time compute. A battery that charges from SPK-backed generation and discharges
  * later moves part of that backing in time. The shift may draw only on uncovered backing in the hours
  * it charges, may deliver no more than the charge times the declared round-trip efficiency, and its
- * state of charge must stay between empty and the declared capacity, hour by hour.
+ * state of charge must stay between empty and the declared capacity, hour by hour. The operator must
+ * burn SPK for every Wh it took and did not return (exactly: 1 Wh = 1 milli-SPK), so circulating SPK
+ * never exceeds backed generation, and any declared shift fee per kWh must stay within the policy bound.
+ * It may charge only from an hour's own generation, never from another battery's shifted backing
+ * (the pipeline passes it native backing only).
  */
 const storageShift = {
   id: 'storage-shift',
-  version: '1.0.0',
-  assess({ evidence }) {
+  version: '1.1.0',
+  assess({ policy, evidence }) {
     const facts = evidence.facts;
     const storage = facts.storage ?? {};
     const flows = Array.isArray(storage.flows) ? [...storage.flows].sort((a, b) => String(a.hour).localeCompare(String(b.hour))) : [];
@@ -356,6 +361,19 @@ const storageShift = {
       return pool && pool.backed_wh - pool.covered_wh >= f.charge_wh;
     });
     const withinEfficiency = declared && discharged <= Math.floor((charged * efficiency) / 1_000_000);
+    // Losses are burned exactly: 1 Wh of unreturned backing is 1 milli-SPK, so a small battery is not
+    // charged a whole SPK for a fraction of a kWh.
+    const unreturnedWh = wellFormed ? charged - discharged : 0;
+    const lossRetirementRequired = wellFormed ? Math.max(0, unreturnedWh) : 0;
+    const lossRetirementMilli = storage.loss_retirement_milli_spk;
+    const lossesRetired = declared && wellFormed
+      && Number.isInteger(lossRetirementMilli) && lossRetirementMilli === lossRetirementRequired;
+    const maxFee = policy?.parameters?.max_fee_milli_spk_per_kwh ?? 2000;
+    if (!Number.isInteger(maxFee) || maxFee < 0) {
+      throw new Error('parameters.max_fee_milli_spk_per_kwh must be a non-negative integer');
+    }
+    const fee = storage.fee_milli_spk_per_kwh ?? 0;
+    const feeWithinBound = Number.isInteger(fee) && fee >= 0 && fee <= maxFee;
     return {
       entitlement: wholeQuantity(wellFormed ? discharged : 0, 'shifted Wh', { zero: true }),
       checks: [
@@ -368,17 +386,168 @@ const storageShift = {
           explanation: `${discharged} Wh discharged from ${charged} Wh charged; at most ${declared ? Math.floor((charged * efficiency) / 1_000_000) : 0} Wh after losses.` },
         { id: 'state-of-charge-within-capacity', pass: socOk,
           explanation: 'The battery can never hold less than nothing or more than its capacity, hour by hour.' },
+        { id: 'losses-retired', pass: lossesRetired,
+          unreturned_wh: unreturnedWh, loss_retirement_milli_spk_required: lossRetirementRequired,
+          explanation: `${unreturnedWh} Wh of backing was not returned, so ${lossRetirementRequired} milli-SPK must be burned; the operator declared ${Number.isInteger(lossRetirementMilli) ? `${lossRetirementMilli} milli-SPK` : 'no burn'}.` },
+        { id: 'fee-within-bound', pass: feeWithinBound,
+          fee_milli_spk_per_kwh: fee, max_fee_milli_spk_per_kwh: maxFee,
+          explanation: Number.isInteger(fee) && fee >= 0
+            ? `Storage shift fee is ${fee} milli-SPK/kWh (policy maximum ${maxFee} milli-SPK/kWh).`
+            : `Storage shift fee must be a non-negative whole number of milli-SPK/kWh (policy maximum ${maxFee}).` },
       ],
     };
   },
 };
 
-export const energyClaimRegistry = createApplicationRegistry([generationProof, spkIssuance, cleanComputeRetirement, retailerRedemption, storageShift]);
+/**
+ * holdback-reconciliation  Releases held SPK when a later authenticated utility or registry
+ * statement confirms the generation. At evidence levels 2 and 3, SPK mints pay the producer
+ * liquid_spk (95.238% of proven kWh) and hold back the rest as held_spk. Each reading in the
+ * statement reconciles one held claim for its exact period so total SPK (liquid plus released)
+ * per claim never exceeds that claim's verified whole kWh, forfeiting any excess holdback and
+ * blocking if any claim's liquid SPK already exceeded its verified energy. One claim's slack
+ * never funds or hides another.
+ */
+const holdbackReconciliation = {
+  id: 'holdback-reconciliation',
+  version: '1.1.0',
+  assess({ evidence }) {
+    const facts = evidence?.facts ?? {};
+    const statement = facts.statement && typeof facts.statement === 'object' && !Array.isArray(facts.statement)
+      ? facts.statement
+      : {};
+    const heldEntries = Array.isArray(facts.held) ? facts.held : [];
+    const authenticated = statement.authenticated === true;
 
-export function storagePolicy({ id = 'storage-shift-default', maxPerAction = 100_000_000 } = {}) {
+    const rawReadings = statement.readings;
+    const readingsShapeValid = Array.isArray(rawReadings) && rawReadings.length > 0
+      && rawReadings.every((r) => r && typeof r === 'object' && !Array.isArray(r)
+        && typeof r.readiness_id === 'string' && r.readiness_id.length > 0)
+      && new Set(rawReadings.map((r) => r.readiness_id)).size === rawReadings.length;
+    const stmtSite = typeof statement.site_key === 'string' ? statement.site_key.trim().toLowerCase() : '';
+
+    const pairs = [];
+    let allMatched = readingsShapeValid && Array.isArray(facts.held) && stmtSite.length > 0;
+    if (allMatched) {
+      for (const reading of rawReadings) {
+        const matches = heldEntries.filter((e) => e && typeof e === 'object' && !Array.isArray(e) && e.readiness_id === reading.readiness_id);
+        if (matches.length !== 1) {
+          allMatched = false;
+          break;
+        }
+        const entry = matches[0];
+        const entrySite = typeof entry.site_key === 'string' ? entry.site_key.trim().toLowerCase() : '';
+        if (!entrySite || entrySite !== stmtSite) {
+          allMatched = false;
+          break;
+        }
+        pairs.push({ reading, entry });
+      }
+    }
+
+    const amountsValid = allMatched && pairs.every(({ entry }) => Number.isSafeInteger(entry.liquid_spk) && entry.liquid_spk >= 0
+      && Number.isSafeInteger(entry.held_spk) && entry.held_spk >= 0);
+    const namesHeldClaims = allMatched && amountsValid;
+
+    const stmtStart = typeof statement.period_start === 'string' ? Date.parse(statement.period_start) : NaN;
+    const stmtEnd = typeof statement.period_end === 'string' ? Date.parse(statement.period_end) : NaN;
+    const readingsMatchClaimPeriods = allMatched && Number.isFinite(stmtStart) && Number.isFinite(stmtEnd) && stmtStart <= stmtEnd
+      && pairs.every(({ reading, entry }) => {
+        const rStart = typeof reading.period_start === 'string' ? Date.parse(reading.period_start) : NaN;
+        const rEnd = typeof reading.period_end === 'string' ? Date.parse(reading.period_end) : NaN;
+        const eStart = typeof entry.period_start === 'string' ? Date.parse(entry.period_start) : NaN;
+        const eEnd = typeof entry.period_end === 'string' ? Date.parse(entry.period_end) : NaN;
+        return Number.isFinite(rStart) && Number.isFinite(rEnd) && rStart <= rEnd
+          && Number.isFinite(eStart) && Number.isFinite(eEnd) && eStart <= eEnd
+          && rStart === eStart && rEnd === eEnd
+          && stmtStart <= rStart && rEnd <= stmtEnd;
+      });
+
+    const evalAt = typeof facts.evaluated_at === 'string' ? Date.parse(facts.evaluated_at) : NaN;
+    const withinDeadline = allMatched && Number.isFinite(evalAt)
+      && pairs.every(({ entry }) => {
+        const deadline = typeof entry.deadline === 'string' ? Date.parse(entry.deadline) : NaN;
+        return Number.isFinite(deadline) && evalAt <= deadline;
+      });
+
+    const isValidKwh = (v) => typeof v === 'number' && Number.isFinite(v) && v >= 0 && Math.floor(v) <= 1_000_000_000;
+    const allKwhValid = namesHeldClaims && pairs.every(({ reading }) => isValidKwh(reading.generation_kwh));
+    const totalLiquid = amountsValid ? pairs.reduce((sum, { entry }) => sum + entry.liquid_spk, 0) : 0;
+    const totalHeld = amountsValid ? pairs.reduce((sum, { entry }) => sum + entry.held_spk, 0) : 0;
+    const safeSums = amountsValid && Number.isSafeInteger(totalLiquid) && Number.isSafeInteger(totalHeld) && totalHeld <= 1_000_000_000;
+
+    const notOverissued = allKwhValid && safeSums
+      && pairs.every(({ reading, entry }) => Math.floor(reading.generation_kwh) >= entry.liquid_spk);
+    const allChecksPass = authenticated && namesHeldClaims && readingsMatchClaimPeriods && withinDeadline && notOverissued;
+
+    const perClaim = allKwhValid && safeSums
+      ? pairs.map(({ reading, entry }) => {
+          const verified_kwh = Math.floor(reading.generation_kwh);
+          const liquid_spk = entry.liquid_spk;
+          const held_spk = entry.held_spk;
+          const release_spk = allChecksPass ? Math.min(held_spk, Math.max(0, verified_kwh - liquid_spk)) : 0;
+          const forfeited_spk = allChecksPass ? held_spk - release_spk : 0;
+          const overissued_spk = Math.max(0, liquid_spk - verified_kwh);
+          return {
+            readiness_id: entry.readiness_id,
+            verified_kwh,
+            liquid_spk,
+            held_spk,
+            release_spk,
+            forfeited_spk,
+            overissued_spk,
+          };
+        })
+      : [];
+
+    const totalRelease = perClaim.reduce((sum, c) => sum + c.release_spk, 0);
+    const totalForfeited = perClaim.reduce((sum, c) => sum + c.forfeited_spk, 0);
+    const totalOverissued = perClaim.reduce((sum, c) => sum + c.overissued_spk, 0);
+
+    return {
+      entitlement: wholeQuantity(totalRelease, 'SPK', { zero: true }),
+      checks: [
+        { id: 'statement-authenticated', pass: authenticated,
+          explanation: authenticated
+            ? `Reconciliation statement from ${statement.issuer_id ?? 'issuer'} is authenticated.`
+            : 'The reconciliation statement is not authenticated.' },
+        { id: 'names-held-claims', pass: namesHeldClaims,
+          explanation: namesHeldClaims
+            ? `Statement includes ${pairs.length} unique held claim reading(s) for site ${statement.site_key}.`
+            : 'Statement readings must be non-empty with unique readiness IDs, one matching held entry per ID at the same site.' },
+        { id: 'readings-match-claim-periods', pass: readingsMatchClaimPeriods,
+          explanation: readingsMatchClaimPeriods
+            ? 'Every reading period matches its held claim period and lies within the statement period.'
+            : 'Each reading period must match its held claim period exactly and lie within a valid statement period.' },
+        { id: 'within-deadline', pass: withinDeadline,
+          explanation: withinDeadline
+            ? 'Reconciliation evaluated on or before every claim deadline.'
+            : 'Reconciliation evaluated after a claim deadline or with an invalid timestamp.' },
+        { id: 'not-overissued', pass: notOverissued,
+          per_claim: perClaim,
+          release_spk: totalRelease, forfeited_spk: totalForfeited, overissued_spk: totalOverissued,
+          explanation: notOverissued
+            ? `All ${perClaim.length} claim(s) verified: release_spk ${totalRelease}, forfeited_spk ${totalForfeited}, overissued_spk ${totalOverissued}.`
+            : allKwhValid && safeSums
+              ? `One or more claims have liquid SPK exceeding verified energy; overissued_spk ${totalOverissued}.`
+              : 'Statement readings must have valid non-negative generation_kwh for every claim.' },
+      ],
+    };
+  },
+};
+
+export const energyClaimRegistry = createApplicationRegistry([generationProof, spkIssuance, cleanComputeRetirement, retailerRedemption, storageShift, holdbackReconciliation]);
+
+export function holdbackPolicy({ id = 'holdback-reconciliation-default', maxPerAction = 1_000_000 } = {}) {
+  return { schema: APPLICATION_POLICY_SCHEMA, id, version: '1', application_id: 'holdback-reconciliation',
+    adapter_version: holdbackReconciliation.version, output_unit: 'SPK', max_per_action: maxPerAction,
+    enabled: true, parameters: {} };
+}
+
+export function storagePolicy({ id = 'storage-shift-default', maxPerAction = 100_000_000, maxFeeMilliSpkPerKwh = 2000 } = {}) {
   return { schema: APPLICATION_POLICY_SCHEMA, id, version: '1', application_id: 'storage-shift',
     adapter_version: storageShift.version, output_unit: 'shifted_Wh', max_per_action: maxPerAction,
-    enabled: true, parameters: {} };
+    enabled: true, parameters: { max_fee_milli_spk_per_kwh: maxFeeMilliSpkPerKwh } };
 }
 
 export function redemptionPolicy({ id = 'retailer-redemption-default', maxPerAction = 1_000_000 } = {}) {

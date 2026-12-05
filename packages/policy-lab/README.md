@@ -25,11 +25,11 @@ after installation, for an offline demo with exclusively synthetic data.
 ## What this screen catches and what it misses
 
 Read these limits before relying on `policy-lab screen`. In
-[#174](https://github.com/Spectating101/solarpunk-coin/pull/174), deliberately
+#174, deliberately
 altered copies of two real observation files were screened individually:
 PVDAQ-2107 (October 2023, 2,976 readings at 15-minute cadence) and PVDAQ-4901
 (September 2017, 43,149 readings at one-minute cadence). The
-[measured table](https://github.com/Spectating101/solarpunk-coin/blob/26ac603ca476f8626b8f545d6a11270e425d6456/docs/planted-faults/README.md#results-and-raw-check-evidence)
+measured table
 (source checkout: `docs/planted-faults/README.md`) records these results with
 the checks and thresholds unchanged:
 
@@ -70,8 +70,8 @@ guide for the case-by-case before/after results and the fixed capacity margin.
 PEER_YIELD needs **10 other eligible sites in the same one-degree cell**, and
 only neighbours with passing completeness are eligible. COPIED_SERIES is also
 unavailable for one site. As documented in
-[#172](https://github.com/Spectating101/solarpunk-coin/pull/172) and
-[#173](https://github.com/Spectating101/solarpunk-coin/pull/173), the separate
+#172 and
+#173, the separate
 summaries distinguish data checks from peer evidence. A clean site in a
 scattered fleet can say **Data checks: passed / Peer comparison: not possible**
 and still HOLD. A clean single site says **Data checks: no problems found

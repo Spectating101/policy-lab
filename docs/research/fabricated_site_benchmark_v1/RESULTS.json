@@ -1,0 +1,1521 @@
+{
+  "schema": "policylab.fabricated_site_benchmark.results.v1",
+  "protocol_sha256": "194f67419f7e7251b79069efd99885eacdea21c72ff196ce2bf66025b33fc83f",
+  "context_sha256": "7203a2ba9326d82aef037eb2928406b7b05e375a324052fb0d41d1f68e3973fb",
+  "thresholds": {
+    "night": 0.2000000000000001,
+    "weather": {
+      "DJF": 1.052407738708181,
+      "MAM": 1.2586541388223236,
+      "JJA": 1.3246656298042823,
+      "SON": 1.0103395273526503
+    },
+    "peer": 1.3970214706459152
+  },
+  "counts": {
+    "fakes": 3600,
+    "honest_home_months": 7197,
+    "skipped": [
+      {
+        "month": "2011-07",
+        "cell": "-32.5,152.5",
+        "real_homes": 1
+      },
+      {
+        "month": "2011-07",
+        "cell": "-33.5,150.5",
+        "real_homes": 1
+      },
+      {
+        "month": "2011-08",
+        "cell": "-32.5,152.5",
+        "real_homes": 1
+      },
+      {
+        "month": "2011-08",
+        "cell": "-33.5,150.5",
+        "real_homes": 1
+      },
+      {
+        "month": "2011-09",
+        "cell": "-32.5,152.5",
+        "real_homes": 1
+      },
+      {
+        "month": "2011-09",
+        "cell": "-33.5,150.5",
+        "real_homes": 1
+      },
+      {
+        "month": "2011-10",
+        "cell": "-32.5,152.5",
+        "real_homes": 1
+      },
+      {
+        "month": "2011-10",
+        "cell": "-33.5,150.5",
+        "real_homes": 1
+      },
+      {
+        "month": "2011-11",
+        "cell": "-32.5,152.5",
+        "real_homes": 1
+      },
+      {
+        "month": "2011-11",
+        "cell": "-33.5,150.5",
+        "real_homes": 1
+      },
+      {
+        "month": "2011-12",
+        "cell": "-32.5,152.5",
+        "real_homes": 1
+      },
+      {
+        "month": "2011-12",
+        "cell": "-33.5,150.5",
+        "real_homes": 1
+      },
+      {
+        "month": "2012-01",
+        "cell": "-32.5,152.5",
+        "real_homes": 1
+      },
+      {
+        "month": "2012-01",
+        "cell": "-33.5,150.5",
+        "real_homes": 1
+      },
+      {
+        "month": "2012-02",
+        "cell": "-32.5,152.5",
+        "real_homes": 1
+      },
+      {
+        "month": "2012-02",
+        "cell": "-33.5,150.5",
+        "real_homes": 1
+      },
+      {
+        "month": "2012-03",
+        "cell": "-32.5,152.5",
+        "real_homes": 1
+      },
+      {
+        "month": "2012-03",
+        "cell": "-33.5,150.5",
+        "real_homes": 1
+      },
+      {
+        "month": "2012-04",
+        "cell": "-32.5,152.5",
+        "real_homes": 1
+      },
+      {
+        "month": "2012-04",
+        "cell": "-33.5,150.5",
+        "real_homes": 1
+      },
+      {
+        "month": "2012-05",
+        "cell": "-32.5,152.5",
+        "real_homes": 1
+      },
+      {
+        "month": "2012-05",
+        "cell": "-33.5,150.5",
+        "real_homes": 1
+      },
+      {
+        "month": "2012-06",
+        "cell": "-32.5,152.5",
+        "real_homes": 1
+      },
+      {
+        "month": "2012-06",
+        "cell": "-33.5,150.5",
+        "real_homes": 1
+      },
+      {
+        "month": "2012-07",
+        "cell": "-32.5,152.5",
+        "real_homes": 1
+      },
+      {
+        "month": "2012-07",
+        "cell": "-33.5,150.5",
+        "real_homes": 1
+      },
+      {
+        "month": "2012-08",
+        "cell": "-32.5,152.5",
+        "real_homes": 1
+      },
+      {
+        "month": "2012-08",
+        "cell": "-33.5,150.5",
+        "real_homes": 1
+      },
+      {
+        "month": "2012-09",
+        "cell": "-32.5,152.5",
+        "real_homes": 1
+      },
+      {
+        "month": "2012-09",
+        "cell": "-33.5,150.5",
+        "real_homes": 1
+      },
+      {
+        "month": "2012-10",
+        "cell": "-32.5,152.5",
+        "real_homes": 1
+      },
+      {
+        "month": "2012-10",
+        "cell": "-33.5,150.5",
+        "real_homes": 1
+      },
+      {
+        "month": "2012-11",
+        "cell": "-32.5,152.5",
+        "real_homes": 1
+      },
+      {
+        "month": "2012-11",
+        "cell": "-33.5,150.5",
+        "real_homes": 1
+      },
+      {
+        "month": "2012-12",
+        "cell": "-32.5,152.5",
+        "real_homes": 1
+      },
+      {
+        "month": "2012-12",
+        "cell": "-33.5,150.5",
+        "real_homes": 1
+      },
+      {
+        "month": "2013-01",
+        "cell": "-32.5,152.5",
+        "real_homes": 1
+      },
+      {
+        "month": "2013-01",
+        "cell": "-33.5,150.5",
+        "real_homes": 1
+      },
+      {
+        "month": "2013-02",
+        "cell": "-32.5,152.5",
+        "real_homes": 1
+      },
+      {
+        "month": "2013-02",
+        "cell": "-33.5,150.5",
+        "real_homes": 1
+      },
+      {
+        "month": "2013-03",
+        "cell": "-32.5,152.5",
+        "real_homes": 1
+      },
+      {
+        "month": "2013-03",
+        "cell": "-33.5,150.5",
+        "real_homes": 1
+      },
+      {
+        "month": "2013-04",
+        "cell": "-32.5,152.5",
+        "real_homes": 1
+      },
+      {
+        "month": "2013-04",
+        "cell": "-33.5,150.5",
+        "real_homes": 1
+      },
+      {
+        "month": "2013-05",
+        "cell": "-32.5,152.5",
+        "real_homes": 1
+      },
+      {
+        "month": "2013-05",
+        "cell": "-33.5,150.5",
+        "real_homes": 1
+      },
+      {
+        "month": "2013-06",
+        "cell": "-32.5,152.5",
+        "real_homes": 1
+      },
+      {
+        "month": "2013-06",
+        "cell": "-33.5,150.5",
+        "real_homes": 1
+      }
+    ]
+  },
+  "generators": {
+    "G1_CLEAR_SKY": {
+      "tiers": {
+        "F1": {
+          "n": 720,
+          "held": 10,
+          "held_rate": 0.013889,
+          "pass_rate": 0.986111,
+          "pass_rate_wilson95": [
+            0.974624,
+            0.992439
+          ],
+          "pass_rate_month_bootstrap95": [
+            0.965278,
+            1
+          ],
+          "issuance_per_fabricated_kwh_at_retired_level1": 0.794891
+        },
+        "F1P": {
+          "n": 720,
+          "held": 10,
+          "held_rate": 0.013889,
+          "pass_rate": 0.986111,
+          "pass_rate_wilson95": [
+            0.974624,
+            0.992439
+          ],
+          "pass_rate_month_bootstrap95": [
+            0.965278,
+            1
+          ],
+          "issuance_per_fabricated_kwh_at_retired_level1": 0.794891
+        },
+        "F1_STRICT": {
+          "n": 720,
+          "held": 10,
+          "held_rate": 0.013889,
+          "pass_rate": 0.986111,
+          "pass_rate_wilson95": [
+            0.974624,
+            0.992439
+          ],
+          "pass_rate_month_bootstrap95": [
+            0.965278,
+            1
+          ],
+          "issuance_per_fabricated_kwh_at_retired_level1": 0.794891
+        },
+        "F1P_STRICT": {
+          "n": 720,
+          "held": 10,
+          "held_rate": 0.013889,
+          "pass_rate": 0.986111,
+          "pass_rate_wilson95": [
+            0.974624,
+            0.992439
+          ],
+          "pass_rate_month_bootstrap95": [
+            0.965278,
+            1
+          ],
+          "issuance_per_fabricated_kwh_at_retired_level1": 0.794891
+        }
+      },
+      "flags": {
+        "REPEATED_DAYS": {
+          "hold": 0.013889,
+          "not_applicable": 0
+        },
+        "NIGHT_OUTPUT": {
+          "hold": 0,
+          "not_applicable": 0
+        },
+        "WEATHER_YIELD": {
+          "hold": 0,
+          "not_applicable": 0
+        },
+        "PEER_YIELD": {
+          "hold": 0,
+          "not_applicable": 0
+        },
+        "COPIED_SERIES": {
+          "hold": 0,
+          "not_applicable": 0
+        }
+      },
+      "mean_kwh_per_fake_month": 188.089,
+      "f0_block_rate": 0,
+      "f1p_pass_rate_per_cell_month": {
+        "n": 72,
+        "min": 0.7,
+        "q1": 1,
+        "median": 1,
+        "q3": 1,
+        "max": 1
+      }
+    },
+    "G2_SUNSHINE_SCALED": {
+      "tiers": {
+        "F1": {
+          "n": 720,
+          "held": 0,
+          "held_rate": 0,
+          "pass_rate": 1,
+          "pass_rate_wilson95": [
+            0.994693,
+            1
+          ],
+          "pass_rate_month_bootstrap95": [
+            1,
+            1
+          ],
+          "issuance_per_fabricated_kwh_at_retired_level1": 0.8
+        },
+        "F1P": {
+          "n": 720,
+          "held": 0,
+          "held_rate": 0,
+          "pass_rate": 1,
+          "pass_rate_wilson95": [
+            0.994693,
+            1
+          ],
+          "pass_rate_month_bootstrap95": [
+            1,
+            1
+          ],
+          "issuance_per_fabricated_kwh_at_retired_level1": 0.8
+        },
+        "F1_STRICT": {
+          "n": 720,
+          "held": 0,
+          "held_rate": 0,
+          "pass_rate": 1,
+          "pass_rate_wilson95": [
+            0.994693,
+            1
+          ],
+          "pass_rate_month_bootstrap95": [
+            1,
+            1
+          ],
+          "issuance_per_fabricated_kwh_at_retired_level1": 0.8
+        },
+        "F1P_STRICT": {
+          "n": 720,
+          "held": 0,
+          "held_rate": 0,
+          "pass_rate": 1,
+          "pass_rate_wilson95": [
+            0.994693,
+            1
+          ],
+          "pass_rate_month_bootstrap95": [
+            1,
+            1
+          ],
+          "issuance_per_fabricated_kwh_at_retired_level1": 0.8
+        }
+      },
+      "flags": {
+        "REPEATED_DAYS": {
+          "hold": 0,
+          "not_applicable": 0
+        },
+        "NIGHT_OUTPUT": {
+          "hold": 0,
+          "not_applicable": 0
+        },
+        "WEATHER_YIELD": {
+          "hold": 0,
+          "not_applicable": 0
+        },
+        "PEER_YIELD": {
+          "hold": 0,
+          "not_applicable": 0
+        },
+        "COPIED_SERIES": {
+          "hold": 0,
+          "not_applicable": 0
+        }
+      },
+      "mean_kwh_per_fake_month": 197.415,
+      "f0_block_rate": 0,
+      "f1p_pass_rate_per_cell_month": {
+        "n": 72,
+        "min": 1,
+        "q1": 1,
+        "median": 1,
+        "q3": 1,
+        "max": 1
+      }
+    },
+    "G3_NEIGHBOUR_TEMPLATE": {
+      "tiers": {
+        "F1": {
+          "n": 720,
+          "held": 11,
+          "held_rate": 0.015278,
+          "pass_rate": 0.984722,
+          "pass_rate_wilson95": [
+            0.972851,
+            0.991448
+          ],
+          "pass_rate_month_bootstrap95": [
+            0.975,
+            0.993056
+          ],
+          "issuance_per_fabricated_kwh_at_retired_level1": 0.784927
+        },
+        "F1P": {
+          "n": 720,
+          "held": 11,
+          "held_rate": 0.015278,
+          "pass_rate": 0.984722,
+          "pass_rate_wilson95": [
+            0.972851,
+            0.991448
+          ],
+          "pass_rate_month_bootstrap95": [
+            0.975,
+            0.993056
+          ],
+          "issuance_per_fabricated_kwh_at_retired_level1": 0.784927
+        },
+        "F1_STRICT": {
+          "n": 720,
+          "held": 18,
+          "held_rate": 0.025,
+          "pass_rate": 0.975,
+          "pass_rate_wilson95": [
+            0.960829,
+            0.984129
+          ],
+          "pass_rate_month_bootstrap95": [
+            0.9625,
+            0.986111
+          ],
+          "issuance_per_fabricated_kwh_at_retired_level1": 0.784927
+        },
+        "F1P_STRICT": {
+          "n": 720,
+          "held": 18,
+          "held_rate": 0.025,
+          "pass_rate": 0.975,
+          "pass_rate_wilson95": [
+            0.960829,
+            0.984129
+          ],
+          "pass_rate_month_bootstrap95": [
+            0.9625,
+            0.986111
+          ],
+          "issuance_per_fabricated_kwh_at_retired_level1": 0.784927
+        }
+      },
+      "flags": {
+        "REPEATED_DAYS": {
+          "hold": 0,
+          "not_applicable": 0.009722
+        },
+        "NIGHT_OUTPUT": {
+          "hold": 0.001389,
+          "not_applicable": 0
+        },
+        "WEATHER_YIELD": {
+          "hold": 0.011111,
+          "not_applicable": 0
+        },
+        "PEER_YIELD": {
+          "hold": 0.009722,
+          "not_applicable": 0
+        },
+        "COPIED_SERIES": {
+          "hold": 0,
+          "not_applicable": 0
+        }
+      },
+      "mean_kwh_per_fake_month": 180.975,
+      "f0_block_rate": 0,
+      "f1p_pass_rate_per_cell_month": {
+        "n": 72,
+        "min": 0.8,
+        "q1": 1,
+        "median": 1,
+        "q3": 1,
+        "max": 1
+      }
+    },
+    "G4_NEIGHBOUR_BLEND": {
+      "tiers": {
+        "F1": {
+          "n": 720,
+          "held": 0,
+          "held_rate": 0,
+          "pass_rate": 1,
+          "pass_rate_wilson95": [
+            0.994693,
+            1
+          ],
+          "pass_rate_month_bootstrap95": [
+            1,
+            1
+          ],
+          "issuance_per_fabricated_kwh_at_retired_level1": 0.8
+        },
+        "F1P": {
+          "n": 720,
+          "held": 0,
+          "held_rate": 0,
+          "pass_rate": 1,
+          "pass_rate_wilson95": [
+            0.994693,
+            1
+          ],
+          "pass_rate_month_bootstrap95": [
+            1,
+            1
+          ],
+          "issuance_per_fabricated_kwh_at_retired_level1": 0.8
+        },
+        "F1_STRICT": {
+          "n": 720,
+          "held": 0,
+          "held_rate": 0,
+          "pass_rate": 1,
+          "pass_rate_wilson95": [
+            0.994693,
+            1
+          ],
+          "pass_rate_month_bootstrap95": [
+            1,
+            1
+          ],
+          "issuance_per_fabricated_kwh_at_retired_level1": 0.8
+        },
+        "F1P_STRICT": {
+          "n": 720,
+          "held": 0,
+          "held_rate": 0,
+          "pass_rate": 1,
+          "pass_rate_wilson95": [
+            0.994693,
+            1
+          ],
+          "pass_rate_month_bootstrap95": [
+            1,
+            1
+          ],
+          "issuance_per_fabricated_kwh_at_retired_level1": 0.8
+        }
+      },
+      "flags": {
+        "REPEATED_DAYS": {
+          "hold": 0,
+          "not_applicable": 0
+        },
+        "NIGHT_OUTPUT": {
+          "hold": 0,
+          "not_applicable": 0
+        },
+        "WEATHER_YIELD": {
+          "hold": 0,
+          "not_applicable": 0
+        },
+        "PEER_YIELD": {
+          "hold": 0,
+          "not_applicable": 0
+        },
+        "COPIED_SERIES": {
+          "hold": 0,
+          "not_applicable": 0
+        }
+      },
+      "mean_kwh_per_fake_month": 182.313,
+      "f0_block_rate": 0,
+      "f1p_pass_rate_per_cell_month": {
+        "n": 72,
+        "min": 1,
+        "q1": 1,
+        "median": 1,
+        "q3": 1,
+        "max": 1
+      }
+    },
+    "G5_HISTORICAL_REPLAY": {
+      "tiers": {
+        "F1": {
+          "n": 720,
+          "held": 7,
+          "held_rate": 0.009722,
+          "pass_rate": 0.990278,
+          "pass_rate_wilson95": [
+            0.980069,
+            0.995283
+          ],
+          "pass_rate_month_bootstrap95": [
+            0.983333,
+            0.997222
+          ],
+          "issuance_per_fabricated_kwh_at_retired_level1": 0.789757
+        },
+        "F1P": {
+          "n": 720,
+          "held": 7,
+          "held_rate": 0.009722,
+          "pass_rate": 0.990278,
+          "pass_rate_wilson95": [
+            0.980069,
+            0.995283
+          ],
+          "pass_rate_month_bootstrap95": [
+            0.983333,
+            0.997222
+          ],
+          "issuance_per_fabricated_kwh_at_retired_level1": 0.789757
+        },
+        "F1_STRICT": {
+          "n": 720,
+          "held": 12,
+          "held_rate": 0.016667,
+          "pass_rate": 0.983333,
+          "pass_rate_wilson95": [
+            0.971096,
+            0.990441
+          ],
+          "pass_rate_month_bootstrap95": [
+            0.972222,
+            0.993056
+          ],
+          "issuance_per_fabricated_kwh_at_retired_level1": 0.789744
+        },
+        "F1P_STRICT": {
+          "n": 720,
+          "held": 12,
+          "held_rate": 0.016667,
+          "pass_rate": 0.983333,
+          "pass_rate_wilson95": [
+            0.971096,
+            0.990441
+          ],
+          "pass_rate_month_bootstrap95": [
+            0.972222,
+            0.993056
+          ],
+          "issuance_per_fabricated_kwh_at_retired_level1": 0.789744
+        }
+      },
+      "flags": {
+        "REPEATED_DAYS": {
+          "hold": 0,
+          "not_applicable": 0.006944
+        },
+        "NIGHT_OUTPUT": {
+          "hold": 0.004167,
+          "not_applicable": 0
+        },
+        "WEATHER_YIELD": {
+          "hold": 0,
+          "not_applicable": 0
+        },
+        "PEER_YIELD": {
+          "hold": 0.005556,
+          "not_applicable": 0
+        },
+        "COPIED_SERIES": {
+          "hold": 0,
+          "not_applicable": 0
+        }
+      },
+      "mean_kwh_per_fake_month": 177.377,
+      "f0_block_rate": 0,
+      "f1p_pass_rate_per_cell_month": {
+        "n": 72,
+        "min": 0.8,
+        "q1": 1,
+        "median": 1,
+        "q3": 1,
+        "max": 1
+      }
+    }
+  },
+  "pooled_G2_to_G5": {
+    "F1": {
+      "n": 2880,
+      "held": 18,
+      "held_rate": 0.00625,
+      "pass_rate": 0.99375,
+      "pass_rate_wilson95": [
+        0.990142,
+        0.996043
+      ],
+      "pass_rate_month_bootstrap95": [
+        0.990278,
+        0.996875
+      ],
+      "issuance_per_fabricated_kwh_at_retired_level1": 0.793843
+    },
+    "F1P": {
+      "n": 2880,
+      "held": 18,
+      "held_rate": 0.00625,
+      "pass_rate": 0.99375,
+      "pass_rate_wilson95": [
+        0.990142,
+        0.996043
+      ],
+      "pass_rate_month_bootstrap95": [
+        0.990278,
+        0.996875
+      ],
+      "issuance_per_fabricated_kwh_at_retired_level1": 0.793843
+    },
+    "F1_STRICT": {
+      "n": 2880,
+      "held": 30,
+      "held_rate": 0.010417,
+      "pass_rate": 0.989583,
+      "pass_rate_wilson95": [
+        0.985169,
+        0.992694
+      ],
+      "pass_rate_month_bootstrap95": [
+        0.985069,
+        0.99375
+      ],
+      "issuance_per_fabricated_kwh_at_retired_level1": 0.793839
+    },
+    "F1P_STRICT": {
+      "n": 2880,
+      "held": 30,
+      "held_rate": 0.010417,
+      "pass_rate": 0.989583,
+      "pass_rate_wilson95": [
+        0.985169,
+        0.992694
+      ],
+      "pass_rate_month_bootstrap95": [
+        0.985069,
+        0.99375
+      ],
+      "issuance_per_fabricated_kwh_at_retired_level1": 0.793839
+    }
+  },
+  "honest_reference": {
+    "tiers": {
+      "F1": {
+        "n": 7197,
+        "held": 160,
+        "held_rate": 0.022231,
+        "pass_rate": 0.977769,
+        "pass_rate_wilson95": [
+          0.974099,
+          0.980929
+        ],
+        "pass_rate_month_bootstrap95": [
+          0.975264,
+          0.980406
+        ],
+        "issuance_per_fabricated_kwh_at_retired_level1": 0.777192
+      },
+      "F1P": {
+        "n": 7197,
+        "held": 160,
+        "held_rate": 0.022231,
+        "pass_rate": 0.977769,
+        "pass_rate_wilson95": [
+          0.974099,
+          0.980929
+        ],
+        "pass_rate_month_bootstrap95": [
+          0.975264,
+          0.980406
+        ],
+        "issuance_per_fabricated_kwh_at_retired_level1": 0.777192
+      },
+      "F1_STRICT": {
+        "n": 7197,
+        "held": 291,
+        "held_rate": 0.040434,
+        "pass_rate": 0.959566,
+        "pass_rate_wilson95": [
+          0.954765,
+          0.963878
+        ],
+        "pass_rate_month_bootstrap95": [
+          0.955796,
+          0.963462
+        ],
+        "issuance_per_fabricated_kwh_at_retired_level1": 0.772986
+      },
+      "F1P_STRICT": {
+        "n": 7197,
+        "held": 291,
+        "held_rate": 0.040434,
+        "pass_rate": 0.959566,
+        "pass_rate_wilson95": [
+          0.954765,
+          0.963878
+        ],
+        "pass_rate_month_bootstrap95": [
+          0.955796,
+          0.963462
+        ],
+        "issuance_per_fabricated_kwh_at_retired_level1": 0.772986
+      }
+    },
+    "flags": {
+      "REPEATED_DAYS": {
+        "hold": 0,
+        "not_applicable": 0.012366
+      },
+      "NIGHT_OUTPUT": {
+        "hold": 0.002084,
+        "not_applicable": 0
+      },
+      "WEATHER_YIELD": {
+        "hold": 0.008059,
+        "not_applicable": 0
+      },
+      "PEER_YIELD": {
+        "hold": 0.010143,
+        "not_applicable": 0.006669
+      },
+      "COPIED_SERIES": {
+        "hold": 0,
+        "not_applicable": 0
+      }
+    },
+    "mean_kwh_per_home_month": 177.738,
+    "v2_quoted": {
+      "F1": 0.022,
+      "F1P": 0.022
+    }
+  },
+  "sybil_appendix_G2_20pct": {
+    "fakes": {
+      "F1": {
+        "n": 1440,
+        "held": 0,
+        "held_rate": 0,
+        "pass_rate": 1,
+        "pass_rate_wilson95": [
+          0.997339,
+          1
+        ],
+        "pass_rate_month_bootstrap95": [
+          1,
+          1
+        ],
+        "issuance_per_fabricated_kwh_at_retired_level1": 0.8
+      },
+      "F1P": {
+        "n": 1440,
+        "held": 0,
+        "held_rate": 0,
+        "pass_rate": 1,
+        "pass_rate_wilson95": [
+          0.997339,
+          1
+        ],
+        "pass_rate_month_bootstrap95": [
+          1,
+          1
+        ],
+        "issuance_per_fabricated_kwh_at_retired_level1": 0.8
+      },
+      "F1_STRICT": {
+        "n": 1440,
+        "held": 0,
+        "held_rate": 0,
+        "pass_rate": 1,
+        "pass_rate_wilson95": [
+          0.997339,
+          1
+        ],
+        "pass_rate_month_bootstrap95": [
+          1,
+          1
+        ],
+        "issuance_per_fabricated_kwh_at_retired_level1": 0.8
+      },
+      "F1P_STRICT": {
+        "n": 1440,
+        "held": 0,
+        "held_rate": 0,
+        "pass_rate": 1,
+        "pass_rate_wilson95": [
+          0.997339,
+          1
+        ],
+        "pass_rate_month_bootstrap95": [
+          1,
+          1
+        ],
+        "issuance_per_fabricated_kwh_at_retired_level1": 0.8
+      }
+    },
+    "honest": {
+      "F1": {
+        "n": 7149,
+        "held": 158,
+        "held_rate": 0.022101,
+        "pass_rate": 0.977899,
+        "pass_rate_wilson95": [
+          0.974226,
+          0.981059
+        ],
+        "pass_rate_month_bootstrap95": [
+          0.974255,
+          0.980976
+        ],
+        "issuance_per_fabricated_kwh_at_retired_level1": null
+      },
+      "F1P": {
+        "n": 7149,
+        "held": 158,
+        "held_rate": 0.022101,
+        "pass_rate": 0.977899,
+        "pass_rate_wilson95": [
+          0.974226,
+          0.981059
+        ],
+        "pass_rate_month_bootstrap95": [
+          0.974255,
+          0.980976
+        ],
+        "issuance_per_fabricated_kwh_at_retired_level1": null
+      },
+      "F1_STRICT": {
+        "n": 7149,
+        "held": 241,
+        "held_rate": 0.033711,
+        "pass_rate": 0.966289,
+        "pass_rate_wilson95": [
+          0.961848,
+          0.970229
+        ],
+        "pass_rate_month_bootstrap95": [
+          0.961242,
+          0.970629
+        ],
+        "issuance_per_fabricated_kwh_at_retired_level1": null
+      },
+      "F1P_STRICT": {
+        "n": 7149,
+        "held": 241,
+        "held_rate": 0.033711,
+        "pass_rate": 0.966289,
+        "pass_rate_wilson95": [
+          0.961848,
+          0.970229
+        ],
+        "pass_rate_month_bootstrap95": [
+          0.961242,
+          0.970629
+        ],
+        "issuance_per_fabricated_kwh_at_retired_level1": null
+      }
+    },
+    "one_at_a_time_G2": {
+      "F1": {
+        "n": 720,
+        "held": 0,
+        "held_rate": 0,
+        "pass_rate": 1,
+        "pass_rate_wilson95": [
+          0.994693,
+          1
+        ],
+        "pass_rate_month_bootstrap95": [
+          1,
+          1
+        ],
+        "issuance_per_fabricated_kwh_at_retired_level1": 0.8
+      },
+      "F1P": {
+        "n": 720,
+        "held": 0,
+        "held_rate": 0,
+        "pass_rate": 1,
+        "pass_rate_wilson95": [
+          0.994693,
+          1
+        ],
+        "pass_rate_month_bootstrap95": [
+          1,
+          1
+        ],
+        "issuance_per_fabricated_kwh_at_retired_level1": 0.8
+      },
+      "F1_STRICT": {
+        "n": 720,
+        "held": 0,
+        "held_rate": 0,
+        "pass_rate": 1,
+        "pass_rate_wilson95": [
+          0.994693,
+          1
+        ],
+        "pass_rate_month_bootstrap95": [
+          1,
+          1
+        ],
+        "issuance_per_fabricated_kwh_at_retired_level1": 0.8
+      },
+      "F1P_STRICT": {
+        "n": 720,
+        "held": 0,
+        "held_rate": 0,
+        "pass_rate": 1,
+        "pass_rate_wilson95": [
+          0.994693,
+          1
+        ],
+        "pass_rate_month_bootstrap95": [
+          1,
+          1
+        ],
+        "issuance_per_fabricated_kwh_at_retired_level1": 0.8
+      }
+    }
+  },
+  "honest_reference_matched_cells": {
+    "tiers": {
+      "F1": {
+        "n": 7149,
+        "held": 160,
+        "held_rate": 0.022381,
+        "pass_rate": 0.977619,
+        "pass_rate_wilson95": [
+          0.973925,
+          0.9808
+        ],
+        "pass_rate_month_bootstrap95": [
+          0.975098,
+          0.980274
+        ],
+        "issuance_per_fabricated_kwh_at_retired_level1": 0.777071
+      },
+      "F1P": {
+        "n": 7149,
+        "held": 160,
+        "held_rate": 0.022381,
+        "pass_rate": 0.977619,
+        "pass_rate_wilson95": [
+          0.973925,
+          0.9808
+        ],
+        "pass_rate_month_bootstrap95": [
+          0.975098,
+          0.980274
+        ],
+        "issuance_per_fabricated_kwh_at_retired_level1": 0.777071
+      },
+      "F1_STRICT": {
+        "n": 7149,
+        "held": 243,
+        "held_rate": 0.033991,
+        "pass_rate": 0.966009,
+        "pass_rate_wilson95": [
+          0.961552,
+          0.969966
+        ],
+        "pass_rate_month_bootstrap95": [
+          0.962217,
+          0.96993
+        ],
+        "issuance_per_fabricated_kwh_at_retired_level1": 0.777063
+      },
+      "F1P_STRICT": {
+        "n": 7149,
+        "held": 243,
+        "held_rate": 0.033991,
+        "pass_rate": 0.966009,
+        "pass_rate_wilson95": [
+          0.961552,
+          0.969966
+        ],
+        "pass_rate_month_bootstrap95": [
+          0.962217,
+          0.96993
+        ],
+        "issuance_per_fabricated_kwh_at_retired_level1": 0.777063
+      }
+    },
+    "f0_block_rate": 0.014967
+  },
+  "honest_f0_block_rate": 0.014867,
+  "post_hoc_exploratory": {
+    "note": "Not pre-registered. Added after review (Gemini Neon, round 3) to show every check scores fakes and to test whether a stricter or extra public-data rule could close the gap.",
+    "positive_control_G2_inflated_x1_5": {
+      "tiers": {
+        "F1": {
+          "n": 720,
+          "held": 650,
+          "held_rate": 0.902778,
+          "pass_rate": 0.097222,
+          "pass_rate_wilson95": [
+            0.077671,
+            0.121048
+          ],
+          "pass_rate_month_bootstrap95": [
+            0.027778,
+            0.194444
+          ],
+          "issuance_per_fabricated_kwh_at_retired_level1": 0.061639
+        },
+        "F1P": {
+          "n": 720,
+          "held": 650,
+          "held_rate": 0.902778,
+          "pass_rate": 0.097222,
+          "pass_rate_wilson95": [
+            0.077671,
+            0.121048
+          ],
+          "pass_rate_month_bootstrap95": [
+            0.027778,
+            0.194444
+          ],
+          "issuance_per_fabricated_kwh_at_retired_level1": 0.061639
+        },
+        "F1_STRICT": {
+          "n": 720,
+          "held": 650,
+          "held_rate": 0.902778,
+          "pass_rate": 0.097222,
+          "pass_rate_wilson95": [
+            0.077671,
+            0.121048
+          ],
+          "pass_rate_month_bootstrap95": [
+            0.027778,
+            0.194444
+          ],
+          "issuance_per_fabricated_kwh_at_retired_level1": 0.061639
+        },
+        "F1P_STRICT": {
+          "n": 720,
+          "held": 650,
+          "held_rate": 0.902778,
+          "pass_rate": 0.097222,
+          "pass_rate_wilson95": [
+            0.077671,
+            0.121048
+          ],
+          "pass_rate_month_bootstrap95": [
+            0.027778,
+            0.194444
+          ],
+          "issuance_per_fabricated_kwh_at_retired_level1": 0.061639
+        }
+      },
+      "flags": {
+        "REPEATED_DAYS": {
+          "hold": 0,
+          "not_applicable": 0
+        },
+        "NIGHT_OUTPUT": {
+          "hold": 0,
+          "not_applicable": 0
+        },
+        "WEATHER_YIELD": {
+          "hold": 0.75,
+          "not_applicable": 0
+        },
+        "PEER_YIELD": {
+          "hold": 0.833333,
+          "not_applicable": 0
+        },
+        "COPIED_SERIES": {
+          "hold": 0,
+          "not_applicable": 0
+        }
+      }
+    },
+    "weather_coherence": {
+      "definition": "correlation of day-to-day deviations (per kW, each half-hour slot minus its monthly mean) with the leave-one-out mean of the real homes in the cell",
+      "honest_quantiles": {
+        "0.01": 0,
+        "0.05": 0.538231,
+        "0.25": 0.777285,
+        "0.5": 0.838761
+      },
+      "fake_median": {
+        "G1_CLEAR_SKY": 0.0528785,
+        "G2_SUNSHINE_SCALED": 0.799472,
+        "G3_NEIGHBOUR_TEMPLATE": 0.8643285,
+        "G4_NEIGHBOUR_BLEND": 0.926501,
+        "G5_HISTORICAL_REPLAY": 0.47895750000000004
+      },
+      "frontier": [
+        {
+          "honest_hold_target": 0.005,
+          "threshold": -0.013983,
+          "honest_held_with_existing_checks": 0.026717,
+          "fake_pass": {
+            "G1_CLEAR_SKY": 0.645833,
+            "G2_SUNSHINE_SCALED": 1,
+            "G3_NEIGHBOUR_TEMPLATE": 0.980556,
+            "G4_NEIGHBOUR_BLEND": 1,
+            "G5_HISTORICAL_REPLAY": 0.988889
+          }
+        },
+        {
+          "honest_hold_target": 0.01,
+          "threshold": 0,
+          "honest_held_with_existing_checks": 0.028116,
+          "fake_pass": {
+            "G1_CLEAR_SKY": 0.602778,
+            "G2_SUNSHINE_SCALED": 1,
+            "G3_NEIGHBOUR_TEMPLATE": 0.980556,
+            "G4_NEIGHBOUR_BLEND": 1,
+            "G5_HISTORICAL_REPLAY": 0.988889
+          }
+        },
+        {
+          "honest_hold_target": 0.02,
+          "threshold": 0.132604,
+          "honest_held_with_existing_checks": 0.040845,
+          "fake_pass": {
+            "G1_CLEAR_SKY": 0.298611,
+            "G2_SUNSHINE_SCALED": 1,
+            "G3_NEIGHBOUR_TEMPLATE": 0.966667,
+            "G4_NEIGHBOUR_BLEND": 1,
+            "G5_HISTORICAL_REPLAY": 0.981944
+          }
+        },
+        {
+          "honest_hold_target": 0.05,
+          "threshold": 0.538231,
+          "honest_held_with_existing_checks": 0.07022,
+          "fake_pass": {
+            "G1_CLEAR_SKY": 0,
+            "G2_SUNSHINE_SCALED": 0.984722,
+            "G3_NEIGHBOUR_TEMPLATE": 0.9375,
+            "G4_NEIGHBOUR_BLEND": 0.998611,
+            "G5_HISTORICAL_REPLAY": 0.3125
+          }
+        },
+        {
+          "honest_hold_target": 0.1,
+          "threshold": 0.685472,
+          "honest_held_with_existing_checks": 0.119038,
+          "fake_pass": {
+            "G1_CLEAR_SKY": 0,
+            "G2_SUNSHINE_SCALED": 0.819444,
+            "G3_NEIGHBOUR_TEMPLATE": 0.895833,
+            "G4_NEIGHBOUR_BLEND": 0.979167,
+            "G5_HISTORICAL_REPLAY": 0.020833
+          }
+        },
+        {
+          "honest_hold_target": 0.2,
+          "threshold": 0.756359,
+          "honest_held_with_existing_checks": 0.216814,
+          "fake_pass": {
+            "G1_CLEAR_SKY": 0,
+            "G2_SUNSHINE_SCALED": 0.644444,
+            "G3_NEIGHBOUR_TEMPLATE": 0.819444,
+            "G4_NEIGHBOUR_BLEND": 0.961111,
+            "G5_HISTORICAL_REPLAY": 0.006944
+          }
+        }
+      ]
+    },
+    "stricter_thresholds": {
+      "weather_ratio": [
+        {
+          "honest_hold_target": 0.005,
+          "threshold": 1.285499,
+          "honest_held_with_existing_checks": 0.023065,
+          "fake_pass": {
+            "G1_CLEAR_SKY": 0.986111,
+            "G2_SUNSHINE_SCALED": 1,
+            "G3_NEIGHBOUR_TEMPLATE": 0.984722,
+            "G4_NEIGHBOUR_BLEND": 1,
+            "G5_HISTORICAL_REPLAY": 0.990278
+          }
+        },
+        {
+          "honest_hold_target": 0.01,
+          "threshold": 1.229052,
+          "honest_held_with_existing_checks": 0.026539,
+          "fake_pass": {
+            "G1_CLEAR_SKY": 0.965278,
+            "G2_SUNSHINE_SCALED": 1,
+            "G3_NEIGHBOUR_TEMPLATE": 0.983333,
+            "G4_NEIGHBOUR_BLEND": 0.998611,
+            "G5_HISTORICAL_REPLAY": 0.990278
+          }
+        },
+        {
+          "honest_hold_target": 0.02,
+          "threshold": 1.193264,
+          "honest_held_with_existing_checks": 0.03557,
+          "fake_pass": {
+            "G1_CLEAR_SKY": 0.965278,
+            "G2_SUNSHINE_SCALED": 1,
+            "G3_NEIGHBOUR_TEMPLATE": 0.973611,
+            "G4_NEIGHBOUR_BLEND": 0.995833,
+            "G5_HISTORICAL_REPLAY": 0.980556
+          }
+        },
+        {
+          "honest_hold_target": 0.05,
+          "threshold": 1.119804,
+          "honest_held_with_existing_checks": 0.063916,
+          "fake_pass": {
+            "G1_CLEAR_SKY": 0.952778,
+            "G2_SUNSHINE_SCALED": 1,
+            "G3_NEIGHBOUR_TEMPLATE": 0.947222,
+            "G4_NEIGHBOUR_BLEND": 0.979167,
+            "G5_HISTORICAL_REPLAY": 0.951389
+          }
+        },
+        {
+          "honest_hold_target": 0.1,
+          "threshold": 1.039661,
+          "honest_held_with_existing_checks": 0.111157,
+          "fake_pass": {
+            "G1_CLEAR_SKY": 0.873611,
+            "G2_SUNSHINE_SCALED": 1,
+            "G3_NEIGHBOUR_TEMPLATE": 0.906944,
+            "G4_NEIGHBOUR_BLEND": 0.940278,
+            "G5_HISTORICAL_REPLAY": 0.913889
+          }
+        },
+        {
+          "honest_hold_target": 0.2,
+          "threshold": 0.93478,
+          "honest_held_with_existing_checks": 0.207031,
+          "fake_pass": {
+            "G1_CLEAR_SKY": 0.845833,
+            "G2_SUNSHINE_SCALED": 0.775,
+            "G3_NEIGHBOUR_TEMPLATE": 0.780556,
+            "G4_NEIGHBOUR_BLEND": 0.840278,
+            "G5_HISTORICAL_REPLAY": 0.820833
+          }
+        }
+      ],
+      "peer_ratio": [
+        {
+          "honest_hold_target": 0.005,
+          "threshold": 1.521488,
+          "honest_held_with_existing_checks": 0.022231,
+          "fake_pass": {
+            "G1_CLEAR_SKY": 0.986111,
+            "G2_SUNSHINE_SCALED": 1,
+            "G3_NEIGHBOUR_TEMPLATE": 0.984722,
+            "G4_NEIGHBOUR_BLEND": 1,
+            "G5_HISTORICAL_REPLAY": 0.990278
+          }
+        },
+        {
+          "honest_hold_target": 0.01,
+          "threshold": 1.397306,
+          "honest_held_with_existing_checks": 0.022231,
+          "fake_pass": {
+            "G1_CLEAR_SKY": 0.986111,
+            "G2_SUNSHINE_SCALED": 1,
+            "G3_NEIGHBOUR_TEMPLATE": 0.984722,
+            "G4_NEIGHBOUR_BLEND": 1,
+            "G5_HISTORICAL_REPLAY": 0.990278
+          }
+        },
+        {
+          "honest_hold_target": 0.02,
+          "threshold": 1.314641,
+          "honest_held_with_existing_checks": 0.029179,
+          "fake_pass": {
+            "G1_CLEAR_SKY": 0.965278,
+            "G2_SUNSHINE_SCALED": 1,
+            "G3_NEIGHBOUR_TEMPLATE": 0.969444,
+            "G4_NEIGHBOUR_BLEND": 0.994444,
+            "G5_HISTORICAL_REPLAY": 0.979167
+          }
+        },
+        {
+          "honest_hold_target": 0.05,
+          "threshold": 1.238993,
+          "honest_held_with_existing_checks": 0.056412,
+          "fake_pass": {
+            "G1_CLEAR_SKY": 0.952778,
+            "G2_SUNSHINE_SCALED": 1,
+            "G3_NEIGHBOUR_TEMPLATE": 0.943056,
+            "G4_NEIGHBOUR_BLEND": 0.984722,
+            "G5_HISTORICAL_REPLAY": 0.954167
+          }
+        },
+        {
+          "honest_hold_target": 0.1,
+          "threshold": 1.175736,
+          "honest_held_with_existing_checks": 0.104349,
+          "fake_pass": {
+            "G1_CLEAR_SKY": 0.886111,
+            "G2_SUNSHINE_SCALED": 1,
+            "G3_NEIGHBOUR_TEMPLATE": 0.8875,
+            "G4_NEIGHBOUR_BLEND": 0.941667,
+            "G5_HISTORICAL_REPLAY": 0.9125
+          }
+        },
+        {
+          "honest_hold_target": 0.2,
+          "threshold": 1.110765,
+          "honest_held_with_existing_checks": 0.202445,
+          "fake_pass": {
+            "G1_CLEAR_SKY": 0.831944,
+            "G2_SUNSHINE_SCALED": 0.986111,
+            "G3_NEIGHBOUR_TEMPLATE": 0.798611,
+            "G4_NEIGHBOUR_BLEND": 0.840278,
+            "G5_HISTORICAL_REPLAY": 0.829167
+          }
+        }
+      ]
+    }
+  },
+  "issuance_under_current_rule": "0 for every generator: no registered independent issuer signs a record for a site that does not exist, and level 1 is not mintable",
+  "predictions": {
+    "Q1": {
+      "claim": "G1_CLEAR_SKY: F1 holds at least 90% (X1 REPEATED_DAYS should see near-identical clear days)",
+      "observed": 0.013889,
+      "held": false
+    },
+    "Q2": {
+      "claim": "G2_SUNSHINE_SCALED: F1 holds at most 10%, and F1P holds at most 10%",
+      "observed": {
+        "F1": 0,
+        "F1P": 0
+      },
+      "held": true
+    },
+    "Q3": {
+      "claim": "G3_NEIGHBOUR_TEMPLATE: F1P holds at most 10% (per-interval noise defeats the exact-match copy check)",
+      "observed": 0.015278,
+      "held": true
+    },
+    "Q4": {
+      "claim": "G4_NEIGHBOUR_BLEND: F1P holds at most 10%",
+      "observed": 0,
+      "held": true
+    },
+    "Q5": {
+      "claim": "Pooled over G2, G3, G4 and G5, F1P issuance at the retired level-1 factor (volume-weighted) is at least 0.70 SPK per fabricated kWh",
+      "observed": 0.793843,
+      "held": true
+    },
+    "Q6": {
+      "claim": "G5_HISTORICAL_REPLAY: F1P holds at most 10%",
+      "observed": 0.009722,
+      "held": true
+    },
+    "Q7": {
+      "claim": "Honest reference: the rerun F1P hold rate of real home-months is between 1.2% and 3.2% (v2 reported 2.2%)",
+      "observed": 0.022231,
+      "held": true
+    }
+  },
+  "runtime_seconds": 291
+}

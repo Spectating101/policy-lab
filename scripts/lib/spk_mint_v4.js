@@ -58,6 +58,7 @@ async function signPermitBy(controller, permit, signers) {
 const POOL_PERMIT_TYPES = {
   PoolPermit: [
     { name: "readinessId", type: "bytes32" },
+    { name: "part", type: "uint32" },
     { name: "hourIndexes", type: "uint32[]" },
     { name: "backedWh", type: "uint64[]" },
     { name: "deadline", type: "uint64" },
@@ -72,14 +73,27 @@ const RETIRE_PERMIT_TYPES = {
     { name: "matching", type: "uint8" },
     { name: "hourIndexes", type: "uint32[]" },
     { name: "drawWh", type: "uint64[]" },
+    { name: "feeRecipients", type: "address[]" },
+    { name: "feeUnits", type: "uint256[]" },
     { name: "retiree", type: "address" },
     { name: "deadline", type: "uint64" },
+  ],
+};
+
+const RELEASE_PERMIT_TYPES = {
+  ReleasePermit: [
+    { name: "readinessId", type: "bytes32" },
+    { name: "units", type: "uint256" },
+    { name: "statementId", type: "bytes32" },
+    { name: "deadline", type: "uint64" },
+    { name: "nonce", type: "bytes32" },
   ],
 };
 
 const SHIFT_PERMIT_TYPES = {
   ShiftPermit: [
     { name: "shiftId", type: "bytes32" },
+    { name: "operator", type: "address" },
     { name: "fromHours", type: "uint32[]" },
     { name: "chargeWh", type: "uint64[]" },
     { name: "toHours", type: "uint32[]" },
@@ -97,6 +111,13 @@ async function deployHourPools(ethers, { token, controller }) {
 }
 
 /** Sign a PoolPermit or RetirePermit for SpkHourPools with several attestors, sorted by signer. */
+/** Sign a ReleasePermit (held SPK released after reconciliation) under the mint controller's domain. */
+async function signReleaseBy(controller, permit, signers) {
+  const domain = await domainFor(controller);
+  const signed = await Promise.all(signers.map(async (signer) => ({ address: signer.address.toLowerCase(), signature: await signer.signTypedData(domain, RELEASE_PERMIT_TYPES, permit) })));
+  return signed.sort((a, b) => (BigInt(a.address) < BigInt(b.address) ? -1 : 1)).map((s) => s.signature);
+}
+
 async function signPoolsBy(pools, types, value, signers) {
   const network = await pools.runner.provider.getNetwork();
   const domain = { name: "SPK Hour Pools", version: "1", chainId: network.chainId, verifyingContract: await pools.getAddress() };
@@ -104,4 +125,4 @@ async function signPoolsBy(pools, types, value, signers) {
   return signed.sort((a, b) => (BigInt(a.address) < BigInt(b.address) ? -1 : 1)).map((s) => s.signature);
 }
 
-module.exports = { BASIS, PERMIT_TYPES, POOL_PERMIT_TYPES, RETIRE_PERMIT_TYPES, SHIFT_PERMIT_TYPES, DAY, dayOf, hourIndexOf, deployMintStack, deployHourPools, domainFor, signPermitBy, signPoolsBy };
+module.exports = { BASIS, PERMIT_TYPES, POOL_PERMIT_TYPES, RELEASE_PERMIT_TYPES, RETIRE_PERMIT_TYPES, SHIFT_PERMIT_TYPES, DAY, dayOf, hourIndexOf, deployMintStack, deployHourPools, domainFor, signPermitBy, signPoolsBy, signReleaseBy };

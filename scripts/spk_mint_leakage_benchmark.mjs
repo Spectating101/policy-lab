@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 import { assessClaimReadiness } from '../packages/constraint-core/src/claimReadiness.js';
 import { monthsOf, record, scenarios, sha256, sum, sumRange } from './claim_readiness_benchmark.mjs';
 import { casesFor, contextChecks, jitteredReplay, loadYearFile, monthContext } from './claim_readiness_benchmark_v2.mjs';
-import { DEFAULT_MINT_FACTORS_PPM, claimDays, decide, quoteSpk } from './lib/spk_attestor.mjs';
+import { BENCHMARK_V1_MINT_FACTORS_PPM as DEFAULT_MINT_FACTORS_PPM, claimDays, decide, quoteSpk } from './lib/spk_attestor.mjs';
 import { intervalsFor } from './claim_readiness_benchmark.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -102,7 +102,8 @@ async function main() {
               independent_records: condition === 'R1_RECORD' ? [rec] : [],
               record_tolerance: v1Protocol.system_under_test.record_tolerance,
             });
-            const decision = decide(readiness, context, { maxEvidenceLevel: 2 });
+            // Frozen v1 rules: a matching record counted as level 2 and level 1 minted at 80%.
+            const decision = decide(readiness, context, { maxEvidenceLevel: 2, recordAuthenticated: true, levelOneMints: true });
             const cell = cells[scenarioName][condition];
             cell.n += 1;
             const trueWh = BigInt(Math.round(trueKwh * 1000));

@@ -9,12 +9,12 @@
 | Scope | Immutable source | Draft PR | Findings |
 | --- | --- | --- | --- |
 | HS witness G0–G4 | [`db2bfe41`](https://github.com/Spectating101/hardware-splicer/commit/db2bfe41e02943e5c46e8bfa5bca9a64b53c2291) | [HS #369](https://github.com/Spectating101/hardware-splicer/pull/369) | Modeled load candidate with original source pinned; software-only evidence acceptance; physical HOLD |
-| Policy Lab GB energy economics | [`0339ad41`](https://github.com/Spectating101/solarpunk-coin/commit/0339ad41c9948f0f0f53894b5f94e34ec9db0ce3) | [PL #187](https://github.com/Spectating101/solarpunk-coin/pull/187) | Real operator-published fuel-generation outturn joined to public market-index prices, not realized revenue |
+| Policy Lab GB energy economics | `0339ad41` | PL #187 | Real operator-published fuel-generation outturn joined to public market-index prices, not realized revenue |
 
 Annotated research tags:
 
 - HS: [`research-snapshot-20261120-hs-witness-g0g4`](https://github.com/Spectating101/hardware-splicer/tree/research-snapshot-20261120-hs-witness-g0g4).
-- Policy Lab: [`research-snapshot-20261120-pl-gb-capture`](https://github.com/Spectating101/solarpunk-coin/tree/research-snapshot-20261120-pl-gb-capture).
+- Policy Lab: `research-snapshot-20261120-pl-gb-capture`.
 
 The tags are **unsigned Git pointers**, not signed attestations or a claim that these branches are protected against rewriting. The 40-character commit IDs and 64-character SHA-256 source fingerprints in the baseline are the actual identity checks.
 
@@ -42,13 +42,13 @@ The 183 INA228 rows tested in the HS→Policy Lab link are **synthetic**, not re
 
 Wind exposure is **−8.409211%** versus the same-period flat benchmark; CCGT exposure is **+14.664852%**. These are descriptive **market-index exposures, not actual generator sale prices or revenue**. Elexon/NESO's aggregates omit some embedded/non-operationally-metered generation. No claim of causality, asset backing, HS measurement, or independently certified source calibration is justified.
 
-**Source attribution:** Contains BMRS data © Elexon Limited copyright and database right 2026. See [the Elexon BMRS data licence](https://www.elexon.co.uk/bsc/data/balancing-mechanism-reporting-agent/copyright-licence-bmrs-data/) and [PL #187 source notice](https://github.com/Spectating101/solarpunk-coin/blob/0339ad41c9948f0f0f53894b5f94e34ec9db0ce3/research/pilots/gb-market-capture/NOTICE.md).
+**Source attribution:** Contains BMRS data © Elexon Limited copyright and database right 2026. See [the Elexon BMRS data licence](https://www.elexon.co.uk/bsc/data/balancing-mechanism-reporting-agent/copyright-licence-bmrs-data/) and PL #187 source notice.
 
 ## 3. Related drafts and dependency boundaries
 
 The HS primary dependency chain is **#356 → #358 → #360 → #365 → #369**. The 13 Ω ngspice study [HS #359](https://github.com/Spectating101/hardware-splicer/pull/359) is a **sibling**, not part of that merged chain. Do not silently merge its changes.
 
-[Policy Lab #180](https://github.com/Spectating101/solarpunk-coin/pull/180) is the fixture-intake integration used for the HS→PLRS-6 synthetic replay. [Policy Lab #184](https://github.com/Spectating101/solarpunk-coin/pull/184) is a **synthetic** physical-to-economic accounting pilot; [#182](https://github.com/Spectating101/solarpunk-coin/pull/182) is a provider-reported L0 AI disclosure study. Neither is the external observation used by #187.
+Policy Lab #180 is the fixture-intake integration used for the HS→PLRS-6 synthetic replay. Policy Lab #184 is a **synthetic** physical-to-economic accounting pilot; #182 is a provider-reported L0 AI disclosure study. Neither is the external observation used by #187.
 
 All these PRs remain draft/unmerged. No production `CURRENT_SURFACE.json`, runtime protocol, historical SolarPunk token claim or HS operating service is modified by this consolidation.
 

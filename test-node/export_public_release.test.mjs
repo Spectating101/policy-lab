@@ -39,3 +39,9 @@ test('links to build outputs that are not tracked stay; links to tracked private
   const doc = '[Try it](./dist/docs/TRY_IT.md) and [E16](docs/product/E16_FIRST_PROFESSIONAL_CLAIM_DOSSIER.md)';
   assert.equal(unlinkPrivate(doc, 'README.md', exported, tracked), '[Try it](./dist/docs/TRY_IT.md) and E16');
 });
+
+test('links into the private source repository become plain text; the public repository and the site stay linked', () => {
+  const doc = 'See [#174](https://github.com/Spectating101/solarpunk-coin/pull/174), [issues](https://github.com/Spectating101/policy-lab/issues) and [the site](https://spectating101.github.io/solarpunk-coin/demo/).';
+  assert.equal(unlinkPrivate(doc, 'docs/TRY_IT.md', exported),
+    'See #174, [issues](https://github.com/Spectating101/policy-lab/issues) and [the site](https://spectating101.github.io/solarpunk-coin/demo/).');
+});

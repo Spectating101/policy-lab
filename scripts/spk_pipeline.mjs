@@ -2,7 +2,7 @@
 // SolarPunk pipeline: a fleet of meter files to minted, pooled and retired SPK, as one replayable
 // bundle, run against a persistent ledger.
 //
-//   node scripts/spk_pipeline.mjs run --claims FILE [--fleet FILE] [--workloads FILE] [--irradiance FILE] [--attestations FILE] [--storage FILE] [--retailers FILE] [--ledger FILE]
+//   node scripts/spk_pipeline.mjs run --claims FILE [--fleet FILE] [--workloads FILE] [--irradiance FILE] [--attestations FILE] [--record-issuers FILE] [--reconciliations FILE] [--storage FILE] [--retailers FILE] [--ledger FILE]
 //        [--matching hourly|daily|annual] [--at ISO_TIME] --out DIR
 //   node scripts/spk_pipeline.mjs run --csv FILE --request FILE --site-key KEY --lat N --lon N ...
 //        (one site's own meter file, as a fleet of one; the fleet screen holds a lone site)
@@ -44,6 +44,8 @@ export function loadInputs() {
     workloads,
     irradiance: opt('irradiance') ? readJson(opt('irradiance')) : null,
     attestations: opt('attestations') ? readJson(opt('attestations')).attestations ?? {} : {},
+    recordIssuers: opt('record-issuers') ? readJson(opt('record-issuers')).issuers ?? [] : [],
+    reconciliations: opt('reconciliations') ? readJson(opt('reconciliations')).reconciliations ?? [] : [],
     storage: opt('storage') ? readJson(opt('storage')).storage ?? [] : [],
     ...(opt('retailers') ? (({ retailers, redemptions }) => ({ retailers: retailers ?? [], redemptions: redemptions ?? [] }))(readJson(opt('retailers'))) : {}),
     manifest: readJson(path.join(root, 'products/solarpunk/product.json')),

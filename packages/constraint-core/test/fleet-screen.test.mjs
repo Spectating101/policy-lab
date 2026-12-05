@@ -92,3 +92,23 @@ test('one missing internal half-hour and a positive daytime flatline are held; h
   assert.equal(frozen.status, 'HOLD');
   assert.ok(frozen.checks.some((c) => c.id === 'DAYLIGHT_FLATLINE' && c.status === 'HOLD'));
 });
+
+test('S2: a copied partial day is held; honest partial days and clipped output are not', async () => {
+  const { findPartialDayCopies } = await import('../src/fleetScreen.js');
+  // Every file stops 20 readings early on day 7, so day 7 is partial for the whole fleet and the
+  // whole-day comparison cannot see it.
+  const cut = (site) => ({ ...site, intervals: site.intervals.slice(0, -20) });
+  const fleet = honestFleet().map(cut);
+  const thresholds = calibrateFleet({ sites: honestFleet() });
+  const honest = screenFleet({ sites: fleet, thresholds });
+  assert.deepEqual(honest.filter((r) => r.status === 'HOLD').map((r) => r.site_id), [], 'honest partial days do not hold');
+  // site-2's partial day 7 copies day 6 reading for reading.
+  const s2 = fleet[1];
+  s2.intervals = s2.intervals.map((iv, i) => (i >= 6 * 48 ? { ...iv, generation_kwh: s2.intervals[i - 48].generation_kwh } : iv));
+  const result = screenFleet({ sites: fleet, thresholds }).find((r) => r.site_id === 'site-2');
+  assert.equal(result.status, 'HOLD');
+  assert.ok(result.findings.some((f) => f.startsWith('REPEATED_DAYS') && /partial day/.test(f)), result.findings.join(' | '));
+  // Output flattened at the inverter limit repeats honestly: it is not evidence of a copy.
+  const flat = (d, n) => Array.from({ length: n }, (_, i) => ({ window_start: START + d * DAY + (20 + i) * 1_800_000, window_end: START + d * DAY + (21 + i) * 1_800_000, generation_kwh: 1 }));
+  assert.deepEqual(findPartialDayCopies([...flat(0, 10), ...flat(1, 8)], { utcOffsetHours: 10, step: 1_800_000, capacityKw: 2 }), []);
+});

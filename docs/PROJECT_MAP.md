@@ -73,8 +73,22 @@ npm run verify                # every suite in the repository (npm run verify:fa
 specification calls for. It runs the readiness checks *and* the context checks (the fleet screen),
 decides the evidence level, and writes one permit per site. The levels follow what the mint factors
 were measured on (claim-readiness benchmark v2):
-- **Level 1 (80%):** the file checks, the free public-data checks and the shared registry.
-- **Level 2 (95.238%):** level 1 plus a matching independent record.
+- **Level 1 (screening only, mints nothing):** the file checks, the free public-data checks and the
+  shared registry, with no record or only one the claimant typed in. A fabricated site built from
+  public sunshine data passes all of these, so level 1 cannot mint (changed 2026-11-28; it was 80%).
+- **Level 2 (95.238%):** level 1 plus a matching independent record that is **authenticated**: its
+  signature recovers to a registered utility, grid operator, licensed retailer or metering authority
+  (`examples/fleet/record_issuers.json`) whose key the claimant does not hold. Every record the claim
+  supplies must pass, and each must:
+  - be signed in a supported scheme (secp256k1/EIP-191, or ES256 as utility PKI keys sign);
+  - be signed with a key valid over the record's period (not before `valid_from`, after
+    `valid_until` or after `revoked_at`);
+  - be an actual read, not an estimate;
+  - cover exactly the claim period.
+
+  The signed payload is domain-tagged (`policylab.independent_record.v1`). It binds the issuer,
+  site, meter id, period, figures and interval digest. A bundle is verified against the trusted
+  issuer registry and sunshine source, never against its own copies.
 - **Level 0:** a site the screen holds, including one it could not check. A lone site has no
   neighbours to compare with, so it never mints.
 
@@ -86,15 +100,23 @@ entry, and the state is a fold over the entries:
 
 On the demo fleet:
 - **Screen:** it holds COPY-DAY and NIGHT-OUTPUT, so neither mints.
-- **Level 2:** five sites with a second-meter statement mint 56 SPK each. That includes SYNTH-04,
-  whose T-REC coexists.
-- **Level 1:** four sites without one mint 47 SPK each.
+- **Level 2:** five sites with a second-meter statement signed by the (fictional) network operator
+  mint 56 SPK each. That includes SYNTH-04, whose T-REC coexists, and SYNTH-03, whose witness meter
+  lifts it to level 3.
+- **Level 1:** four sites are screened but mint nothing: SYNTH-09..11 have no record, and SYNTH-08's
+  owner typed in a bill nobody signed.
 - **Blocked:** SYNTH-12, because another token already holds its energy.
-- **Total:** 468 SPK. The fleet's pools cover 9 kWh in each midday compute hour, and the night hour
+- **Holdback:** each level-2 mint holds back 2 SPK.
+  - SYNTH-05's annual statement confirms its energy, so its 2 SPK are released.
+  - SYNTH-06's statement confirms 50 kWh against 56 SPK minted, so its holdback is forfeited and
+    the site flagged.
+  - Fixtures: `examples/fleet/reconciliations.json`, built by
+    `scripts/build_fleet_reconciliations.mjs`.
+- **Total:** 280 SPK. The fleet's pools cover 9 kWh in each midday compute hour, and the night hour
   is refused.
 - **Second run:** run the demo again and it mints nothing, because the ledger remembers.
 
-On chain, the nine sites mint 467.99972 SPK for 468 admitted. The contract refuses a replayed
+On chain, the five sites mint 279.99972 SPK for 280 admitted. The contract refuses a replayed
 permit, an overlapping claim and a single signature, and the 36 retired SPK are burned.
 
 Every product is described by a manifest and checked by `scripts/check_product.mjs`; the pipeline
@@ -113,10 +135,10 @@ runs that check too.
 | # | Gap | What closes it | Who |
 | --- | --- | --- | --- |
 | 1 | **No real site has been checked end to end** | Data from YZU (requested), MCUT, Pecan Street or Heriot-Watt, run through the full proof → mint → pools flow | Owner sends follow-ups; agent runs the flow |
-| 2 | Real SPK issuance is NO-GO: a fabricated meter identity can still pass without signed meters | The level-3 path is wired: a signed meter the claimant does not control, covering the period and matching the file, plus a site verification. What's missing is real meters: HS witness hardware or utility meters signing real readings | HS + site partner |
+| 2 | Real SPK issuance needs real signed evidence | Measured 2026-11-28: 99.4% of fabricated sites pass the free checks (`docs/research/fabricated_site_benchmark_v1/`), so level 1 mints nothing and issuance needs a record signed by a registered utility, grid operator or retailer (level 2, built), or a signed meter the claimant does not control (level 3, built). What's missing is a real issuer or real meters signing real readings: a utility or retailer partner, HS witness hardware | Owner (partner) + HS |
 | 3 | The weather check is calibrated only for Sydney | The pipeline runs it on real NASA POWER sunshine at the benchmark's seasonal thresholds (Sydney calibration). Other climates need their own calibration (`calibrateFleet`). The earlier weather-only holdout (+15.79% against 15%) still stands | Agent, with real fleet data |
 | 4 | SPK's price is not held by any real retailer | `retailer-redemption` is built: capacity comes only from delivered energy, and every run publishes the redeemable share. A licensed retailer has to sign on | Owner approaches a retailer |
-| 5 | Night-time compute depends on storage that nobody has metered yet | Storage accounting is built (`storage-shift`, and `SpkHourPools.shiftBacking` on chain): a battery moves backing to the hours it discharges in, after losses and within its capacity. The missing piece is a real battery's metered flows, ideally signed like the level 3 meter | HS + site partner |
+| 5 | Night-time compute depends on storage that nobody has metered yet | Storage accounting is built (`storage-shift` 1.1.0, and `SpkHourPools.shiftBacking` on chain). A battery moves backing to the hours it discharges in, after losses and within its capacity. Its operator burns SPK for what it does not return, and is paid a declared fee (cap 2 SPK/kWh) by whoever retires against its backing. The missing piece is a real battery's metered flows, ideally signed like the level 3 meter | HS + site partner |
 | 6 | No outside project uses the standard | Offer "check before mint" to one energy-token or crypto-infrastructure project | Owner |
 | 7 | The EUR 723.70m EEG cash-versus-entitlement gap is unexplained | Settlement-data follow-up in the European research | Agent |
 | 8 | GitHub Actions is billing-blocked | Fix billing, or publish the clean public `policy-lab` export, where Actions is free | Owner |

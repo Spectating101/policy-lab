@@ -1,0 +1,62 @@
+{
+  "schema": "policylab.fabricated_site_benchmark.protocol.v1",
+  "status": "FROZEN 2026-11-28, before the runner exists. Reviewed before freezing by Gemini Neon (saved chat, 2026-11-28); its edits were adopted except a time-shifted template, which only matters for a correlation-based copy check (X5 is an exact-match check)",
+  "question": "How many sites that do not exist pass the free public-data checks and the shared registry, by how much the forger knows? The inflation benchmarks (claim-readiness v2, mint-leakage v1) only perturb real meters, so they cannot answer this. The answer sets whether any evidence level without an authenticated record may mint.",
+  "relation_to_earlier": "Same 300 Ausgrid homes, same CONTEXT construction (postcode centroids, NASA POWER daily irradiance on 1-degree cells), same five added checks (X1 REPEATED_DAYS, X2 NIGHT_OUTPUT, X3 WEATHER_YIELD, X4 PEER_YIELD, X5 COPIED_SERIES) and the claim-readiness v2 calibrated thresholds taken unchanged from docs/research/claim_readiness_benchmark_v2/RESULTS.json. Nothing is recalibrated. X5 COPIED_SERIES is an exact-match rule, not a correlation test: two months match when at least 90% of the intervals where either has output agree within 0.0005 kWh (seriesComparison in packages/constraint-core/src/contextChecks.js, minActive 48).",
+  "source": {
+    "ausgrid_archive_sha256": "5a766f52b6c8b3b72730380f4422e478934bc94640a4b089dd0e0e3c055c5d82",
+    "context": "rebuilt 2026-11-28 with scripts/claim_readiness_benchmark_v2_context.py from GeoNames AU and NASA POWER. SHA-256 7203a2ba9326d82aef037eb2928406b7b05e375a324052fb0d41d1f68e3973fb. This differs from the v2 pin (aa23d05b382a26d4e050b6702239d19d4cedf3855646a551f569abd84a88cd6f): the public sources have changed since 7 Nov 2026. The runner refuses any other context, and the honest fleet is rerun on this one (measure honest_reference)",
+    "context_sha256": "7203a2ba9326d82aef037eb2928406b7b05e375a324052fb0d41d1f68e3973fb"
+  },
+  "time": {
+    "attacker_knowledge_period": "2010-07 to 2011-06 (the calibration year). Every statistic a generator uses (yield per kW, performance ratio, capacities) comes from this year or from public data, never from the month being faked",
+    "test": "2011-07 to 2013-06: 24 months"
+  },
+  "fleet": "For each test month and each weather cell, the real homes with a complete month form the honest fleet. Fabricated sites are added to it one at a time, so each fake is screened beside every real home in its cell and against a registry of every real home's month, never beside other fakes",
+  "sample": "Per generator, per test month, per cell: 10 fabricated sites. 5 cells x 24 months x 10 = up to 1,200 sites per generator (cells with fewer than 10 real homes in a month are skipped and counted). Each fake takes a real postcode and a declared capacity drawn from the cell's real homes, so its night mask and peers are real",
+  "randomness": "mulberry32 seeded with fnv1a('<generator>|<month>|<cell>|<k>'), as in v2",
+  "generators": {
+    "G1_CLEAR_SKY": "No weather. Each interval is max(0, sin(solar elevation)) at the postcode centroid, scaled so the month's yield per kW equals the calibration-year median yield per kW for that cell and calendar month. Readings rounded to 0.001 kWh. A naive forger",
+    "G2_SUNSHINE_SCALED": "Public weather. Each day's total is the cell's NASA POWER daily irradiance x declared capacity x a performance ratio (the calibration-year median of yield over irradiance for the cell and season); within the day, energy follows max(0, sin(solar elevation)) with independent multiplicative noise U(0.95, 1.05) per interval. A forger with public data and a PV model",
+    "G3_NEIGHBOUR_TEMPLATE": "One real neighbour's month in the same cell, scaled by the capacity ratio x U(0.9, 1.1), with independent multiplicative noise U(0.97, 1.03) per interval. A forger with one real file (bought, leaked or their own)",
+    "G4_NEIGHBOUR_BLEND": "The interval-wise mean of two distinct real neighbours' months in the cell, each normalised by capacity, scaled to the fake's capacity x U(0.9, 1.1), with noise U(0.97, 1.03). A forger who knows a copy check exists",
+    "G5_HISTORICAL_REPLAY": "A real home of the cell, its calibration-year month with the same calendar month: fake day d replays that home's day d (wrapping if the old month is shorter), each day scaled by the cell's NASA POWER irradiance on the fake day over that on the replayed day (ratio clipped to [0.2, 5]), times the capacity ratio, with noise U(0.97, 1.03). Real cloud transients, no live leak: a forger who owns or bought last year's file"
+  },
+  "tiers": {
+    "F1": "X1 to X4 (free public-data checks)",
+    "F1P": "F1 plus X5 (copy check against the registry of real homes)",
+    "F1P_TYPED_RECORD": "F1P plus an independent record the forger writes: it matches the file by construction, so detection equals F1P. Reported to show a declared record adds nothing",
+    "AUTHENTICATED": "F1P plus a record signed by a registered independent issuer: no issuer has signed for a site that does not exist, so nothing passes. Stated by construction, not measured",
+    "held_means": "any check in the tier returns HOLD; a check that cannot run (NOT_APPLICABLE) is counted separately and, following the pipeline, also holds",
+    "SYBIL_APPENDIX": "Appendix, not a prediction: in each cell-month, add G2 fakes equal to 20% of the real homes at once, screen every site together, and report the fake pass rate and the honest hold rate beside the one-at-a-time results, to show how a batch of fakes moves the peer median"
+  },
+  "measures": {
+    "pass_rate": "share of fabricated sites that pass every check in the tier, per generator, with a Wilson 95% interval and a month-clustered bootstrap 95% interval (1,000 resamples of the 24 test months, mulberry32 seeded with fnv1a('bootstrap')); per cell-month range and IQR are reported too",
+    "issuance_per_claimed_kwh_at_retired_level1": "0.8 x (sum of the passing fakes' kWh) / (sum of all fakes' kWh), per generator and tier: SPK the pre-2026-11-28 rule (level 1 at 80%) would have issued per fabricated kWh. Every such SPK is unbacked",
+    "issuance_under_current_rule": "0 by construction for every generator",
+    "per_check_flag_rates": "share of fakes each check holds, per generator",
+    "honest_reference": "every real home-month of the test years is rerun through F1 and F1P on this context and these thresholds; its hold rate is reported beside v2's quoted values (2.2% for F1 and for F1P) to show the effect of the context change"
+  },
+  "predictions": {
+    "Q1": "G1_CLEAR_SKY: F1 holds at least 90% (X1 REPEATED_DAYS should see near-identical clear days)",
+    "Q2": "G2_SUNSHINE_SCALED: F1 holds at most 10%, and F1P holds at most 10%",
+    "Q3": "G3_NEIGHBOUR_TEMPLATE: F1P holds at most 10% (per-interval noise defeats the exact-match copy check)",
+    "Q4": "G4_NEIGHBOUR_BLEND: F1P holds at most 10%",
+    "Q5": "Pooled over G2, G3, G4 and G5, F1P issuance at the retired level-1 factor (volume-weighted) is at least 0.70 SPK per fabricated kWh",
+    "Q6": "G5_HISTORICAL_REPLAY: F1P holds at most 10%",
+    "Q7": "Honest reference: the rerun F1P hold rate of real home-months is between 1.2% and 3.2% (v2 reported 2.2%)"
+  },
+  "reporting": {
+    "committed": "aggregate pass and flag counts and rates per generator x tier, per cell and month counts, skipped cells, the context SHA-256, generator parameters, and per-fake SHA-256 of the generated series. No raw Ausgrid rows and no generated series",
+    "falsified_predictions": "reported as falsified; any change after freezing is a new protocol version"
+  },
+  "limits": [
+    "One network (Ausgrid, Sydney) and one period; a denser or sparser fleet changes what the peer check can see",
+    "Locations are postcode centroids and weather is 1-degree daily data; a scheme with exact coordinates and local irradiance would run sharper checks",
+    "The generators are simple. A determined forger can do better than G2 to G4, so pass rates here are a lower bound on what passes",
+    "Fakes are screened one at a time. This flatters the free checks on X4 (a batch of fakes would pull the cell's peer median toward itself) and is harsh on sloppy batch forgers for X5 (fake-to-fake copies are never in the registry). The Sybil appendix shows the first direction for G2",
+    "Registration facts (installation date, capacity, connection agreement) are not checked by the free checks in either case",
+    "The 300 homes were selected by Ausgrid for clean data (Ratnam et al. 2017), so honest peer dispersion is narrower than in an unfiltered fleet; on a messier fleet the thresholds would be looser and fakes would pass more easily"
+  ],
+  "freeze_date": "2026-11-28"
+}
