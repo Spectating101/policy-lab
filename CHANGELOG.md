@@ -2,6 +2,32 @@
 
 A record of changes since the previous tag, `v0.2.0-field-ready-alpha` (2026-07-20). It is a change record, not a certification or an endorsement. The deterministic SDK keeps its own version in `packages/constraint-core/package.json` (`0.1.0-alpha.1`).
 
+## 0.5.0 — 2026-12-06
+
+Boundaries unchanged: the controlled cases are non-empirical, the public Ausgrid checkpoint is actual L0, and no result here is evidence that a real site exists or that a claim has monetary value.
+
+### Added
+
+- **Fabricated-site benchmark v1** (`docs/research/fabricated_site_benchmark_v1/`): 2,880 invented solar sites built from public sunshine data, run through the free public-data checks. By the protocol's definition 99.0% of them pass, against 96.0% of real home-months. Includes a learned-detector baseline and a correlation copy check, with their limits.
+- **Holdback economics** (`docs/research/holdback_economics_v1/`): a simulation of what honest and inflating producers receive under each reconciliation rule, and which inflators each rule flags.
+- **Authenticated records**: an independent record counts only when its signature recovers to a registered issuer, its period equals the claim period, its reads are actual, and the issuer's key was valid at the time (`examples/fleet/record_issuers.json`).
+- **Storage and reconciliation** in the energy-claims pipeline: storage losses are burned to the Wh, night coverage carries a capped fee, and the fixed haircut became a holdback that later records can release.
+- Command line: `--bounded-gap` accepts a file with a stated share of readings missing.
+
+### Changed
+
+- **Evidence level 1 is screening only and issues nothing.** A fabricated site passes every free check, so the file checks, public-data checks and shared registry cannot justify issuance without an authenticated record.
+- Screen limits for copied partial days and unscreened periods are closed.
+- The site publishes only the demo and the documents on the public-release list.
+
+### Removed
+
+- The neighbourless weather fallback. Measured, it passed 99.2% of fabricated sites when one other file was present.
+
+### Fixed
+
+- Issue templates and the try-it guide pointed readers at a private repository.
+
 ## 0.3.0-alpha — 2026-10-12
 
 Boundaries unchanged by this release: the five controlled cases are non-empirical; the public Ausgrid checkpoint is actual L0; R4 monetary performance is untested; the project has not been recognized as a Digital Public Good. `CURRENT_SURFACE.json` and its checker give the executable identity.

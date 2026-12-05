@@ -1,0 +1,3834 @@
+{
+  "schema": "policylab.holdback_economics_sim.v2",
+  "params": {
+    "seed": 1,
+    "producers": 200,
+    "months": 24,
+    "honestShare": 0.8
+  },
+  "grid": {
+    "meterSdPct": [
+      0.5,
+      2,
+      5
+    ],
+    "inflation": [
+      0,
+      0.015,
+      0.05,
+      0.1
+    ],
+    "statementArrival": [
+      0.95,
+      1
+    ],
+    "recordTolerance": [
+      0.02,
+      0.05
+    ]
+  },
+  "rules": [
+    "OLD",
+    "NEW_QUARTERLY",
+    "NEW_PER_CLAIM"
+  ],
+  "policies": [
+    "STRICT",
+    "TOLERANT",
+    "REPEAT"
+  ],
+  "scenarios": [
+    {
+      "params": {
+        "seed": 1,
+        "producers": 200,
+        "months": 24,
+        "honestShare": 0.8,
+        "inflation": 0,
+        "meterSdPct": 0.5,
+        "statementArrival": 0.95,
+        "recordTolerance": 0.02
+      },
+      "OLD": {
+        "honestSpkPerTrueKwh": 0.9437769293124205,
+        "inflatingSpkPerTrueKwh": 0.9499220479701136,
+        "honestMintShare": 0.99375,
+        "inflatingMintShare": 1,
+        "unbackedSpkPerTrueKwh": 0,
+        "honestUnbackedSpkPerTrueKwh": 0,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 93233,
+        "honestLossVsFullValue": 0.05622307068757948
+      },
+      "NEW_QUARTERLY": {
+        "honestSpkPerTrueKwh": 0.988204538440861,
+        "inflatingSpkPerTrueKwh": 0.994939739550562,
+        "honestMintShare": 0.99375,
+        "inflatingMintShare": 1,
+        "unbackedSpkPerTrueKwh": 0.0006772120981294556,
+        "honestUnbackedSpkPerTrueKwh": 0.0008488623562687148,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 7835,
+        "honestLossVsFullValue": 0.01179546155913902,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0.35,
+            "honestFlaggedShare": 0.35,
+            "inflatingFlaggedShare": 0.35
+          },
+          "TOLERANT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      },
+      "NEW_PER_CLAIM": {
+        "honestSpkPerTrueKwh": 0.9872472920611233,
+        "inflatingSpkPerTrueKwh": 0.9945321528638559,
+        "honestMintShare": 0.99375,
+        "inflatingMintShare": 1,
+        "unbackedSpkPerTrueKwh": 0.00025694379603330886,
+        "honestUnbackedSpkPerTrueKwh": 0.0003220703184894503,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 9457,
+        "honestLossVsFullValue": 0.012752707938876728,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0.35,
+            "honestFlaggedShare": 0.35,
+            "inflatingFlaggedShare": 0.35
+          },
+          "TOLERANT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      }
+    },
+    {
+      "params": {
+        "seed": 1,
+        "producers": 200,
+        "months": 24,
+        "honestShare": 0.8,
+        "inflation": 0,
+        "meterSdPct": 0.5,
+        "statementArrival": 0.95,
+        "recordTolerance": 0.05
+      },
+      "OLD": {
+        "honestSpkPerTrueKwh": 0.9498610669923789,
+        "inflatingSpkPerTrueKwh": 0.9499220479701136,
+        "honestMintShare": 1,
+        "inflatingMintShare": 1,
+        "unbackedSpkPerTrueKwh": 0,
+        "honestUnbackedSpkPerTrueKwh": 0,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 93710,
+        "honestLossVsFullValue": 0.05013893300762107
+      },
+      "NEW_QUARTERLY": {
+        "honestSpkPerTrueKwh": 0.9945247184316701,
+        "inflatingSpkPerTrueKwh": 0.994939739550562,
+        "honestMintShare": 1,
+        "inflatingMintShare": 1,
+        "unbackedSpkPerTrueKwh": 0.0006832696601489182,
+        "honestUnbackedSpkPerTrueKwh": 0.0008564553044503669,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 7951,
+        "honestLossVsFullValue": 0.005475281568329882,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0.35,
+            "honestFlaggedShare": 0.35,
+            "inflatingFlaggedShare": 0.35
+          },
+          "TOLERANT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      },
+      "NEW_PER_CLAIM": {
+        "honestSpkPerTrueKwh": 0.9935458947769793,
+        "inflatingSpkPerTrueKwh": 0.9945321528638559,
+        "honestMintShare": 1,
+        "inflatingMintShare": 1,
+        "unbackedSpkPerTrueKwh": 0.00025694379603330886,
+        "honestUnbackedSpkPerTrueKwh": 0.0003220703184894503,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 9606,
+        "honestLossVsFullValue": 0.006454105223020701,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0.35,
+            "honestFlaggedShare": 0.35,
+            "inflatingFlaggedShare": 0.35
+          },
+          "TOLERANT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      }
+    },
+    {
+      "params": {
+        "seed": 1,
+        "producers": 200,
+        "months": 24,
+        "honestShare": 0.8,
+        "inflation": 0,
+        "meterSdPct": 0.5,
+        "statementArrival": 1,
+        "recordTolerance": 0.02
+      },
+      "OLD": {
+        "honestSpkPerTrueKwh": 0.9441803599808809,
+        "inflatingSpkPerTrueKwh": 0.9498549805448546,
+        "honestMintShare": 0.9942708333333333,
+        "inflatingMintShare": 1,
+        "unbackedSpkPerTrueKwh": 0,
+        "honestUnbackedSpkPerTrueKwh": 0,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 93359,
+        "honestLossVsFullValue": 0.0558196400191191
+      },
+      "NEW_QUARTERLY": {
+        "honestSpkPerTrueKwh": 0.9907817789308069,
+        "inflatingSpkPerTrueKwh": 0.9972197487452868,
+        "honestMintShare": 0.9942708333333333,
+        "inflatingMintShare": 1,
+        "unbackedSpkPerTrueKwh": 0.0007011145310464825,
+        "honestUnbackedSpkPerTrueKwh": 0.0008737676895471457,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 3602,
+        "honestLossVsFullValue": 0.009218221069193122,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "TOLERANT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      },
+      "NEW_PER_CLAIM": {
+        "honestSpkPerTrueKwh": 0.9898924512627603,
+        "inflatingSpkPerTrueKwh": 0.9969139655133606,
+        "honestMintShare": 0.9942708333333333,
+        "inflatingMintShare": 1,
+        "unbackedSpkPerTrueKwh": 0.00029271634874163566,
+        "honestUnbackedSpkPerTrueKwh": 0.00036479929655843744,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 5088,
+        "honestLossVsFullValue": 0.010107548737239735,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "TOLERANT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      }
+    },
+    {
+      "params": {
+        "seed": 1,
+        "producers": 200,
+        "months": 24,
+        "honestShare": 0.8,
+        "inflation": 0,
+        "meterSdPct": 0.5,
+        "statementArrival": 1,
+        "recordTolerance": 0.05
+      },
+      "OLD": {
+        "honestSpkPerTrueKwh": 0.9499811132959645,
+        "inflatingSpkPerTrueKwh": 0.9498549805448546,
+        "honestMintShare": 1,
+        "inflatingMintShare": 1,
+        "unbackedSpkPerTrueKwh": 0,
+        "honestUnbackedSpkPerTrueKwh": 0,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 93818,
+        "honestLossVsFullValue": 0.05001888670403554
+      },
+      "NEW_QUARTERLY": {
+        "honestSpkPerTrueKwh": 0.9968519271234375,
+        "inflatingSpkPerTrueKwh": 0.9972197487452868,
+        "honestMintShare": 1,
+        "inflatingMintShare": 1,
+        "unbackedSpkPerTrueKwh": 0.0007124287912366972,
+        "honestUnbackedSpkPerTrueKwh": 0.0008878681461024867,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 3646,
+        "honestLossVsFullValue": 0.003148072876562491,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "TOLERANT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      },
+      "NEW_PER_CLAIM": {
+        "honestSpkPerTrueKwh": 0.9959327388183616,
+        "inflatingSpkPerTrueKwh": 0.9969139655133606,
+        "honestMintShare": 1,
+        "inflatingMintShare": 1,
+        "unbackedSpkPerTrueKwh": 0.00029271634874163566,
+        "honestUnbackedSpkPerTrueKwh": 0.00036479929655843744,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 5178,
+        "honestLossVsFullValue": 0.00406726118163836,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "TOLERANT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      }
+    },
+    {
+      "params": {
+        "seed": 1,
+        "producers": 200,
+        "months": 24,
+        "honestShare": 0.8,
+        "inflation": 0.015,
+        "meterSdPct": 0.5,
+        "statementArrival": 0.95,
+        "recordTolerance": 0.02
+      },
+      "OLD": {
+        "honestSpkPerTrueKwh": 0.9437769293124205,
+        "inflatingSpkPerTrueKwh": 0.8084559320695798,
+        "honestMintShare": 0.99375,
+        "inflatingMintShare": 0.8354166666666667,
+        "unbackedSpkPerTrueKwh": 0,
+        "honestUnbackedSpkPerTrueKwh": 0,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 90393,
+        "honestLossVsFullValue": 0.05622307068757948
+      },
+      "NEW_QUARTERLY": {
+        "honestSpkPerTrueKwh": 0.988204538440861,
+        "inflatingSpkPerTrueKwh": 0.840000046025555,
+        "honestMintShare": 0.99375,
+        "inflatingMintShare": 0.8354166666666667,
+        "unbackedSpkPerTrueKwh": 0.0015662942533690553,
+        "honestUnbackedSpkPerTrueKwh": 0.0008488623562687148,
+        "inflatingUnbackedSpkPerTrueKwh": 0.004396779715885202,
+        "forfeitedSpk": 10218,
+        "honestLossVsFullValue": 0.01179546155913902,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0.35,
+            "honestFlaggedShare": 0.35,
+            "inflatingFlaggedShare": 0.35
+          },
+          "TOLERANT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      },
+      "NEW_PER_CLAIM": {
+        "honestSpkPerTrueKwh": 0.9872472920611233,
+        "inflatingSpkPerTrueKwh": 0.8368115830839795,
+        "honestMintShare": 0.99375,
+        "inflatingMintShare": 0.8354166666666667,
+        "unbackedSpkPerTrueKwh": 0.0005042961177174726,
+        "honestUnbackedSpkPerTrueKwh": 0.0003220703184894503,
+        "inflatingUnbackedSpkPerTrueKwh": 0.001223231918725167,
+        "forfeitedSpk": 12918,
+        "honestLossVsFullValue": 0.012752707938876728,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0.35,
+            "honestFlaggedShare": 0.35,
+            "inflatingFlaggedShare": 0.35
+          },
+          "TOLERANT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      }
+    },
+    {
+      "params": {
+        "seed": 1,
+        "producers": 200,
+        "months": 24,
+        "honestShare": 0.8,
+        "inflation": 0.015,
+        "meterSdPct": 0.5,
+        "statementArrival": 0.95,
+        "recordTolerance": 0.05
+      },
+      "OLD": {
+        "honestSpkPerTrueKwh": 0.9498610669923789,
+        "inflatingSpkPerTrueKwh": 0.9642494939066106,
+        "honestMintShare": 1,
+        "inflatingMintShare": 1,
+        "unbackedSpkPerTrueKwh": 0,
+        "honestUnbackedSpkPerTrueKwh": 0,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 93984,
+        "honestLossVsFullValue": 0.05013893300762107
+      },
+      "NEW_QUARTERLY": {
+        "honestSpkPerTrueKwh": 0.9945247184316701,
+        "inflatingSpkPerTrueKwh": 0.9978367006212654,
+        "honestMintShare": 1,
+        "inflatingMintShare": 1,
+        "unbackedSpkPerTrueKwh": 0.0010233493437732354,
+        "honestUnbackedSpkPerTrueKwh": 0.0008564553044503669,
+        "inflatingUnbackedSpkPerTrueKwh": 0.0016817967225324613,
+        "forfeitedSpk": 12656,
+        "honestLossVsFullValue": 0.005475281568329882,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0.35,
+            "honestFlaggedShare": 0.35,
+            "inflatingFlaggedShare": 0.35
+          },
+          "TOLERANT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      },
+      "NEW_PER_CLAIM": {
+        "honestSpkPerTrueKwh": 0.9935458947769793,
+        "inflatingSpkPerTrueKwh": 0.9969235000700375,
+        "honestMintShare": 1,
+        "inflatingMintShare": 1,
+        "unbackedSpkPerTrueKwh": 0.0005042961177174726,
+        "honestUnbackedSpkPerTrueKwh": 0.0003220703184894503,
+        "inflatingUnbackedSpkPerTrueKwh": 0.001223231918725167,
+        "forfeitedSpk": 14507,
+        "honestLossVsFullValue": 0.006454105223020701,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0.35,
+            "honestFlaggedShare": 0.35,
+            "inflatingFlaggedShare": 0.35
+          },
+          "TOLERANT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      }
+    },
+    {
+      "params": {
+        "seed": 1,
+        "producers": 200,
+        "months": 24,
+        "honestShare": 0.8,
+        "inflation": 0.015,
+        "meterSdPct": 0.5,
+        "statementArrival": 1,
+        "recordTolerance": 0.02
+      },
+      "OLD": {
+        "honestSpkPerTrueKwh": 0.9441803599808809,
+        "inflatingSpkPerTrueKwh": 0.828909804131006,
+        "honestMintShare": 0.9942708333333333,
+        "inflatingMintShare": 0.85625,
+        "unbackedSpkPerTrueKwh": 0,
+        "honestUnbackedSpkPerTrueKwh": 0,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 90984,
+        "honestLossVsFullValue": 0.0558196400191191
+      },
+      "NEW_QUARTERLY": {
+        "honestSpkPerTrueKwh": 0.9907817789308069,
+        "inflatingSpkPerTrueKwh": 0.8628174740643408,
+        "honestMintShare": 0.9942708333333333,
+        "inflatingMintShare": 0.85625,
+        "unbackedSpkPerTrueKwh": 0.0015763010046935875,
+        "honestUnbackedSpkPerTrueKwh": 0.0008737676895471457,
+        "inflatingUnbackedSpkPerTrueKwh": 0.0044291669474358746,
+        "forfeitedSpk": 6332,
+        "honestLossVsFullValue": 0.009218221069193122,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "TOLERANT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      },
+      "NEW_PER_CLAIM": {
+        "honestSpkPerTrueKwh": 0.9898924512627603,
+        "inflatingSpkPerTrueKwh": 0.860065424977005,
+        "honestMintShare": 0.9942708333333333,
+        "inflatingMintShare": 0.85625,
+        "unbackedSpkPerTrueKwh": 0.0006071058121365086,
+        "honestUnbackedSpkPerTrueKwh": 0.00036479929655843744,
+        "inflatingUnbackedSpkPerTrueKwh": 0.0015910705453294662,
+        "forfeitedSpk": 8746,
+        "honestLossVsFullValue": 0.010107548737239735,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "TOLERANT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      }
+    },
+    {
+      "params": {
+        "seed": 1,
+        "producers": 200,
+        "months": 24,
+        "honestShare": 0.8,
+        "inflation": 0.015,
+        "meterSdPct": 0.5,
+        "statementArrival": 1,
+        "recordTolerance": 0.05
+      },
+      "OLD": {
+        "honestSpkPerTrueKwh": 0.9499811132959645,
+        "inflatingSpkPerTrueKwh": 0.9641608908867817,
+        "honestMintShare": 1,
+        "inflatingMintShare": 1,
+        "unbackedSpkPerTrueKwh": 0,
+        "honestUnbackedSpkPerTrueKwh": 0,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 94088,
+        "honestLossVsFullValue": 0.05001888670403554
+      },
+      "NEW_QUARTERLY": {
+        "honestSpkPerTrueKwh": 0.9968519271234375,
+        "inflatingSpkPerTrueKwh": 0.9997398243463339,
+        "honestMintShare": 1,
+        "inflatingMintShare": 1,
+        "unbackedSpkPerTrueKwh": 0.001097603137819792,
+        "honestUnbackedSpkPerTrueKwh": 0.0008878681461024867,
+        "inflatingUnbackedSpkPerTrueKwh": 0.0019493005619439588,
+        "forfeitedSpk": 8387,
+        "honestLossVsFullValue": 0.003148072876562491,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "TOLERANT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      },
+      "NEW_PER_CLAIM": {
+        "honestSpkPerTrueKwh": 0.9959327388183616,
+        "inflatingSpkPerTrueKwh": 0.9990966251343512,
+        "honestMintShare": 1,
+        "inflatingMintShare": 1,
+        "unbackedSpkPerTrueKwh": 0.0006071058121365086,
+        "honestUnbackedSpkPerTrueKwh": 0.00036479929655843744,
+        "inflatingUnbackedSpkPerTrueKwh": 0.0015910705453294662,
+        "forfeitedSpk": 10047,
+        "honestLossVsFullValue": 0.00406726118163836,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "TOLERANT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      }
+    },
+    {
+      "params": {
+        "seed": 1,
+        "producers": 200,
+        "months": 24,
+        "honestShare": 0.8,
+        "inflation": 0.05,
+        "meterSdPct": 0.5,
+        "statementArrival": 0.95,
+        "recordTolerance": 0.02
+      },
+      "OLD": {
+        "honestSpkPerTrueKwh": 0.9437769293124205,
+        "inflatingSpkPerTrueKwh": 0,
+        "honestMintShare": 0.99375,
+        "inflatingMintShare": 0,
+        "unbackedSpkPerTrueKwh": 0,
+        "honestUnbackedSpkPerTrueKwh": 0,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 74297,
+        "honestLossVsFullValue": 0.05622307068757948
+      },
+      "NEW_QUARTERLY": {
+        "honestSpkPerTrueKwh": 0.988204538440861,
+        "inflatingSpkPerTrueKwh": 0,
+        "honestMintShare": 0.99375,
+        "inflatingMintShare": 0,
+        "unbackedSpkPerTrueKwh": 0.0006772120981294556,
+        "honestUnbackedSpkPerTrueKwh": 0.0008488623562687148,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 6350,
+        "honestLossVsFullValue": 0.01179546155913902,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0.35,
+            "honestFlaggedShare": 0.35,
+            "inflatingFlaggedShare": 0.35
+          },
+          "TOLERANT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      },
+      "NEW_PER_CLAIM": {
+        "honestSpkPerTrueKwh": 0.9872472920611233,
+        "inflatingSpkPerTrueKwh": 0,
+        "honestMintShare": 0.99375,
+        "inflatingMintShare": 0,
+        "unbackedSpkPerTrueKwh": 0.00025694379603330886,
+        "honestUnbackedSpkPerTrueKwh": 0.0003220703184894503,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 7814,
+        "honestLossVsFullValue": 0.012752707938876728,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0.35,
+            "honestFlaggedShare": 0.35,
+            "inflatingFlaggedShare": 0.35
+          },
+          "TOLERANT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      }
+    },
+    {
+      "params": {
+        "seed": 1,
+        "producers": 200,
+        "months": 24,
+        "honestShare": 0.8,
+        "inflation": 0.05,
+        "meterSdPct": 0.5,
+        "statementArrival": 0.95,
+        "recordTolerance": 0.05
+      },
+      "OLD": {
+        "honestSpkPerTrueKwh": 0.9498610669923789,
+        "inflatingSpkPerTrueKwh": 0.48873255263683746,
+        "honestMintShare": 1,
+        "inflatingMintShare": 0.49375,
+        "unbackedSpkPerTrueKwh": 0,
+        "honestUnbackedSpkPerTrueKwh": 0,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 84504,
+        "honestLossVsFullValue": 0.05013893300762107
+      },
+      "NEW_QUARTERLY": {
+        "honestSpkPerTrueKwh": 0.9945247184316701,
+        "inflatingSpkPerTrueKwh": 0.5072287332930644,
+        "honestMintShare": 1,
+        "inflatingMintShare": 0.49375,
+        "unbackedSpkPerTrueKwh": 0.004213802965337839,
+        "honestUnbackedSpkPerTrueKwh": 0.0008564553044503669,
+        "inflatingUnbackedSpkPerTrueKwh": 0.017459553238168956,
+        "forfeitedSpk": 9026,
+        "honestLossVsFullValue": 0.005475281568329882,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0.38,
+            "honestFlaggedShare": 0.35,
+            "inflatingFlaggedShare": 0.5
+          },
+          "TOLERANT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      },
+      "NEW_PER_CLAIM": {
+        "honestSpkPerTrueKwh": 0.9935458947769793,
+        "inflatingSpkPerTrueKwh": 0.4910103946897591,
+        "honestMintShare": 1,
+        "inflatingMintShare": 0.49375,
+        "unbackedSpkPerTrueKwh": 0.0005042961177174726,
+        "honestUnbackedSpkPerTrueKwh": 0.0003220703184894503,
+        "inflatingUnbackedSpkPerTrueKwh": 0.001223231918725167,
+        "forfeitedSpk": 16810,
+        "honestLossVsFullValue": 0.006454105223020701,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0.35,
+            "honestFlaggedShare": 0.35,
+            "inflatingFlaggedShare": 0.35
+          },
+          "TOLERANT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      }
+    },
+    {
+      "params": {
+        "seed": 1,
+        "producers": 200,
+        "months": 24,
+        "honestShare": 0.8,
+        "inflation": 0.05,
+        "meterSdPct": 0.5,
+        "statementArrival": 1,
+        "recordTolerance": 0.02
+      },
+      "OLD": {
+        "honestSpkPerTrueKwh": 0.9441803599808809,
+        "inflatingSpkPerTrueKwh": 0,
+        "honestMintShare": 0.9942708333333333,
+        "inflatingMintShare": 0,
+        "unbackedSpkPerTrueKwh": 0,
+        "honestUnbackedSpkPerTrueKwh": 0,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 74823,
+        "honestLossVsFullValue": 0.0558196400191191
+      },
+      "NEW_QUARTERLY": {
+        "honestSpkPerTrueKwh": 0.9907817789308069,
+        "inflatingSpkPerTrueKwh": 0,
+        "honestMintShare": 0.9942708333333333,
+        "inflatingMintShare": 0,
+        "unbackedSpkPerTrueKwh": 0.0007011145310464825,
+        "honestUnbackedSpkPerTrueKwh": 0.0008737676895471457,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 3034,
+        "honestLossVsFullValue": 0.009218221069193122,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "TOLERANT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      },
+      "NEW_PER_CLAIM": {
+        "honestSpkPerTrueKwh": 0.9898924512627603,
+        "inflatingSpkPerTrueKwh": 0,
+        "honestMintShare": 0.9942708333333333,
+        "inflatingMintShare": 0,
+        "unbackedSpkPerTrueKwh": 0.00029271634874163566,
+        "honestUnbackedSpkPerTrueKwh": 0.00036479929655843744,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 4404,
+        "honestLossVsFullValue": 0.010107548737239735,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "TOLERANT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      }
+    },
+    {
+      "params": {
+        "seed": 1,
+        "producers": 200,
+        "months": 24,
+        "honestShare": 0.8,
+        "inflation": 0.05,
+        "meterSdPct": 0.5,
+        "statementArrival": 1,
+        "recordTolerance": 0.05
+      },
+      "OLD": {
+        "honestSpkPerTrueKwh": 0.9499811132959645,
+        "inflatingSpkPerTrueKwh": 0.5436035044944755,
+        "honestMintShare": 1,
+        "inflatingMintShare": 0.5385416666666667,
+        "unbackedSpkPerTrueKwh": 0,
+        "honestUnbackedSpkPerTrueKwh": 0,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 85893,
+        "honestLossVsFullValue": 0.05001888670403554
+      },
+      "NEW_QUARTERLY": {
+        "honestSpkPerTrueKwh": 0.9968519271234375,
+        "inflatingSpkPerTrueKwh": 0.5636428504350189,
+        "honestMintShare": 1,
+        "inflatingMintShare": 0.5385416666666667,
+        "unbackedSpkPerTrueKwh": 0.00443041499539679,
+        "honestUnbackedSpkPerTrueKwh": 0.0008878681461024867,
+        "inflatingUnbackedSpkPerTrueKwh": 0.018816083317494865,
+        "forfeitedSpk": 6087,
+        "honestLossVsFullValue": 0.003148072876562491,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0.035,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0.175
+          },
+          "TOLERANT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0.025
+          }
+        }
+      },
+      "NEW_PER_CLAIM": {
+        "honestSpkPerTrueKwh": 0.9959327388183616,
+        "inflatingSpkPerTrueKwh": 0.5464952648860535,
+        "honestMintShare": 1,
+        "inflatingMintShare": 0.5385416666666667,
+        "unbackedSpkPerTrueKwh": 0.0006071058121365086,
+        "honestUnbackedSpkPerTrueKwh": 0.00036479929655843744,
+        "inflatingUnbackedSpkPerTrueKwh": 0.0015910705453294662,
+        "forfeitedSpk": 14008,
+        "honestLossVsFullValue": 0.00406726118163836,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "TOLERANT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      }
+    },
+    {
+      "params": {
+        "seed": 1,
+        "producers": 200,
+        "months": 24,
+        "honestShare": 0.8,
+        "inflation": 0.1,
+        "meterSdPct": 0.5,
+        "statementArrival": 0.95,
+        "recordTolerance": 0.02
+      },
+      "OLD": {
+        "honestSpkPerTrueKwh": 0.9437769293124205,
+        "inflatingSpkPerTrueKwh": 0,
+        "honestMintShare": 0.99375,
+        "inflatingMintShare": 0,
+        "unbackedSpkPerTrueKwh": 0,
+        "honestUnbackedSpkPerTrueKwh": 0,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 74297,
+        "honestLossVsFullValue": 0.05622307068757948
+      },
+      "NEW_QUARTERLY": {
+        "honestSpkPerTrueKwh": 0.988204538440861,
+        "inflatingSpkPerTrueKwh": 0,
+        "honestMintShare": 0.99375,
+        "inflatingMintShare": 0,
+        "unbackedSpkPerTrueKwh": 0.0006772120981294556,
+        "honestUnbackedSpkPerTrueKwh": 0.0008488623562687148,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 6350,
+        "honestLossVsFullValue": 0.01179546155913902,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0.35,
+            "honestFlaggedShare": 0.35,
+            "inflatingFlaggedShare": 0.35
+          },
+          "TOLERANT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      },
+      "NEW_PER_CLAIM": {
+        "honestSpkPerTrueKwh": 0.9872472920611233,
+        "inflatingSpkPerTrueKwh": 0,
+        "honestMintShare": 0.99375,
+        "inflatingMintShare": 0,
+        "unbackedSpkPerTrueKwh": 0.00025694379603330886,
+        "honestUnbackedSpkPerTrueKwh": 0.0003220703184894503,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 7814,
+        "honestLossVsFullValue": 0.012752707938876728,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0.35,
+            "honestFlaggedShare": 0.35,
+            "inflatingFlaggedShare": 0.35
+          },
+          "TOLERANT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      }
+    },
+    {
+      "params": {
+        "seed": 1,
+        "producers": 200,
+        "months": 24,
+        "honestShare": 0.8,
+        "inflation": 0.1,
+        "meterSdPct": 0.5,
+        "statementArrival": 0.95,
+        "recordTolerance": 0.05
+      },
+      "OLD": {
+        "honestSpkPerTrueKwh": 0.9498610669923789,
+        "inflatingSpkPerTrueKwh": 0,
+        "honestMintShare": 1,
+        "inflatingMintShare": 0,
+        "unbackedSpkPerTrueKwh": 0,
+        "honestUnbackedSpkPerTrueKwh": 0,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 74774,
+        "honestLossVsFullValue": 0.05013893300762107
+      },
+      "NEW_QUARTERLY": {
+        "honestSpkPerTrueKwh": 0.9945247184316701,
+        "inflatingSpkPerTrueKwh": 0,
+        "honestMintShare": 1,
+        "inflatingMintShare": 0,
+        "unbackedSpkPerTrueKwh": 0.0006832696601489182,
+        "honestUnbackedSpkPerTrueKwh": 0.0008564553044503669,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 6466,
+        "honestLossVsFullValue": 0.005475281568329882,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0.35,
+            "honestFlaggedShare": 0.35,
+            "inflatingFlaggedShare": 0.35
+          },
+          "TOLERANT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      },
+      "NEW_PER_CLAIM": {
+        "honestSpkPerTrueKwh": 0.9935458947769793,
+        "inflatingSpkPerTrueKwh": 0,
+        "honestMintShare": 1,
+        "inflatingMintShare": 0,
+        "unbackedSpkPerTrueKwh": 0.00025694379603330886,
+        "honestUnbackedSpkPerTrueKwh": 0.0003220703184894503,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 7963,
+        "honestLossVsFullValue": 0.006454105223020701,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0.35,
+            "honestFlaggedShare": 0.35,
+            "inflatingFlaggedShare": 0.35
+          },
+          "TOLERANT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      }
+    },
+    {
+      "params": {
+        "seed": 1,
+        "producers": 200,
+        "months": 24,
+        "honestShare": 0.8,
+        "inflation": 0.1,
+        "meterSdPct": 0.5,
+        "statementArrival": 1,
+        "recordTolerance": 0.02
+      },
+      "OLD": {
+        "honestSpkPerTrueKwh": 0.9441803599808809,
+        "inflatingSpkPerTrueKwh": 0,
+        "honestMintShare": 0.9942708333333333,
+        "inflatingMintShare": 0,
+        "unbackedSpkPerTrueKwh": 0,
+        "honestUnbackedSpkPerTrueKwh": 0,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 74823,
+        "honestLossVsFullValue": 0.0558196400191191
+      },
+      "NEW_QUARTERLY": {
+        "honestSpkPerTrueKwh": 0.9907817789308069,
+        "inflatingSpkPerTrueKwh": 0,
+        "honestMintShare": 0.9942708333333333,
+        "inflatingMintShare": 0,
+        "unbackedSpkPerTrueKwh": 0.0007011145310464825,
+        "honestUnbackedSpkPerTrueKwh": 0.0008737676895471457,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 3034,
+        "honestLossVsFullValue": 0.009218221069193122,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "TOLERANT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      },
+      "NEW_PER_CLAIM": {
+        "honestSpkPerTrueKwh": 0.9898924512627603,
+        "inflatingSpkPerTrueKwh": 0,
+        "honestMintShare": 0.9942708333333333,
+        "inflatingMintShare": 0,
+        "unbackedSpkPerTrueKwh": 0.00029271634874163566,
+        "honestUnbackedSpkPerTrueKwh": 0.00036479929655843744,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 4404,
+        "honestLossVsFullValue": 0.010107548737239735,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "TOLERANT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      }
+    },
+    {
+      "params": {
+        "seed": 1,
+        "producers": 200,
+        "months": 24,
+        "honestShare": 0.8,
+        "inflation": 0.1,
+        "meterSdPct": 0.5,
+        "statementArrival": 1,
+        "recordTolerance": 0.05
+      },
+      "OLD": {
+        "honestSpkPerTrueKwh": 0.9499811132959645,
+        "inflatingSpkPerTrueKwh": 0,
+        "honestMintShare": 1,
+        "inflatingMintShare": 0,
+        "unbackedSpkPerTrueKwh": 0,
+        "honestUnbackedSpkPerTrueKwh": 0,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 75282,
+        "honestLossVsFullValue": 0.05001888670403554
+      },
+      "NEW_QUARTERLY": {
+        "honestSpkPerTrueKwh": 0.9968519271234375,
+        "inflatingSpkPerTrueKwh": 0,
+        "honestMintShare": 1,
+        "inflatingMintShare": 0,
+        "unbackedSpkPerTrueKwh": 0.0007124287912366972,
+        "honestUnbackedSpkPerTrueKwh": 0.0008878681461024867,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 3078,
+        "honestLossVsFullValue": 0.003148072876562491,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "TOLERANT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      },
+      "NEW_PER_CLAIM": {
+        "honestSpkPerTrueKwh": 0.9959327388183616,
+        "inflatingSpkPerTrueKwh": 0,
+        "honestMintShare": 1,
+        "inflatingMintShare": 0,
+        "unbackedSpkPerTrueKwh": 0.00029271634874163566,
+        "honestUnbackedSpkPerTrueKwh": 0.00036479929655843744,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 4494,
+        "honestLossVsFullValue": 0.00406726118163836,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "TOLERANT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      }
+    },
+    {
+      "params": {
+        "seed": 1,
+        "producers": 200,
+        "months": 24,
+        "honestShare": 0.8,
+        "inflation": 0,
+        "meterSdPct": 2,
+        "statementArrival": 0.95,
+        "recordTolerance": 0.02
+      },
+      "OLD": {
+        "honestSpkPerTrueKwh": 0.6277921224741856,
+        "inflatingSpkPerTrueKwh": 0.9499220479701136,
+        "honestMintShare": 0.6591145833333333,
+        "inflatingMintShare": 1,
+        "unbackedSpkPerTrueKwh": 0,
+        "honestUnbackedSpkPerTrueKwh": 0,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 68297,
+        "honestLossVsFullValue": 0.3722078775258144
+      },
+      "NEW_QUARTERLY": {
+        "honestSpkPerTrueKwh": 0.6576014547503067,
+        "inflatingSpkPerTrueKwh": 0.994939739550562,
+        "honestMintShare": 0.6591145833333333,
+        "inflatingMintShare": 1,
+        "unbackedSpkPerTrueKwh": 0.0017568181251325927,
+        "honestUnbackedSpkPerTrueKwh": 0.0022021118307761875,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 5256,
+        "honestLossVsFullValue": 0.34239854524969326,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0.35,
+            "honestFlaggedShare": 0.35,
+            "inflatingFlaggedShare": 0.35
+          },
+          "TOLERANT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      },
+      "NEW_PER_CLAIM": {
+        "honestSpkPerTrueKwh": 0.6555006127980545,
+        "inflatingSpkPerTrueKwh": 0.9945321528638559,
+        "honestMintShare": 0.6591145833333333,
+        "inflatingMintShare": 1,
+        "unbackedSpkPerTrueKwh": 0.0004032912738423133,
+        "honestUnbackedSpkPerTrueKwh": 0.0005055119096690388,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 8627,
+        "honestLossVsFullValue": 0.3444993872019455,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0.35,
+            "honestFlaggedShare": 0.35,
+            "inflatingFlaggedShare": 0.35
+          },
+          "TOLERANT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      }
+    },
+    {
+      "params": {
+        "seed": 1,
+        "producers": 200,
+        "months": 24,
+        "honestShare": 0.8,
+        "inflation": 0,
+        "meterSdPct": 2,
+        "statementArrival": 0.95,
+        "recordTolerance": 0.05
+      },
+      "OLD": {
+        "honestSpkPerTrueKwh": 0.9360548803064764,
+        "inflatingSpkPerTrueKwh": 0.9499220479701136,
+        "honestMintShare": 0.98515625,
+        "inflatingMintShare": 1,
+        "unbackedSpkPerTrueKwh": 0.0000010816005585058575,
+        "honestUnbackedSpkPerTrueKwh": 0.000001355749551980583,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 92574,
+        "honestLossVsFullValue": 0.06394511969352357
+      },
+      "NEW_QUARTERLY": {
+        "honestSpkPerTrueKwh": 0.9777055595341342,
+        "inflatingSpkPerTrueKwh": 0.994939739550562,
+        "honestMintShare": 0.98515625,
+        "inflatingMintShare": 1,
+        "unbackedSpkPerTrueKwh": 0.003325702545038521,
+        "honestUnbackedSpkPerTrueKwh": 0.004168655147224799,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 11423,
+        "honestLossVsFullValue": 0.022294440465865817,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0.35,
+            "honestFlaggedShare": 0.35,
+            "inflatingFlaggedShare": 0.35
+          },
+          "TOLERANT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      },
+      "NEW_PER_CLAIM": {
+        "honestSpkPerTrueKwh": 0.9743538894914187,
+        "inflatingSpkPerTrueKwh": 0.9945321528638559,
+        "honestMintShare": 0.98515625,
+        "inflatingMintShare": 1,
+        "unbackedSpkPerTrueKwh": 0.00048778855726024496,
+        "honestUnbackedSpkPerTrueKwh": 0.0006114263835813753,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 16707,
+        "honestLossVsFullValue": 0.025646110508581343,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0.35,
+            "honestFlaggedShare": 0.35,
+            "inflatingFlaggedShare": 0.35
+          },
+          "TOLERANT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      }
+    },
+    {
+      "params": {
+        "seed": 1,
+        "producers": 200,
+        "months": 24,
+        "honestShare": 0.8,
+        "inflation": 0,
+        "meterSdPct": 2,
+        "statementArrival": 1,
+        "recordTolerance": 0.02
+      },
+      "OLD": {
+        "honestSpkPerTrueKwh": 0.6268280010762861,
+        "inflatingSpkPerTrueKwh": 0.9498549805448546,
+        "honestMintShare": 0.6614583333333334,
+        "inflatingMintShare": 1,
+        "unbackedSpkPerTrueKwh": 0,
+        "honestUnbackedSpkPerTrueKwh": 0,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 68189,
+        "honestLossVsFullValue": 0.3731719989237139
+      },
+      "NEW_QUARTERLY": {
+        "honestSpkPerTrueKwh": 0.6580459988018554,
+        "inflatingSpkPerTrueKwh": 0.9972197487452868,
+        "honestMintShare": 0.6614583333333334,
+        "inflatingMintShare": 1,
+        "unbackedSpkPerTrueKwh": 0.0018082283721412731,
+        "honestUnbackedSpkPerTrueKwh": 0.0022535141648557955,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 2130,
+        "honestLossVsFullValue": 0.34195400119814456,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "TOLERANT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      },
+      "NEW_PER_CLAIM": {
+        "honestSpkPerTrueKwh": 0.6559615965083534,
+        "inflatingSpkPerTrueKwh": 0.9969139655133606,
+        "honestMintShare": 0.6614583333333334,
+        "inflatingMintShare": 1,
+        "unbackedSpkPerTrueKwh": 0.00038612768055351626,
+        "honestUnbackedSpkPerTrueKwh": 0.0004812136624865877,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 5457,
+        "honestLossVsFullValue": 0.3440384034916466,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "TOLERANT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      }
+    },
+    {
+      "params": {
+        "seed": 1,
+        "producers": 200,
+        "months": 24,
+        "honestShare": 0.8,
+        "inflation": 0,
+        "meterSdPct": 2,
+        "statementArrival": 1,
+        "recordTolerance": 0.05
+      },
+      "OLD": {
+        "honestSpkPerTrueKwh": 0.9334130037546843,
+        "inflatingSpkPerTrueKwh": 0.9498549805448546,
+        "honestMintShare": 0.98359375,
+        "inflatingMintShare": 1,
+        "unbackedSpkPerTrueKwh": 6.579967173789054e-7,
+        "honestUnbackedSpkPerTrueKwh": 8.200318863961118e-7,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 92480,
+        "honestLossVsFullValue": 0.06658699624531572
+      },
+      "NEW_QUARTERLY": {
+        "honestSpkPerTrueKwh": 0.9768673712194352,
+        "inflatingSpkPerTrueKwh": 0.9972197487452868,
+        "honestMintShare": 0.98359375,
+        "inflatingMintShare": 1,
+        "unbackedSpkPerTrueKwh": 0.003487213331567051,
+        "honestUnbackedSpkPerTrueKwh": 0.004345958043592932,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 7571,
+        "honestLossVsFullValue": 0.023132628780564768,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "TOLERANT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      },
+      "NEW_PER_CLAIM": {
+        "honestSpkPerTrueKwh": 0.9733860104283885,
+        "inflatingSpkPerTrueKwh": 0.9969139655133606,
+        "honestMintShare": 0.98359375,
+        "inflatingMintShare": 1,
+        "unbackedSpkPerTrueKwh": 0.0004932858089400515,
+        "honestUnbackedSpkPerTrueKwh": 0.0006147600462945875,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 13050,
+        "honestLossVsFullValue": 0.02661398957161154,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "TOLERANT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      }
+    },
+    {
+      "params": {
+        "seed": 1,
+        "producers": 200,
+        "months": 24,
+        "honestShare": 0.8,
+        "inflation": 0.015,
+        "meterSdPct": 2,
+        "statementArrival": 0.95,
+        "recordTolerance": 0.02
+      },
+      "OLD": {
+        "honestSpkPerTrueKwh": 0.6277921224741856,
+        "inflatingSpkPerTrueKwh": 0.8084559320695798,
+        "honestMintShare": 0.6591145833333333,
+        "inflatingMintShare": 0.8354166666666667,
+        "unbackedSpkPerTrueKwh": 0,
+        "honestUnbackedSpkPerTrueKwh": 0,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 65457,
+        "honestLossVsFullValue": 0.3722078775258144
+      },
+      "NEW_QUARTERLY": {
+        "honestSpkPerTrueKwh": 0.6576014547503067,
+        "inflatingSpkPerTrueKwh": 0.840000046025555,
+        "honestMintShare": 0.6591145833333333,
+        "inflatingMintShare": 0.8354166666666667,
+        "unbackedSpkPerTrueKwh": 0.002645900280372192,
+        "honestUnbackedSpkPerTrueKwh": 0.0022021118307761875,
+        "inflatingUnbackedSpkPerTrueKwh": 0.004396779715885202,
+        "forfeitedSpk": 7639,
+        "honestLossVsFullValue": 0.34239854524969326,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0.35,
+            "honestFlaggedShare": 0.35,
+            "inflatingFlaggedShare": 0.35
+          },
+          "TOLERANT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      },
+      "NEW_PER_CLAIM": {
+        "honestSpkPerTrueKwh": 0.6555006127980545,
+        "inflatingSpkPerTrueKwh": 0.8368115830839795,
+        "honestMintShare": 0.6591145833333333,
+        "inflatingMintShare": 0.8354166666666667,
+        "unbackedSpkPerTrueKwh": 0.0006506435955264769,
+        "honestUnbackedSpkPerTrueKwh": 0.0005055119096690388,
+        "inflatingUnbackedSpkPerTrueKwh": 0.001223231918725167,
+        "forfeitedSpk": 12088,
+        "honestLossVsFullValue": 0.3444993872019455,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0.35,
+            "honestFlaggedShare": 0.35,
+            "inflatingFlaggedShare": 0.35
+          },
+          "TOLERANT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      }
+    },
+    {
+      "params": {
+        "seed": 1,
+        "producers": 200,
+        "months": 24,
+        "honestShare": 0.8,
+        "inflation": 0.015,
+        "meterSdPct": 2,
+        "statementArrival": 0.95,
+        "recordTolerance": 0.05
+      },
+      "OLD": {
+        "honestSpkPerTrueKwh": 0.9360548803064764,
+        "inflatingSpkPerTrueKwh": 0.9642494939066106,
+        "honestMintShare": 0.98515625,
+        "inflatingMintShare": 1,
+        "unbackedSpkPerTrueKwh": 0.0000010816005585058575,
+        "honestUnbackedSpkPerTrueKwh": 0.000001355749551980583,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 92848,
+        "honestLossVsFullValue": 0.06394511969352357
+      },
+      "NEW_QUARTERLY": {
+        "honestSpkPerTrueKwh": 0.9777055595341342,
+        "inflatingSpkPerTrueKwh": 0.9978367006212654,
+        "honestMintShare": 0.98515625,
+        "inflatingMintShare": 1,
+        "unbackedSpkPerTrueKwh": 0.003665782228662838,
+        "honestUnbackedSpkPerTrueKwh": 0.004168655147224799,
+        "inflatingUnbackedSpkPerTrueKwh": 0.0016817967225324613,
+        "forfeitedSpk": 16128,
+        "honestLossVsFullValue": 0.022294440465865817,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0.35,
+            "honestFlaggedShare": 0.35,
+            "inflatingFlaggedShare": 0.35
+          },
+          "TOLERANT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      },
+      "NEW_PER_CLAIM": {
+        "honestSpkPerTrueKwh": 0.9743538894914187,
+        "inflatingSpkPerTrueKwh": 0.9969235000700375,
+        "honestMintShare": 0.98515625,
+        "inflatingMintShare": 1,
+        "unbackedSpkPerTrueKwh": 0.0007351408789444087,
+        "honestUnbackedSpkPerTrueKwh": 0.0006114263835813753,
+        "inflatingUnbackedSpkPerTrueKwh": 0.001223231918725167,
+        "forfeitedSpk": 21608,
+        "honestLossVsFullValue": 0.025646110508581343,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0.35,
+            "honestFlaggedShare": 0.35,
+            "inflatingFlaggedShare": 0.35
+          },
+          "TOLERANT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      }
+    },
+    {
+      "params": {
+        "seed": 1,
+        "producers": 200,
+        "months": 24,
+        "honestShare": 0.8,
+        "inflation": 0.015,
+        "meterSdPct": 2,
+        "statementArrival": 1,
+        "recordTolerance": 0.02
+      },
+      "OLD": {
+        "honestSpkPerTrueKwh": 0.6268280010762861,
+        "inflatingSpkPerTrueKwh": 0.828909804131006,
+        "honestMintShare": 0.6614583333333334,
+        "inflatingMintShare": 0.85625,
+        "unbackedSpkPerTrueKwh": 0,
+        "honestUnbackedSpkPerTrueKwh": 0,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 65814,
+        "honestLossVsFullValue": 0.3731719989237139
+      },
+      "NEW_QUARTERLY": {
+        "honestSpkPerTrueKwh": 0.6580459988018554,
+        "inflatingSpkPerTrueKwh": 0.8628174740643408,
+        "honestMintShare": 0.6614583333333334,
+        "inflatingMintShare": 0.85625,
+        "unbackedSpkPerTrueKwh": 0.0026834148457883784,
+        "honestUnbackedSpkPerTrueKwh": 0.0022535141648557955,
+        "inflatingUnbackedSpkPerTrueKwh": 0.0044291669474358746,
+        "forfeitedSpk": 4860,
+        "honestLossVsFullValue": 0.34195400119814456,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "TOLERANT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      },
+      "NEW_PER_CLAIM": {
+        "honestSpkPerTrueKwh": 0.6559615965083534,
+        "inflatingSpkPerTrueKwh": 0.860065424977005,
+        "honestMintShare": 0.6614583333333334,
+        "inflatingMintShare": 0.85625,
+        "unbackedSpkPerTrueKwh": 0.0007005171439483892,
+        "honestUnbackedSpkPerTrueKwh": 0.0004812136624865877,
+        "inflatingUnbackedSpkPerTrueKwh": 0.0015910705453294662,
+        "forfeitedSpk": 9115,
+        "honestLossVsFullValue": 0.3440384034916466,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "TOLERANT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      }
+    },
+    {
+      "params": {
+        "seed": 1,
+        "producers": 200,
+        "months": 24,
+        "honestShare": 0.8,
+        "inflation": 0.015,
+        "meterSdPct": 2,
+        "statementArrival": 1,
+        "recordTolerance": 0.05
+      },
+      "OLD": {
+        "honestSpkPerTrueKwh": 0.9334130037546843,
+        "inflatingSpkPerTrueKwh": 0.9641608908867817,
+        "honestMintShare": 0.98359375,
+        "inflatingMintShare": 1,
+        "unbackedSpkPerTrueKwh": 6.579967173789054e-7,
+        "honestUnbackedSpkPerTrueKwh": 8.200318863961118e-7,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 92750,
+        "honestLossVsFullValue": 0.06658699624531572
+      },
+      "NEW_QUARTERLY": {
+        "honestSpkPerTrueKwh": 0.9768673712194352,
+        "inflatingSpkPerTrueKwh": 0.9997398243463339,
+        "honestMintShare": 0.98359375,
+        "inflatingMintShare": 1,
+        "unbackedSpkPerTrueKwh": 0.0038723876781501456,
+        "honestUnbackedSpkPerTrueKwh": 0.004345958043592932,
+        "inflatingUnbackedSpkPerTrueKwh": 0.0019493005619439588,
+        "forfeitedSpk": 12312,
+        "honestLossVsFullValue": 0.023132628780564768,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "TOLERANT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      },
+      "NEW_PER_CLAIM": {
+        "honestSpkPerTrueKwh": 0.9733860104283885,
+        "inflatingSpkPerTrueKwh": 0.9990966251343512,
+        "honestMintShare": 0.98359375,
+        "inflatingMintShare": 1,
+        "unbackedSpkPerTrueKwh": 0.0008076752723349246,
+        "honestUnbackedSpkPerTrueKwh": 0.0006147600462945875,
+        "inflatingUnbackedSpkPerTrueKwh": 0.0015910705453294662,
+        "forfeitedSpk": 17919,
+        "honestLossVsFullValue": 0.02661398957161154,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "TOLERANT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      }
+    },
+    {
+      "params": {
+        "seed": 1,
+        "producers": 200,
+        "months": 24,
+        "honestShare": 0.8,
+        "inflation": 0.05,
+        "meterSdPct": 2,
+        "statementArrival": 0.95,
+        "recordTolerance": 0.02
+      },
+      "OLD": {
+        "honestSpkPerTrueKwh": 0.6277921224741856,
+        "inflatingSpkPerTrueKwh": 0,
+        "honestMintShare": 0.6591145833333333,
+        "inflatingMintShare": 0,
+        "unbackedSpkPerTrueKwh": 0,
+        "honestUnbackedSpkPerTrueKwh": 0,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 49361,
+        "honestLossVsFullValue": 0.3722078775258144
+      },
+      "NEW_QUARTERLY": {
+        "honestSpkPerTrueKwh": 0.6576014547503067,
+        "inflatingSpkPerTrueKwh": 0,
+        "honestMintShare": 0.6591145833333333,
+        "inflatingMintShare": 0,
+        "unbackedSpkPerTrueKwh": 0.0017568181251325927,
+        "honestUnbackedSpkPerTrueKwh": 0.0022021118307761875,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 3771,
+        "honestLossVsFullValue": 0.34239854524969326,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0.35,
+            "honestFlaggedShare": 0.35,
+            "inflatingFlaggedShare": 0.35
+          },
+          "TOLERANT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      },
+      "NEW_PER_CLAIM": {
+        "honestSpkPerTrueKwh": 0.6555006127980545,
+        "inflatingSpkPerTrueKwh": 0,
+        "honestMintShare": 0.6591145833333333,
+        "inflatingMintShare": 0,
+        "unbackedSpkPerTrueKwh": 0.0004032912738423133,
+        "honestUnbackedSpkPerTrueKwh": 0.0005055119096690388,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 6984,
+        "honestLossVsFullValue": 0.3444993872019455,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0.35,
+            "honestFlaggedShare": 0.35,
+            "inflatingFlaggedShare": 0.35
+          },
+          "TOLERANT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      }
+    },
+    {
+      "params": {
+        "seed": 1,
+        "producers": 200,
+        "months": 24,
+        "honestShare": 0.8,
+        "inflation": 0.05,
+        "meterSdPct": 2,
+        "statementArrival": 0.95,
+        "recordTolerance": 0.05
+      },
+      "OLD": {
+        "honestSpkPerTrueKwh": 0.9360548803064764,
+        "inflatingSpkPerTrueKwh": 0.48873255263683746,
+        "honestMintShare": 0.98515625,
+        "inflatingMintShare": 0.49375,
+        "unbackedSpkPerTrueKwh": 0.0000010816005585058575,
+        "honestUnbackedSpkPerTrueKwh": 0.000001355749551980583,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 83368,
+        "honestLossVsFullValue": 0.06394511969352357
+      },
+      "NEW_QUARTERLY": {
+        "honestSpkPerTrueKwh": 0.9777055595341342,
+        "inflatingSpkPerTrueKwh": 0.5072287332930644,
+        "honestMintShare": 0.98515625,
+        "inflatingMintShare": 0.49375,
+        "unbackedSpkPerTrueKwh": 0.006856235850227441,
+        "honestUnbackedSpkPerTrueKwh": 0.004168655147224799,
+        "inflatingUnbackedSpkPerTrueKwh": 0.017459553238168956,
+        "forfeitedSpk": 12498,
+        "honestLossVsFullValue": 0.022294440465865817,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0.38,
+            "honestFlaggedShare": 0.35,
+            "inflatingFlaggedShare": 0.5
+          },
+          "TOLERANT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      },
+      "NEW_PER_CLAIM": {
+        "honestSpkPerTrueKwh": 0.9743538894914187,
+        "inflatingSpkPerTrueKwh": 0.4910103946897591,
+        "honestMintShare": 0.98515625,
+        "inflatingMintShare": 0.49375,
+        "unbackedSpkPerTrueKwh": 0.0007351408789444087,
+        "honestUnbackedSpkPerTrueKwh": 0.0006114263835813753,
+        "inflatingUnbackedSpkPerTrueKwh": 0.001223231918725167,
+        "forfeitedSpk": 23911,
+        "honestLossVsFullValue": 0.025646110508581343,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0.35,
+            "honestFlaggedShare": 0.35,
+            "inflatingFlaggedShare": 0.35
+          },
+          "TOLERANT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      }
+    },
+    {
+      "params": {
+        "seed": 1,
+        "producers": 200,
+        "months": 24,
+        "honestShare": 0.8,
+        "inflation": 0.05,
+        "meterSdPct": 2,
+        "statementArrival": 1,
+        "recordTolerance": 0.02
+      },
+      "OLD": {
+        "honestSpkPerTrueKwh": 0.6268280010762861,
+        "inflatingSpkPerTrueKwh": 0,
+        "honestMintShare": 0.6614583333333334,
+        "inflatingMintShare": 0,
+        "unbackedSpkPerTrueKwh": 0,
+        "honestUnbackedSpkPerTrueKwh": 0,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 49653,
+        "honestLossVsFullValue": 0.3731719989237139
+      },
+      "NEW_QUARTERLY": {
+        "honestSpkPerTrueKwh": 0.6580459988018554,
+        "inflatingSpkPerTrueKwh": 0,
+        "honestMintShare": 0.6614583333333334,
+        "inflatingMintShare": 0,
+        "unbackedSpkPerTrueKwh": 0.0018082283721412731,
+        "honestUnbackedSpkPerTrueKwh": 0.0022535141648557955,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 1562,
+        "honestLossVsFullValue": 0.34195400119814456,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "TOLERANT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      },
+      "NEW_PER_CLAIM": {
+        "honestSpkPerTrueKwh": 0.6559615965083534,
+        "inflatingSpkPerTrueKwh": 0,
+        "honestMintShare": 0.6614583333333334,
+        "inflatingMintShare": 0,
+        "unbackedSpkPerTrueKwh": 0.00038612768055351626,
+        "honestUnbackedSpkPerTrueKwh": 0.0004812136624865877,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 4773,
+        "honestLossVsFullValue": 0.3440384034916466,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "TOLERANT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      }
+    },
+    {
+      "params": {
+        "seed": 1,
+        "producers": 200,
+        "months": 24,
+        "honestShare": 0.8,
+        "inflation": 0.05,
+        "meterSdPct": 2,
+        "statementArrival": 1,
+        "recordTolerance": 0.05
+      },
+      "OLD": {
+        "honestSpkPerTrueKwh": 0.9334130037546843,
+        "inflatingSpkPerTrueKwh": 0.5436035044944755,
+        "honestMintShare": 0.98359375,
+        "inflatingMintShare": 0.5385416666666667,
+        "unbackedSpkPerTrueKwh": 6.579967173789054e-7,
+        "honestUnbackedSpkPerTrueKwh": 8.200318863961118e-7,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 84555,
+        "honestLossVsFullValue": 0.06658699624531572
+      },
+      "NEW_QUARTERLY": {
+        "honestSpkPerTrueKwh": 0.9768673712194352,
+        "inflatingSpkPerTrueKwh": 0.5636428504350189,
+        "honestMintShare": 0.98359375,
+        "inflatingMintShare": 0.5385416666666667,
+        "unbackedSpkPerTrueKwh": 0.007205199535727145,
+        "honestUnbackedSpkPerTrueKwh": 0.004345958043592932,
+        "inflatingUnbackedSpkPerTrueKwh": 0.018816083317494865,
+        "forfeitedSpk": 10012,
+        "honestLossVsFullValue": 0.023132628780564768,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0.035,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0.175
+          },
+          "TOLERANT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0.025
+          }
+        }
+      },
+      "NEW_PER_CLAIM": {
+        "honestSpkPerTrueKwh": 0.9733860104283885,
+        "inflatingSpkPerTrueKwh": 0.5464952648860535,
+        "honestMintShare": 0.98359375,
+        "inflatingMintShare": 0.5385416666666667,
+        "unbackedSpkPerTrueKwh": 0.0008076752723349246,
+        "honestUnbackedSpkPerTrueKwh": 0.0006147600462945875,
+        "inflatingUnbackedSpkPerTrueKwh": 0.0015910705453294662,
+        "forfeitedSpk": 21880,
+        "honestLossVsFullValue": 0.02661398957161154,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "TOLERANT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      }
+    },
+    {
+      "params": {
+        "seed": 1,
+        "producers": 200,
+        "months": 24,
+        "honestShare": 0.8,
+        "inflation": 0.1,
+        "meterSdPct": 2,
+        "statementArrival": 0.95,
+        "recordTolerance": 0.02
+      },
+      "OLD": {
+        "honestSpkPerTrueKwh": 0.6277921224741856,
+        "inflatingSpkPerTrueKwh": 0,
+        "honestMintShare": 0.6591145833333333,
+        "inflatingMintShare": 0,
+        "unbackedSpkPerTrueKwh": 0,
+        "honestUnbackedSpkPerTrueKwh": 0,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 49361,
+        "honestLossVsFullValue": 0.3722078775258144
+      },
+      "NEW_QUARTERLY": {
+        "honestSpkPerTrueKwh": 0.6576014547503067,
+        "inflatingSpkPerTrueKwh": 0,
+        "honestMintShare": 0.6591145833333333,
+        "inflatingMintShare": 0,
+        "unbackedSpkPerTrueKwh": 0.0017568181251325927,
+        "honestUnbackedSpkPerTrueKwh": 0.0022021118307761875,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 3771,
+        "honestLossVsFullValue": 0.34239854524969326,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0.35,
+            "honestFlaggedShare": 0.35,
+            "inflatingFlaggedShare": 0.35
+          },
+          "TOLERANT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      },
+      "NEW_PER_CLAIM": {
+        "honestSpkPerTrueKwh": 0.6555006127980545,
+        "inflatingSpkPerTrueKwh": 0,
+        "honestMintShare": 0.6591145833333333,
+        "inflatingMintShare": 0,
+        "unbackedSpkPerTrueKwh": 0.0004032912738423133,
+        "honestUnbackedSpkPerTrueKwh": 0.0005055119096690388,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 6984,
+        "honestLossVsFullValue": 0.3444993872019455,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0.35,
+            "honestFlaggedShare": 0.35,
+            "inflatingFlaggedShare": 0.35
+          },
+          "TOLERANT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      }
+    },
+    {
+      "params": {
+        "seed": 1,
+        "producers": 200,
+        "months": 24,
+        "honestShare": 0.8,
+        "inflation": 0.1,
+        "meterSdPct": 2,
+        "statementArrival": 0.95,
+        "recordTolerance": 0.05
+      },
+      "OLD": {
+        "honestSpkPerTrueKwh": 0.9360548803064764,
+        "inflatingSpkPerTrueKwh": 0,
+        "honestMintShare": 0.98515625,
+        "inflatingMintShare": 0,
+        "unbackedSpkPerTrueKwh": 0.0000010816005585058575,
+        "honestUnbackedSpkPerTrueKwh": 0.000001355749551980583,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 73638,
+        "honestLossVsFullValue": 0.06394511969352357
+      },
+      "NEW_QUARTERLY": {
+        "honestSpkPerTrueKwh": 0.9777055595341342,
+        "inflatingSpkPerTrueKwh": 0,
+        "honestMintShare": 0.98515625,
+        "inflatingMintShare": 0,
+        "unbackedSpkPerTrueKwh": 0.003325702545038521,
+        "honestUnbackedSpkPerTrueKwh": 0.004168655147224799,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 9938,
+        "honestLossVsFullValue": 0.022294440465865817,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0.35,
+            "honestFlaggedShare": 0.35,
+            "inflatingFlaggedShare": 0.35
+          },
+          "TOLERANT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      },
+      "NEW_PER_CLAIM": {
+        "honestSpkPerTrueKwh": 0.9743538894914187,
+        "inflatingSpkPerTrueKwh": 0,
+        "honestMintShare": 0.98515625,
+        "inflatingMintShare": 0,
+        "unbackedSpkPerTrueKwh": 0.00048778855726024496,
+        "honestUnbackedSpkPerTrueKwh": 0.0006114263835813753,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 15064,
+        "honestLossVsFullValue": 0.025646110508581343,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0.35,
+            "honestFlaggedShare": 0.35,
+            "inflatingFlaggedShare": 0.35
+          },
+          "TOLERANT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      }
+    },
+    {
+      "params": {
+        "seed": 1,
+        "producers": 200,
+        "months": 24,
+        "honestShare": 0.8,
+        "inflation": 0.1,
+        "meterSdPct": 2,
+        "statementArrival": 1,
+        "recordTolerance": 0.02
+      },
+      "OLD": {
+        "honestSpkPerTrueKwh": 0.6268280010762861,
+        "inflatingSpkPerTrueKwh": 0,
+        "honestMintShare": 0.6614583333333334,
+        "inflatingMintShare": 0,
+        "unbackedSpkPerTrueKwh": 0,
+        "honestUnbackedSpkPerTrueKwh": 0,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 49653,
+        "honestLossVsFullValue": 0.3731719989237139
+      },
+      "NEW_QUARTERLY": {
+        "honestSpkPerTrueKwh": 0.6580459988018554,
+        "inflatingSpkPerTrueKwh": 0,
+        "honestMintShare": 0.6614583333333334,
+        "inflatingMintShare": 0,
+        "unbackedSpkPerTrueKwh": 0.0018082283721412731,
+        "honestUnbackedSpkPerTrueKwh": 0.0022535141648557955,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 1562,
+        "honestLossVsFullValue": 0.34195400119814456,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "TOLERANT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      },
+      "NEW_PER_CLAIM": {
+        "honestSpkPerTrueKwh": 0.6559615965083534,
+        "inflatingSpkPerTrueKwh": 0,
+        "honestMintShare": 0.6614583333333334,
+        "inflatingMintShare": 0,
+        "unbackedSpkPerTrueKwh": 0.00038612768055351626,
+        "honestUnbackedSpkPerTrueKwh": 0.0004812136624865877,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 4773,
+        "honestLossVsFullValue": 0.3440384034916466,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "TOLERANT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      }
+    },
+    {
+      "params": {
+        "seed": 1,
+        "producers": 200,
+        "months": 24,
+        "honestShare": 0.8,
+        "inflation": 0.1,
+        "meterSdPct": 2,
+        "statementArrival": 1,
+        "recordTolerance": 0.05
+      },
+      "OLD": {
+        "honestSpkPerTrueKwh": 0.9334130037546843,
+        "inflatingSpkPerTrueKwh": 0,
+        "honestMintShare": 0.98359375,
+        "inflatingMintShare": 0,
+        "unbackedSpkPerTrueKwh": 6.579967173789054e-7,
+        "honestUnbackedSpkPerTrueKwh": 8.200318863961118e-7,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 73944,
+        "honestLossVsFullValue": 0.06658699624531572
+      },
+      "NEW_QUARTERLY": {
+        "honestSpkPerTrueKwh": 0.9768673712194352,
+        "inflatingSpkPerTrueKwh": 0,
+        "honestMintShare": 0.98359375,
+        "inflatingMintShare": 0,
+        "unbackedSpkPerTrueKwh": 0.003487213331567051,
+        "honestUnbackedSpkPerTrueKwh": 0.004345958043592932,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 7003,
+        "honestLossVsFullValue": 0.023132628780564768,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "TOLERANT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      },
+      "NEW_PER_CLAIM": {
+        "honestSpkPerTrueKwh": 0.9733860104283885,
+        "inflatingSpkPerTrueKwh": 0,
+        "honestMintShare": 0.98359375,
+        "inflatingMintShare": 0,
+        "unbackedSpkPerTrueKwh": 0.0004932858089400515,
+        "honestUnbackedSpkPerTrueKwh": 0.0006147600462945875,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 12366,
+        "honestLossVsFullValue": 0.02661398957161154,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "TOLERANT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      }
+    },
+    {
+      "params": {
+        "seed": 1,
+        "producers": 200,
+        "months": 24,
+        "honestShare": 0.8,
+        "inflation": 0,
+        "meterSdPct": 5,
+        "statementArrival": 0.95,
+        "recordTolerance": 0.02
+      },
+      "OLD": {
+        "honestSpkPerTrueKwh": 0.2940498722063631,
+        "inflatingSpkPerTrueKwh": 0.9499220479701136,
+        "honestMintShare": 0.3125,
+        "inflatingMintShare": 1,
+        "unbackedSpkPerTrueKwh": 0,
+        "honestUnbackedSpkPerTrueKwh": 0,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 42070,
+        "honestLossVsFullValue": 0.7059501277936369
+      },
+      "NEW_QUARTERLY": {
+        "honestSpkPerTrueKwh": 0.3082673348300081,
+        "inflatingSpkPerTrueKwh": 0.994939739550562,
+        "honestMintShare": 0.3125,
+        "inflatingMintShare": 1,
+        "unbackedSpkPerTrueKwh": 0.0010944212862317572,
+        "honestUnbackedSpkPerTrueKwh": 0.0013718198985921502,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 2875,
+        "honestLossVsFullValue": 0.6917326651699919,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0.35,
+            "honestFlaggedShare": 0.35,
+            "inflatingFlaggedShare": 0.35
+          },
+          "TOLERANT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      },
+      "NEW_PER_CLAIM": {
+        "honestSpkPerTrueKwh": 0.30689619708526095,
+        "inflatingSpkPerTrueKwh": 0.9945321528638559,
+        "honestMintShare": 0.3125,
+        "inflatingMintShare": 1,
+        "unbackedSpkPerTrueKwh": 0.00021311556073493108,
+        "honestUnbackedSpkPerTrueKwh": 0.0002671331146367089,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 5130,
+        "honestLossVsFullValue": 0.693103802914739,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0.35,
+            "honestFlaggedShare": 0.35,
+            "inflatingFlaggedShare": 0.35
+          },
+          "TOLERANT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      }
+    },
+    {
+      "params": {
+        "seed": 1,
+        "producers": 200,
+        "months": 24,
+        "honestShare": 0.8,
+        "inflation": 0,
+        "meterSdPct": 5,
+        "statementArrival": 0.95,
+        "recordTolerance": 0.05
+      },
+      "OLD": {
+        "honestSpkPerTrueKwh": 0.6452461763407962,
+        "inflatingSpkPerTrueKwh": 0.9499220479701136,
+        "honestMintShare": 0.6765625,
+        "inflatingMintShare": 1,
+        "unbackedSpkPerTrueKwh": 0.000009159441281051374,
+        "honestUnbackedSpkPerTrueKwh": 0.000011481048447619315,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 69716,
+        "honestLossVsFullValue": 0.3547538236592038
+      },
+      "NEW_QUARTERLY": {
+        "honestSpkPerTrueKwh": 0.6749005445513451,
+        "inflatingSpkPerTrueKwh": 0.994939739550562,
+        "honestMintShare": 0.6765625,
+        "inflatingMintShare": 1,
+        "unbackedSpkPerTrueKwh": 0.004781102649691,
+        "honestUnbackedSpkPerTrueKwh": 0.005992949730209158,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 6912,
+        "honestLossVsFullValue": 0.32509945544865493,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0.35,
+            "honestFlaggedShare": 0.35,
+            "inflatingFlaggedShare": 0.35
+          },
+          "TOLERANT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      },
+      "NEW_PER_CLAIM": {
+        "honestSpkPerTrueKwh": 0.6691871436864899,
+        "inflatingSpkPerTrueKwh": 0.9945321528638559,
+        "honestMintShare": 0.6765625,
+        "inflatingMintShare": 1,
+        "unbackedSpkPerTrueKwh": 0.0004109185537671587,
+        "honestUnbackedSpkPerTrueKwh": 0.0005150724459128665,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 15808,
+        "honestLossVsFullValue": 0.3308128563135101,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0.35,
+            "honestFlaggedShare": 0.35,
+            "inflatingFlaggedShare": 0.35
+          },
+          "TOLERANT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      }
+    },
+    {
+      "params": {
+        "seed": 1,
+        "producers": 200,
+        "months": 24,
+        "honestShare": 0.8,
+        "inflation": 0,
+        "meterSdPct": 5,
+        "statementArrival": 1,
+        "recordTolerance": 0.02
+      },
+      "OLD": {
+        "honestSpkPerTrueKwh": 0.29027525256184983,
+        "inflatingSpkPerTrueKwh": 0.9498549805448546,
+        "honestMintShare": 0.30625,
+        "inflatingMintShare": 1,
+        "unbackedSpkPerTrueKwh": 0,
+        "honestUnbackedSpkPerTrueKwh": 0,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 41523,
+        "honestLossVsFullValue": 0.7097247474381502
+      },
+      "NEW_QUARTERLY": {
+        "honestSpkPerTrueKwh": 0.3051179365982629,
+        "inflatingSpkPerTrueKwh": 0.9972197487452868,
+        "honestMintShare": 0.30625,
+        "inflatingMintShare": 1,
+        "unbackedSpkPerTrueKwh": 0.0010947201951387782,
+        "honestUnbackedSpkPerTrueKwh": 0.0013643008285383756,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 690,
+        "honestLossVsFullValue": 0.6948820634017371,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "TOLERANT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      },
+      "NEW_PER_CLAIM": {
+        "honestSpkPerTrueKwh": 0.3037274695435506,
+        "inflatingSpkPerTrueKwh": 0.9969139655133606,
+        "honestMintShare": 0.30625,
+        "inflatingMintShare": 1,
+        "unbackedSpkPerTrueKwh": 0.00020104870668984968,
+        "honestUnbackedSpkPerTrueKwh": 0.0002505580132088079,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 2948,
+        "honestLossVsFullValue": 0.6962725304564494,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "TOLERANT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      }
+    },
+    {
+      "params": {
+        "seed": 1,
+        "producers": 200,
+        "months": 24,
+        "honestShare": 0.8,
+        "inflation": 0,
+        "meterSdPct": 5,
+        "statementArrival": 1,
+        "recordTolerance": 0.05
+      },
+      "OLD": {
+        "honestSpkPerTrueKwh": 0.6359647068629695,
+        "inflatingSpkPerTrueKwh": 0.9498549805448546,
+        "honestMintShare": 0.6703125,
+        "inflatingMintShare": 1,
+        "unbackedSpkPerTrueKwh": 0.000009438920282273782,
+        "honestUnbackedSpkPerTrueKwh": 0.000011763304284325647,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 68929,
+        "honestLossVsFullValue": 0.36403529313703054
+      },
+      "NEW_QUARTERLY": {
+        "honestSpkPerTrueKwh": 0.6664796813297836,
+        "inflatingSpkPerTrueKwh": 0.9972197487452868,
+        "honestMintShare": 0.6703125,
+        "inflatingMintShare": 1,
+        "unbackedSpkPerTrueKwh": 0.004842817722899343,
+        "honestUnbackedSpkPerTrueKwh": 0.006035387180350978,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 3953,
+        "honestLossVsFullValue": 0.33352031867021636,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "TOLERANT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      },
+      "NEW_PER_CLAIM": {
+        "honestSpkPerTrueKwh": 0.6607938265528345,
+        "inflatingSpkPerTrueKwh": 0.9969139655133606,
+        "honestMintShare": 0.6703125,
+        "inflatingMintShare": 1,
+        "unbackedSpkPerTrueKwh": 0.000395463314510142,
+        "honestUnbackedSpkPerTrueKwh": 0.0004928482456417298,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 12828,
+        "honestLossVsFullValue": 0.3392061734471655,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "TOLERANT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      }
+    },
+    {
+      "params": {
+        "seed": 1,
+        "producers": 200,
+        "months": 24,
+        "honestShare": 0.8,
+        "inflation": 0.015,
+        "meterSdPct": 5,
+        "statementArrival": 0.95,
+        "recordTolerance": 0.02
+      },
+      "OLD": {
+        "honestSpkPerTrueKwh": 0.2940498722063631,
+        "inflatingSpkPerTrueKwh": 0.8084559320695798,
+        "honestMintShare": 0.3125,
+        "inflatingMintShare": 0.8354166666666667,
+        "unbackedSpkPerTrueKwh": 0,
+        "honestUnbackedSpkPerTrueKwh": 0,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 39230,
+        "honestLossVsFullValue": 0.7059501277936369
+      },
+      "NEW_QUARTERLY": {
+        "honestSpkPerTrueKwh": 0.3082673348300081,
+        "inflatingSpkPerTrueKwh": 0.840000046025555,
+        "honestMintShare": 0.3125,
+        "inflatingMintShare": 0.8354166666666667,
+        "unbackedSpkPerTrueKwh": 0.001983503441471357,
+        "honestUnbackedSpkPerTrueKwh": 0.0013718198985921502,
+        "inflatingUnbackedSpkPerTrueKwh": 0.004396779715885202,
+        "forfeitedSpk": 5258,
+        "honestLossVsFullValue": 0.6917326651699919,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0.35,
+            "honestFlaggedShare": 0.35,
+            "inflatingFlaggedShare": 0.35
+          },
+          "TOLERANT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      },
+      "NEW_PER_CLAIM": {
+        "honestSpkPerTrueKwh": 0.30689619708526095,
+        "inflatingSpkPerTrueKwh": 0.8368115830839795,
+        "honestMintShare": 0.3125,
+        "inflatingMintShare": 0.8354166666666667,
+        "unbackedSpkPerTrueKwh": 0.00046046788241909477,
+        "honestUnbackedSpkPerTrueKwh": 0.0002671331146367089,
+        "inflatingUnbackedSpkPerTrueKwh": 0.001223231918725167,
+        "forfeitedSpk": 8591,
+        "honestLossVsFullValue": 0.693103802914739,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0.35,
+            "honestFlaggedShare": 0.35,
+            "inflatingFlaggedShare": 0.35
+          },
+          "TOLERANT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      }
+    },
+    {
+      "params": {
+        "seed": 1,
+        "producers": 200,
+        "months": 24,
+        "honestShare": 0.8,
+        "inflation": 0.015,
+        "meterSdPct": 5,
+        "statementArrival": 0.95,
+        "recordTolerance": 0.05
+      },
+      "OLD": {
+        "honestSpkPerTrueKwh": 0.6452461763407962,
+        "inflatingSpkPerTrueKwh": 0.9642494939066106,
+        "honestMintShare": 0.6765625,
+        "inflatingMintShare": 1,
+        "unbackedSpkPerTrueKwh": 0.000009159441281051374,
+        "honestUnbackedSpkPerTrueKwh": 0.000011481048447619315,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 69990,
+        "honestLossVsFullValue": 0.3547538236592038
+      },
+      "NEW_QUARTERLY": {
+        "honestSpkPerTrueKwh": 0.6749005445513451,
+        "inflatingSpkPerTrueKwh": 0.9978367006212654,
+        "honestMintShare": 0.6765625,
+        "inflatingMintShare": 1,
+        "unbackedSpkPerTrueKwh": 0.005121182333315318,
+        "honestUnbackedSpkPerTrueKwh": 0.005992949730209158,
+        "inflatingUnbackedSpkPerTrueKwh": 0.0016817967225324613,
+        "forfeitedSpk": 11617,
+        "honestLossVsFullValue": 0.32509945544865493,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0.35,
+            "honestFlaggedShare": 0.35,
+            "inflatingFlaggedShare": 0.35
+          },
+          "TOLERANT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      },
+      "NEW_PER_CLAIM": {
+        "honestSpkPerTrueKwh": 0.6691871436864899,
+        "inflatingSpkPerTrueKwh": 0.9969235000700375,
+        "honestMintShare": 0.6765625,
+        "inflatingMintShare": 1,
+        "unbackedSpkPerTrueKwh": 0.0006582708754513224,
+        "honestUnbackedSpkPerTrueKwh": 0.0005150724459128665,
+        "inflatingUnbackedSpkPerTrueKwh": 0.001223231918725167,
+        "forfeitedSpk": 20709,
+        "honestLossVsFullValue": 0.3308128563135101,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0.35,
+            "honestFlaggedShare": 0.35,
+            "inflatingFlaggedShare": 0.35
+          },
+          "TOLERANT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      }
+    },
+    {
+      "params": {
+        "seed": 1,
+        "producers": 200,
+        "months": 24,
+        "honestShare": 0.8,
+        "inflation": 0.015,
+        "meterSdPct": 5,
+        "statementArrival": 1,
+        "recordTolerance": 0.02
+      },
+      "OLD": {
+        "honestSpkPerTrueKwh": 0.29027525256184983,
+        "inflatingSpkPerTrueKwh": 0.828909804131006,
+        "honestMintShare": 0.30625,
+        "inflatingMintShare": 0.85625,
+        "unbackedSpkPerTrueKwh": 0,
+        "honestUnbackedSpkPerTrueKwh": 0,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 39148,
+        "honestLossVsFullValue": 0.7097247474381502
+      },
+      "NEW_QUARTERLY": {
+        "honestSpkPerTrueKwh": 0.3051179365982629,
+        "inflatingSpkPerTrueKwh": 0.8628174740643408,
+        "honestMintShare": 0.30625,
+        "inflatingMintShare": 0.85625,
+        "unbackedSpkPerTrueKwh": 0.0019699066687858834,
+        "honestUnbackedSpkPerTrueKwh": 0.0013643008285383756,
+        "inflatingUnbackedSpkPerTrueKwh": 0.0044291669474358746,
+        "forfeitedSpk": 3420,
+        "honestLossVsFullValue": 0.6948820634017371,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "TOLERANT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      },
+      "NEW_PER_CLAIM": {
+        "honestSpkPerTrueKwh": 0.3037274695435506,
+        "inflatingSpkPerTrueKwh": 0.860065424977005,
+        "honestMintShare": 0.30625,
+        "inflatingMintShare": 0.85625,
+        "unbackedSpkPerTrueKwh": 0.0005154381700847226,
+        "honestUnbackedSpkPerTrueKwh": 0.0002505580132088079,
+        "inflatingUnbackedSpkPerTrueKwh": 0.0015910705453294662,
+        "forfeitedSpk": 6606,
+        "honestLossVsFullValue": 0.6962725304564494,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "TOLERANT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      }
+    },
+    {
+      "params": {
+        "seed": 1,
+        "producers": 200,
+        "months": 24,
+        "honestShare": 0.8,
+        "inflation": 0.015,
+        "meterSdPct": 5,
+        "statementArrival": 1,
+        "recordTolerance": 0.05
+      },
+      "OLD": {
+        "honestSpkPerTrueKwh": 0.6359647068629695,
+        "inflatingSpkPerTrueKwh": 0.9641608908867817,
+        "honestMintShare": 0.6703125,
+        "inflatingMintShare": 1,
+        "unbackedSpkPerTrueKwh": 0.000009438920282273782,
+        "honestUnbackedSpkPerTrueKwh": 0.000011763304284325647,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 69199,
+        "honestLossVsFullValue": 0.36403529313703054
+      },
+      "NEW_QUARTERLY": {
+        "honestSpkPerTrueKwh": 0.6664796813297836,
+        "inflatingSpkPerTrueKwh": 0.9997398243463339,
+        "honestMintShare": 0.6703125,
+        "inflatingMintShare": 1,
+        "unbackedSpkPerTrueKwh": 0.005227992069482438,
+        "honestUnbackedSpkPerTrueKwh": 0.006035387180350978,
+        "inflatingUnbackedSpkPerTrueKwh": 0.0019493005619439588,
+        "forfeitedSpk": 8694,
+        "honestLossVsFullValue": 0.33352031867021636,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "TOLERANT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      },
+      "NEW_PER_CLAIM": {
+        "honestSpkPerTrueKwh": 0.6607938265528345,
+        "inflatingSpkPerTrueKwh": 0.9990966251343512,
+        "honestMintShare": 0.6703125,
+        "inflatingMintShare": 1,
+        "unbackedSpkPerTrueKwh": 0.0007098527779050149,
+        "honestUnbackedSpkPerTrueKwh": 0.0004928482456417298,
+        "inflatingUnbackedSpkPerTrueKwh": 0.0015910705453294662,
+        "forfeitedSpk": 17697,
+        "honestLossVsFullValue": 0.3392061734471655,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "TOLERANT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      }
+    },
+    {
+      "params": {
+        "seed": 1,
+        "producers": 200,
+        "months": 24,
+        "honestShare": 0.8,
+        "inflation": 0.05,
+        "meterSdPct": 5,
+        "statementArrival": 0.95,
+        "recordTolerance": 0.02
+      },
+      "OLD": {
+        "honestSpkPerTrueKwh": 0.2940498722063631,
+        "inflatingSpkPerTrueKwh": 0,
+        "honestMintShare": 0.3125,
+        "inflatingMintShare": 0,
+        "unbackedSpkPerTrueKwh": 0,
+        "honestUnbackedSpkPerTrueKwh": 0,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 23134,
+        "honestLossVsFullValue": 0.7059501277936369
+      },
+      "NEW_QUARTERLY": {
+        "honestSpkPerTrueKwh": 0.3082673348300081,
+        "inflatingSpkPerTrueKwh": 0,
+        "honestMintShare": 0.3125,
+        "inflatingMintShare": 0,
+        "unbackedSpkPerTrueKwh": 0.0010944212862317572,
+        "honestUnbackedSpkPerTrueKwh": 0.0013718198985921502,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 1390,
+        "honestLossVsFullValue": 0.6917326651699919,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0.35,
+            "honestFlaggedShare": 0.35,
+            "inflatingFlaggedShare": 0.35
+          },
+          "TOLERANT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      },
+      "NEW_PER_CLAIM": {
+        "honestSpkPerTrueKwh": 0.30689619708526095,
+        "inflatingSpkPerTrueKwh": 0,
+        "honestMintShare": 0.3125,
+        "inflatingMintShare": 0,
+        "unbackedSpkPerTrueKwh": 0.00021311556073493108,
+        "honestUnbackedSpkPerTrueKwh": 0.0002671331146367089,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 3487,
+        "honestLossVsFullValue": 0.693103802914739,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0.35,
+            "honestFlaggedShare": 0.35,
+            "inflatingFlaggedShare": 0.35
+          },
+          "TOLERANT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      }
+    },
+    {
+      "params": {
+        "seed": 1,
+        "producers": 200,
+        "months": 24,
+        "honestShare": 0.8,
+        "inflation": 0.05,
+        "meterSdPct": 5,
+        "statementArrival": 0.95,
+        "recordTolerance": 0.05
+      },
+      "OLD": {
+        "honestSpkPerTrueKwh": 0.6452461763407962,
+        "inflatingSpkPerTrueKwh": 0.48873255263683746,
+        "honestMintShare": 0.6765625,
+        "inflatingMintShare": 0.49375,
+        "unbackedSpkPerTrueKwh": 0.000009159441281051374,
+        "honestUnbackedSpkPerTrueKwh": 0.000011481048447619315,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 60510,
+        "honestLossVsFullValue": 0.3547538236592038
+      },
+      "NEW_QUARTERLY": {
+        "honestSpkPerTrueKwh": 0.6749005445513451,
+        "inflatingSpkPerTrueKwh": 0.5072287332930644,
+        "honestMintShare": 0.6765625,
+        "inflatingMintShare": 0.49375,
+        "unbackedSpkPerTrueKwh": 0.008311635954879921,
+        "honestUnbackedSpkPerTrueKwh": 0.005992949730209158,
+        "inflatingUnbackedSpkPerTrueKwh": 0.017459553238168956,
+        "forfeitedSpk": 7987,
+        "honestLossVsFullValue": 0.32509945544865493,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0.38,
+            "honestFlaggedShare": 0.35,
+            "inflatingFlaggedShare": 0.5
+          },
+          "TOLERANT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      },
+      "NEW_PER_CLAIM": {
+        "honestSpkPerTrueKwh": 0.6691871436864899,
+        "inflatingSpkPerTrueKwh": 0.4910103946897591,
+        "honestMintShare": 0.6765625,
+        "inflatingMintShare": 0.49375,
+        "unbackedSpkPerTrueKwh": 0.0006582708754513224,
+        "honestUnbackedSpkPerTrueKwh": 0.0005150724459128665,
+        "inflatingUnbackedSpkPerTrueKwh": 0.001223231918725167,
+        "forfeitedSpk": 23012,
+        "honestLossVsFullValue": 0.3308128563135101,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0.35,
+            "honestFlaggedShare": 0.35,
+            "inflatingFlaggedShare": 0.35
+          },
+          "TOLERANT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      }
+    },
+    {
+      "params": {
+        "seed": 1,
+        "producers": 200,
+        "months": 24,
+        "honestShare": 0.8,
+        "inflation": 0.05,
+        "meterSdPct": 5,
+        "statementArrival": 1,
+        "recordTolerance": 0.02
+      },
+      "OLD": {
+        "honestSpkPerTrueKwh": 0.29027525256184983,
+        "inflatingSpkPerTrueKwh": 0,
+        "honestMintShare": 0.30625,
+        "inflatingMintShare": 0,
+        "unbackedSpkPerTrueKwh": 0,
+        "honestUnbackedSpkPerTrueKwh": 0,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 22987,
+        "honestLossVsFullValue": 0.7097247474381502
+      },
+      "NEW_QUARTERLY": {
+        "honestSpkPerTrueKwh": 0.3051179365982629,
+        "inflatingSpkPerTrueKwh": 0,
+        "honestMintShare": 0.30625,
+        "inflatingMintShare": 0,
+        "unbackedSpkPerTrueKwh": 0.0010947201951387782,
+        "honestUnbackedSpkPerTrueKwh": 0.0013643008285383756,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 122,
+        "honestLossVsFullValue": 0.6948820634017371,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "TOLERANT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      },
+      "NEW_PER_CLAIM": {
+        "honestSpkPerTrueKwh": 0.3037274695435506,
+        "inflatingSpkPerTrueKwh": 0,
+        "honestMintShare": 0.30625,
+        "inflatingMintShare": 0,
+        "unbackedSpkPerTrueKwh": 0.00020104870668984968,
+        "honestUnbackedSpkPerTrueKwh": 0.0002505580132088079,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 2264,
+        "honestLossVsFullValue": 0.6962725304564494,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "TOLERANT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      }
+    },
+    {
+      "params": {
+        "seed": 1,
+        "producers": 200,
+        "months": 24,
+        "honestShare": 0.8,
+        "inflation": 0.05,
+        "meterSdPct": 5,
+        "statementArrival": 1,
+        "recordTolerance": 0.05
+      },
+      "OLD": {
+        "honestSpkPerTrueKwh": 0.6359647068629695,
+        "inflatingSpkPerTrueKwh": 0.5436035044944755,
+        "honestMintShare": 0.6703125,
+        "inflatingMintShare": 0.5385416666666667,
+        "unbackedSpkPerTrueKwh": 0.000009438920282273782,
+        "honestUnbackedSpkPerTrueKwh": 0.000011763304284325647,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 61004,
+        "honestLossVsFullValue": 0.36403529313703054
+      },
+      "NEW_QUARTERLY": {
+        "honestSpkPerTrueKwh": 0.6664796813297836,
+        "inflatingSpkPerTrueKwh": 0.5636428504350189,
+        "honestMintShare": 0.6703125,
+        "inflatingMintShare": 0.5385416666666667,
+        "unbackedSpkPerTrueKwh": 0.008560803927059437,
+        "honestUnbackedSpkPerTrueKwh": 0.006035387180350978,
+        "inflatingUnbackedSpkPerTrueKwh": 0.018816083317494865,
+        "forfeitedSpk": 6394,
+        "honestLossVsFullValue": 0.33352031867021636,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0.035,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0.175
+          },
+          "TOLERANT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0.025
+          }
+        }
+      },
+      "NEW_PER_CLAIM": {
+        "honestSpkPerTrueKwh": 0.6607938265528345,
+        "inflatingSpkPerTrueKwh": 0.5464952648860535,
+        "honestMintShare": 0.6703125,
+        "inflatingMintShare": 0.5385416666666667,
+        "unbackedSpkPerTrueKwh": 0.0007098527779050149,
+        "honestUnbackedSpkPerTrueKwh": 0.0004928482456417298,
+        "inflatingUnbackedSpkPerTrueKwh": 0.0015910705453294662,
+        "forfeitedSpk": 21658,
+        "honestLossVsFullValue": 0.3392061734471655,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "TOLERANT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      }
+    },
+    {
+      "params": {
+        "seed": 1,
+        "producers": 200,
+        "months": 24,
+        "honestShare": 0.8,
+        "inflation": 0.1,
+        "meterSdPct": 5,
+        "statementArrival": 0.95,
+        "recordTolerance": 0.02
+      },
+      "OLD": {
+        "honestSpkPerTrueKwh": 0.2940498722063631,
+        "inflatingSpkPerTrueKwh": 0,
+        "honestMintShare": 0.3125,
+        "inflatingMintShare": 0,
+        "unbackedSpkPerTrueKwh": 0,
+        "honestUnbackedSpkPerTrueKwh": 0,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 23134,
+        "honestLossVsFullValue": 0.7059501277936369
+      },
+      "NEW_QUARTERLY": {
+        "honestSpkPerTrueKwh": 0.3082673348300081,
+        "inflatingSpkPerTrueKwh": 0,
+        "honestMintShare": 0.3125,
+        "inflatingMintShare": 0,
+        "unbackedSpkPerTrueKwh": 0.0010944212862317572,
+        "honestUnbackedSpkPerTrueKwh": 0.0013718198985921502,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 1390,
+        "honestLossVsFullValue": 0.6917326651699919,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0.35,
+            "honestFlaggedShare": 0.35,
+            "inflatingFlaggedShare": 0.35
+          },
+          "TOLERANT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      },
+      "NEW_PER_CLAIM": {
+        "honestSpkPerTrueKwh": 0.30689619708526095,
+        "inflatingSpkPerTrueKwh": 0,
+        "honestMintShare": 0.3125,
+        "inflatingMintShare": 0,
+        "unbackedSpkPerTrueKwh": 0.00021311556073493108,
+        "honestUnbackedSpkPerTrueKwh": 0.0002671331146367089,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 3487,
+        "honestLossVsFullValue": 0.693103802914739,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0.35,
+            "honestFlaggedShare": 0.35,
+            "inflatingFlaggedShare": 0.35
+          },
+          "TOLERANT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      }
+    },
+    {
+      "params": {
+        "seed": 1,
+        "producers": 200,
+        "months": 24,
+        "honestShare": 0.8,
+        "inflation": 0.1,
+        "meterSdPct": 5,
+        "statementArrival": 0.95,
+        "recordTolerance": 0.05
+      },
+      "OLD": {
+        "honestSpkPerTrueKwh": 0.6452461763407962,
+        "inflatingSpkPerTrueKwh": 0,
+        "honestMintShare": 0.6765625,
+        "inflatingMintShare": 0,
+        "unbackedSpkPerTrueKwh": 0.000009159441281051374,
+        "honestUnbackedSpkPerTrueKwh": 0.000011481048447619315,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 50780,
+        "honestLossVsFullValue": 0.3547538236592038
+      },
+      "NEW_QUARTERLY": {
+        "honestSpkPerTrueKwh": 0.6749005445513451,
+        "inflatingSpkPerTrueKwh": 0,
+        "honestMintShare": 0.6765625,
+        "inflatingMintShare": 0,
+        "unbackedSpkPerTrueKwh": 0.004781102649691,
+        "honestUnbackedSpkPerTrueKwh": 0.005992949730209158,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 5427,
+        "honestLossVsFullValue": 0.32509945544865493,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0.35,
+            "honestFlaggedShare": 0.35,
+            "inflatingFlaggedShare": 0.35
+          },
+          "TOLERANT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      },
+      "NEW_PER_CLAIM": {
+        "honestSpkPerTrueKwh": 0.6691871436864899,
+        "inflatingSpkPerTrueKwh": 0,
+        "honestMintShare": 0.6765625,
+        "inflatingMintShare": 0,
+        "unbackedSpkPerTrueKwh": 0.0004109185537671587,
+        "honestUnbackedSpkPerTrueKwh": 0.0005150724459128665,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 14165,
+        "honestLossVsFullValue": 0.3308128563135101,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0.35,
+            "honestFlaggedShare": 0.35,
+            "inflatingFlaggedShare": 0.35
+          },
+          "TOLERANT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0.005,
+            "honestFlaggedShare": 0.00625,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      }
+    },
+    {
+      "params": {
+        "seed": 1,
+        "producers": 200,
+        "months": 24,
+        "honestShare": 0.8,
+        "inflation": 0.1,
+        "meterSdPct": 5,
+        "statementArrival": 1,
+        "recordTolerance": 0.02
+      },
+      "OLD": {
+        "honestSpkPerTrueKwh": 0.29027525256184983,
+        "inflatingSpkPerTrueKwh": 0,
+        "honestMintShare": 0.30625,
+        "inflatingMintShare": 0,
+        "unbackedSpkPerTrueKwh": 0,
+        "honestUnbackedSpkPerTrueKwh": 0,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 22987,
+        "honestLossVsFullValue": 0.7097247474381502
+      },
+      "NEW_QUARTERLY": {
+        "honestSpkPerTrueKwh": 0.3051179365982629,
+        "inflatingSpkPerTrueKwh": 0,
+        "honestMintShare": 0.30625,
+        "inflatingMintShare": 0,
+        "unbackedSpkPerTrueKwh": 0.0010947201951387782,
+        "honestUnbackedSpkPerTrueKwh": 0.0013643008285383756,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 122,
+        "honestLossVsFullValue": 0.6948820634017371,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "TOLERANT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      },
+      "NEW_PER_CLAIM": {
+        "honestSpkPerTrueKwh": 0.3037274695435506,
+        "inflatingSpkPerTrueKwh": 0,
+        "honestMintShare": 0.30625,
+        "inflatingMintShare": 0,
+        "unbackedSpkPerTrueKwh": 0.00020104870668984968,
+        "honestUnbackedSpkPerTrueKwh": 0.0002505580132088079,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 2264,
+        "honestLossVsFullValue": 0.6962725304564494,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "TOLERANT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      }
+    },
+    {
+      "params": {
+        "seed": 1,
+        "producers": 200,
+        "months": 24,
+        "honestShare": 0.8,
+        "inflation": 0.1,
+        "meterSdPct": 5,
+        "statementArrival": 1,
+        "recordTolerance": 0.05
+      },
+      "OLD": {
+        "honestSpkPerTrueKwh": 0.6359647068629695,
+        "inflatingSpkPerTrueKwh": 0,
+        "honestMintShare": 0.6703125,
+        "inflatingMintShare": 0,
+        "unbackedSpkPerTrueKwh": 0.000009438920282273782,
+        "honestUnbackedSpkPerTrueKwh": 0.000011763304284325647,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 50393,
+        "honestLossVsFullValue": 0.36403529313703054
+      },
+      "NEW_QUARTERLY": {
+        "honestSpkPerTrueKwh": 0.6664796813297836,
+        "inflatingSpkPerTrueKwh": 0,
+        "honestMintShare": 0.6703125,
+        "inflatingMintShare": 0,
+        "unbackedSpkPerTrueKwh": 0.004842817722899343,
+        "honestUnbackedSpkPerTrueKwh": 0.006035387180350978,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 3385,
+        "honestLossVsFullValue": 0.33352031867021636,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "TOLERANT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      },
+      "NEW_PER_CLAIM": {
+        "honestSpkPerTrueKwh": 0.6607938265528345,
+        "inflatingSpkPerTrueKwh": 0,
+        "honestMintShare": 0.6703125,
+        "inflatingMintShare": 0,
+        "unbackedSpkPerTrueKwh": 0.000395463314510142,
+        "honestUnbackedSpkPerTrueKwh": 0.0004928482456417298,
+        "inflatingUnbackedSpkPerTrueKwh": 0,
+        "forfeitedSpk": 12144,
+        "honestLossVsFullValue": 0.3392061734471655,
+        "policies": {
+          "STRICT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "TOLERANT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          },
+          "REPEAT": {
+            "flaggedShare": 0,
+            "honestFlaggedShare": 0,
+            "inflatingFlaggedShare": 0
+          }
+        }
+      }
+    }
+  ]
+}

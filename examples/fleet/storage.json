@@ -1,5 +1,5 @@
 {
-  "_note": "Fictional. A 13.5 kWh home battery at SYNTH-04 (90% round trip) charges 10 kWh from the fleet's uncovered solar at 14:00 local on 2 June 2026 and discharges 9 kWh at 22:00 local, when the AI cluster's night hour has no solar of its own.",
+  "_note": "Fictional. A 13.5 kWh home battery at SYNTH-04 (90% round trip) charges 10 kWh from the fleet's uncovered solar at 14:00 and 15:00 local on 2 June 2026 (6 and 4 kWh), hours no compute uses and discharges 9 kWh at 22:00 local, when the AI cluster's night hour has no solar of its own. It returns 9 of the 10 kWh it took, so its operator burns 1 SPK (1,000 milli-SPK) for the loss, and it asks 0.4 SPK per kWh of the backing it shifted (paid by whoever retires against it, not burned).",
   "storage": [
     {
       "storage_id": "demo-battery-SYNTH-04",
@@ -8,9 +8,25 @@
       "round_trip_ppm": 900000,
       "reference": "fictional battery datasheet and installer certificate SYNTH-04",
       "flows": [
-        { "hour": "2026-06-02T04", "charge_wh": 10000, "discharge_wh": 0 },
-        { "hour": "2026-06-02T12", "charge_wh": 0, "discharge_wh": 9000 }
-      ]
+        {
+          "hour": "2026-06-02T04",
+          "charge_wh": 6000,
+          "discharge_wh": 0
+        },
+        {
+          "hour": "2026-06-02T05",
+          "charge_wh": 4000,
+          "discharge_wh": 0
+        },
+        {
+          "hour": "2026-06-02T12",
+          "charge_wh": 0,
+          "discharge_wh": 9000
+        }
+      ],
+      "operator": "demo-battery-operator-SYNTH-04",
+      "loss_retirement_milli_spk": 1000,
+      "fee_milli_spk_per_kwh": 400
     }
   ]
 }

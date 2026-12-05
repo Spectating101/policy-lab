@@ -22,10 +22,10 @@ function readMeasurement(relative) {
 
 const solarpunkManifest = () => JSON.parse(readFileSync(path.join(REPO, 'products/solarpunk/product.json'), 'utf8'));
 
-export async function runSpkPipeline({ fleetCsv, claims, workloads = [], matching = 'hourly', ledger, irradiance, attestations = {}, storage = [], retailers = [], redemptions = [], evaluatedAt, includeBundle = false }) {
+export async function runSpkPipeline({ fleetCsv, claims, workloads = [], matching = 'hourly', ledger, irradiance, attestations = {}, recordIssuers = [], reconciliations = [], storage = [], retailers = [], redemptions = [], evaluatedAt, includeBundle = false }) {
   const sites = loadFleetCsv(fleetCsv);
   if (!sites.length) throw new PolicyLabMcpError('EMPTY_FLEET', 'the fleet CSV has no sites');
-  const bundle = await runPipeline({ sites, claims, workloads, matching, ledger: ledger ?? emptyLedger(), irradiance: irradiance ?? null, attestations, storage, retailers, redemptions, evaluatedAt,
+  const bundle = await runPipeline({ sites, claims, workloads, matching, ledger: ledger ?? emptyLedger(), irradiance: irradiance ?? null, attestations, recordIssuers, reconciliations, storage, retailers, redemptions, evaluatedAt,
     manifest: solarpunkManifest(), readJson: readMeasurement });
   const check = await verifyBundle(bundle);
   return {

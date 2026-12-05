@@ -1,0 +1,43 @@
+{
+  "_note": "Fictional. Quarterly (April-June 2026) reconciliation statements, issued 15 August 2026, signed by the fictional network operator DEMO-DNSP (public demo key). SYNTH-05: confirms its claimed energy, so its holdback is released. SYNTH-06: confirms 50 kWh, below the 56 SPK already minted, so its holdback is forfeited and the site flagged. Built by scripts/build_fleet_reconciliations.mjs.",
+  "reconciliations": [
+    {
+      "issuer_id": "DEMO-DNSP",
+      "site_key": "AU-NSW-SYNTH-05",
+      "meter_id": "NMI-SYNTH-05",
+      "period_start": "2026-04-01T00:00:00Z",
+      "period_end": "2026-07-01T00:00:00Z",
+      "issued_at": "2026-08-15T00:00:00Z",
+      "read_quality": "actual",
+      "readings": [
+        {
+          "readiness_id": "cce164700a9198e65f039b90c94d6644189b6c2b9aefac2ef75a69e5c1e8ef27",
+          "period_start": "2026-05-31T14:00:00Z",
+          "period_end": "2026-06-04T14:00:00Z",
+          "generation_kwh": 59.621
+        }
+      ],
+      "reference": "fictional Q2 2026 statement SYNTH-05",
+      "signature": "0xeeffa52324c7f6288d1c00480e2a4fa2c689892000cf981da9eae375e570f8de69e74389d43dd22a375c360f8bec125bff3818e8c2d8d2922dd232bc96e093491b"
+    },
+    {
+      "issuer_id": "DEMO-DNSP",
+      "site_key": "AU-NSW-SYNTH-06",
+      "meter_id": "NMI-SYNTH-06",
+      "period_start": "2026-04-01T00:00:00Z",
+      "period_end": "2026-07-01T00:00:00Z",
+      "issued_at": "2026-08-15T00:00:00Z",
+      "read_quality": "actual",
+      "readings": [
+        {
+          "readiness_id": "1ff59193f1b332a7269270250585e5a262804170d2d889690a65ba5e19010e6f",
+          "period_start": "2026-05-31T14:00:00Z",
+          "period_end": "2026-06-04T14:00:00Z",
+          "generation_kwh": 50
+        }
+      ],
+      "reference": "fictional Q2 2026 statement SYNTH-06",
+      "signature": "0xd1735d5f39d0cac658a82e5ff89412e4c1e009ba6b0d6c10b29d4ff9cfca90f0643fd7d0bb91f00850198d62b650af98fbf3b9efe2454922ce1765def34a3ab91c"
+    }
+  ]
+}

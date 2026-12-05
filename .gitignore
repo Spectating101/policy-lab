@@ -172,6 +172,7 @@ energy_derivatives/data/*.json
 *.html
 !docs/index.html
 !docs/demo/index.html
+!test-node/fixtures/glow/*.html
 
 # Large binary files
 *.zip
@@ -240,3 +241,8 @@ frontend/.vitest/
 /out/
 # The MCP server pins its SDK; its lockfile is tracked like the root and frontend ones.
 !packages/policy-lab-mcp/package-lock.json
+
+# Local and fork rehearsal deployment manifests (not real deployments)
+deployments/*.forked.json
+deployments/*.localhost.json
+deployments/*.hardhat.json

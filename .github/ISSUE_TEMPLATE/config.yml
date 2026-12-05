@@ -1,11 +1,11 @@
-blank_issues_enabled: false
+blank_issues_enabled: true
 contact_links:
-  - name: Policy Lab public package
-    url: https://github.com/Spectating101/solarpunk-coin/blob/main/docs/project/POLICY_LAB_PUBLIC_PACKAGE.md
-    about: Current identity, public evidence, claim boundaries, and review path
-  - name: G4 evaluator brief
-    url: https://github.com/Spectating101/solarpunk-coin/blob/main/docs/research/POLICY_LAB_G4_EVALUATOR_BRIEF.md
-    about: Canonical public-source case and bounded evaluation question
+  - name: Try it on your own file
+    url: https://github.com/Spectating101/policy-lab/blob/main/docs/TRY_IT.md
+    about: Run the checks on a solar meter file in the browser or from the command line
+  - name: What the results do and do not claim
+    url: https://github.com/Spectating101/policy-lab/blob/main/docs/CLAIMS_BOUNDARY.md
+    about: Claim boundaries, evidence levels and what stays untested
   - name: Documentation map
-    url: https://github.com/Spectating101/solarpunk-coin/blob/main/DOCS.md
-    about: Current authority hierarchy and implementation map
+    url: https://github.com/Spectating101/policy-lab/blob/main/DOCS.md
+    about: Where each part of the project lives

@@ -41,7 +41,7 @@ const SUITES = [
       .flatMap((dir) => testFiles(dir))]],
   ['product standard (SolarPunk)', 'fast', node, ['scripts/check_product.mjs', 'products/solarpunk/product.json']],
   ['pipeline: fleet run against a fresh ledger, replayed', 'fast', node, ['scripts/spk_pipeline.mjs', 'run', '--claims', 'examples/fleet/claims.json',
-    '--workloads', 'examples/fleet/workloads.json', '--irradiance', 'examples/fleet/irradiance.json', '--attestations', 'examples/fleet/attestations.json', '--storage', 'examples/fleet/storage.json', '--retailers', 'examples/fleet/retailers.json', '--ledger', path.join(path.join(os.tmpdir(), `spk-verify-${process.pid}`), 'ledger.json'), '--at', '2026-11-27T00:00:00Z', '--out', path.join(path.join(os.tmpdir(), `spk-verify-${process.pid}`), 'run')]],
+    '--workloads', 'examples/fleet/workloads.json', '--irradiance', 'examples/fleet/irradiance.json', '--attestations', 'examples/fleet/attestations.json', '--record-issuers', 'examples/fleet/record_issuers.json', '--reconciliations', 'examples/fleet/reconciliations.json', '--storage', 'examples/fleet/storage.json', '--retailers', 'examples/fleet/retailers.json', '--ledger', path.join(path.join(os.tmpdir(), `spk-verify-${process.pid}`), 'ledger.json'), '--at', '2026-11-27T00:00:00Z', '--out', path.join(path.join(os.tmpdir(), `spk-verify-${process.pid}`), 'run')]],
   ['pipeline: ledger verifies', 'fast', node, ['scripts/spk_pipeline.mjs', 'ledger', '--ledger', path.join(path.join(os.tmpdir(), `spk-verify-${process.pid}`), 'ledger.json')]],
   ['current surface', 'fast', node, ['scripts/check_current_surface.mjs']],
   ['release preflight', 'fast', node, ['scripts/policy_lab_preflight.mjs']],

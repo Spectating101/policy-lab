@@ -164,6 +164,43 @@ function fullDays(intervals, utcOffsetHours, step = stepOf(intervals)) {
   return { intervals: whole.flat(), perDay, wholeDays: whole.length, partialDays: days.size - whole.length, step };
 }
 
+/**
+ * S2: REPEATED_DAYS compares whole local days only, so a copied partial day (the first or last day
+ * of a file, or a day with a gap) slipped through. Compare each partial day with every other day on
+ * the local time-of-day slots both have. A pair counts as a copy when every shared slot matches
+ * within the tolerance and at least `minSlots` shared slots carry output below the clipping level
+ * (output flattened at the inverter limit can repeat honestly, so it is not counted as evidence).
+ */
+export function findPartialDayCopies(intervals, { utcOffsetHours = 0, step = stepOf(intervals), capacityKw, toleranceKwh = 0.0005, minSlots = 6 } = {}) {
+  const perDay = Math.round(DAY_MS / step);
+  const clip = 0.98 * (capacityKw || Infinity) * (step / 3_600_000);
+  const days = new Map();
+  for (const iv of intervals) {
+    const local = iv.window_start + utcOffsetHours * 3_600_000;
+    const key = new Date(local).toISOString().slice(0, 10);
+    const slot = Math.floor((((local % DAY_MS) + DAY_MS) % DAY_MS) / step);
+    if (!days.has(key)) days.set(key, new Map());
+    days.get(key).set(slot, iv.generation_kwh);
+  }
+  const list = [...days.entries()].map(([key, slots]) => ({ key, slots }));
+  const pairs = [];
+  for (const day of list.filter((d) => d.slots.size < perDay)) {
+    for (const other of list) {
+      if (other === day) continue;
+      let evidence = 0;
+      let same = true;
+      for (const [slot, value] of day.slots) {
+        if (!other.slots.has(slot)) continue;
+        const theirs = other.slots.get(slot);
+        if (Math.abs(value - theirs) > toleranceKwh) { same = false; break; }
+        if (value > toleranceKwh && value < clip) evidence += 1;
+      }
+      if (same && evidence >= minSlots) pairs.push([other.key, day.key, evidence]);
+    }
+  }
+  return pairs;
+}
+
 function periodOnLattice(step, period, anchor) {
   const onLattice = time => anchor + Math.round((time - anchor) / step) * step;
   return { start: onLattice(period.start), end: onLattice(period.end) };
@@ -172,7 +209,7 @@ function periodOnLattice(step, period, anchor) {
 // Use the same period and lattice boundaries for completeness and peer yields.
 // Missing readings never shorten the peer denominator; energy outside that
 // period never enters its numerator. Retain the observed-duration night allowance.
-function prepareFleet(sites) {
+function prepareFleet(sites, { boundedGapMinShare = null } = {}) {
   const median = values => [...values].sort((a, b) => a - b)[Math.floor(values.length / 2)];
   const period = {
     start: median(sites.map(s => s.intake?.window_start ?? s.intervals[0].window_start)),
@@ -189,12 +226,12 @@ function prepareFleet(sites) {
       total += iv.generation_kwh;
       if (iv.window_start >= span.start && iv.window_start < span.end) periodKwh += iv.generation_kwh;
     }
-    return { ...site, offset, days, total, spanDays,
+    return { ...site, offset, days, total, spanDays, span,
       observedDays: site.intervals.length * days.step / DAY_MS,
       cell: cellOf(site.lat, site.lon),
       specificYield: site.intervals.length >= 2 && spanDays > 0 ? periodKwh / site.capacity_kw / spanDays : null,
       byStart: new Map(site.intervals.map(iv => [iv.window_start, iv.generation_kwh])),
-      completeness: checkDataCompleteness(site.intervals, days.step, period, { anchor }),
+      completeness: checkDataCompleteness(site.intervals, days.step, period, { anchor, boundedGapMinShare }),
     };
   });
 }
@@ -209,7 +246,7 @@ const peerYields = (site, prepared) => prepared
  * on its own interval lattice. Round each period boundary to the nearest lattice boundary
  * (ties go later); observations and their energy stay at their original timestamps.
  */
-export function checkDataCompleteness(intervals, step, period, { minShare = 0.95, anchor = intervals[0]?.window_start ?? period.start } = {}) {
+export function checkDataCompleteness(intervals, step, period, { minShare = 0.95, anchor = intervals[0]?.window_start ?? period.start, boundedGapMinShare = null } = {}) {
   const id = 'DATA_COMPLETENESS';
   let irregular = 0;
   let missingInside = 0;
@@ -223,15 +260,29 @@ export function checkDataCompleteness(intervals, step, period, { minShare = 0.95
   const expected = Math.round((end - start) / step);
   const present = intervals.filter((iv) => iv.window_start >= start && iv.window_start < end).length;
   const share = expected > 0 ? present / expected : 0;
+  const effectiveMinShare = boundedGapMinShare != null ? boundedGapMinShare : minShare;
   const problems = [];
   if (irregular) problems.push(`${irregular} readings have irregular timestamp spacing`);
-  if (missingInside) problems.push(`${missingInside} internal interval readings are missing`);
-  const otherMissing = Math.max(0, expected - present - missingInside);
-  if (otherMissing) problems.push(`${otherMissing} interval readings are absent from the fleet's common period on this site's interval lattice`);
-  if (share < minShare) problems.push(`only ${(share * 100).toFixed(1)}% of the screening period's readings are present`);
-  return problems.length
-    ? { id, status: 'HOLD', metric: share, threshold: minShare, requirement: DATA_COMPLETENESS_REQUIREMENT, explanation: `The file is incomplete: ${problems.join('; ')}. Checks on missing readings cannot clear them.` }
-    : { id, status: 'PASS', metric: share, threshold: minShare, requirement: DATA_COMPLETENESS_REQUIREMENT, explanation: `The file covers the screening period at regular spacing on this site's interval lattice (${present}/${expected} readings).` };
+  if (boundedGapMinShare == null) {
+    if (missingInside) problems.push(`${missingInside} internal interval readings are missing`);
+    const otherMissing = Math.max(0, expected - present - missingInside);
+    if (otherMissing) problems.push(`${otherMissing} interval readings are absent from the fleet's common period on this site's interval lattice`);
+  }
+  if (share < effectiveMinShare) problems.push(`only ${(share * 100).toFixed(1)}% of the screening period's readings are present`);
+  if (problems.length) {
+    return { id, status: 'HOLD', metric: share, threshold: effectiveMinShare, requirement: DATA_COMPLETENESS_REQUIREMENT, explanation: `The file is incomplete: ${problems.join('; ')}. Checks on missing readings cannot clear them.` };
+  }
+  if (boundedGapMinShare != null && present < expected) {
+    return {
+      id,
+      status: 'PASS',
+      metric: share,
+      threshold: effectiveMinShare,
+      requirement: `Opt-in bounded-gap mode: regular spacing and at least ${(effectiveMinShare * 100).toFixed(1)}% period coverage are required; missing intervals remain excluded from totals.`,
+      explanation: `Opt-in bounded-gap pass: regular spacing with ${present}/${expected} readings (${(share * 100).toFixed(1)}% >= ${(effectiveMinShare * 100).toFixed(1)}% floor); ${expected - present} missing intervals are excluded from energy totals.`,
+    };
+  }
+  return { id, status: 'PASS', metric: share, threshold: effectiveMinShare, requirement: DATA_COMPLETENESS_REQUIREMENT, explanation: `The file covers the screening period at regular spacing on this site's interval lattice (${present}/${expected} readings).` };
 }
 
 /** Interval energy above declared capacity times cadence times a fixed DC/AC margin. */
@@ -316,8 +367,11 @@ function periodIrradiation(daily, intervals, utcOffsetHours) {
  * @param {object} [input.options] { minPeers = 10, dstAmbiguous = false }
  */
 export function screenFleet({ sites, irradiance = null, thresholds, options = {} }) {
-  const { minPeers = 10, dstAmbiguous = false } = options;
+  const { minPeers = 10, dstAmbiguous = false, boundedGapMinShare = null } = options;
   validateThresholds(thresholds);
+  if (boundedGapMinShare != null && (typeof boundedGapMinShare !== 'number' || !Number.isFinite(boundedGapMinShare) || boundedGapMinShare <= 0 || boundedGapMinShare > 1)) {
+    throw new Error('options.boundedGapMinShare must be a number in (0, 1], or null for strict zero-gap mode');
+  }
   // Checks this run is not configured to perform. They hold nothing, but every result names them.
   const notRun = [];
   if (thresholds.weather_ratio == null) {
@@ -332,7 +386,7 @@ export function screenFleet({ sites, irradiance = null, thresholds, options = {}
     if (!(Number.isFinite(site.capacity_kw) && site.capacity_kw > 0)) throw new Error(`site ${site.id}: capacity_kw must be finite and positive`);
   }
   // CSV intake retains the original cadence/span when unusable cells are omitted.
-  const prepared = prepareFleet(sites);
+  const prepared = prepareFleet(sites, { boundedGapMinShare });
 
   return prepared.map((site) => {
     const peers = peerYields(site, prepared);
@@ -352,13 +406,24 @@ export function screenFleet({ sites, irradiance = null, thresholds, options = {}
       }, { neighbours: peers.filter(Number.isFinite).length, required: minPeers });
     }
     checks.push(checkDaylightFlatline(site.intervals, { lat: site.lat, lon: site.lon, capacityKw: site.capacity_kw }));
-    checks.push(checkRepeatedDays(site.days.intervals, { capacityKw: site.capacity_kw, intervalsPerDay: site.days.perDay }));
+    {
+      const repeated = checkRepeatedDays(site.days.intervals, { capacityKw: site.capacity_kw, intervalsPerDay: site.days.perDay });
+      const partial = repeated.status === 'HOLD' || site.days.perDay <= 1 ? []
+        : findPartialDayCopies(site.intervals, { utcOffsetHours: site.offset, step: site.days.step, capacityKw: site.capacity_kw });
+      if (partial.length) {
+        const [from, to, slots] = partial[0];
+        checks.push({ ...repeated, status: 'HOLD', metric: partial.length,
+          explanation: `A partial day repeats another day reading for reading: ${to} matches ${from} on all ${slots} shared readings with output${partial.length > 1 ? ` (${partial.length} such pairs)` : ''}.` });
+      } else {
+        checks.push(repeated);
+      }
+    }
     {
       const mask = nightMask(site.intervals, site.lat, site.lon, { clockShiftsHours: dstAmbiguous ? [0, -1] : [0] });
       checks.push(checkNightOutput(site.intervals, mask, { capacityKw: site.capacity_kw, thresholdKwhPerKw: thresholds.night_kwh_per_kw_per_day * site.observedDays }));
     }
     if (thresholds.weather_ratio != null && irradiance) {
-      const irr = periodIrradiation(irradiance[site.cell], site.intervals, site.offset);
+      const irr = periodIrradiation(irradiance[site.id] ?? irradiance[site.cell], site.intervals, site.offset);
       checks.push(checkWeatherYield(site.total, { capacityKw: site.capacity_kw, irradiationKwhM2: irr, thresholdRatio: thresholds.weather_ratio }));
     }
     {
@@ -412,6 +477,8 @@ export function screenFleet({ sites, irradiance = null, thresholds, options = {}
       total_kwh: Math.round(site.total * 1000) / 1000,
       whole_days: site.days.wholeDays,
       partial_days: site.days.partialDays,
+      // S3: the screen examined this period only; a claim outside it has not been screened.
+      screened_period: { start: new Date(site.span.start).toISOString(), end: new Date(site.span.end).toISOString() },
       not_checked: notChecked,
       not_run: [...notRun],
       checks: checks.map(screenCheckSummary),
@@ -435,7 +502,7 @@ export function calibrateFleet({ sites, irradiance = null, percentile = 99.5, op
     site.intervals.forEach((iv, i) => { if (mask[i]) darkKwh += iv.generation_kwh; });
     if (site.observedDays > 0) night.push(darkKwh / site.capacity_kw / site.observedDays);
     if (irradiance) {
-      const w = weatherYieldMetric(site.total, site.capacity_kw, periodIrradiation(irradiance[site.cell], site.intervals, Number(site.utc_offset_hours ?? 0)));
+      const w = weatherYieldMetric(site.total, site.capacity_kw, periodIrradiation(irradiance[site.id] ?? irradiance[site.cell], site.intervals, Number(site.utc_offset_hours ?? 0)));
       if (w != null) weather.push(w);
     }
     const peers = peerYields(site, prepared).sort((a, b) => a - b);

@@ -7,11 +7,11 @@ meters, prove fraud, or authorize payment.
 ## What this screen catches and what it misses
 
 Read these limits before relying on a result. In
-[#174](https://github.com/Spectating101/solarpunk-coin/pull/174), deliberately
+#174, deliberately
 altered copies of two real observation files were screened individually:
 PVDAQ-2107 (October 2023, 2,976 readings at 15-minute cadence) and PVDAQ-4901
 (September 2017, 43,149 readings at one-minute cadence). The
-[measured table](https://github.com/Spectating101/solarpunk-coin/blob/26ac603ca476f8626b8f545d6a11270e425d6456/docs/planted-faults/README.md#results-and-raw-check-evidence)
+measured table
 (source checkout: `docs/planted-faults/README.md`) records these results with
 the checks and thresholds unchanged:
 
@@ -64,13 +64,20 @@ The completeness guarantee applies inside the inferred period only.
 PEER_YIELD needs **10 other eligible sites in the same one-degree cell**;
 only neighbours with passing DATA_COMPLETENESS are eligible. COPIED_SERIES is
 also unavailable for one site. As documented in
-[#172](https://github.com/Spectating101/solarpunk-coin/pull/172) and
-[#173](https://github.com/Spectating101/solarpunk-coin/pull/173), the separate
+#172 and
+#173, the separate
 summaries distinguish data checks from peer evidence. A clean site in a
 scattered fleet can say **Data checks: passed / Peer comparison: not possible**
 and still HOLD. A clean single site says **Data checks: no problems found
 (5 of 6 run; 1 unavailable)** and **Peer comparison: not possible
 (0 of 10 neighbours)**. Neither clears the missing evidence.
+
+`--bounded-gap 0.95` accepts a file with up to 5% of readings missing. The
+missing readings are left out of every check, **so a file can omit the very
+readings that would have held it**. Do not pay or issue on a pass reached this
+way. An opt-in that let sunshine data replace the neighbour comparison was tried
+and removed: it passed invented sites at least as often as real ones
+([benchmark](research/fabricated_site_benchmark_v1/README.md)).
 
 **Any missing interval inside the screening period holds the site**, even
 above the unchanged 95% minimum share. Regular spacing and full period
@@ -325,7 +332,7 @@ are not compared, so a copy on a partial day can be missed. **S3:** a missing
 last day can pass when most files miss it, because the median screening period
 shrinks. Check expected dates independently; the screen has no period override.
 
-**Report a problem:** use [Policy Lab issues](https://github.com/Spectating101/solarpunk-coin/issues).
+**Report a problem:** use [Policy Lab issues](https://github.com/Spectating101/policy-lab/issues).
 Include version, command, expected result, error and a tiny synthetic CSV that
 reproduces it. Remove household data, site identifiers and private information.
 

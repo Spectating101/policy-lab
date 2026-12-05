@@ -311,16 +311,21 @@ test('an AI agent runs the SolarPunk pipeline, verifies the bundle and checks th
   const fleetCsv = await readFile(new URL('packages/policy-lab/demo/example.csv', repo), 'utf8');
   const { claims } = JSON.parse(await readFile(new URL('examples/fleet/claims.json', repo), 'utf8'));
   const { workloads } = JSON.parse(await readFile(new URL('examples/fleet/workloads.json', repo), 'utf8'));
+  const { issuers } = JSON.parse(await readFile(new URL('examples/fleet/record_issuers.json', repo), 'utf8'));
 
-  const run = await client.callTool({ name: 'run_spk_pipeline', arguments: { fleet_csv: fleetCsv, claims, workloads,
+  // Without registered record issuers nothing is authenticated, so every site stays at level 1: screened, not minted.
+  const unsigned = await client.callTool({ name: 'run_spk_pipeline', arguments: { fleet_csv: fleetCsv, claims, workloads, evaluated_at: '2026-11-27T00:00:00Z' } });
+  assert.equal(unsigned.structuredContent.summary.minted_spk, 0);
+
+  const run = await client.callTool({ name: 'run_spk_pipeline', arguments: { fleet_csv: fleetCsv, claims, workloads, record_issuers: issuers,
     evaluated_at: '2026-11-27T00:00:00Z', include_bundle: true } });
   assert.notEqual(run.isError, true, JSON.stringify(run.structuredContent));
   const result = run.structuredContent;
-  assert.equal(result.summary.minted_spk, 468);
+  assert.equal(result.summary.minted_spk, 280);
   assert.equal(result.summary.retired_spk, 36);
   assert.equal(result.summary.product_conforms, true);
   assert.equal(result.replays, true);
-  assert.equal(result.permits.length, 9);
+  assert.equal(result.permits.length, 5);
 
   const verified = await client.callTool({ name: 'verify_spk_bundle', arguments: { bundle: result.bundle } });
   assert.deepEqual(verified.structuredContent, { ok: true, problems: [] });

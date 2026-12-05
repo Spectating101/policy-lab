@@ -35,7 +35,8 @@ jobs:
           npm --prefix frontend ci
           npm --prefix packages/policy-lab-mcp ci
           python -m pip install --upgrade pip
-          pip install pytest pytest-timeout numpy pandas scipy requests
+          pip install pytest pytest-cov pytest-timeout numpy pandas scipy requests
+          pip install -e ".[api]"
       - name: Verify everything
         run: node scripts/verify_repo.mjs --tier full --json verify-report.json
       - name: Keep the report

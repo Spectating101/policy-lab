@@ -10,6 +10,7 @@
 // In exported Markdown, a link to a file that is not exported becomes plain text, so the public
 // release has no dead links into private material.
 import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { mkdir, copyFile, readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -60,12 +61,16 @@ export const PRIVATE = Object.freeze([
   'test-node/energy_reference_release.test.mjs', 'test-node/energy_reference_v1.test.mjs', 'test-node/energy_reference_v2.test.mjs', 'test-node/energy_reference_v2_release.test.mjs', 'test-node/energy_reference_v3.test.mjs', 'test-node/energy_reference_v4.test.mjs', 'test-node/internal_claim_benchmark.test.mjs', 'test-node/inverter_generation_dossier.test.js', 'test-node/offer_v1_product_package.test.js', 'test-node/plrs_reference_report.test.js', 'test-node/plrs_v2_release.test.js', 'test-node/plrs_v3_recheck.test.js', 'test-node/plrs_v3_release.test.js', 'test-node/product_launch_gate.test.js', 'test-node/rc1_public_value.test.js', 'test-node/source_truth_pins.test.mjs', 'test-node/tracked_artifacts.test.js', 'test-node/value_consolidation.test.mjs', 'test-node/value_v2_public_source.test.js', 'test-node/value_v3_directional.test.js', 'test-node/verify_claim_handoff.test.mjs',
   // Tests of the SPK contracts and Sepolia operation, which stay private.
   'test-node/pilot_stack_scripts.test.js', 'test-node/spk_v1_launch.test.js',
+  // The unsubmitted paper draft lives in research/, which stays private, so its test does too.
+  'test-node/paper_fabricated_site.test.mjs',
   // Tests of research and experiment folders outside the public release.
   'test-node/e7_external_assessment.test.js', 'test-node/renewables_consolidated_release.test.js',
   // Workflows that operate SPK on Sepolia or publish legacy packages need private state and keys.
   '.github/workflows/foundation_autosync.yml', '.github/workflows/spk_v1_operator.yml',
   '.github/workflows/hardhat-deploy.yml', '.github/workflows/deploy_constraint_protocol_alpha_sepolia.yml',
   '.github/workflows/nasa_keeper.yml', '.github/workflows/publish.yml',
+  // The list of held third-party studies, and the test that pins it.
+  'scripts/export_holds.private.json', 'test-node/export_holds_private.test.mjs',
 ]);
 
 // Workflows that belong in the public repository: one verify job (every suite), the secrets scan, Slither,
@@ -78,12 +83,28 @@ export const PUBLIC_WORKFLOWS = Object.freeze(['verify.yml', 'security-secrets.y
 
 const inList = (file, list) => list.some((entry) => (entry.endsWith('/') ? file.startsWith(entry) : file === entry));
 
+// Studies of a named third party stay private until that party has been asked about the findings.
+// The patterns live in a file that is itself not exported, so the public release names no one.
+// Where the file is absent (the public repository), nothing is held.
+const HOLDS_FILE = 'scripts/export_holds.private.json';
+function loadHolds() {
+  try {
+    return JSON.parse(readFileSync(path.join(root, HOLDS_FILE), 'utf8')).patterns.map((source) => new RegExp(source));
+  } catch (error) {
+    if (error.code === 'ENOENT') return [];
+    throw error;
+  }
+}
+export const HELD_FOR_THIRD_PARTY = Object.freeze(loadHolds());
+
 export function selectPublic(files) {
-  return files.filter((file) => inList(file, PUBLIC) && !inList(file, PRIVATE)
+  return files.filter((file) => inList(file, PUBLIC) && !inList(file, PRIVATE) && !HELD_FOR_THIRD_PARTY.some((held) => held.test(file))
     && (!file.startsWith('.github/workflows/') || PUBLIC_WORKFLOWS.includes(file.slice('.github/workflows/'.length))));
 }
 
 const LINK = /\[([^\]]*)\]\(([^)\s]+)\)/g;
+// The source repository is private, so a link into it is a dead end for a public reader.
+const PRIVATE_REPO = /^https:\/\/github\.com\/Spectating101\/solarpunk-coin(\/|$)/i;
 
 /**
  * Turn Markdown links to files outside the export into plain text. External links, in-page
@@ -99,6 +120,7 @@ export function unlinkPrivate(markdown, docPath, exported, tracked = null) {
   const dirs = dirsOf(exported);
   const trackedDirs = tracked ? dirsOf(tracked) : null;
   return markdown.replace(LINK, (whole, text, href) => {
+    if (PRIVATE_REPO.test(href)) return text;
     if (/^[a-z][a-z0-9+.-]*:/i.test(href) || href.startsWith('#') || href.startsWith('/')) return whole;
     const target = path.posix.normalize(path.posix.join(path.posix.dirname(docPath), href.split('#')[0])).replace(/\/$/, '');
     if (target === '.' || exported.has(target) || dirs.has(target)) return whole;

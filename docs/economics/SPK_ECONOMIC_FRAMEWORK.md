@@ -126,10 +126,27 @@ annual matching, redeemed through a retailer (tier 3), or held.
 backing to the hours it discharges in, under these rules:
 - charging draws only on uncovered backing;
 - discharge never exceeds the charge times the declared round-trip efficiency;
-- the state of charge stays between empty and the battery's capacity, hour by hour.
+- the state of charge stays between empty and the battery's capacity, hour by hour;
+- **losses are consumption.** The backing a battery takes and does not return (round-trip losses,
+  or energy left in it) is burned from the operator's SPK, exactly to the Wh (1 Wh = 0.001 SPK), so a
+  small battery is not charged a whole kWh for a fraction of one. Circulating SPK therefore never
+  exceeds what the hours back. A battery charges only from an hour's own generation, never from
+  another battery's shifted backing. This is the same treatment EnergyTag's granular
+  certificates give storage, where certificates out of storage are net of losses.
+- **Night coverage carries a market price.** Each operator declares a fee per kWh of the backing it
+  shifts. Whoever later retires against that backing pays the fee to the operator; it is a transfer,
+  not a burn, so supply is unchanged. A retirement first draws the generation of every hour in its
+  matching window, then shifted backing, cheapest fee first, so a buyer never pays a fee while free
+  generation is left. The ledger carries shifted backing across runs, so a
+  later retirement still pays the right battery.
+  - The cap is 2 SPK per kWh (governance-set, `storagePolicy`). In Taipower's time-of-use tariff,
+    evening peak costs about 3.5 times off-peak, so a cap at 0.5 SPK (the figure first proposed)
+    would have priced storage out.
+  - There is no floor: operators compete.
 
-In the demo, a 13.5 kWh battery charges 10 kWh at 14:00 local and delivers 9 kWh at 22:00, so the AI
-cluster's night hour is covered.
+In the demo, a 13.5 kWh battery charges 10 kWh at 14:00 and 15:00 local and delivers 9 kWh at
+22:00, so the AI cluster's night hour is covered. Its operator burns 1 SPK for the lost kWh and is
+paid 3.6 SPK (9 kWh at 0.4 SPK) by the night retirement.
 
 The pools are always hourly. Daily and annual matching draw on the hourly pools inside their window,
 so the same hour of generation is never counted at two granularities.
@@ -268,9 +285,22 @@ There are then three routes to demand, in order of feasibility:
   - `spk-issuance`: takes the whole generation-proof decision, replays it, and reads the site,
     basis, period and proven kWh from it, so a mint cannot cite one site's proof for another site's
     energy. It mints proven kWh × the evidence-level mint factor from the mint v4 specification
-    (level 0 is not mintable, level 1 is 80%, levels 2 and 3 are 95.238%), rounded down. It is
+    (levels 0 and 1 are not mintable, levels 2 and 3 are 95.238%), rounded down. Level 1 stopped
+    minting on 2026-11-28: a fabricated site passes every free check, so issuance needs a record
+    signed by a registered independent issuer, or a signed meter. It is
     blocked by another value issuance on overlapping energy, or by asserting a green claim a
-    certificate scheme holds.
+    certificate scheme holds. What the factor withholds is held, not destroyed.
+  - `holdback-reconciliation` (engineered by Gemini Hydrogen, 2026-11-29): an authenticated
+    statement covering the claims it names releases the held SPK up to the energy it confirms.
+    - **Over-issuance:** a statement showing the liquid SPK already exceeded the verified energy
+      forfeits the holdback and flags the site.
+    - **No statement:** a holdback unreconciled 400 days after its period is forfeited, and its site
+      is flagged.
+    - **Flagged sites** mint nothing until reviewed.
+    - **No effect without authentication:** an unauthenticated or misdirected statement can neither
+      release nor forfeit.
+    - **Rounding:** the held amount is what the chain holds, rounded down to whole SPK, so a producer
+      can lose under 1 SPK per claim to rounding.
   - `clean-compute-retirement` (the sink): a compute workload's metered Wh for one hour is
     covered by burning SPK against the hourly pools inside the matching window (the hour by
     default, or the day or year).
@@ -337,8 +367,11 @@ There are then three routes to demand, in order of feasibility:
   audit.
 
 Battery shifts are on chain (`shiftBacking`): attestors sign the shift, and the contract enforces
-conservation (uncovered backing out, at most charge × efficiency in, once). The battery's state of
-charge is checked off chain by `storage-shift`.
+conservation (uncovered backing out, at most charge × efficiency in, once). Only the named operator
+can submit a shift, and the contract burns the operator's SPK for the backing not returned, exactly
+to the Wh. Storage
+fees ride in the signed retirement permit and are transferred from the retiree to the operators. The
+battery's state of charge is checked off chain by `storage-shift`.
 
 All of this is local test code. Deployment needs an external audit and a fresh threat-model pass.
 

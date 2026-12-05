@@ -26,7 +26,9 @@ that truly exists**, against every attack tested. Honest claims receive about **
    - **P:** a shared claim registry;
    - **R:** one independent record, such as a bill or second meter.
 2. **A pricing rule:** each evidence level's issuance factor is the reciprocal of the inflation that
-   usually still passes it. Level 1 (F0, F1 and P) gets 80%; level 2 (level 1 plus R) gets 95.238%.
+   usually still passes it. Level 2 (F0, F1, P plus an authenticated R) gets 95.238%. Benchmark v1
+   priced level 1 (F0, F1 and P) at 80%; the fabricated-site attack (contribution 5) shows that no
+   factor above zero is safe without an authenticated record, so level 1 is screening only.
    A leakage benchmark measures what that rule issues per real kWh under every fault.
 3. **Separating the three claims on one kWh:**
    - **proof:** the energy happened;
@@ -37,6 +39,18 @@ that truly exists**, against every attack tested. Honest claims receive about **
    than double count them. It is implemented both off chain and on chain.
 4. **An open, replayable implementation:** every decision is a receipt that replays from its inputs.
    It comes with an 11-principle product standard and a reference product (SolarPunk SPK v2).
+5. **The fabricated-site attack.** A site that does not exist, generated from public irradiance, a
+   PV model and realistic noise under a fresh key, passes every free check and the registry. The
+   inflation benchmark cannot see it, because it only perturbs real meters. Its leakage at level 1 is
+   unbounded (every imaginary kWh mints), which sets the rule: free checks screen, only authenticated
+   records and signed meters issue. Measured in the pre-registered fabricated-site benchmark
+   (`docs/research/fabricated_site_benchmark_v1/`): 99.4% of 2,880 fakes from four realistic forgers
+   pass every free check and the copy check, which is 0.79 SPK per fabricated kWh at the retired 80%
+   factor. Even a no-weather clear-sky forger passes 98.6%.
+
+**Correction (4 December 2026).** The fabricated-site figures here count only checks that ran and
+held. Under that benchmark's own protocol, where a check that cannot run also holds, 99.0% of fakes
+pass and 4.0% of honest months are held. See the benchmark README.
 
 ## Data and method
 
@@ -79,13 +93,31 @@ that truly exists**, against every attack tested. Honest claims receive about **
 | Every reading +10% | 0.798 | 0 | 0.798 |
 | Every reading +25% | 0.551 | 0 | 0.551 |
 
+**What a site that does not exist gets through** (`docs/research/fabricated_site_benchmark_v1/README.md`):
+
+| Forger | Passes free checks + copy check |
+| --- | ---: |
+| Clear sky, no weather | 98.6% |
+| NASA sunshine x performance ratio | 100% |
+| One neighbour's file, ±3% noise | 98.5% |
+| Two neighbours blended | 100% |
+| Last year's file, rescaled by this year's sunshine | 99.0% |
+| Honest homes (held) | 2.2% held |
+
 **Findings to state plainly:**
 - **The free checks** stop replay and night injection almost completely. They do not lower the
-  uniform inflation that usually passes (×1.25 for both file and free checks). That is why level 1
-  is priced at 80%.
+  uniform inflation that usually passes (×1.25 for both file and free checks). Benchmark v1 priced
+  level 1 at 80% for that reason; the fabricated-site attack makes it 0.
 - **One independent record** is the step that stops uniform inflation, catching even 5% about half
   the time.
 - **Under the pricing rule** an attacker's best is below what an honest site with a record receives.
+- **No public-data rule fixes it (post hoc).** Tightening thresholds until 20% of honest homes are
+  held still lets 78–99% of fakes pass. A weather-coherence check (do the half-hour clouds match the
+  neighbours'?) stops forgers who skip the weather, but not those using public sunshine or real
+  files.
+- **Free checks cannot price a site that does not exist.** Fabricated sites pass more often than
+  honest ones are held. So the free checks are a screen, and issuance needs an authenticated record
+  or a signed meter.
 
 ## Discussion
 
@@ -103,7 +135,8 @@ that truly exists**, against every attack tested. Honest claims receive about **
 - **Weather calibration:** it covers Sydney (Ausgrid) only; other climates need their own.
 - **Real fleets:** no real fleet has run the full issuance pipeline yet.
 - **Weather-only holdout:** the earlier holdout failed (+15.79% against a 15% threshold).
-- **Declared facts:** they are recorded as declared, not authenticated. Evidence level 3 (a signed
+- **Declared facts:** site details are recorded as declared, not authenticated; independent records
+  now must be signed by a registered issuer to count. Evidence level 3 (a signed
   meter the claimant does not control) is implemented but not yet measured.
 
 ## Before submission

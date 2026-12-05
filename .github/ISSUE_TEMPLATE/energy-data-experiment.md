@@ -34,7 +34,7 @@ Privacy, legal, commercial, or interconnection limits:
 
 ## Read first
 
-- [PILOT_DATA_ASK.md](https://github.com/Spectating101/solarpunk-coin/blob/main/docs/product/PILOT_DATA_ASK.md)
-- [ENERGY_DATA_ADAPTER_GUIDE.md](https://github.com/Spectating101/solarpunk-coin/blob/main/docs/project/ENERGY_DATA_ADAPTER_GUIDE.md)
+- [PILOT_DATA_ASK.md](https://github.com/Spectating101/policy-lab/blob/main/docs/product/PILOT_DATA_ASK.md)
+- [ENERGY_DATA_ADAPTER_GUIDE.md](https://github.com/Spectating101/policy-lab/blob/main/docs/project/ENERGY_DATA_ADAPTER_GUIDE.md)
 
 **Do not post:** private keys, API tokens, customer-identifying raw exports, or signed commercial contracts.

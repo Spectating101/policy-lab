@@ -1,0 +1,23 @@
+{
+  "_note": "Fictional. Registered issuers of independent records. A record counts toward evidence level 2 only if signed by one of these keys. The demo key is derived from a public label (scripts/build_fleet_record_signatures.mjs).",
+  "issuers": [
+    {
+      "issuer_id": "DEMO-DNSP",
+      "key_id": "dnsp-2025",
+      "kind": "grid_operator",
+      "address": "0x5c45d482143707A0dEFcd42E53671fD24Bf2f7B2",
+      "custodian": "network operator",
+      "name": "fictional distribution network operator",
+      "valid_from": "2025-01-01T00:00:00Z"
+    },
+    {
+      "issuer_id": "DEMO-RETAILER",
+      "key_id": "retailer-2025",
+      "kind": "licensed_retailer",
+      "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEweA/+vPE6WN0SEc0jllWrv1kyG8G\nRiVKHmLCHjxNXz4ERpZw7S7HGyofn/YUUsUu4/Lae6bGKVCDbMDegfUe1w==\n-----END PUBLIC KEY-----\n",
+      "custodian": "licensed retailer",
+      "name": "fictional licensed renewable retailer",
+      "valid_from": "2025-01-01T00:00:00Z"
+    }
+  ]
+}

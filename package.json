@@ -277,7 +277,7 @@
     "verify": "node scripts/verify_repo.mjs",
     "verify:fast": "node scripts/verify_repo.mjs --tier fast",
     "spk:pipeline": "node scripts/spk_pipeline.mjs",
-    "spk:pipeline:demo": "node scripts/spk_pipeline.mjs run --claims examples/fleet/claims.json --workloads examples/fleet/workloads.json --irradiance examples/fleet/irradiance.json --attestations examples/fleet/attestations.json --storage examples/fleet/storage.json --retailers examples/fleet/retailers.json --ledger out/spk-ledger/ledger.json --out out/spk-pipeline-demo",
+    "spk:pipeline:demo": "node scripts/spk_pipeline.mjs run --claims examples/fleet/claims.json --workloads examples/fleet/workloads.json --irradiance examples/fleet/irradiance.json --attestations examples/fleet/attestations.json --record-issuers examples/fleet/record_issuers.json --reconciliations examples/fleet/reconciliations.json --storage examples/fleet/storage.json --retailers examples/fleet/retailers.json --ledger out/spk-ledger/ledger.json --out out/spk-pipeline-demo",
     "spk:pipeline:chain": "SPK_BUNDLE=${SPK_BUNDLE:-out/spk-pipeline-demo/bundle.json} hardhat run scripts/spk_pipeline_chain.js",
     "spk:pipeline:ledger": "node scripts/spk_pipeline.mjs ledger --ledger out/spk-ledger/ledger.json"
   },

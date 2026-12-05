@@ -14,11 +14,33 @@ One whole SPK is minted per kWh of eligible energy, multiplied by the **mint fac
 | Level | Evidence | Benchmark finding | Default mint factor |
 |---|---|---|---|
 | 0 | The claimant's file only | Clumsy fakes pass | **Not mintable** |
-| 1 | File, free public-data checks and shared-registry check | +25% uniform inflation usually passes (62%) | **80.00%** (1/1.25) |
-| 2 | Level 1 plus an independent record (bill, utility or grid-operator data, or a second meter) | +5% passes about half the time; +10% is caught 99.3% of the time | **95.238%** (1/1.05, rounded down) |
+| 1 | File, free public-data checks and shared-registry check, with no record or only a declared one | +25% uniform inflation usually passes (62%); a fabricated site built from public sunshine data and a PV model passes every check | **Not mintable** (screening only; was 80% until 2026-11-28) |
+| 2 | Level 1 plus an independent record that is **authenticated**: signed by a registered utility, grid operator, licensed retailer or metering authority whose key the claimant does not hold | +5% passes about half the time; +10% is caught 99.3% of the time | **95.238%** (1/1.05, rounded down) |
 | 3 | Level 2, measured by a signed meter the claimant does not control, with site verification | Not measured by the benchmark | **95.238%** until measured; governance may raise it with evidence |
 
-Mint factors are stored in parts per million and always rounded down, so rounding can never mint more than the energy that exists. They are governance parameters, capped at 100%, and can be changed only through the timelock. The difference between claimed energy and minted SPK is not lost: it is the safety margin that keeps the currency's backing honest.
+**Why level 1 does not mint (2026-11-28).** The benchmark measured inflation of real meters. It did not measure a site that does not exist: readings generated from NASA POWER sunshine and a physical PV model, with realistic noise, under a fresh site key. Such a site passes the file checks, every free check (no copied days, no night output, sunshine and neighbours agree) and the registry (its key is new). At 80% it would mint 0.8 SPK per imaginary kWh at no hardware cost. A declared bill does not help, because the attacker can type one. So level 1 is a screening grade only, and issuance needs a record someone independent signed, or a signed meter. The test `a fabricated rooftop passes every free check` in `applications/energy-claims/test/pipeline.test.mjs` builds such a site and shows it passes the screen and mints nothing.
+
+Mint factors are stored in parts per million and always rounded down, so rounding can never mint more than the energy that exists. They are governance parameters, capped at 100%, and can be changed only through the timelock. The difference between claimed energy and minted SPK is **held, not destroyed** (since 2026-11-29):
+
+- **At mint.** `MintController` records it per readiness result (`heldOf`), with a deadline 400 days after the claim period ends. Its hourly backing is fixed at mint, in the same shape as the mint.
+- **Release.** After an authenticated reconciliation statement, such as an annual or quarterly utility or retailer statement signed by a registered issuer, the attestors sign a `ReleasePermit`. It mints the held SPK only up to the energy the statement confirms, so liquid plus released never exceeds verified kWh.
+  - The statement carries one reading per claim, for exactly that claim's period, and each claim is reconciled against its own reading.
+  - One month's slack can therefore never fund or hide another month's over-issuance. Version 1.0.0 compared a quarterly total, and the economics simulation (`docs/research/holdback_economics_v1/`) showed that leaked SPK to inflators.
+  - The SPK goes to the site's current owner.
+  - Each holdback is reconciled once; whatever is not released is forfeited.
+  - `SpkHourPools` records the released backing as a new pool part, never beyond what was minted.
+- **Over-issuance or no statement.** If a reading shows the liquid SPK already exceeded the verified energy, or no statement arrives by the deadline, the holdback is forfeited. Anyone may call `forfeit`.
+- **Flags (TOLERANT policy, chosen by simulation, tightened after a Gemini Neon review).** A site is flagged when any of these holds:
+  - **A single claim was over-issued by more than 2%.**
+  - **Cumulative bias.** Over its last 12 reconciled claims, with at least 3, the liquid SPK exceeds the verified energy by more than 0.5%. Zero-mean meter noise averages out; steady inflation just under the 2% line does not.
+  - **Repeated misses.** Two of its last four reconciliation outcomes are misses. Outcomes are counted per statement and per calendar quarter, so one missing quarterly statement is one miss however many monthly claims it covered, and one small reconciliation cannot reset the count.
+
+  A flagged site mints nothing until reviewed: the registrar deactivates it in `SiteRegistry`.
+  - **Why not flag on any shortfall:** flagging on any shortfall or any single missed statement flagged 32–43% of honest producers in the simulation. TOLERANT flags about 1% of them, and every producer inflating by 10%.
+- **Epoch cap.** At mint, the cap counts the full energy, held share included, so a release never competes with new mints and cannot be blocked into expiry.
+- **Statement issue date.** A statement carries a signed issue date. It must fall after its period and before evaluation, and the issuer's key must have been in service on that date, so a statement signed after a key rotation still verifies.
+
+The margin still protects backing against inflation that passes the record check, while an honest producer with a later statement recovers it. This answers the objection that a permanent 4.76% haircut taxes honest producers.
 
 ## 2. Contracts
 
