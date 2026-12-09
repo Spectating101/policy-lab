@@ -27,8 +27,8 @@ const assert = (ok, msg) => { if (!ok) throw new Error(`Mapped generation CSV: $
 const round = (v) => Math.round(v * 1e6) / 1e6;
 const offsetRegex = /^([+-])(\d{2}):(\d{2})$/;
 const tzSuffixRegex = /(Z|[+-]\d{2}:?\d{2})$/i;
-// Unambiguous YYYY-MM-DD or YYYY/MM/DD with HH:mm or HH:mm:ss (never guesses MM/DD vs DD/MM).
-const localDtRegex = /^(\d{4})[-/](\d{2})[-/](\d{2})[ T](\d{2}):(\d{2})(?::(\d{2})(?:\.\d{1,6})?)?$/;
+// Unambiguous YYYY-MM-DD or YYYY/MM/DD, with optional HH:mm[:ss] (never guesses MM/DD vs DD/MM).
+const localDtRegex = /^(\d{4})[-/](\d{2})[-/](\d{2})(?:[ T](\d{2}):(\d{2})(?::(\d{2})(?:\.\d{1,6})?)?)?$/;
 
 const TS_HINT = /^(timestamp|time|datetime|date_time|datetime_local|window_start|start_time|reading_time|recorded_at|interval_start|date)$/i;
 const KWH_HINT = /(kwh|energy|yield|generation|gen_kwh|pv_kwh|production|output_kwh)/i;
@@ -80,14 +80,16 @@ function parseMappedTimestamp(raw, utcOffset, label) {
   const m = localDtRegex.exec(s);
   assert(
     m,
-    `${label} timestamp "${s}" must use YYYY-MM-DD HH:mm[:ss] (or ISO 8601 with Z / ±HH:MM); ambiguous date formats are rejected`,
+    `${label} timestamp "${s}" must use YYYY-MM-DD [HH:mm[:ss]] (or ISO 8601 with Z / ±HH:MM); ambiguous date formats are rejected`,
   );
   const o = offsetRegex.exec(String(utcOffset ?? '').trim());
   assert(o, 'timestamps have no timezone; enter an explicit fixed UTC offset (e.g. +08:00)');
   const offsetMinutes = Number(o[2]) * 60 + Number(o[3]);
   assert(offsetMinutes <= 14 * 60 && Number(o[3]) < 60, 'invalid UTC offset');
+  const hour = m[4] ?? '00';
+  const minute = m[5] ?? '00';
   const sec = m[6] ?? '00';
-  const iso = canonicalTimestamp(`${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:${sec}${o[1]}${o[2]}:${o[3]}`, `${label} timestamp`);
+  const iso = canonicalTimestamp(`${m[1]}-${m[2]}-${m[3]}T${hour}:${minute}:${sec}${o[1]}${o[2]}:${o[3]}`, `${label} timestamp`);
   assert(!Number.isNaN(Date.parse(iso)), `${label} invalid calendar date`);
   return iso;
 }
@@ -110,9 +112,9 @@ export async function assessMappedGenerationCsv({
 } = {}) {
   assert(typeof text === 'string' && text.length > 0, 'source CSV required');
   const size = new TextEncoder().encode(text).length;
-  assert(size <= 2_000_000, 'browser file limit is 2 MB');
+  assert(size <= 5_000_000, 'browser file limit is 5 MB');
   const { headers, rows } = parseCsv(text);
-  assert(rows.length >= 2 && rows.length <= 10000, 'CSV must contain between 2 and 10,000 rows');
+  assert(rows.length >= 2 && rows.length <= 40000, 'CSV must contain between 2 and 40,000 rows');
   assert(headers.includes(timestampColumn), `timestamp column "${timestampColumn}" not found in CSV`);
   assert(headers.includes(outputColumn), `output column "${outputColumn}" not found in CSV`);
   assert(timestampColumn !== outputColumn, 'timestamp and output columns must be different');
