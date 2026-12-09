@@ -81,9 +81,9 @@ export default function BuildPage({ onNavigate }) {
             <li>
               <strong>SolarPunk (SPK)</strong>
               <span>
-                An energy-backed token that is minted only after the checks pass, with a site registry, an energy-claim
-                registry, mint permits signed by several attestors and a time lock. It runs on a test network, has no value
-                and is not for sale.
+                An energy-linked token minted only when a signed independent record backs a passing screen, with a site
+                registry, an energy-claim registry, mint permits signed by several attestors and a time lock.
+                Public-data checks alone mint nothing. It runs on a test network, has no value and is not for sale.
               </span>
               <button type="button" className="pg-go" onClick={() => onNavigate({ section: 'currency' })}>See the earlier demo</button>
             </li>

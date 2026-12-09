@@ -261,12 +261,19 @@ export default function LabOverview({ viewMode = 'overview', onViewModeChange, o
 
       <section className="lg-limits" aria-labelledby="lg-limits-title">
         <h2 id="lg-limits-title">What a pass means</h2>
-        <p>
-          A pass means the file and the paperwork you declared agree with the claim. It is a screening, not a
-          certificate: Policy Lab does not inspect meters or confirm bills, permits or registries. Files are checked in
-          your browser and never uploaded. SolarPunk (SPK) is the token built on these checks: it is minted only after a
-          pass. Today it runs on a test network, has no value and is not for sale.
-        </p>
+        <div>
+          <p>
+            A pass means the file and the paperwork you declared agree with the claim. It is a screening, not a
+            certificate: Policy Lab does not inspect meters or confirm bills, permits or registries. Files are checked in
+            your browser and never uploaded.
+          </p>
+          <p>
+            A file alone cannot show that the site exists: in the second study, 99% of fake solar sites passed the free
+            checks. <a href="#research">See how they were made</a>. So SolarPunk (SPK), the
+            token built on these checks, is minted only when a signed record backs the pass, a safeguard not yet tested against real fraud. Today it runs on a test
+            network, has no value and is not for sale.
+          </p>
+        </div>
       </section>
 
     </main>

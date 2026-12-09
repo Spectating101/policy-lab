@@ -13,6 +13,7 @@ import E8ReviewerSession from './E8ReviewerSession';
 import {makeEvidenceCheckBrief} from '../../lib/e11ProductBrief';
 import {assessInverterHourlyCsv} from '../../lib/e12InverterAssessment';
 import {assessUtilityDirectionalCsv} from '../../lib/e12UtilityFlowAssessment';
+import {assessMappedGenerationCsv,suggestGenerationMapping,timestampsNeedOffset} from '../../lib/mappedGenerationAssessment';
 import realInverterSample from '../../lib/e12PublishedSample';
 import rc1SiteA from '../../lib/rc1PublishedInverterSample';
 import E13CrossSourceCheck from './E13CrossSourceCheck';
@@ -29,7 +30,7 @@ const UTILITY_SAMPLE='window_start,window_end,flow_direction,energy_wh,meter_id\
  +'2025-06-10T07:00:00Z,2025-06-10T08:00:00Z,import,500,FICTIONAL-UTILITY\n'
  +'2025-06-10T08:00:00Z,2025-06-10T09:00:00Z,export,4000,FICTIONAL-UTILITY\n'
  +'2025-06-10T08:00:00Z,2025-06-10T09:00:00Z,import,100,FICTIONAL-UTILITY\n';
-const LOCAL_SOURCES=new Set(['csv','inverter','utility']);
+const LOCAL_SOURCES=new Set(['csv','inverter','utility','mapped']);
 const printNumber=(value,maximumFractionDigits=3)=>typeof value==='number'
  ?value.toLocaleString('en-US',{maximumFractionDigits}):String(value??'—');
 export default function E7ExternalReview({simplified=false,autoDemo=false,autoPublished=false}={}){
@@ -40,6 +41,10 @@ export default function E7ExternalReview({simplified=false,autoDemo=false,autoPu
  const [formatHint,setFormatHint]=useState(null);
  const [formatConfirmed,setFormatConfirmed]=useState(autoPublished);
  const [utcOffset,setUtcOffset]=useState(autoPublished?'+03:00':'');
+ const [csvHeaders,setCsvHeaders]=useState([]);
+ const [mappedTsCol,setMappedTsCol]=useState('');
+ const [mappedOutCol,setMappedOutCol]=useState('');
+ const [mappedUnit,setMappedUnit]=useState('');
  const [selectedPolicy,setSelectedPolicy]=useState('ENERGY-CASE-PILOT-005');
  const [report,setReport]=useState(null);
  const [busy,setBusy]=useState(false);
@@ -82,9 +87,11 @@ export default function E7ExternalReview({simplified=false,autoDemo=false,autoPu
  const jsonObjects=objects&&originalRow?{
   evidence:objects.evidence,context:objects.contexts,
   policy:run.policy,decision:originalRow.decision,receipt:originalRow.receipt}:null;
+ const mappedNeedsOffset=useMemo(()=>source==='mapped'&&timestampsNeedOffset(csv,mappedTsCol),[source,csv,mappedTsCol]);
  const changeSource=(value)=>{
   setSource(value);setReport(null);setError(null);setCsv('');setFilename('no-file-selected.csv');
   setUploadedAt(null);setUtcOffset('');setFormatHint(null);setFormatConfirmed(false);
+  setCsvHeaders([]);setMappedTsCol('');setMappedOutCol('');setMappedUnit('');
   setExpandedGraph(false);setSelectedObject('evidence');
  };
  const chooseFile=async event=>{
@@ -93,8 +100,17 @@ export default function E7ExternalReview({simplified=false,autoDemo=false,autoPu
   if(!file)return;
   if(file.size>2_000_000){setError('CSV limit is 2 MB. Use the offline Node assessment CLI for larger files.');return;}
   try{const text=await file.text();setCsv(text);setFilename(file.name);setUploadedAt('LOCAL USER FILE');
-   if(simplified){const detection=identifyEnergyCsv(text);setFormatHint(detection);setFormatConfirmed(detection.status==='detected');
-    setSource(detection.format||'csv');setCapacity('');setUtcOffset('');}
+   const detection=identifyEnergyCsv(text);
+   const cols=detection.columns||[];
+   setCsvHeaders(cols);
+   const sug=suggestGenerationMapping(cols);
+   setMappedTsCol(sug.timestampColumn);setMappedOutCol(sug.outputColumn);setMappedUnit(sug.unit);
+   if(simplified){
+    setFormatHint(detection);
+    setFormatConfirmed(detection.status==='detected');
+    setSource(detection.format||'csv');
+    setCapacity('');setUtcOffset('');
+   }
   }
   catch(e){setError(e?.message||String(e));}
  };
@@ -120,6 +136,7 @@ export default function E7ExternalReview({simplified=false,autoDemo=false,autoPu
     ?await assessLocalCsv(args)
     :source==='inverter'?await assessInverterHourlyCsv({...args,utcOffset})
     :source==='utility'?await assessUtilityDirectionalCsv(args)
+    :source==='mapped'?await assessMappedGenerationCsv({...args,timestampColumn:mappedTsCol,outputColumn:mappedOutCol,unit:mappedUnit,utcOffset})
     :await inspectArchivedExternalCase(EXTERNAL[source],source);
    setReport(result);setSelectedPolicy('ENERGY-CASE-PILOT-005');
   }catch(e){setError(e?.message||String(e));}
@@ -166,7 +183,10 @@ export default function E7ExternalReview({simplified=false,autoDemo=false,autoPu
      {FORMAT_OPTIONS.map(option=><option value={option.value} key={option.value}>{option.label}</option>)}
      {!simplified?<option value="reconcile">Compare inverter and meter CSVs · two files</option>:null}
     </select>
-    {simplified&&csv&&!formatConfirmed?<button type="button" className="platform-link-button" onClick={()=>setFormatConfirmed(true)}>Confirm this file format manually</button>:null}
+    {simplified&&csv&&!formatConfirmed?<div style={{display:'flex',flexWrap:'wrap',gap:'0.5rem',marginTop:'0.5rem'}}>
+      <button type="button" className="platform-link-button" onClick={()=>setFormatConfirmed(true)}>Confirm this file format manually</button>
+      {csvHeaders.length>=2?<button type="button" className="platform-link-button" onClick={()=>manualFormat('mapped')}>Map my CSV columns (timestamp + kWh/kW)</button>:null}
+     </div>:null}
     {simplified?<button type="button" className="platform-link-button e15-compare-link" onClick={()=>changeSource('reconcile')}>Have two separate files? Compare inverter and meter readings <FileUp size={15}/></button>:null}
     {LOCAL_SOURCES.has(source)?<div className="platform-panel" style={{padding:'1rem',marginTop:'.75rem'}}>
       {!simplified?<><label htmlFor="e7-file">Choose a CSV file (2 MB limit, 10,000 rows)</label>
@@ -183,9 +203,34 @@ export default function E7ExternalReview({simplified=false,autoDemo=false,autoPu
       <button type="button" className="platform-link-button" onClick={usePublishedInverter}>Load published Romanian inverter Site A sample (48 hours)</button></>:null}
       {source==='utility'?<><p className="platform-control-note">Utility interval: window_start, window_end, flow_direction (exact import/export), energy_wh (Wh, NOT kWh), optional meter_id. Every interval requires explicit export direction. Import is NOT site load. Direction labels are self-declared and cannot authenticate a meter. OPEN is only a simulated research policy.</p>
       <button type="button" className="platform-link-button" onClick={useUtilitySample}>Load fictional utility import/export sample (Wh)</button></>:null}
+      {source==='mapped'?<>
+       {csvHeaders.length>=2?<>
+        <label htmlFor="e7-ts-col">Timestamp column</label>
+        <select id="e7-ts-col" value={mappedTsCol} onChange={e=>{setMappedTsCol(e.target.value);setReport(null);}}>
+         <option value="">Choose timestamp column</option>
+         {csvHeaders.map(h=><option key={h} value={h}>{h}</option>)}
+        </select>
+        <label htmlFor="e7-out-col">Generation / power column</label>
+        <select id="e7-out-col" value={mappedOutCol} onChange={e=>{setMappedOutCol(e.target.value);setReport(null);}}>
+         <option value="">Choose output column</option>
+         {csvHeaders.map(h=><option key={h} value={h}>{h}</option>)}
+        </select>
+        <label htmlFor="e7-out-unit">Output unit</label>
+        <select id="e7-out-unit" value={mappedUnit} onChange={e=>{setMappedUnit(e.target.value);setReport(null);}}>
+         <option value="">Choose unit (kWh or kW)</option>
+         <option value="kwh">kWh per interval (energy)</option>
+         <option value="kw">Average kW over interval (power)</option>
+        </select>
+        {mappedNeedsOffset?<>
+         <label htmlFor="e7-mapped-offset">Local timestamp UTC offset (explicit; e.g. +08:00)</label>
+         <input id="e7-mapped-offset" type="text" placeholder="+08:00" value={utcOffset} onChange={e=>{setUtcOffset(e.target.value);setReport(null);}}/>
+        </>:null}
+       </>:<p className="platform-control-note">Choose a CSV with at least two columns (timestamp and generation/power) to map its columns here.</p>}
+       <p className="platform-control-note">Maps any unambiguous solar generation CSV (15-min, 30-min, or hourly) locally in your browser. Generation alone does not prove grid export, so surplus policies stay blocked while the five claim-readiness checks run on your readings.</p>
+      </>:null}
       {!simplified?<p className="platform-control-note">{csv?filename+' · '+new TextEncoder().encode(csv).length.toLocaleString('en-US')+' bytes · '+uploadedAt:'No local CSV loaded yet.'} Files are read in the browser; this view does not transmit their contents to a model service.</p>:null}
      </div>:<p className="platform-control-note">Source: {CASE_DESCRIPTORS[source].observation} Original author/source-byte rechecks and external Python model re-execution must be run separately via the documented research CLI; the browser replays core object hashes and policy decisions.</p>}
-    <button type="button" className="platform-link-button primary" onClick={evaluate} disabled={busy||LOCAL_SOURCES.has(source)&&!csv||(simplified&&(!formatConfirmed||!(Number(capacity)>0)||(source==='inverter'&&!utcOffset)))}>
+    <button type="button" className="platform-link-button primary" onClick={evaluate} disabled={busy||LOCAL_SOURCES.has(source)&&!csv||(source==='mapped'&&(!mappedTsCol||!mappedOutCol||mappedTsCol===mappedOutCol||!mappedUnit||(mappedNeedsOffset&&!utcOffset)))||(simplified&&(!formatConfirmed||!(Number(capacity)>0)||(source==='inverter'&&!utcOffset)))}>
      <FileCheck2 size={17}/> {busy?'Checking your file…':simplified?'Check this evidence':'Assess evidence against actual policies'}
     </button>
     {error?<p role="alert" className="platform-control-note"><ShieldAlert size={16} aria-hidden/> {error}</p>:null}

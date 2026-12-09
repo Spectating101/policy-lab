@@ -3139,3 +3139,14 @@ select {
 label {
   min-width: 0;
 }
+
+/* Links into the public repository whose target is not published (src/lib/repoLinkGuard.js). */
+a[data-unpublished='text'] {
+  color: inherit !important;
+  text-decoration: none !important;
+  cursor: text;
+}
+
+[data-unpublished='hide'] {
+  display: none !important;
+}

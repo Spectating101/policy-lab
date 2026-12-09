@@ -35,6 +35,7 @@ export const PUBLIC = Object.freeze([
   // Workflows (current and the archived copies CURRENT_SURFACE names)
   '.github/', 'archive/github-workflows/',
   // Documentation and research
+  'docs/index.html', 'docs/.nojekyll',
   'docs/TRY_IT.md', 'docs/POLICY_LAB_CONTEXT.md', 'docs/CLAIMS_BOUNDARY.md', 'docs/INDEX.md', 'docs/SOURCE_OF_TRUTH.md',
   'docs/pilot/', 'docs/planted-faults/', 'docs/solar-position-checks/', 'docs/witness-node/',
   'docs/PVDAQ_TRIAL.md', 'docs/PVDAQ_SUBDAILY_TRIAL.md', 'docs/PVDAQ_FIXES_RECHECK.md', 'docs/REAL_PASS_CHECK.md',

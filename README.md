@@ -24,7 +24,7 @@
   - readiness, the evidence level, proof and issuance, against a persistent ledger;
   - hourly pools and AI-compute retirement;
 
-  into one replayable bundle. `npm run spk:pipeline:chain` then mints and burns it on the mint v4 contracts (local Hardhat). See [How the pieces connect](docs/PROJECT_MAP.md#how-the-pieces-connect-one-command-runs-all-of-it).
+  into one replayable bundle. In the source repository, `npm run spk:pipeline:chain` then mints and burns it on the mint v4 contracts (local Hardhat); the contracts are not part of the public release yet. See [How the pieces connect](docs/PROJECT_MAP.md#how-the-pieces-connect-one-command-runs-all-of-it).
 - **Check a product against the standard:** `node scripts/check_product.mjs products/solarpunk/product.json`.
 - **Verify the whole repository:** `npm run verify` runs every suite one after another; `npm run verify:fast` takes seconds.
 

@@ -70,4 +70,23 @@ describe('E11 simplified public Evidence Check entry',()=>{
   fireEvent.click(screen.getByRole('button',{name:/Choose a different starting path/i}));
   expect(screen.getByRole('button',{name:/Try a worked example/i})).toBeInTheDocument();
  });
+ it('maps an unrecognized 2-column solar generation CSV in simplified mode and runs the check locally',async()=>{
+  render(<EvidenceCheckStart initialStep="upload"/>);
+  const input=await screen.findByLabelText(/Choose a CSV to check/i);
+  const csvText='Timestamp,PV_Output_kWh\n2026-11-01T08:00:00+08:00,1.2\n2026-11-01T08:30:00+08:00,2.3\n';
+  const file=new File([csvText],'campus-pv.csv',{type:'text/csv'});
+  file.text=async()=>csvText;
+  fireEvent.change(input,{target:{files:[file]}});
+  expect(await screen.findByText(/Format not recognized/i)).toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button',{name:/Map my CSV columns/i}));
+  expect(await screen.findByLabelText(/Timestamp column/i)).toHaveValue('Timestamp');
+  expect(screen.getByLabelText(/Generation \/ power column/i)).toHaveValue('PV_Output_kWh');
+  expect(screen.getByLabelText(/Output unit/i)).toHaveValue('kwh');
+  fireEvent.change(screen.getByLabelText(/Solar system size/i),{target:{value:'10'}});
+  fireEvent.click(screen.getByRole('button',{name:/Check this evidence/i}));
+  await waitFor(()=>expect(screen.getByLabelText('Assessment outcome')).toBeInTheDocument(),{timeout:10000});
+  expect(screen.getByText(/3\.5 kWh/)).toBeInTheDocument();
+  expect(screen.getByText(/3 block/)).toBeInTheDocument();
+  expect(screen.getByRole('heading',{name:/Is this file ready to back a claim/i})).toBeInTheDocument();
+ });
 });

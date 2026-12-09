@@ -98,7 +98,9 @@ test('live smoke workflow can install without a root package-lock.json', async (
   assert.doesNotMatch(workflow, /^\s+cache:\s*npm\b/m);
   assert.match(workflow, /playwright@1\.61\.1/);
   assert.match(workflow, /--no-package-lock/);
-  assert.match(workflow, /POLICY_LAB_URL: https:\/\/spectating101\.github\.io\/solarpunk-coin\/demo\//);
+  assert.match(workflow, /POLICY_LAB_URL:/);
+  assert.match(workflow, /solarpunk-coin\/demo\//);
+  assert.match(workflow, /policy-lab\/demo\//);
 });
 
 test('live smoke locates wrapping selects by combobox accessible name', async () => {

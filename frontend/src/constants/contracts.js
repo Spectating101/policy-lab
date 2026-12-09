@@ -34,6 +34,7 @@ export const THESIS_LINK_STATUS = "temporary_v10_pending_final_pdf_publication";
 export const CEIR_DIAGNOSIS_URL = `${GITHUB_REPO}/blob/main/thesis_package/CEIR_FINAL_DIAGNOSIS.md`;
 export const KEEPER_WORKFLOW = `${GITHUB_REPO}/actions/workflows/nasa_keeper.yml`;
 export const PUBLIC_LAB_INQUIRY_URL = `${GITHUB_REPO}/issues/new?template=energy-data-experiment.md`;
+export const QUESTION_URL = `${GITHUB_REPO}/issues/new?template=question-or-data.md`;
 export const POLICY_LAB_EVALUATION_URL = `${GITHUB_REPO}/issues/new?template=policy-lab-evaluation.md`;
 export const HARDWARE_QUICKSTART_URL = `${GITHUB_REPO}/blob/main/docs/product/HARDWARE_OPERATOR_QUICKSTART.md`;
 export const PUBLIC_LAB_DEPLOYMENT_URL = `${GITHUB_REPO}/blob/main/docs/product/PUBLIC_LAB_DEPLOYMENT.md`;

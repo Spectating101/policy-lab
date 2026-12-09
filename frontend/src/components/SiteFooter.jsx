@@ -1,5 +1,5 @@
 import React from 'react';
-import { GITHUB_REPO } from '../constants/contracts';
+import { GITHUB_REPO, QUESTION_URL } from '../constants/contracts';
 
 const DOCS = Object.freeze([
   ['Public-interest statement', 'PUBLIC_INTEREST.txt'],
@@ -24,6 +24,7 @@ export default function SiteFooter() {
         ))}
         <a href="third-party-notices.txt" target="_blank" rel="noreferrer">Font licences</a>
         <a href={GITHUB_REPO} target="_blank" rel="noreferrer">Source code</a>
+        <a href={QUESTION_URL} target="_blank" rel="noreferrer">Ask a question or send data</a>
       </nav>
     </footer>
   );
