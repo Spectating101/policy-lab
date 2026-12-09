@@ -8,6 +8,7 @@ const POLICY_LABEL={
 };
 const specialExplanation={
  BROWSER_LOCAL_INVERTER_PRODUCTION_CONTEXT:'Inverter generation is not independently measured grid export or eligible surplus.',
+ BROWSER_LOCAL_MAPPED_GENERATION_CSV:'User-mapped generation columns are not independently measured grid export or eligible surplus.',
  BROWSER_LOCAL_UTILITY_DIRECTIONAL_WH:'Utility direction labels and meter custody have not been independently verified.',
  BROWSER_LOCAL_INTERVAL_CSV:'This CSV was supplied locally; its original source and meter custody were not independently verified.',
  BROWSER_LOCAL_UNSIGNED_CSV:'This CSV came from your browser; its original meter and operator identity have not been independently authenticated.'

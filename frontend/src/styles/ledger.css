@@ -769,6 +769,11 @@
   text-decoration-color: var(--ink);
 }
 
+/* A second study on the same page opens under a full rule, like a new ledger sheet. */
+.st-follow {
+  border-top: 1px solid var(--ink);
+}
+
 /* Limits, stated once */
 .lg-limits {
   display: grid;
@@ -782,6 +787,21 @@
   font-size: 1.4rem;
   font-weight: 700;
   font-stretch: 85%;
+}
+
+.lg-limits p + p {
+  margin-top: 14px;
+}
+
+.lg-limits a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--rule-blue);
+  text-underline-offset: 4px;
+}
+
+.lg-limits a:hover {
+  text-decoration-color: var(--ink);
 }
 
 .lg-limits p {

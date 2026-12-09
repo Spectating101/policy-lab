@@ -89,18 +89,18 @@ jobs:
           git commit -m "Publish Policy Lab research surface [skip ci]"
           git push origin HEAD:main
 
-      # Only this repository has a Pages site; the public release carries the same workflow without one.
+      # Publish the allowlisted site from both the source repository and the public policy-lab export.
       - name: Stage the public site
-        if: github.repository == 'Spectating101/solarpunk-coin'
+        if: github.repository == 'Spectating101/solarpunk-coin' || github.repository == 'Spectating101/policy-lab'
         run: node scripts/stage_pages_site.mjs "$RUNNER_TEMP/pages-site"
 
       - name: Upload the public site
-        if: github.repository == 'Spectating101/solarpunk-coin'
+        if: github.repository == 'Spectating101/solarpunk-coin' || github.repository == 'Spectating101/policy-lab'
         uses: actions/upload-pages-artifact@v3
         with:
           path: ${{ runner.temp }}/pages-site
 
       - name: Publish the public site
         id: deployment
-        if: github.repository == 'Spectating101/solarpunk-coin'
+        if: github.repository == 'Spectating101/solarpunk-coin' || github.repository == 'Spectating101/policy-lab'
         uses: actions/deploy-pages@v4

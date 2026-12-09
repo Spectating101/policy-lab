@@ -76,6 +76,8 @@ describe('SiteFooter', () => {
     }
     expect(screen.getByRole('link', { name: /earlier tools/i })).toHaveAttribute('href', '#archive');
     expect(screen.getByRole('link', { name: /font licences/i })).toHaveAttribute('href', 'third-party-notices.txt');
+    expect(screen.getByRole('link', { name: /ask a question or send data/i }))
+      .toHaveAttribute('href', 'https://github.com/Spectating101/policy-lab/issues/new?template=question-or-data.md');
     expect(screen.getByText(/not a token, a financial product/i)).toBeInTheDocument();
   });
 });

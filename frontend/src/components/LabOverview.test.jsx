@@ -77,6 +77,10 @@ describe('LabOverview paired platform surface', () => {
     expect(screen.getByRole('link', { name: /see every control and all 16 faults/i })).toHaveAttribute('href', '#research');
     fireEvent.click(screen.getByRole('button', { name: /check your own file/i }));
     expect(onNavigate).toHaveBeenCalledWith({ section: 'check', id: 'upload' });
+    // A pass is a screening; SPK needs a signed record, not a pass alone.
+    expect(screen.getByText(/a file alone cannot show that the site exists/i)).toBeInTheDocument();
+    expect(screen.getByText(/minted only when a signed record backs the pass/i)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /see how they were made/i })).toHaveAttribute('href', '#research');
   });
 
   it('renders the complete architecture while preserving the same active state', () => {

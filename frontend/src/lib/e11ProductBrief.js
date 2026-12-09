@@ -5,7 +5,8 @@
 import {makeClaimReadinessMatrix} from './claimReadinessMatrix.js';
 const clean=s=>String(s??'—').replace(/[\r\n|]+/g,' ').replace(/\s+/g,' ').slice(0,220);
 const number=v=>Number.isFinite(v)?String(Math.round(v*1e6)/1e6):'not available';
-const isInverter=r=>r.source_type==='BROWSER_LOCAL_INVERTER_PRODUCTION_CONTEXT';
+const isInverter=r=>r.source_type==='BROWSER_LOCAL_INVERTER_PRODUCTION_CONTEXT'
+ ||r.source_type==='BROWSER_LOCAL_MAPPED_GENERATION_CSV';
 const isGross=r=>r.source_type==='AUSGRID_STYLE_GROSS_METER_CHANNELS_L0_UNVERIFIED';
 const isDirectional=r=>r.source_type==='FLUVIUS_STYLE_DIRECTIONAL_GRID_SOURCE_REPORTED_L0';
 export function makeEvidenceCheckBrief(report){

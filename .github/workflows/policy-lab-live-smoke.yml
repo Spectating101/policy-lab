@@ -50,5 +50,5 @@ jobs:
 
       - name: Test live Policy Lab
         env:
-          POLICY_LAB_URL: https://spectating101.github.io/solarpunk-coin/demo/
+          POLICY_LAB_URL: ${{ github.repository == 'Spectating101/policy-lab' && 'https://spectating101.github.io/policy-lab/demo/' || 'https://spectating101.github.io/solarpunk-coin/demo/' }}
         run: node "$POLICY_LAB_SMOKE_DIR/smoke_live_policy_lab.mjs"

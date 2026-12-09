@@ -1,5 +1,7 @@
 import React from 'react';
 import StudyLedger, { STUDY_DIR } from '../ledger/StudyLedger';
+import FabricatedSiteLedger from '../ledger/FabricatedSiteLedger';
+import { QUESTION_URL } from '../../constants/contracts';
 import CodeBlock from './CodeBlock';
 import '../../styles/ledger.css';
 import '../../styles/pages.css';
@@ -23,8 +25,9 @@ export default function ResearchPage() {
       <header className="pg-head">
         <h1 id="research-title">What the checks catch, measured before we looked.</h1>
         <p>
-          The method, the predictions and the cases were committed before the first run. Every result below is reported as
-          it came out, including the two predictions that failed.
+          Two studies on public meter data: what the checks catch when a real file is altered, and what they miss when the
+          site does not exist. Each protocol was committed before its first run, and every result is reported as it came
+          out, including the predictions that failed.
         </p>
       </header>
 
@@ -47,6 +50,8 @@ export default function ResearchPage() {
         </div>
       </section>
 
+      <FabricatedSiteLedger />
+
       <section className="pg-section" aria-labelledby="further-title">
         <header>
           <h2 id="further-title">Follow-up studies</h2>
@@ -66,8 +71,13 @@ export default function ResearchPage() {
         <div className="pg-body">
           <p>
             The faults were planted into real public meter data; they are not observed fraud. The second record was simulated
-            from the same data. The studies show how the checks behave against specific faults, not how often fraud happens or
-            that any declaration is true.
+            from the same data, and the fake sites were built by simple generators, so a determined forger would pass at least as often. The
+            studies show how the checks behave against specific faults, not how often fraud happens or that any declaration
+            is true.
+          </p>
+          <p>
+            Found a problem, or have meter data you would like checked?{' '}
+            <a className="pg-link" href={QUESTION_URL} target="_blank" rel="noreferrer">Open a question on GitHub</a>.
           </p>
         </div>
       </section>

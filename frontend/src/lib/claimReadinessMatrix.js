@@ -17,6 +17,12 @@ const SPECS=Object.freeze({
     ],
     absent:['INDEPENDENT_GRID_EXPORT','MEASURED_SITE_LOAD']
   },
+  BROWSER_LOCAL_MAPPED_GENERATION_CSV:{
+    metrics:[
+      ['GROSS_PV_SOURCE_ESTIMATE','MAPPED_GENERATION_ESTIMATE_NOT_GRID_EXPORT','Source-labeled gross generation (mapped column)']
+    ],
+    absent:['INDEPENDENT_GRID_EXPORT','MEASURED_SITE_LOAD']
+  },
   AUSGRID_STYLE_GROSS_METER_CHANNELS_L0_UNVERIFIED:{
     metrics:[
       ['GROSS_PV_SOURCE_READING','GROSS_PV_GENERATION_NOT_NET_EXPORT','Source-labeled gross PV generation'],

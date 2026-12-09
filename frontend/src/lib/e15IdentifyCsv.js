@@ -16,7 +16,8 @@ const genericKeys=h=>{
 export const FORMAT_OPTIONS=[
  {value:'csv',label:'Energy interval readings (kWh)'},
  {value:'inverter',label:'Solar inverter output (hourly kW)'},
- {value:'utility',label:'Utility import/export directions (Wh)'}
+ {value:'utility',label:'Utility import/export directions (Wh)'},
+ {value:'mapped',label:'Other generation CSV (pick timestamp & output columns)'}
 ];
 export function identifyEnergyCsv(text){
  try{
