@@ -98,7 +98,7 @@ export default function E7ExternalReview({simplified=false,autoDemo=false,autoPu
   const file=event.target.files?.[0];event.target.value='';
   setReport(null);setError(null);setCsv('');
   if(!file)return;
-  if(file.size>2_000_000){setError('CSV limit is 2 MB. Use the offline Node assessment CLI for larger files.');return;}
+  if(file.size>5_000_000){setError('CSV limit is 5 MB (2 MB for strict preset formats). Use the offline Node assessment CLI for larger files.');return;}
   try{const text=await file.text();setCsv(text);setFilename(file.name);setUploadedAt('LOCAL USER FILE');
    const detection=identifyEnergyCsv(text);
    const cols=detection.columns||[];
@@ -171,7 +171,7 @@ export default function E7ExternalReview({simplified=false,autoDemo=false,autoPu
     <header><span>{simplified?'Step 1 · Load your file':'External evidence assessment · E7'}</span><h2>{simplified?'What data would you like to check?':'Bring evidence, get a decision and its limits'}</h2></header>
     <p>{simplified?'Choose a CSV first. We will suggest its type and show what else is needed. No file is sent to a server.':'Inspect a source-pinned public research example, or analyze an unsigned energy interval CSV locally. This uses the same constraint-core that generates Policy Lab\'s policy decisions and receipts.'}</p>
     {simplified?<div className="e15-file-first">
-      <label htmlFor="e7-file">1 · Choose a CSV to check (up to 2 MB)</label>
+      <label htmlFor="e7-file">1 · Choose a CSV to check (up to 5 MB for mapped CSVs, 2 MB for strict presets)</label>
       <input id="e7-file" type="file" accept=".csv,text/csv" onChange={chooseFile}/>
       {formatHint?<p className={'e15-format-message '+(formatHint.status==='detected'?'detected':'needs-review')} role="status">{formatHint.message}</p>
        :<p className="platform-control-note">We can recognize supported interval, inverter and meter formats from their column names. You will still confirm your system size.</p>}
@@ -226,7 +226,7 @@ export default function E7ExternalReview({simplified=false,autoDemo=false,autoPu
          <input id="e7-mapped-offset" type="text" placeholder="+08:00" value={utcOffset} onChange={e=>{setUtcOffset(e.target.value);setReport(null);}}/>
         </>:null}
        </>:<p className="platform-control-note">Choose a CSV with at least two columns (timestamp and generation/power) to map its columns here.</p>}
-       <p className="platform-control-note">Maps any unambiguous solar generation CSV (15-min, 30-min, or hourly) locally in your browser. Generation alone does not prove grid export, so surplus policies stay blocked while the five claim-readiness checks run on your readings.</p>
+       <p className="platform-control-note">Maps standard single-offset solar generation CSVs (15-min, 30-min, hourly, or daily; up to 40,000 rows / 5 MB) locally in your browser. Files crossing a daylight-saving fall-back clock change must include explicit UTC offsets or be split. Double-check kWh vs. average kW—selecting kW multiplies each interval by its duration. Generation alone does not prove grid export, so surplus policies stay blocked while the five claim-readiness checks run on your readings.</p>
       </>:null}
       {!simplified?<p className="platform-control-note">{csv?filename+' · '+new TextEncoder().encode(csv).length.toLocaleString('en-US')+' bytes · '+uploadedAt:'No local CSV loaded yet.'} Files are read in the browser; this view does not transmit their contents to a model service.</p>:null}
      </div>:<p className="platform-control-note">Source: {CASE_DESCRIPTORS[source].observation} Original author/source-byte rechecks and external Python model re-execution must be run separately via the documented research CLI; the browser replays core object hashes and policy decisions.</p>}

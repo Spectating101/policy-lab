@@ -1,0 +1,2683 @@
+{
+  "schema": "policylab.fabricated_site_learned_detector_hardened.v2",
+  "evaluated_at": "2026-12-09T09:27:31.535492+00:00",
+  "fixes_applied": [
+    "three_way_disjoint_40_20_40_cell_stratified_home_split",
+    "disjoint_calibration_homes_2010_2011_and_2011_2012",
+    "home_and_month_clustered_bootstrap_95_ci",
+    "source_file_excluded_from_peer_comparison_set",
+    "stronger_parametric_forger_G2B_tilt_and_AR1_clouds"
+  ],
+  "split": {
+    "weather_cells_populated": 3,
+    "train_homes_count": 120,
+    "cal_homes_count": 60,
+    "test_homes_count": 118,
+    "calibration_2010_period": "2010-07 to 2011-06 (disjoint cal_homes only)",
+    "calibration_2011_period": "2011-07 to 2012-06 (disjoint cal_homes only)",
+    "train_period": "2011-07 to 2012-06 (train_homes only)",
+    "test_period": "2012-07 to 2013-06 (test_homes only, zero home overlap with train or cal)",
+    "cal2010_honest": 720,
+    "cal2011_honest": 720,
+    "train_honest": 1440,
+    "train_fakes_base_G1_G5": 1800,
+    "test_honest": 1416,
+    "test_fakes_base_G1_G5": 1800,
+    "test_fakes_G2B": 360,
+    "bootstrap_resamples": 1000
+  },
+  "g2b_rule_screen": {
+    "generator": "G2B_TILT_CORRELATED",
+    "description": "Parametric public-sunshine forger with rooftop azimuth/tilt skew (+/-1.4h, tilt exponent 0.85-1.25), AR(1) temporally correlated cloud dips (phi 0.72-0.92), and inverter clipping. Uses zero real home files.",
+    "n": 720,
+    "F1P_STRICT": {
+      "passed": 720,
+      "pass_rate": 1,
+      "pass_rate_wilson95": [
+        0.994693,
+        1
+      ]
+    },
+    "F1P": {
+      "passed": 720,
+      "pass_rate": 1,
+      "pass_rate_wilson95": [
+        0.994693,
+        1
+      ]
+    },
+    "strict_hold_reasons": {}
+  },
+  "feature_sets": {
+    "single_site_irradiance": [
+      "weather_ratio",
+      "day_corr_irr",
+      "clear_sky_corr",
+      "clear_sky_rmse",
+      "ramp_std",
+      "ramp_p95",
+      "hf_resid_ratio",
+      "lag1_resid_autocorr",
+      "night_kwh_per_kw",
+      "diurnal_skew",
+      "clip_frac",
+      "daily_cv",
+      "peak_to_mean"
+    ],
+    "full_with_peers": [
+      "weather_ratio",
+      "day_corr_irr",
+      "clear_sky_corr",
+      "clear_sky_rmse",
+      "ramp_std",
+      "ramp_p95",
+      "hf_resid_ratio",
+      "lag1_resid_autocorr",
+      "night_kwh_per_kw",
+      "diurnal_skew",
+      "clip_frac",
+      "daily_cv",
+      "peak_to_mean",
+      "peer_ratio",
+      "weather_coherence",
+      "day_corr_peer",
+      "max_peer_corr",
+      "second_peer_corr"
+    ]
+  },
+  "results": {
+    "source_excluded_primary": {
+      "single_site_irradiance": {
+        "unsupervised_isolation_forest": {
+          "calibration_operating_points": {
+            "cal2010_disjoint_target_2p2_realized_test_fpr": 0.0523,
+            "cal2010_disjoint_target_2p2_realized_test_fpr_ci95": [
+              0.0303,
+              0.077
+            ],
+            "cal2010_disjoint_target_5p0_realized_test_fpr": 0.0819,
+            "cal2011_disjoint_target_2p2_realized_test_fpr": 0.0579,
+            "cal2011_disjoint_target_2p2_realized_test_fpr_ci95": [
+              0.0353,
+              0.0841
+            ]
+          },
+          "G1_CLEAR_SKY": {
+            "n_fakes": 360,
+            "roc_auc": 0.9796,
+            "pr_auc": 0.8058,
+            "fake_pass_at_cal_2p2_fpr": 0.0,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.0,
+              0.0
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.0,
+            "fake_pass_at_cal_5p0_fpr": 0.0,
+            "fake_pass_at_oracle_2p2_fpr": 0.2083,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.0,
+              1.0
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.0
+          },
+          "G2_SUNSHINE_SCALED": {
+            "n_fakes": 360,
+            "roc_auc": 0.9424,
+            "pr_auc": 0.6212,
+            "fake_pass_at_cal_2p2_fpr": 1.0,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.3528,
+            "fake_pass_at_cal_5p0_fpr": 0.0,
+            "fake_pass_at_oracle_2p2_fpr": 1.0,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 1.0
+          },
+          "G2B_TILT_CORRELATED": {
+            "n_fakes": 360,
+            "roc_auc": 0.8672,
+            "pr_auc": 0.465,
+            "fake_pass_at_cal_2p2_fpr": 1.0,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.9917,
+            "fake_pass_at_cal_5p0_fpr": 0.6944,
+            "fake_pass_at_oracle_2p2_fpr": 1.0,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 1.0
+          },
+          "G3_NEIGHBOUR_TEMPLATE": {
+            "n_fakes": 360,
+            "roc_auc": 0.4973,
+            "pr_auc": 0.1991,
+            "fake_pass_at_cal_2p2_fpr": 0.9556,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.9194,
+              0.9861
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.9528,
+            "fake_pass_at_cal_5p0_fpr": 0.9306,
+            "fake_pass_at_oracle_2p2_fpr": 0.9833,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.9528,
+              0.9972
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.9611
+          },
+          "G4_NEIGHBOUR_BLEND": {
+            "n_fakes": 360,
+            "roc_auc": 0.5638,
+            "pr_auc": 0.2135,
+            "fake_pass_at_cal_2p2_fpr": 0.9889,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.975,
+              1.0
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.9806,
+            "fake_pass_at_cal_5p0_fpr": 0.9556,
+            "fake_pass_at_oracle_2p2_fpr": 1.0,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.9944,
+              1.0
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.9917
+          },
+          "G5_HISTORICAL_REPLAY": {
+            "n_fakes": 360,
+            "roc_auc": 0.6552,
+            "pr_auc": 0.2966,
+            "fake_pass_at_cal_2p2_fpr": 0.9778,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.9583,
+              0.9944
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.9528,
+            "fake_pass_at_cal_5p0_fpr": 0.8083,
+            "fake_pass_at_oracle_2p2_fpr": 1.0,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.9833,
+              1.0
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.9889
+          },
+          "POOLED_G2_G5": {
+            "n_fakes": 1440,
+            "roc_auc": 0.6647,
+            "pr_auc": 0.6376,
+            "fake_pass_at_cal_2p2_fpr": 0.9806,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.9708,
+              0.9903
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.8097,
+            "fake_pass_at_cal_5p0_fpr": 0.6736,
+            "fake_pass_at_oracle_2p2_fpr": 0.9958,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.9861,
+              0.9986
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.9854
+          }
+        },
+        "supervised_hgb": {
+          "calibration_operating_points": {
+            "cal2010_disjoint_target_2p2_realized_test_fpr": 0.0855,
+            "cal2010_disjoint_target_2p2_realized_test_fpr_ci95": [
+              0.0678,
+              0.1038
+            ],
+            "cal2010_disjoint_target_5p0_realized_test_fpr": 0.149,
+            "cal2011_disjoint_target_2p2_realized_test_fpr": 0.0883,
+            "cal2011_disjoint_target_2p2_realized_test_fpr_ci95": [
+              0.0713,
+              0.1066
+            ]
+          },
+          "G1_CLEAR_SKY": {
+            "n_fakes": 360,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "fake_pass_at_cal_2p2_fpr": 0.0,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.0,
+              0.0
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.0,
+            "fake_pass_at_cal_5p0_fpr": 0.0,
+            "fake_pass_at_oracle_2p2_fpr": 0.0,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.0,
+              0.0
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.0
+          },
+          "G2_SUNSHINE_SCALED": {
+            "n_fakes": 360,
+            "roc_auc": 1.0,
+            "pr_auc": 0.9999,
+            "fake_pass_at_cal_2p2_fpr": 0.0,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.0,
+              0.0
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.0,
+            "fake_pass_at_cal_5p0_fpr": 0.0,
+            "fake_pass_at_oracle_2p2_fpr": 0.0,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.0,
+              0.0
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.0
+          },
+          "G2B_TILT_CORRELATED": {
+            "n_fakes": 360,
+            "roc_auc": 0.9183,
+            "pr_auc": 0.8169,
+            "fake_pass_at_cal_2p2_fpr": 0.2417,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.1694,
+              0.3194
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.2361,
+            "fake_pass_at_cal_5p0_fpr": 0.1833,
+            "fake_pass_at_oracle_2p2_fpr": 0.4111,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.3111,
+              0.5001
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.2917
+          },
+          "G3_NEIGHBOUR_TEMPLATE": {
+            "n_fakes": 360,
+            "roc_auc": 0.5863,
+            "pr_auc": 0.2551,
+            "fake_pass_at_cal_2p2_fpr": 0.85,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.7527,
+              0.9306
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.8472,
+            "fake_pass_at_cal_5p0_fpr": 0.7861,
+            "fake_pass_at_oracle_2p2_fpr": 0.95,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.9083,
+              0.9806
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.9222
+          },
+          "G4_NEIGHBOUR_BLEND": {
+            "n_fakes": 360,
+            "roc_auc": 0.8227,
+            "pr_auc": 0.5845,
+            "fake_pass_at_cal_2p2_fpr": 0.5111,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.4167,
+              0.6139
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.5056,
+            "fake_pass_at_cal_5p0_fpr": 0.3556,
+            "fake_pass_at_oracle_2p2_fpr": 0.7361,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.6222,
+              0.8194
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.625
+          },
+          "G5_HISTORICAL_REPLAY": {
+            "n_fakes": 360,
+            "roc_auc": 0.8099,
+            "pr_auc": 0.5691,
+            "fake_pass_at_cal_2p2_fpr": 0.55,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.3638,
+              0.7223
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.5278,
+            "fake_pass_at_cal_5p0_fpr": 0.3972,
+            "fake_pass_at_oracle_2p2_fpr": 0.7361,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.5499,
+              0.8972
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.6333
+          },
+          "POOLED_G2_G5": {
+            "n_fakes": 1440,
+            "roc_auc": 0.8047,
+            "pr_auc": 0.8393,
+            "fake_pass_at_cal_2p2_fpr": 0.4778,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.416,
+              0.5354
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.4701,
+            "fake_pass_at_cal_5p0_fpr": 0.3847,
+            "fake_pass_at_oracle_2p2_fpr": 0.6056,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.5541,
+              0.6465
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.5451
+          }
+        },
+        "supervised_rf": {
+          "calibration_operating_points": {
+            "cal2010_disjoint_target_2p2_realized_test_fpr": 0.0466,
+            "cal2010_disjoint_target_2p2_realized_test_fpr_ci95": [
+              0.0346,
+              0.0579
+            ],
+            "cal2010_disjoint_target_5p0_realized_test_fpr": 0.1073,
+            "cal2011_disjoint_target_2p2_realized_test_fpr": 0.0621,
+            "cal2011_disjoint_target_2p2_realized_test_fpr_ci95": [
+              0.048,
+              0.0777
+            ]
+          },
+          "G1_CLEAR_SKY": {
+            "n_fakes": 360,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "fake_pass_at_cal_2p2_fpr": 0.0,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.0,
+              0.0
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.0,
+            "fake_pass_at_cal_5p0_fpr": 0.0,
+            "fake_pass_at_oracle_2p2_fpr": 0.0,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.0,
+              0.0
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.0
+          },
+          "G2_SUNSHINE_SCALED": {
+            "n_fakes": 360,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "fake_pass_at_cal_2p2_fpr": 0.0,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.0,
+              0.0
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.0,
+            "fake_pass_at_cal_5p0_fpr": 0.0,
+            "fake_pass_at_oracle_2p2_fpr": 0.0,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.0,
+              0.0
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.0
+          },
+          "G2B_TILT_CORRELATED": {
+            "n_fakes": 360,
+            "roc_auc": 0.9486,
+            "pr_auc": 0.8249,
+            "fake_pass_at_cal_2p2_fpr": 0.3444,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.2139,
+              0.4778
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.2667,
+            "fake_pass_at_cal_5p0_fpr": 0.1333,
+            "fake_pass_at_oracle_2p2_fpr": 0.5389,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.3444,
+              0.6722
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.325
+          },
+          "G3_NEIGHBOUR_TEMPLATE": {
+            "n_fakes": 360,
+            "roc_auc": 0.58,
+            "pr_auc": 0.2529,
+            "fake_pass_at_cal_2p2_fpr": 0.9306,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.8806,
+              0.9722
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.8861,
+            "fake_pass_at_cal_5p0_fpr": 0.8306,
+            "fake_pass_at_oracle_2p2_fpr": 0.9694,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.9333,
+              0.9917
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.9167
+          },
+          "G4_NEIGHBOUR_BLEND": {
+            "n_fakes": 360,
+            "roc_auc": 0.824,
+            "pr_auc": 0.5808,
+            "fake_pass_at_cal_2p2_fpr": 0.6556,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.5528,
+              0.7583
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.5861,
+            "fake_pass_at_cal_5p0_fpr": 0.4639,
+            "fake_pass_at_oracle_2p2_fpr": 0.7972,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.6583,
+              0.8833
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.6472
+          },
+          "G5_HISTORICAL_REPLAY": {
+            "n_fakes": 360,
+            "roc_auc": 0.8013,
+            "pr_auc": 0.5571,
+            "fake_pass_at_cal_2p2_fpr": 0.6556,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.4778,
+              0.8139
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.6111,
+            "fake_pass_at_cal_5p0_fpr": 0.5222,
+            "fake_pass_at_oracle_2p2_fpr": 0.7722,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.5889,
+              0.8972
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.6417
+          },
+          "POOLED_G2_G5": {
+            "n_fakes": 1440,
+            "roc_auc": 0.8013,
+            "pr_auc": 0.8369,
+            "fake_pass_at_cal_2p2_fpr": 0.5604,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.5097,
+              0.6132
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.5208,
+            "fake_pass_at_cal_5p0_fpr": 0.4542,
+            "fake_pass_at_oracle_2p2_fpr": 0.6347,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.5618,
+              0.6722
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.5514
+          }
+        },
+        "rf_top_features": [
+          {
+            "feature": "ramp_p95",
+            "importance": 0.122
+          },
+          {
+            "feature": "day_corr_irr",
+            "importance": 0.1141
+          },
+          {
+            "feature": "ramp_std",
+            "importance": 0.1135
+          },
+          {
+            "feature": "clear_sky_corr",
+            "importance": 0.0957
+          },
+          {
+            "feature": "peak_to_mean",
+            "importance": 0.0881
+          },
+          {
+            "feature": "clear_sky_rmse",
+            "importance": 0.0769
+          },
+          {
+            "feature": "hf_resid_ratio",
+            "importance": 0.0672
+          },
+          {
+            "feature": "lag1_resid_autocorr",
+            "importance": 0.0653
+          }
+        ],
+        "supervised_mlp": {
+          "calibration_operating_points": {
+            "cal2010_disjoint_target_2p2_realized_test_fpr": 0.06,
+            "cal2010_disjoint_target_2p2_realized_test_fpr_ci95": [
+              0.0459,
+              0.0777
+            ],
+            "cal2010_disjoint_target_5p0_realized_test_fpr": 0.1236,
+            "cal2011_disjoint_target_2p2_realized_test_fpr": 0.0876,
+            "cal2011_disjoint_target_2p2_realized_test_fpr_ci95": [
+              0.0671,
+              0.1102
+            ]
+          },
+          "G1_CLEAR_SKY": {
+            "n_fakes": 360,
+            "roc_auc": 0.9979,
+            "pr_auc": 0.9613,
+            "fake_pass_at_cal_2p2_fpr": 0.0,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.0,
+              0.0
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.0,
+            "fake_pass_at_cal_5p0_fpr": 0.0,
+            "fake_pass_at_oracle_2p2_fpr": 0.0,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.0,
+              0.0
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.0
+          },
+          "G2_SUNSHINE_SCALED": {
+            "n_fakes": 360,
+            "roc_auc": 0.9972,
+            "pr_auc": 0.9559,
+            "fake_pass_at_cal_2p2_fpr": 0.0,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.0,
+              0.0
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.0,
+            "fake_pass_at_cal_5p0_fpr": 0.0,
+            "fake_pass_at_oracle_2p2_fpr": 0.0,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.0,
+              0.0
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.0
+          },
+          "G2B_TILT_CORRELATED": {
+            "n_fakes": 360,
+            "roc_auc": 0.9606,
+            "pr_auc": 0.8622,
+            "fake_pass_at_cal_2p2_fpr": 0.1361,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.0722,
+              0.1972
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.1111,
+            "fake_pass_at_cal_5p0_fpr": 0.0778,
+            "fake_pass_at_oracle_2p2_fpr": 0.2417,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.1444,
+              0.3667
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.1556
+          },
+          "G3_NEIGHBOUR_TEMPLATE": {
+            "n_fakes": 360,
+            "roc_auc": 0.5935,
+            "pr_auc": 0.2588,
+            "fake_pass_at_cal_2p2_fpr": 0.8917,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.8556,
+              0.9278
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.8417,
+            "fake_pass_at_cal_5p0_fpr": 0.8167,
+            "fake_pass_at_oracle_2p2_fpr": 0.9611,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.9278,
+              0.9889
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.9083
+          },
+          "G4_NEIGHBOUR_BLEND": {
+            "n_fakes": 360,
+            "roc_auc": 0.832,
+            "pr_auc": 0.5561,
+            "fake_pass_at_cal_2p2_fpr": 0.5694,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.4833,
+              0.6611
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.4972,
+            "fake_pass_at_cal_5p0_fpr": 0.4139,
+            "fake_pass_at_oracle_2p2_fpr": 0.7528,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.636,
+              0.8806
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.6139
+          },
+          "G5_HISTORICAL_REPLAY": {
+            "n_fakes": 360,
+            "roc_auc": 0.8586,
+            "pr_auc": 0.6213,
+            "fake_pass_at_cal_2p2_fpr": 0.5389,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.3444,
+              0.7333
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.45,
+            "fake_pass_at_cal_5p0_fpr": 0.3694,
+            "fake_pass_at_oracle_2p2_fpr": 0.65,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.4665,
+              0.8472
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.5639
+          },
+          "POOLED_G2_G5": {
+            "n_fakes": 1440,
+            "roc_auc": 0.8203,
+            "pr_auc": 0.84,
+            "fake_pass_at_cal_2p2_fpr": 0.5,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.4382,
+              0.5618
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.4472,
+            "fake_pass_at_cal_5p0_fpr": 0.4,
+            "fake_pass_at_oracle_2p2_fpr": 0.591,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.525,
+              0.6646
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.5215
+          }
+        },
+        "supervised_hgb_with_g2b_known": {
+          "calibration_operating_points": {
+            "cal2010_disjoint_target_2p2_realized_test_fpr": 0.0657,
+            "cal2010_disjoint_target_2p2_realized_test_fpr_ci95": [
+              0.0487,
+              0.0841
+            ],
+            "cal2010_disjoint_target_5p0_realized_test_fpr": 0.1264,
+            "cal2011_disjoint_target_2p2_realized_test_fpr": 0.0734,
+            "cal2011_disjoint_target_2p2_realized_test_fpr_ci95": [
+              0.0565,
+              0.0925
+            ]
+          },
+          "G1_CLEAR_SKY": {
+            "n_fakes": 360,
+            "roc_auc": 0.9999,
+            "pr_auc": 0.9997,
+            "fake_pass_at_cal_2p2_fpr": 0.0,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.0,
+              0.0
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.0,
+            "fake_pass_at_cal_5p0_fpr": 0.0,
+            "fake_pass_at_oracle_2p2_fpr": 0.0,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.0,
+              0.0
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.0
+          },
+          "G2_SUNSHINE_SCALED": {
+            "n_fakes": 360,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "fake_pass_at_cal_2p2_fpr": 0.0,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.0,
+              0.0
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.0,
+            "fake_pass_at_cal_5p0_fpr": 0.0,
+            "fake_pass_at_oracle_2p2_fpr": 0.0,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.0,
+              0.0
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.0
+          },
+          "G2B_TILT_CORRELATED": {
+            "n_fakes": 360,
+            "roc_auc": 0.9961,
+            "pr_auc": 0.9863,
+            "fake_pass_at_cal_2p2_fpr": 0.0167,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.0,
+              0.0472
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.0167,
+            "fake_pass_at_cal_5p0_fpr": 0.0083,
+            "fake_pass_at_oracle_2p2_fpr": 0.0278,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.0027,
+              0.0611
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.0194
+          },
+          "G3_NEIGHBOUR_TEMPLATE": {
+            "n_fakes": 360,
+            "roc_auc": 0.5706,
+            "pr_auc": 0.2459,
+            "fake_pass_at_cal_2p2_fpr": 0.8972,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.836,
+              0.9556
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.8917,
+            "fake_pass_at_cal_5p0_fpr": 0.8083,
+            "fake_pass_at_oracle_2p2_fpr": 0.9639,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.9306,
+              0.9833
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.9194
+          },
+          "G4_NEIGHBOUR_BLEND": {
+            "n_fakes": 360,
+            "roc_auc": 0.8186,
+            "pr_auc": 0.5839,
+            "fake_pass_at_cal_2p2_fpr": 0.5556,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.45,
+              0.6583
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.5306,
+            "fake_pass_at_cal_5p0_fpr": 0.4194,
+            "fake_pass_at_oracle_2p2_fpr": 0.7639,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.661,
+              0.8278
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.6083
+          },
+          "G5_HISTORICAL_REPLAY": {
+            "n_fakes": 360,
+            "roc_auc": 0.8135,
+            "pr_auc": 0.5717,
+            "fake_pass_at_cal_2p2_fpr": 0.5694,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.3861,
+              0.7306
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.5444,
+            "fake_pass_at_cal_5p0_fpr": 0.4444,
+            "fake_pass_at_oracle_2p2_fpr": 0.7667,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.5777,
+              0.9056
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.6306
+          },
+          "POOLED_G2_G5": {
+            "n_fakes": 1440,
+            "roc_auc": 0.8007,
+            "pr_auc": 0.8378,
+            "fake_pass_at_cal_2p2_fpr": 0.5056,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.4535,
+              0.5556
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.4917,
+            "fake_pass_at_cal_5p0_fpr": 0.4181,
+            "fake_pass_at_oracle_2p2_fpr": 0.6236,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.5694,
+              0.6597
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.5396
+          }
+        },
+        "leave_one_generator_out_hgb": {
+          "G1_CLEAR_SKY": {
+            "n_fakes": 360,
+            "roc_auc": 0.0951,
+            "pr_auc": 0.1186,
+            "fake_pass_at_cal_2p2_fpr": 1.0,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 1.0,
+            "fake_pass_at_cal_5p0_fpr": 1.0,
+            "fake_pass_at_oracle_2p2_fpr": 1.0,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 1.0,
+            "cal2010_disjoint_realized_test_fpr": 0.0643,
+            "cal2011_disjoint_realized_test_fpr": 0.0763
+          },
+          "G2_SUNSHINE_SCALED": {
+            "n_fakes": 360,
+            "roc_auc": 0.9768,
+            "pr_auc": 0.9319,
+            "fake_pass_at_cal_2p2_fpr": 0.0917,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.0,
+              0.2583
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.0833,
+            "fake_pass_at_cal_5p0_fpr": 0.0583,
+            "fake_pass_at_oracle_2p2_fpr": 0.1944,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.0,
+              0.4167
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.15,
+            "cal2010_disjoint_realized_test_fpr": 0.0918,
+            "cal2011_disjoint_realized_test_fpr": 0.1123
+          },
+          "G3_NEIGHBOUR_TEMPLATE": {
+            "n_fakes": 360,
+            "roc_auc": 0.5444,
+            "pr_auc": 0.2283,
+            "fake_pass_at_cal_2p2_fpr": 0.9083,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.8222,
+              0.9694
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.8917,
+            "fake_pass_at_cal_5p0_fpr": 0.8611,
+            "fake_pass_at_oracle_2p2_fpr": 0.9722,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.9222,
+              0.9972
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.9278,
+            "cal2010_disjoint_realized_test_fpr": 0.0727,
+            "cal2011_disjoint_realized_test_fpr": 0.084
+          },
+          "G4_NEIGHBOUR_BLEND": {
+            "n_fakes": 360,
+            "roc_auc": 0.5449,
+            "pr_auc": 0.2358,
+            "fake_pass_at_cal_2p2_fpr": 0.9278,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.8833,
+              0.9667
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.9,
+            "fake_pass_at_cal_5p0_fpr": 0.8722,
+            "fake_pass_at_oracle_2p2_fpr": 0.9694,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.9416,
+              0.9917
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.9083,
+            "cal2010_disjoint_realized_test_fpr": 0.0374,
+            "cal2011_disjoint_realized_test_fpr": 0.065
+          },
+          "G5_HISTORICAL_REPLAY": {
+            "n_fakes": 360,
+            "roc_auc": 0.4194,
+            "pr_auc": 0.1738,
+            "fake_pass_at_cal_2p2_fpr": 0.9472,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.8861,
+              0.9944
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.9472,
+            "fake_pass_at_cal_5p0_fpr": 0.9028,
+            "fake_pass_at_oracle_2p2_fpr": 0.9861,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.9444,
+              1.0
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.9556,
+            "cal2010_disjoint_realized_test_fpr": 0.0791,
+            "cal2011_disjoint_realized_test_fpr": 0.0727
+          },
+          "G2B_TILT_CORRELATED": {
+            "n_fakes": 360,
+            "roc_auc": 0.9183,
+            "pr_auc": 0.8169,
+            "fake_pass_at_cal_2p2_fpr": 0.2417,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.1694,
+              0.3194
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.2361,
+            "fake_pass_at_cal_5p0_fpr": 0.1833,
+            "fake_pass_at_oracle_2p2_fpr": 0.4111,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.3111,
+              0.5001
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.2917,
+            "cal2010_disjoint_realized_test_fpr": 0.0855,
+            "cal2011_disjoint_realized_test_fpr": 0.0883
+          }
+        }
+      },
+      "full_with_peers": {
+        "unsupervised_isolation_forest": {
+          "calibration_operating_points": {
+            "cal2010_disjoint_target_2p2_realized_test_fpr": 0.0516,
+            "cal2010_disjoint_target_2p2_realized_test_fpr_ci95": [
+              0.029,
+              0.077
+            ],
+            "cal2010_disjoint_target_5p0_realized_test_fpr": 0.0713,
+            "cal2011_disjoint_target_2p2_realized_test_fpr": 0.0607,
+            "cal2011_disjoint_target_2p2_realized_test_fpr_ci95": [
+              0.0381,
+              0.0883
+            ]
+          },
+          "G1_CLEAR_SKY": {
+            "n_fakes": 360,
+            "roc_auc": 0.9778,
+            "pr_auc": 0.7961,
+            "fake_pass_at_cal_2p2_fpr": 0.0,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.0,
+              0.0
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.0,
+            "fake_pass_at_cal_5p0_fpr": 0.0,
+            "fake_pass_at_oracle_2p2_fpr": 0.3056,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.0,
+              1.0
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.0
+          },
+          "G2_SUNSHINE_SCALED": {
+            "n_fakes": 360,
+            "roc_auc": 0.9254,
+            "pr_auc": 0.5696,
+            "fake_pass_at_cal_2p2_fpr": 0.9722,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.9167,
+              1.0
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.7694,
+            "fake_pass_at_cal_5p0_fpr": 0.5167,
+            "fake_pass_at_oracle_2p2_fpr": 1.0,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 1.0
+          },
+          "G2B_TILT_CORRELATED": {
+            "n_fakes": 360,
+            "roc_auc": 0.9102,
+            "pr_auc": 0.5341,
+            "fake_pass_at_cal_2p2_fpr": 0.9972,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.9917,
+              1.0
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.9056,
+            "fake_pass_at_cal_5p0_fpr": 0.725,
+            "fake_pass_at_oracle_2p2_fpr": 1.0,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 1.0
+          },
+          "G3_NEIGHBOUR_TEMPLATE": {
+            "n_fakes": 360,
+            "roc_auc": 0.5195,
+            "pr_auc": 0.2087,
+            "fake_pass_at_cal_2p2_fpr": 0.9556,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.9194,
+              0.9861
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.9528,
+            "fake_pass_at_cal_5p0_fpr": 0.9528,
+            "fake_pass_at_oracle_2p2_fpr": 0.9833,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.9556,
+              0.9972
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.9556
+          },
+          "G4_NEIGHBOUR_BLEND": {
+            "n_fakes": 360,
+            "roc_auc": 0.5487,
+            "pr_auc": 0.204,
+            "fake_pass_at_cal_2p2_fpr": 0.9972,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.9917,
+              1.0
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.9833,
+            "fake_pass_at_cal_5p0_fpr": 0.9667,
+            "fake_pass_at_oracle_2p2_fpr": 1.0,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.9972
+          },
+          "G5_HISTORICAL_REPLAY": {
+            "n_fakes": 360,
+            "roc_auc": 0.9157,
+            "pr_auc": 0.5637,
+            "fake_pass_at_cal_2p2_fpr": 0.8556,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.7333,
+              0.9528
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.5833,
+            "fake_pass_at_cal_5p0_fpr": 0.3722,
+            "fake_pass_at_oracle_2p2_fpr": 1.0,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.9667,
+              1.0
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.8889
+          },
+          "POOLED_G2_G5": {
+            "n_fakes": 1440,
+            "roc_auc": 0.7273,
+            "pr_auc": 0.6824,
+            "fake_pass_at_cal_2p2_fpr": 0.9451,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.9104,
+              0.9764
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.8222,
+            "fake_pass_at_cal_5p0_fpr": 0.7021,
+            "fake_pass_at_oracle_2p2_fpr": 0.9958,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.9798,
+              0.9993
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.9604
+          }
+        },
+        "supervised_hgb": {
+          "calibration_operating_points": {
+            "cal2010_disjoint_target_2p2_realized_test_fpr": 0.048,
+            "cal2010_disjoint_target_2p2_realized_test_fpr_ci95": [
+              0.0282,
+              0.0727
+            ],
+            "cal2010_disjoint_target_5p0_realized_test_fpr": 0.084,
+            "cal2011_disjoint_target_2p2_realized_test_fpr": 0.0593,
+            "cal2011_disjoint_target_2p2_realized_test_fpr_ci95": [
+              0.0367,
+              0.0841
+            ]
+          },
+          "G1_CLEAR_SKY": {
+            "n_fakes": 360,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "fake_pass_at_cal_2p2_fpr": 0.0,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.0,
+              0.0
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.0,
+            "fake_pass_at_cal_5p0_fpr": 0.0,
+            "fake_pass_at_oracle_2p2_fpr": 0.0,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.0,
+              0.0
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.0
+          },
+          "G2_SUNSHINE_SCALED": {
+            "n_fakes": 360,
+            "roc_auc": 1.0,
+            "pr_auc": 0.9999,
+            "fake_pass_at_cal_2p2_fpr": 0.0,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.0,
+              0.0
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.0,
+            "fake_pass_at_cal_5p0_fpr": 0.0,
+            "fake_pass_at_oracle_2p2_fpr": 0.0,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.0,
+              0.0
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.0
+          },
+          "G2B_TILT_CORRELATED": {
+            "n_fakes": 360,
+            "roc_auc": 0.9983,
+            "pr_auc": 0.9919,
+            "fake_pass_at_cal_2p2_fpr": 0.0,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.0,
+              0.0
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.0,
+            "fake_pass_at_cal_5p0_fpr": 0.0,
+            "fake_pass_at_oracle_2p2_fpr": 0.0167,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.0,
+              0.0389
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.0
+          },
+          "G3_NEIGHBOUR_TEMPLATE": {
+            "n_fakes": 360,
+            "roc_auc": 0.6552,
+            "pr_auc": 0.3553,
+            "fake_pass_at_cal_2p2_fpr": 0.8111,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.7694,
+              0.8445
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.7806,
+            "fake_pass_at_cal_5p0_fpr": 0.7083,
+            "fake_pass_at_oracle_2p2_fpr": 0.9333,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.8361,
+              0.9667
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.7972
+          },
+          "G4_NEIGHBOUR_BLEND": {
+            "n_fakes": 360,
+            "roc_auc": 0.9279,
+            "pr_auc": 0.801,
+            "fake_pass_at_cal_2p2_fpr": 0.3167,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.2444,
+              0.3833
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.2667,
+            "fake_pass_at_cal_5p0_fpr": 0.2083,
+            "fake_pass_at_oracle_2p2_fpr": 0.5083,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.3194,
+              0.5944
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.3083
+          },
+          "G5_HISTORICAL_REPLAY": {
+            "n_fakes": 360,
+            "roc_auc": 0.991,
+            "pr_auc": 0.9758,
+            "fake_pass_at_cal_2p2_fpr": 0.0306,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.0083,
+              0.0583
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.0278,
+            "fake_pass_at_cal_5p0_fpr": 0.0167,
+            "fake_pass_at_oracle_2p2_fpr": 0.0583,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.0194,
+              0.1056
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.0306
+          },
+          "POOLED_G2_G5": {
+            "n_fakes": 1440,
+            "roc_auc": 0.8935,
+            "pr_auc": 0.9221,
+            "fake_pass_at_cal_2p2_fpr": 0.2896,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.2674,
+              0.3132
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.2687,
+            "fake_pass_at_cal_5p0_fpr": 0.2333,
+            "fake_pass_at_oracle_2p2_fpr": 0.375,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.3035,
+              0.4028
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.284
+          }
+        },
+        "supervised_rf": {
+          "calibration_operating_points": {
+            "cal2010_disjoint_target_2p2_realized_test_fpr": 0.0544,
+            "cal2010_disjoint_target_2p2_realized_test_fpr_ci95": [
+              0.0325,
+              0.0834
+            ],
+            "cal2010_disjoint_target_5p0_realized_test_fpr": 0.0847,
+            "cal2011_disjoint_target_2p2_realized_test_fpr": 0.041,
+            "cal2011_disjoint_target_2p2_realized_test_fpr_ci95": [
+              0.024,
+              0.0621
+            ]
+          },
+          "G1_CLEAR_SKY": {
+            "n_fakes": 360,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "fake_pass_at_cal_2p2_fpr": 0.0,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.0,
+              0.0
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.0,
+            "fake_pass_at_cal_5p0_fpr": 0.0,
+            "fake_pass_at_oracle_2p2_fpr": 0.0,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.0,
+              0.0
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.0
+          },
+          "G2_SUNSHINE_SCALED": {
+            "n_fakes": 360,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "fake_pass_at_cal_2p2_fpr": 0.0,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.0,
+              0.0
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.0,
+            "fake_pass_at_cal_5p0_fpr": 0.0,
+            "fake_pass_at_oracle_2p2_fpr": 0.0,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.0,
+              0.0
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.0
+          },
+          "G2B_TILT_CORRELATED": {
+            "n_fakes": 360,
+            "roc_auc": 0.9967,
+            "pr_auc": 0.9819,
+            "fake_pass_at_cal_2p2_fpr": 0.0,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.0,
+              0.0
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.0,
+            "fake_pass_at_cal_5p0_fpr": 0.0,
+            "fake_pass_at_oracle_2p2_fpr": 0.0,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.0,
+              0.0167
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.0
+          },
+          "G3_NEIGHBOUR_TEMPLATE": {
+            "n_fakes": 360,
+            "roc_auc": 0.6322,
+            "pr_auc": 0.342,
+            "fake_pass_at_cal_2p2_fpr": 0.8222,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.775,
+              0.8667
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.8583,
+            "fake_pass_at_cal_5p0_fpr": 0.7333,
+            "fake_pass_at_oracle_2p2_fpr": 0.9139,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.8417,
+              0.9639
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.8306
+          },
+          "G4_NEIGHBOUR_BLEND": {
+            "n_fakes": 360,
+            "roc_auc": 0.9349,
+            "pr_auc": 0.8219,
+            "fake_pass_at_cal_2p2_fpr": 0.275,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.1888,
+              0.3584
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.3,
+            "fake_pass_at_cal_5p0_fpr": 0.1833,
+            "fake_pass_at_oracle_2p2_fpr": 0.4194,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.275,
+              0.5917
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.2778
+          },
+          "G5_HISTORICAL_REPLAY": {
+            "n_fakes": 360,
+            "roc_auc": 0.9959,
+            "pr_auc": 0.9884,
+            "fake_pass_at_cal_2p2_fpr": 0.0111,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.0,
+              0.025
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.0194,
+            "fake_pass_at_cal_5p0_fpr": 0.0083,
+            "fake_pass_at_oracle_2p2_fpr": 0.025,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.0111,
+              0.0528
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.0139
+          },
+          "POOLED_G2_G5": {
+            "n_fakes": 1440,
+            "roc_auc": 0.8908,
+            "pr_auc": 0.9216,
+            "fake_pass_at_cal_2p2_fpr": 0.2771,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.2493,
+              0.3021
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.2944,
+            "fake_pass_at_cal_5p0_fpr": 0.2313,
+            "fake_pass_at_oracle_2p2_fpr": 0.3396,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.2889,
+              0.3993
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.2806
+          }
+        },
+        "rf_top_features": [
+          {
+            "feature": "second_peer_corr",
+            "importance": 0.1387
+          },
+          {
+            "feature": "max_peer_corr",
+            "importance": 0.1349
+          },
+          {
+            "feature": "weather_coherence",
+            "importance": 0.0981
+          },
+          {
+            "feature": "ramp_std",
+            "importance": 0.0824
+          },
+          {
+            "feature": "ramp_p95",
+            "importance": 0.0779
+          },
+          {
+            "feature": "clear_sky_corr",
+            "importance": 0.0547
+          },
+          {
+            "feature": "day_corr_peer",
+            "importance": 0.0539
+          },
+          {
+            "feature": "clear_sky_rmse",
+            "importance": 0.0444
+          }
+        ],
+        "supervised_mlp": {
+          "calibration_operating_points": {
+            "cal2010_disjoint_target_2p2_realized_test_fpr": 0.0445,
+            "cal2010_disjoint_target_2p2_realized_test_fpr_ci95": [
+              0.024,
+              0.0706
+            ],
+            "cal2010_disjoint_target_5p0_realized_test_fpr": 0.1038,
+            "cal2011_disjoint_target_2p2_realized_test_fpr": 0.0706,
+            "cal2011_disjoint_target_2p2_realized_test_fpr_ci95": [
+              0.0452,
+              0.1003
+            ]
+          },
+          "G1_CLEAR_SKY": {
+            "n_fakes": 360,
+            "roc_auc": 0.9951,
+            "pr_auc": 0.943,
+            "fake_pass_at_cal_2p2_fpr": 0.0,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.0,
+              0.0
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.0,
+            "fake_pass_at_cal_5p0_fpr": 0.0,
+            "fake_pass_at_oracle_2p2_fpr": 0.0056,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.0,
+              0.05
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.0
+          },
+          "G2_SUNSHINE_SCALED": {
+            "n_fakes": 360,
+            "roc_auc": 0.9942,
+            "pr_auc": 0.9174,
+            "fake_pass_at_cal_2p2_fpr": 0.0,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.0,
+              0.0
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.0,
+            "fake_pass_at_cal_5p0_fpr": 0.0,
+            "fake_pass_at_oracle_2p2_fpr": 0.0,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.0,
+              0.0
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.0
+          },
+          "G2B_TILT_CORRELATED": {
+            "n_fakes": 360,
+            "roc_auc": 0.994,
+            "pr_auc": 0.9169,
+            "fake_pass_at_cal_2p2_fpr": 0.0,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.0,
+              0.0
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.0,
+            "fake_pass_at_cal_5p0_fpr": 0.0,
+            "fake_pass_at_oracle_2p2_fpr": 0.0,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.0,
+              0.0
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.0
+          },
+          "G3_NEIGHBOUR_TEMPLATE": {
+            "n_fakes": 360,
+            "roc_auc": 0.6452,
+            "pr_auc": 0.3407,
+            "fake_pass_at_cal_2p2_fpr": 0.8194,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.7583,
+              0.8861
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.7611,
+            "fake_pass_at_cal_5p0_fpr": 0.675,
+            "fake_pass_at_oracle_2p2_fpr": 0.9306,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.8139,
+              0.975
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.8028
+          },
+          "G4_NEIGHBOUR_BLEND": {
+            "n_fakes": 360,
+            "roc_auc": 0.9261,
+            "pr_auc": 0.7301,
+            "fake_pass_at_cal_2p2_fpr": 0.35,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.2556,
+              0.4472
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.2444,
+            "fake_pass_at_cal_5p0_fpr": 0.1694,
+            "fake_pass_at_oracle_2p2_fpr": 0.5194,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.336,
+              0.7028
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.3028
+          },
+          "G5_HISTORICAL_REPLAY": {
+            "n_fakes": 360,
+            "roc_auc": 0.993,
+            "pr_auc": 0.9133,
+            "fake_pass_at_cal_2p2_fpr": 0.0028,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.0,
+              0.0083
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.0,
+            "fake_pass_at_cal_5p0_fpr": 0.0,
+            "fake_pass_at_oracle_2p2_fpr": 0.0111,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.0,
+              0.0278
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.0
+          },
+          "POOLED_G2_G5": {
+            "n_fakes": 1440,
+            "roc_auc": 0.8897,
+            "pr_auc": 0.898,
+            "fake_pass_at_cal_2p2_fpr": 0.2931,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.2632,
+              0.3278
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.2514,
+            "fake_pass_at_cal_5p0_fpr": 0.2111,
+            "fake_pass_at_oracle_2p2_fpr": 0.3653,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.2965,
+              0.4195
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.2764
+          }
+        },
+        "supervised_hgb_with_g2b_known": {
+          "calibration_operating_points": {
+            "cal2010_disjoint_target_2p2_realized_test_fpr": 0.0678,
+            "cal2010_disjoint_target_2p2_realized_test_fpr_ci95": [
+              0.041,
+              0.1003
+            ],
+            "cal2010_disjoint_target_5p0_realized_test_fpr": 0.0876,
+            "cal2011_disjoint_target_2p2_realized_test_fpr": 0.0643,
+            "cal2011_disjoint_target_2p2_realized_test_fpr_ci95": [
+              0.0395,
+              0.0911
+            ]
+          },
+          "G1_CLEAR_SKY": {
+            "n_fakes": 360,
+            "roc_auc": 0.9999,
+            "pr_auc": 0.9995,
+            "fake_pass_at_cal_2p2_fpr": 0.0,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.0,
+              0.0
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.0,
+            "fake_pass_at_cal_5p0_fpr": 0.0,
+            "fake_pass_at_oracle_2p2_fpr": 0.0,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.0,
+              0.0
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.0
+          },
+          "G2_SUNSHINE_SCALED": {
+            "n_fakes": 360,
+            "roc_auc": 1.0,
+            "pr_auc": 0.9998,
+            "fake_pass_at_cal_2p2_fpr": 0.0,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.0,
+              0.0
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.0,
+            "fake_pass_at_cal_5p0_fpr": 0.0,
+            "fake_pass_at_oracle_2p2_fpr": 0.0,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.0,
+              0.0
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.0
+          },
+          "G2B_TILT_CORRELATED": {
+            "n_fakes": 360,
+            "roc_auc": 0.9995,
+            "pr_auc": 0.997,
+            "fake_pass_at_cal_2p2_fpr": 0.0,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.0,
+              0.0
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.0,
+            "fake_pass_at_cal_5p0_fpr": 0.0,
+            "fake_pass_at_oracle_2p2_fpr": 0.0,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.0,
+              0.0
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.0
+          },
+          "G3_NEIGHBOUR_TEMPLATE": {
+            "n_fakes": 360,
+            "roc_auc": 0.6435,
+            "pr_auc": 0.3323,
+            "fake_pass_at_cal_2p2_fpr": 0.7944,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.7556,
+              0.8306
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.8167,
+            "fake_pass_at_cal_5p0_fpr": 0.725,
+            "fake_pass_at_oracle_2p2_fpr": 0.9222,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.8722,
+              0.95
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.8583
+          },
+          "G4_NEIGHBOUR_BLEND": {
+            "n_fakes": 360,
+            "roc_auc": 0.9245,
+            "pr_auc": 0.7905,
+            "fake_pass_at_cal_2p2_fpr": 0.3,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.2361,
+              0.3611
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.3139,
+            "fake_pass_at_cal_5p0_fpr": 0.2139,
+            "fake_pass_at_oracle_2p2_fpr": 0.4694,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.3444,
+              0.5973
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.3444
+          },
+          "G5_HISTORICAL_REPLAY": {
+            "n_fakes": 360,
+            "roc_auc": 0.993,
+            "pr_auc": 0.9693,
+            "fake_pass_at_cal_2p2_fpr": 0.0194,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.0056,
+              0.0389
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.0194,
+            "fake_pass_at_cal_5p0_fpr": 0.0111,
+            "fake_pass_at_oracle_2p2_fpr": 0.0528,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.0167,
+              0.0917
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.025
+          },
+          "POOLED_G2_G5": {
+            "n_fakes": 1440,
+            "roc_auc": 0.8903,
+            "pr_auc": 0.9187,
+            "fake_pass_at_cal_2p2_fpr": 0.2785,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.2632,
+              0.2938
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.2875,
+            "fake_pass_at_cal_5p0_fpr": 0.2375,
+            "fake_pass_at_oracle_2p2_fpr": 0.3611,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.3139,
+              0.4014
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.3069
+          }
+        },
+        "leave_one_generator_out_hgb": {
+          "G1_CLEAR_SKY": {
+            "n_fakes": 360,
+            "roc_auc": 0.9606,
+            "pr_auc": 0.7363,
+            "fake_pass_at_cal_2p2_fpr": 0.3083,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.1417,
+              0.475
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.1917,
+            "fake_pass_at_cal_5p0_fpr": 0.1111,
+            "fake_pass_at_oracle_2p2_fpr": 0.8389,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.2444,
+              1.0
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.2194,
+            "cal2010_disjoint_realized_test_fpr": 0.0487,
+            "cal2011_disjoint_realized_test_fpr": 0.0516
+          },
+          "G2_SUNSHINE_SCALED": {
+            "n_fakes": 360,
+            "roc_auc": 0.991,
+            "pr_auc": 0.9491,
+            "fake_pass_at_cal_2p2_fpr": 0.0056,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.0,
+              0.0167
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.0028,
+            "fake_pass_at_cal_5p0_fpr": 0.0,
+            "fake_pass_at_oracle_2p2_fpr": 0.1056,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.0,
+              0.314
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.0028,
+            "cal2010_disjoint_realized_test_fpr": 0.0459,
+            "cal2011_disjoint_realized_test_fpr": 0.053
+          },
+          "G3_NEIGHBOUR_TEMPLATE": {
+            "n_fakes": 360,
+            "roc_auc": 0.6144,
+            "pr_auc": 0.3173,
+            "fake_pass_at_cal_2p2_fpr": 0.8389,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.7861,
+              0.8833
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.8389,
+            "fake_pass_at_cal_5p0_fpr": 0.7833,
+            "fake_pass_at_oracle_2p2_fpr": 0.925,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.8611,
+              0.9639
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.8472,
+            "cal2010_disjoint_realized_test_fpr": 0.0516,
+            "cal2011_disjoint_realized_test_fpr": 0.0516
+          },
+          "G4_NEIGHBOUR_BLEND": {
+            "n_fakes": 360,
+            "roc_auc": 0.7118,
+            "pr_auc": 0.3702,
+            "fake_pass_at_cal_2p2_fpr": 0.8472,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.7444,
+              0.9278
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.8306,
+            "fake_pass_at_cal_5p0_fpr": 0.7611,
+            "fake_pass_at_oracle_2p2_fpr": 0.9083,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.8167,
+              0.9806
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.8028,
+            "cal2010_disjoint_realized_test_fpr": 0.0395,
+            "cal2011_disjoint_realized_test_fpr": 0.0438
+          },
+          "G5_HISTORICAL_REPLAY": {
+            "n_fakes": 360,
+            "roc_auc": 0.4877,
+            "pr_auc": 0.2039,
+            "fake_pass_at_cal_2p2_fpr": 0.95,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.8888,
+              0.9917
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.9556,
+            "fake_pass_at_cal_5p0_fpr": 0.9111,
+            "fake_pass_at_oracle_2p2_fpr": 0.9944,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.9556,
+              1.0
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.95,
+            "cal2010_disjoint_realized_test_fpr": 0.0487,
+            "cal2011_disjoint_realized_test_fpr": 0.0459
+          },
+          "G2B_TILT_CORRELATED": {
+            "n_fakes": 360,
+            "roc_auc": 0.9983,
+            "pr_auc": 0.9919,
+            "fake_pass_at_cal_2p2_fpr": 0.0,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.0,
+              0.0
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.0,
+            "fake_pass_at_cal_5p0_fpr": 0.0,
+            "fake_pass_at_oracle_2p2_fpr": 0.0167,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.0,
+              0.0389
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.0,
+            "cal2010_disjoint_realized_test_fpr": 0.048,
+            "cal2011_disjoint_realized_test_fpr": 0.0593
+          }
+        }
+      }
+    },
+    "source_in_pool_ablation": {
+      "full_with_peers": {
+        "unsupervised_isolation_forest": {
+          "calibration_operating_points": {
+            "cal2010_disjoint_target_2p2_realized_test_fpr": 0.0516,
+            "cal2010_disjoint_target_2p2_realized_test_fpr_ci95": [
+              0.029,
+              0.077
+            ],
+            "cal2010_disjoint_target_5p0_realized_test_fpr": 0.0713,
+            "cal2011_disjoint_target_2p2_realized_test_fpr": 0.0607,
+            "cal2011_disjoint_target_2p2_realized_test_fpr_ci95": [
+              0.0381,
+              0.0883
+            ]
+          },
+          "G1_CLEAR_SKY": {
+            "n_fakes": 360,
+            "roc_auc": 0.9778,
+            "pr_auc": 0.7961,
+            "fake_pass_at_cal_2p2_fpr": 0.0,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.0,
+              0.0
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.0,
+            "fake_pass_at_cal_5p0_fpr": 0.0,
+            "fake_pass_at_oracle_2p2_fpr": 0.3056,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.0,
+              1.0
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.0
+          },
+          "G2_SUNSHINE_SCALED": {
+            "n_fakes": 360,
+            "roc_auc": 0.9254,
+            "pr_auc": 0.5696,
+            "fake_pass_at_cal_2p2_fpr": 0.9722,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.9167,
+              1.0
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.7694,
+            "fake_pass_at_cal_5p0_fpr": 0.5167,
+            "fake_pass_at_oracle_2p2_fpr": 1.0,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 1.0
+          },
+          "G2B_TILT_CORRELATED": {
+            "n_fakes": 360,
+            "roc_auc": 0.9102,
+            "pr_auc": 0.5341,
+            "fake_pass_at_cal_2p2_fpr": 0.9972,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.9917,
+              1.0
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.9056,
+            "fake_pass_at_cal_5p0_fpr": 0.725,
+            "fake_pass_at_oracle_2p2_fpr": 1.0,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 1.0
+          },
+          "G3_NEIGHBOUR_TEMPLATE": {
+            "n_fakes": 360,
+            "roc_auc": 0.5439,
+            "pr_auc": 0.2128,
+            "fake_pass_at_cal_2p2_fpr": 0.9556,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.9194,
+              0.9861
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.9556,
+            "fake_pass_at_cal_5p0_fpr": 0.95,
+            "fake_pass_at_oracle_2p2_fpr": 0.9833,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.9583,
+              0.9972
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.9583
+          },
+          "G4_NEIGHBOUR_BLEND": {
+            "n_fakes": 360,
+            "roc_auc": 0.539,
+            "pr_auc": 0.1993,
+            "fake_pass_at_cal_2p2_fpr": 1.0,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.9917,
+            "fake_pass_at_cal_5p0_fpr": 0.9778,
+            "fake_pass_at_oracle_2p2_fpr": 1.0,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 1.0
+          },
+          "G5_HISTORICAL_REPLAY": {
+            "n_fakes": 360,
+            "roc_auc": 0.9157,
+            "pr_auc": 0.5637,
+            "fake_pass_at_cal_2p2_fpr": 0.8556,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.7333,
+              0.9528
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.5833,
+            "fake_pass_at_cal_5p0_fpr": 0.3722,
+            "fake_pass_at_oracle_2p2_fpr": 1.0,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.9667,
+              1.0
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.8889
+          },
+          "POOLED_G2_G5": {
+            "n_fakes": 1440,
+            "roc_auc": 0.731,
+            "pr_auc": 0.6825,
+            "fake_pass_at_cal_2p2_fpr": 0.9458,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.9104,
+              0.9778
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.825,
+            "fake_pass_at_cal_5p0_fpr": 0.7042,
+            "fake_pass_at_oracle_2p2_fpr": 0.9958,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.9826,
+              0.9993
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.9618
+          }
+        },
+        "supervised_hgb": {
+          "calibration_operating_points": {
+            "cal2010_disjoint_target_2p2_realized_test_fpr": 0.0501,
+            "cal2010_disjoint_target_2p2_realized_test_fpr_ci95": [
+              0.0325,
+              0.0713
+            ],
+            "cal2010_disjoint_target_5p0_realized_test_fpr": 0.0911,
+            "cal2011_disjoint_target_2p2_realized_test_fpr": 0.0636,
+            "cal2011_disjoint_target_2p2_realized_test_fpr_ci95": [
+              0.0452,
+              0.0848
+            ]
+          },
+          "G1_CLEAR_SKY": {
+            "n_fakes": 360,
+            "roc_auc": 0.9999,
+            "pr_auc": 0.9997,
+            "fake_pass_at_cal_2p2_fpr": 0.0,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.0,
+              0.0
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.0,
+            "fake_pass_at_cal_5p0_fpr": 0.0,
+            "fake_pass_at_oracle_2p2_fpr": 0.0,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.0,
+              0.0
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.0
+          },
+          "G2_SUNSHINE_SCALED": {
+            "n_fakes": 360,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "fake_pass_at_cal_2p2_fpr": 0.0,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.0,
+              0.0
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.0,
+            "fake_pass_at_cal_5p0_fpr": 0.0,
+            "fake_pass_at_oracle_2p2_fpr": 0.0,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.0,
+              0.0
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.0
+          },
+          "G2B_TILT_CORRELATED": {
+            "n_fakes": 360,
+            "roc_auc": 0.9982,
+            "pr_auc": 0.9923,
+            "fake_pass_at_cal_2p2_fpr": 0.0,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.0,
+              0.0
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.0,
+            "fake_pass_at_cal_5p0_fpr": 0.0,
+            "fake_pass_at_oracle_2p2_fpr": 0.0111,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.0,
+              0.0306
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.0
+          },
+          "G3_NEIGHBOUR_TEMPLATE": {
+            "n_fakes": 360,
+            "roc_auc": 0.9678,
+            "pr_auc": 0.9427,
+            "fake_pass_at_cal_2p2_fpr": 0.1111,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.0111,
+              0.2472
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.1028,
+            "fake_pass_at_cal_5p0_fpr": 0.0861,
+            "fake_pass_at_oracle_2p2_fpr": 0.1417,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.0167,
+              0.3085
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.1111
+          },
+          "G4_NEIGHBOUR_BLEND": {
+            "n_fakes": 360,
+            "roc_auc": 0.9232,
+            "pr_auc": 0.7959,
+            "fake_pass_at_cal_2p2_fpr": 0.3417,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.2499,
+              0.4333
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.3111,
+            "fake_pass_at_cal_5p0_fpr": 0.25,
+            "fake_pass_at_oracle_2p2_fpr": 0.5194,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.3722,
+              0.6445
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.3417
+          },
+          "G5_HISTORICAL_REPLAY": {
+            "n_fakes": 360,
+            "roc_auc": 0.9928,
+            "pr_auc": 0.9805,
+            "fake_pass_at_cal_2p2_fpr": 0.0194,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.0,
+              0.0417
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.0167,
+            "fake_pass_at_cal_5p0_fpr": 0.0139,
+            "fake_pass_at_oracle_2p2_fpr": 0.0361,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.0083,
+              0.0972
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.0194
+          },
+          "POOLED_G2_G5": {
+            "n_fakes": 1440,
+            "roc_auc": 0.971,
+            "pr_auc": 0.9766,
+            "fake_pass_at_cal_2p2_fpr": 0.1181,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.0785,
+              0.1653
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.1076,
+            "fake_pass_at_cal_5p0_fpr": 0.0875,
+            "fake_pass_at_oracle_2p2_fpr": 0.1743,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.116,
+              0.2347
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.1181
+          }
+        },
+        "supervised_rf": {
+          "calibration_operating_points": {
+            "cal2010_disjoint_target_2p2_realized_test_fpr": 0.0572,
+            "cal2010_disjoint_target_2p2_realized_test_fpr_ci95": [
+              0.0403,
+              0.0763
+            ],
+            "cal2010_disjoint_target_5p0_realized_test_fpr": 0.1024,
+            "cal2011_disjoint_target_2p2_realized_test_fpr": 0.0607,
+            "cal2011_disjoint_target_2p2_realized_test_fpr_ci95": [
+              0.0438,
+              0.0805
+            ]
+          },
+          "G1_CLEAR_SKY": {
+            "n_fakes": 360,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "fake_pass_at_cal_2p2_fpr": 0.0,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.0,
+              0.0
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.0,
+            "fake_pass_at_cal_5p0_fpr": 0.0,
+            "fake_pass_at_oracle_2p2_fpr": 0.0,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.0,
+              0.0
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.0
+          },
+          "G2_SUNSHINE_SCALED": {
+            "n_fakes": 360,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "fake_pass_at_cal_2p2_fpr": 0.0,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.0,
+              0.0
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.0,
+            "fake_pass_at_cal_5p0_fpr": 0.0,
+            "fake_pass_at_oracle_2p2_fpr": 0.0,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.0,
+              0.0
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.0
+          },
+          "G2B_TILT_CORRELATED": {
+            "n_fakes": 360,
+            "roc_auc": 0.9936,
+            "pr_auc": 0.9625,
+            "fake_pass_at_cal_2p2_fpr": 0.0,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.0,
+              0.0
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.0,
+            "fake_pass_at_cal_5p0_fpr": 0.0,
+            "fake_pass_at_oracle_2p2_fpr": 0.0222,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.0,
+              0.0861
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.0
+          },
+          "G3_NEIGHBOUR_TEMPLATE": {
+            "n_fakes": 360,
+            "roc_auc": 0.9693,
+            "pr_auc": 0.9318,
+            "fake_pass_at_cal_2p2_fpr": 0.1389,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.0194,
+              0.3057
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.1361,
+            "fake_pass_at_cal_5p0_fpr": 0.0778,
+            "fake_pass_at_oracle_2p2_fpr": 0.1806,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.0389,
+              0.3723
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.1417
+          },
+          "G4_NEIGHBOUR_BLEND": {
+            "n_fakes": 360,
+            "roc_auc": 0.9113,
+            "pr_auc": 0.7632,
+            "fake_pass_at_cal_2p2_fpr": 0.4028,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.2916,
+              0.5167
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.3917,
+            "fake_pass_at_cal_5p0_fpr": 0.2556,
+            "fake_pass_at_oracle_2p2_fpr": 0.5056,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.3749,
+              0.6417
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.4139
+          },
+          "G5_HISTORICAL_REPLAY": {
+            "n_fakes": 360,
+            "roc_auc": 0.995,
+            "pr_auc": 0.9865,
+            "fake_pass_at_cal_2p2_fpr": 0.0194,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.0056,
+              0.0389
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.0139,
+            "fake_pass_at_cal_5p0_fpr": 0.0083,
+            "fake_pass_at_oracle_2p2_fpr": 0.0306,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.0083,
+              0.0611
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.0194
+          },
+          "POOLED_G2_G5": {
+            "n_fakes": 1440,
+            "roc_auc": 0.9689,
+            "pr_auc": 0.9743,
+            "fake_pass_at_cal_2p2_fpr": 0.1403,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.0882,
+              0.2035
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.1354,
+            "fake_pass_at_cal_5p0_fpr": 0.0854,
+            "fake_pass_at_oracle_2p2_fpr": 0.1792,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.1222,
+              0.2507
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.1437
+          }
+        },
+        "rf_top_features": [
+          {
+            "feature": "max_peer_corr",
+            "importance": 0.285
+          },
+          {
+            "feature": "second_peer_corr",
+            "importance": 0.1141
+          },
+          {
+            "feature": "weather_coherence",
+            "importance": 0.0939
+          },
+          {
+            "feature": "ramp_std",
+            "importance": 0.0773
+          },
+          {
+            "feature": "ramp_p95",
+            "importance": 0.0763
+          },
+          {
+            "feature": "day_corr_peer",
+            "importance": 0.0498
+          },
+          {
+            "feature": "clear_sky_corr",
+            "importance": 0.0445
+          },
+          {
+            "feature": "day_corr_irr",
+            "importance": 0.0297
+          }
+        ],
+        "supervised_mlp": {
+          "calibration_operating_points": {
+            "cal2010_disjoint_target_2p2_realized_test_fpr": 0.048,
+            "cal2010_disjoint_target_2p2_realized_test_fpr_ci95": [
+              0.0325,
+              0.0678
+            ],
+            "cal2010_disjoint_target_5p0_realized_test_fpr": 0.0911,
+            "cal2011_disjoint_target_2p2_realized_test_fpr": 0.0593,
+            "cal2011_disjoint_target_2p2_realized_test_fpr_ci95": [
+              0.0403,
+              0.0812
+            ]
+          },
+          "G1_CLEAR_SKY": {
+            "n_fakes": 360,
+            "roc_auc": 0.9949,
+            "pr_auc": 0.9676,
+            "fake_pass_at_cal_2p2_fpr": 0.0278,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.0,
+              0.0833
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.025,
+            "fake_pass_at_cal_5p0_fpr": 0.0194,
+            "fake_pass_at_oracle_2p2_fpr": 0.0278,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.0,
+              0.0833
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.0278
+          },
+          "G2_SUNSHINE_SCALED": {
+            "n_fakes": 360,
+            "roc_auc": 0.9965,
+            "pr_auc": 0.9566,
+            "fake_pass_at_cal_2p2_fpr": 0.0,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.0,
+              0.0
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.0,
+            "fake_pass_at_cal_5p0_fpr": 0.0,
+            "fake_pass_at_oracle_2p2_fpr": 0.0,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.0,
+              0.0
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.0
+          },
+          "G2B_TILT_CORRELATED": {
+            "n_fakes": 360,
+            "roc_auc": 0.9966,
+            "pr_auc": 0.9645,
+            "fake_pass_at_cal_2p2_fpr": 0.0,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.0,
+              0.0
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.0,
+            "fake_pass_at_cal_5p0_fpr": 0.0,
+            "fake_pass_at_oracle_2p2_fpr": 0.0,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.0,
+              0.0
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.0
+          },
+          "G3_NEIGHBOUR_TEMPLATE": {
+            "n_fakes": 360,
+            "roc_auc": 0.9075,
+            "pr_auc": 0.7115,
+            "fake_pass_at_cal_2p2_fpr": 0.4139,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.3417,
+              0.4667
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.3917,
+            "fake_pass_at_cal_5p0_fpr": 0.2694,
+            "fake_pass_at_oracle_2p2_fpr": 0.5583,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.436,
+              0.7056
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.4083
+          },
+          "G4_NEIGHBOUR_BLEND": {
+            "n_fakes": 360,
+            "roc_auc": 0.9134,
+            "pr_auc": 0.7125,
+            "fake_pass_at_cal_2p2_fpr": 0.4111,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.2833,
+              0.5306
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.3806,
+            "fake_pass_at_cal_5p0_fpr": 0.2889,
+            "fake_pass_at_oracle_2p2_fpr": 0.525,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.386,
+              0.6945
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.4056
+          },
+          "G5_HISTORICAL_REPLAY": {
+            "n_fakes": 360,
+            "roc_auc": 0.995,
+            "pr_auc": 0.9559,
+            "fake_pass_at_cal_2p2_fpr": 0.0139,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.0,
+              0.0278
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.0083,
+            "fake_pass_at_cal_5p0_fpr": 0.0028,
+            "fake_pass_at_oracle_2p2_fpr": 0.0139,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.0,
+              0.0333
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.0139
+          },
+          "POOLED_G2_G5": {
+            "n_fakes": 1440,
+            "roc_auc": 0.9531,
+            "pr_auc": 0.9498,
+            "fake_pass_at_cal_2p2_fpr": 0.2097,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.1715,
+              0.2465
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.1951,
+            "fake_pass_at_cal_5p0_fpr": 0.1403,
+            "fake_pass_at_oracle_2p2_fpr": 0.2743,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.2132,
+              0.3479
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.2069
+          }
+        },
+        "supervised_hgb_with_g2b_known": {
+          "calibration_operating_points": {
+            "cal2010_disjoint_target_2p2_realized_test_fpr": 0.0621,
+            "cal2010_disjoint_target_2p2_realized_test_fpr_ci95": [
+              0.0424,
+              0.0869
+            ],
+            "cal2010_disjoint_target_5p0_realized_test_fpr": 0.0982,
+            "cal2011_disjoint_target_2p2_realized_test_fpr": 0.0763,
+            "cal2011_disjoint_target_2p2_realized_test_fpr_ci95": [
+              0.0551,
+              0.101
+            ]
+          },
+          "G1_CLEAR_SKY": {
+            "n_fakes": 360,
+            "roc_auc": 0.9999,
+            "pr_auc": 0.9997,
+            "fake_pass_at_cal_2p2_fpr": 0.0,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.0,
+              0.0
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.0,
+            "fake_pass_at_cal_5p0_fpr": 0.0,
+            "fake_pass_at_oracle_2p2_fpr": 0.0,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.0,
+              0.0
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.0
+          },
+          "G2_SUNSHINE_SCALED": {
+            "n_fakes": 360,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "fake_pass_at_cal_2p2_fpr": 0.0,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.0,
+              0.0
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.0,
+            "fake_pass_at_cal_5p0_fpr": 0.0,
+            "fake_pass_at_oracle_2p2_fpr": 0.0,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.0,
+              0.0
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.0
+          },
+          "G2B_TILT_CORRELATED": {
+            "n_fakes": 360,
+            "roc_auc": 0.9999,
+            "pr_auc": 0.9996,
+            "fake_pass_at_cal_2p2_fpr": 0.0,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.0,
+              0.0
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.0,
+            "fake_pass_at_cal_5p0_fpr": 0.0,
+            "fake_pass_at_oracle_2p2_fpr": 0.0,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.0,
+              0.0
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.0
+          },
+          "G3_NEIGHBOUR_TEMPLATE": {
+            "n_fakes": 360,
+            "roc_auc": 0.9755,
+            "pr_auc": 0.953,
+            "fake_pass_at_cal_2p2_fpr": 0.0861,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.0194,
+              0.1723
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.0694,
+            "fake_pass_at_cal_5p0_fpr": 0.0583,
+            "fake_pass_at_oracle_2p2_fpr": 0.1361,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.0222,
+              0.2861
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.0944
+          },
+          "G4_NEIGHBOUR_BLEND": {
+            "n_fakes": 360,
+            "roc_auc": 0.9237,
+            "pr_auc": 0.7881,
+            "fake_pass_at_cal_2p2_fpr": 0.3361,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.2389,
+              0.4361
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.2889,
+            "fake_pass_at_cal_5p0_fpr": 0.2417,
+            "fake_pass_at_oracle_2p2_fpr": 0.5472,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.3889,
+              0.6639
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.3556
+          },
+          "G5_HISTORICAL_REPLAY": {
+            "n_fakes": 360,
+            "roc_auc": 0.9921,
+            "pr_auc": 0.9785,
+            "fake_pass_at_cal_2p2_fpr": 0.0194,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.0028,
+              0.0389
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.0139,
+            "fake_pass_at_cal_5p0_fpr": 0.0139,
+            "fake_pass_at_oracle_2p2_fpr": 0.0556,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.0139,
+              0.1056
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.0222
+          },
+          "POOLED_G2_G5": {
+            "n_fakes": 1440,
+            "roc_auc": 0.9728,
+            "pr_auc": 0.9775,
+            "fake_pass_at_cal_2p2_fpr": 0.1104,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.0764,
+              0.1507
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.0931,
+            "fake_pass_at_cal_5p0_fpr": 0.0785,
+            "fake_pass_at_oracle_2p2_fpr": 0.1847,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.1201,
+              0.2458
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.1181
+          }
+        },
+        "leave_one_generator_out_hgb": {
+          "G1_CLEAR_SKY": {
+            "n_fakes": 360,
+            "roc_auc": 0.969,
+            "pr_auc": 0.7779,
+            "fake_pass_at_cal_2p2_fpr": 0.0833,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.0,
+              0.2222
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.0833,
+            "fake_pass_at_cal_5p0_fpr": 0.0556,
+            "fake_pass_at_oracle_2p2_fpr": 0.5278,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.0833,
+              1.0
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.0833,
+            "cal2010_disjoint_realized_test_fpr": 0.0473,
+            "cal2011_disjoint_realized_test_fpr": 0.0593
+          },
+          "G2_SUNSHINE_SCALED": {
+            "n_fakes": 360,
+            "roc_auc": 0.9923,
+            "pr_auc": 0.9576,
+            "fake_pass_at_cal_2p2_fpr": 0.0028,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.0,
+              0.0083
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.0028,
+            "fake_pass_at_cal_5p0_fpr": 0.0028,
+            "fake_pass_at_oracle_2p2_fpr": 0.0472,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.0,
+              0.3001
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.0028,
+            "cal2010_disjoint_realized_test_fpr": 0.0487,
+            "cal2011_disjoint_realized_test_fpr": 0.06
+          },
+          "G3_NEIGHBOUR_TEMPLATE": {
+            "n_fakes": 360,
+            "roc_auc": 0.5321,
+            "pr_auc": 0.2474,
+            "fake_pass_at_cal_2p2_fpr": 0.9,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.8333,
+              0.9472
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.9,
+            "fake_pass_at_cal_5p0_fpr": 0.8611,
+            "fake_pass_at_oracle_2p2_fpr": 0.9583,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.9028,
+              0.9833
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.9,
+            "cal2010_disjoint_realized_test_fpr": 0.0487,
+            "cal2011_disjoint_realized_test_fpr": 0.0494
+          },
+          "G4_NEIGHBOUR_BLEND": {
+            "n_fakes": 360,
+            "roc_auc": 0.6576,
+            "pr_auc": 0.2928,
+            "fake_pass_at_cal_2p2_fpr": 0.9806,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.9667,
+              0.9917
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.9472,
+            "fake_pass_at_cal_5p0_fpr": 0.8861,
+            "fake_pass_at_oracle_2p2_fpr": 0.9806,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.9472,
+              0.9917
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.9361,
+            "cal2010_disjoint_realized_test_fpr": 0.0169,
+            "cal2011_disjoint_realized_test_fpr": 0.0466
+          },
+          "G5_HISTORICAL_REPLAY": {
+            "n_fakes": 360,
+            "roc_auc": 0.2562,
+            "pr_auc": 0.1304,
+            "fake_pass_at_cal_2p2_fpr": 1.0,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 1.0,
+            "fake_pass_at_cal_5p0_fpr": 0.9944,
+            "fake_pass_at_oracle_2p2_fpr": 1.0,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 1.0,
+            "cal2010_disjoint_realized_test_fpr": 0.0565,
+            "cal2011_disjoint_realized_test_fpr": 0.0551
+          },
+          "G2B_TILT_CORRELATED": {
+            "n_fakes": 360,
+            "roc_auc": 0.9982,
+            "pr_auc": 0.9923,
+            "fake_pass_at_cal_2p2_fpr": 0.0,
+            "fake_pass_at_cal_2p2_fpr_ci95": [
+              0.0,
+              0.0
+            ],
+            "fake_pass_at_cal2011_2p2_fpr": 0.0,
+            "fake_pass_at_cal_5p0_fpr": 0.0,
+            "fake_pass_at_oracle_2p2_fpr": 0.0111,
+            "fake_pass_at_oracle_2p2_fpr_ci95": [
+              0.0,
+              0.0306
+            ],
+            "fake_pass_at_oracle_5p0_fpr": 0.0,
+            "cal2010_disjoint_realized_test_fpr": 0.0501,
+            "cal2011_disjoint_realized_test_fpr": 0.0636
+          }
+        }
+      }
+    }
+  }
+}
