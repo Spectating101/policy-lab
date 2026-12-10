@@ -72,6 +72,8 @@ export const PRIVATE = Object.freeze([
   '.github/workflows/nasa_keeper.yml', '.github/workflows/publish.yml',
   // The list of held third-party studies, and the test that pins it.
   'scripts/export_holds.private.json', 'test-node/export_holds_private.test.mjs',
+  // Builds the anonymised review bundle of a paper under double-blind review; it names the paper.
+  'scripts/export_paper08_anon.mjs',
 ]);
 
 // Workflows that belong in the public repository: one verify job (every suite), the secrets scan, Slither,
