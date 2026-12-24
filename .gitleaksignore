@@ -1,3 +1,7 @@
 # Reviewed false positives (gitleaks fingerprint: commit:file:rule:line).
 # A scenario label in research output, "key": "unequal_battery_00_18"; not a credential.
 399f27b9a0d7574f23987f0b1aad921dd9141baa:docs/research/data/europe_de_2025_e4a_outputs/flexibility_results.json:generic-api-key:17980
+# Public test-network values, not credentials: the SPK token contract address and the id of the made-up demo site.
+650f5415f5c4f68d8c1699d23296551de008f8a1:docs/research/surplus_spend_v1/permit.json:generic-api-key:4
+650f5415f5c4f68d8c1699d23296551de008f8a1:docs/research/surplus_spend_v1/sepolia-mint.json:generic-api-key:10
+650f5415f5c4f68d8c1699d23296551de008f8a1:docs/research/surplus_spend_v1/sepolia-mint.json:generic-api-key:6
