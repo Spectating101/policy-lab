@@ -1,6 +1,6 @@
 # Energy claims: proofs, attributes and SPK issuance
 
-Three modules on the Policy Lab application foundation, plus the rules that keep three kinds of claim
+Modules on the Policy Lab application foundation, plus the rules that keep three kinds of claim
 on the same kWh apart. The reasoning is in
 [`docs/economics/SPK_ECONOMIC_FRAMEWORK.md`](../../docs/economics/SPK_ECONOMIC_FRAMEWORK.md).
 
@@ -20,6 +20,10 @@ on the same kWh apart. The reasoning is in
   matching window (the hour, or the day or year by policy). The burn must equal the coverage, pools
   never cover more than their hours' generation, and a consumption record is never covered beyond
   the energy it recorded. `hourPools` builds the pools from a passed readiness file.
+- **`surplus-spend`:** energy that had no buyer and was used in the same hour, on top of what that meter
+  usually uses. Extra and shortfall are added up over whole calendar months. Both the spare energy and the use need
+  an outside record. Stored energy does not count until it is used. The measurement is in `surplus.mjs`, which has no
+  imports, so the web page runs the same file. Try it: [`examples/surplus/`](../../examples/surplus/README.md).
 
 SolarPunk's manifest (`products/solarpunk/product.json`) names these modules. The
 [product standard](../../docs/standard/POLICY_LAB_PRODUCT_STANDARD.md) checks it.

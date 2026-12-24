@@ -16,6 +16,10 @@
 import { APPLICATION_EVIDENCE_SCHEMA, APPLICATION_POLICY_SCHEMA, createApplicationRegistry, verifyApplicationAssessment,
   wholeQuantity } from '../../packages/policy-foundation/src/index.js';
 import { attributeHolders, findConflicts } from './layers.mjs';
+import { measureExtra } from './surplus.mjs';
+
+// The measurement itself lives in surplus.mjs, which the web page also runs.
+export { USUAL_DAYS, USUAL_LOOKBACK_DAYS, usualUse } from './surplus.mjs';
 
 const READINESS_ID = /^[a-f0-9]{64}$/;
 
@@ -536,7 +540,97 @@ const holdbackReconciliation = {
   },
 };
 
-export const energyClaimRegistry = createApplicationRegistry([generationProof, spkIssuance, cleanComputeRetirement, retailerRedemption, storageShift, holdbackReconciliation]);
+/**
+ * surplus-spend  Issues SPK for energy that had nowhere to go and was used on the spot.
+ * A kWh counts only where it was spare AND spent in the same UTC hour, so generating power that is
+ * wasted issues nothing, and neither does spending power that someone would have bought. Energy put
+ * into storage is deferred, not spent, and is refused. Only EXTRA use counts: what the same meter
+ * usually records at that hour is taken off first. Usual is the average (rounded up) of the ten most
+ * recent days on which that hour had no spare energy, looking back at most 60 days. The engine works it
+ * out from the record itself, and a missing hour is refused, so high-use days cannot be left out.
+ * Extra and shortfall are added up over each calendar month, and a month below zero counts as zero. Use goes
+ * up and down by chance, so counting only the hours above usual would pay a meter whose owner did nothing
+ * (22% of ordinary use on 299 real homes, against 4 to 5% netted). A claim must therefore be whole calendar
+ * months with every hour present, so the low hours cannot be left out either.
+ * Limits: it sees one meter, so load moved onto it from another device looks extra. Using less than normal
+ * when no power is spare lowers "usual" and is not detected.
+ * Both sides need an outside record (evidence level 2 or 3); the issued amount uses the lower of the two mint factors. A use record can be drawn
+ * on more than once, but never beyond the energy it recorded, and an hour's spare energy never beyond
+ * what is left of it (already_wh).
+ */
+export const SPENDING_KINDS = Object.freeze(['heat', 'compute', 'mining', 'fuel', 'other']);
+const surplusSpend = {
+  id: 'surplus-spend',
+  version: '3.0.0',
+  assess({ policy, evidence }) {
+    const facts = evidence.facts;
+    const rows = Array.isArray(facts.hours) ? facts.hours : [];
+    const whole = (value) => Number.isSafeInteger(value) && value >= 0;
+    const valid = rows.length > 0 && rows.every((row) => isUtcHour(row?.period) && whole(row.spare_wh) && whole(row.used_wh)
+      && whole(row.spare_already_wh ?? 0) && whole(row.used_already_wh ?? 0)
+      && (row.spare_already_wh ?? 0) <= row.spare_wh && (row.used_already_wh ?? 0) <= row.used_wh)
+      && new Set(rows.map((row) => row.period)).size === rows.length;
+    const past = Array.isArray(facts.history) ? facts.history : [];
+    const pastValid = valid && past.every((row) => isUtcHour(row?.period) && whole(row.spare_wh) && whole(row.used_wh))
+      && new Set([...rows, ...past].map((row) => row.period)).size === rows.length + past.length;
+    const inPeriod = valid && rows.every((row) => row.period.slice(0, 10) >= facts.start_day && row.period.slice(0, 10) < facts.end_day);
+    // Distinct hours inside the period, as many as the period has: none is missing.
+    const wholeMonths = inPeriod && /^\d{4}-\d{2}-01$/.test(facts.start_day) && /^\d{4}-\d{2}-01$/.test(facts.end_day)
+      && rows.length === (Date.parse(facts.end_day) - Date.parse(facts.start_day)) / 3_600_000;
+    const startKnown = isUtcHour(`${facts.record_start_day}T00`);
+    const record = new Map(pastValid ? [...past, ...rows].map((row) => [row.period, row]) : []);
+    const measured = pastValid && startKnown && wholeMonths ? measureExtra(rows, record, facts.record_start_day) : null;
+    const missing = measured?.missing ?? null;
+    const usualWh = measured?.usualWh ?? 0;
+    const unknownHours = measured?.unknownHours ?? 0;
+    const recordComplete = pastValid && startKnown && missing === null;
+    const matchedWh = recordComplete ? measured?.matchedWh ?? 0 : 0;
+    const factors = { ...DEFAULT_MINT_FACTOR_PPM, ...(policy.parameters.mint_factor_ppm ?? {}) };
+    const factorOf = (level) => (Number.isInteger(level) ? Number(factors[level] ?? 0) : 0);
+    const spareFactor = factorOf(facts.spare_evidence_level);
+    const useFactor = factorOf(facts.use_evidence_level);
+    const factor = Math.min(spareFactor, useFactor);
+    if (!Number.isInteger(factor) || factor < 0 || factor > 1_000_000) throw new Error('mint factors must be whole ppm from 0 to 1,000,000');
+    const entitlement = wholeQuantity(Number((BigInt(matchedWh) * BigInt(factor)) / 1_000_000_000n), 'spent surplus SPK', { zero: true });
+    const spent = SPENDING_KINDS.includes(facts.spending?.kind);
+    const named = typeof facts.spending?.record_id === 'string' && facts.spending.record_id.length > 0;
+    const scope = { site_key: facts.site_key, basis: 'generation', start_day: facts.start_day, end_day: facts.end_day };
+    const declared = declaredClaims(() => findConflicts({ scheme: 'spk', layer: 'value', ...scope, carries_attribute: false }, facts.existing_claims ?? [])
+      .filter((item) => item.layer === 'value'));
+    return {
+      entitlement,
+      checks: [
+        { id: 'hours-valid', pass: valid,
+          explanation: valid ? `${rows.length} distinct UTC hour(s) with whole Wh.` : 'Each row must be a distinct real UTC hour with whole Wh, and nothing drawn beyond what it holds.' },
+        { id: 'claims-well-formed', pass: declared.ok,
+          explanation: declared.ok ? 'The site, period and declared other claims are well formed.' : `Malformed claim: ${declared.error}.` },
+        { id: 'hours-in-period', pass: inPeriod, explanation: inPeriod ? 'Every hour lies inside the claimed period.' : 'An hour lies outside the claimed period.' },
+        { id: 'whole-months', pass: wholeMonths,
+          explanation: wholeMonths ? 'The claim covers whole calendar months, with every hour present.' : 'A claim must cover whole calendar months (UTC), with every hour present.' },
+        { id: 'usual-use-known', pass: recordComplete,
+          explanation: !pastValid ? 'The earlier record must be distinct real UTC hours with whole Wh.' : !startKnown ? 'The day the meter record starts is needed.'
+            : missing ? `The meter record has no reading for ${missing}.` : `Usual use taken off: ${usualWh} Wh. ${unknownHours} hour(s) had too little record to judge and count for nothing.` },
+        { id: 'spent-not-stored', pass: spent,
+          explanation: spent ? `The energy was used for ${facts.spending.kind}.`
+            : facts.spending?.kind === 'storage' ? 'Stored energy is deferred, not spent. It can count when it is used.' : `The use must be one of ${SPENDING_KINDS.join(', ')}.` },
+        { id: 'use-record-named', pass: named, explanation: 'The use must name its consumption record.' },
+        { id: 'surplus-evidenced', pass: spareFactor > 0, explanation: spareFactor > 0 ? 'An outside record supports the spare energy.' : 'The spare energy rests only on the claimant\'s own file.' },
+        { id: 'spending-evidenced', pass: useFactor > 0, explanation: useFactor > 0 ? 'An outside record supports the use.' : 'The use rests only on the claimant\'s own file.' },
+        { id: 'spare-and-spent-together', pass: matchedWh > 0, explanation: `${matchedWh} Wh was spare, spent in the same hour, and more than usual, net over each month.` },
+        { id: 'no-other-value-issuance', pass: declared.ok && declared.value.length === 0,
+          explanation: declared.ok && declared.value.length ? `Already issued against by ${declared.value.map((item) => item.scheme).join(', ')}.` : 'No other token or payment has been declared against this energy.' },
+      ],
+    };
+  },
+};
+
+export const energyClaimRegistry = createApplicationRegistry([generationProof, spkIssuance, cleanComputeRetirement, retailerRedemption, storageShift, holdbackReconciliation, surplusSpend]);
+
+export function surplusSpendPolicy({ id = 'surplus-spend-default', mintFactorPpm = {}, maxPerAction = 1_000_000_000 } = {}) {
+  return { schema: APPLICATION_POLICY_SCHEMA, id, version: '1', application_id: 'surplus-spend',
+    adapter_version: surplusSpend.version, output_unit: 'SPK', max_per_action: maxPerAction,
+    enabled: true, parameters: { mint_factor_ppm: mintFactorPpm } };
+}
 
 export function holdbackPolicy({ id = 'holdback-reconciliation-default', maxPerAction = 1_000_000 } = {}) {
   return { schema: APPLICATION_POLICY_SCHEMA, id, version: '1', application_id: 'holdback-reconciliation',

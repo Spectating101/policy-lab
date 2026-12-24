@@ -2,6 +2,16 @@
 
 A record of changes since the previous tag, `v0.2.0-field-ready-alpha` (2026-07-20). It is a change record, not a certification or an endorsement. The deterministic SDK keeps its own version in `packages/constraint-core/package.json` (`0.1.0-alpha.1`).
 
+## 0.6.0 — 2026-12-25
+
+Test units only: SPK has no monetary value and is not for sale.
+
+### Added
+
+- **Coins for spending spare power** (`surplus-spend` in `applications/energy-claims/`): test coins are allowed only for energy that had no buyer, was used in the same hour, and came on top of what that meter usually uses. Both sides need an outside record, and stored energy does not count until it is used.
+- **`scripts/surplus_measure.mjs`**: measures extra use from a meter file, tests it against chance, and writes a report, a replayable decision and, where allowed, a mint permit. The same file runs in a browser at <https://spectating101.github.io/solarpunk/measure/>.
+- **`docs/research/surplus_spend_v1/`**: what was tested, what it gets wrong, and the first public run on the Sepolia test network. The spare power in that run is real and the machine using it is modelled.
+
 ## 0.5.0 — 2026-12-06
 
 Boundaries unchanged: the controlled cases are non-empirical, the public Ausgrid checkpoint is actual L0, and no result here is evidence that a real site exists or that a claim has monetary value.

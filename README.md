@@ -18,6 +18,7 @@
 - **In the browser, nothing to install:** <https://spectating101.github.io/solarpunk-coin/demo/>
 - **On your own data:** `node scripts/policy_lab_assess.mjs --csv your.csv --capacity-kw 5 --out out/` gives a decision, a receipt and a plain-language report. It needs Node 22 and nothing else. See [`docs/product/PLUG_IN_GUIDE.md`](docs/product/PLUG_IN_GUIDE.md).
 - **Screen a solar CSV in 15 minutes:** [`docs/TRY_IT.md`](docs/TRY_IT.md) uses the installable toolkit in [`packages/policy-lab/`](packages/policy-lab/README.md) (`policy-lab screen`, `readiness`, `fleet`).
+- **Measure extra use of spare power:** `node scripts/surplus_measure.mjs --csv examples/surplus/homes.csv` works out how much more people used while power was spare, tests it against chance, and says how many test coins it allows. See [`examples/surplus/`](examples/surplus/README.md), or [try it in a browser](https://spectating101.github.io/solarpunk/measure/).
 - **From an AI agent:** [`packages/policy-lab-mcp/`](packages/policy-lab-mcp/README.md) is a read-only MCP server over the decision engine.
 - **Run the whole SolarPunk flow:** `npm run spk:pipeline:demo` takes a 12-site fleet through:
   - the fleet screen;

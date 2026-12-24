@@ -1,0 +1,46 @@
+{
+  "schema": "policylab.surplus_testnet_mint.v1",
+  "status": "test network only: no monetary or environmental value",
+  "network": "sepolia",
+  "chain_id": "11155111",
+  "token": "0x5D5d915a97Af5A44279Fe45cf83731e59e9678dC",
+  "mint_controller": "0xDEfD959606ef3E634F93B7FF16F2C8388339cDC9",
+  "permit": {
+    "siteId": "0x25e053bef98e7685299431f88042f031e6dd79cc2a9fe4fac93494ac7b5134c9",
+    "siteKey": "0x4da1d23e24661214ea473059cd2840b169f820965345c29756f9fe69f2366dab",
+    "startDay": 20758,
+    "endDay": 20788,
+    "basis": 1,
+    "energyWh": 595960645,
+    "evidenceLevel": 2,
+    "readinessId": "0x82226473ac4a88d35bc19ba796aa016a0ff8beec01e69a2e866c5abe79b2da29",
+    "policyVersion": 1,
+    "nonce": "0x2b041c845413b69e73b85fd99523cafcbe6ad6073c359ae8e5ac451cf4068e43",
+    "expected_chain_units": "567580999085100000000000"
+  },
+  "recorded_claim": {
+    "scheme": "spk",
+    "layer": "value",
+    "carries_attribute": false,
+    "site_key": "demo-shetland-boiler",
+    "basis": "generation",
+    "start_day": "2026-11-01",
+    "end_day": "2026-12-01",
+    "reference": "82226473ac4a88d35bc19ba796aa016a0ff8beec01e69a2e866c5abe79b2da29"
+  },
+  "minted_spk": "567580.9990851",
+  "total_supply_spk": "1439060.99522328",
+  "block": 12404414,
+  "minted_at": "2026-12-24T17:41:48.000Z",
+  "gas_used": "1105520",
+  "guards": {
+    "one_signature": "NotEnoughSignatures",
+    "same_permit_again": "NonceUsed",
+    "same_days_again": "ClaimOverlap"
+  },
+  "transactions": {
+    "register": "0x79eec6ffc57752dc5c0fee75298909dc4588fb99f6c158905505baf77d56a77a",
+    "mint": "0xffcd7ea74efb0226a5ef3dd5b9a9fee5be9e09a0d3b024f68163e9d4ed2d4f22"
+  },
+  "explorer": "https://sepolia.etherscan.io/tx/0xffcd7ea74efb0226a5ef3dd5b9a9fee5be9e09a0d3b024f68163e9d4ed2d4f22"
+}

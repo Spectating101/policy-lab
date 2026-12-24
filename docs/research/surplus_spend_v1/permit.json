@@ -1,0 +1,25 @@
+{
+  "permit": {
+    "siteId": "0x25e053bef98e7685299431f88042f031e6dd79cc2a9fe4fac93494ac7b5134c9",
+    "siteKey": "0x4da1d23e24661214ea473059cd2840b169f820965345c29756f9fe69f2366dab",
+    "startDay": 20758,
+    "endDay": 20788,
+    "basis": 1,
+    "energyWh": 595960645,
+    "evidenceLevel": 2,
+    "readinessId": "0x82226473ac4a88d35bc19ba796aa016a0ff8beec01e69a2e866c5abe79b2da29",
+    "policyVersion": 1,
+    "nonce": "0x2b041c845413b69e73b85fd99523cafcbe6ad6073c359ae8e5ac451cf4068e43",
+    "expected_chain_units": "567580999085100000000000"
+  },
+  "recorded_claim": {
+    "scheme": "spk",
+    "layer": "value",
+    "carries_attribute": false,
+    "site_key": "demo-shetland-boiler",
+    "basis": "generation",
+    "start_day": "2026-11-01",
+    "end_day": "2026-12-01",
+    "reference": "82226473ac4a88d35bc19ba796aa016a0ff8beec01e69a2e866c5abe79b2da29"
+  }
+}

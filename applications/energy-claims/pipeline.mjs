@@ -329,6 +329,32 @@ export function chainQuote(energyWh, factorPpm) {
   return (BigInt(energyWh) * SPK_PER_WH_UNITS * BigInt(factorPpm)) / FACTOR_ONE;
 }
 
+/**
+ * The mint permit for an admitted surplus-spend decision, and the claim to record against the same energy.
+ * The decision is replayed first, so an edited one gives no permit. It uses the generation basis: the same
+ * days of the same site cannot also be minted as ordinary generation, on chain or in the ledger.
+ */
+export async function surplusPermit(assessment, { policyVersion = 1 } = {}) {
+  if (assessment?.evidence?.application_id !== 'surplus-spend') throw new Error('surplusPermit needs a surplus-spend decision');
+  await verifyApplicationAssessment(assessment, energyClaimRegistry);
+  if (assessment.decision.decision !== 'ADMIT_WITH_LIMIT') return null;
+  const { facts } = assessment.evidence;
+  // The chain applies its own factor for the level, whatever factor the policy used, so the energy is worked
+  // back from the admitted amount with the chain's factor: the mint can never pass what was admitted.
+  const factors = DEFAULT_MINT_FACTOR_PPM;
+  const level = factors[facts.spare_evidence_level] <= factors[facts.use_evidence_level] ? facts.spare_evidence_level : facts.use_evidence_level;
+  const energyWh = permitEnergyWh(admitted(assessment), factors[level]);
+  const reference = sha256(stableStringify(assessment));
+  return {
+    permit: { siteId: `0x${sha256(`spk-site:${facts.site_key}`)}`, siteKey: `0x${sha256(`spk-site-key:${facts.site_key}`)}`,
+      startDay: dayIndex(facts.start_day), endDay: dayIndex(facts.end_day), basis: PERMIT_BASIS.generation, energyWh,
+      evidenceLevel: level, readinessId: `0x${reference}`, policyVersion, nonce: `0x${sha256(`spk-permit:${reference}`)}`,
+      expected_chain_units: chainQuote(energyWh, factors[level]).toString() },
+    recorded_claim: { scheme: 'spk', layer: 'value', carries_attribute: false, site_key: facts.site_key, basis: 'generation',
+      start_day: facts.start_day, end_day: facts.end_day, reference },
+  };
+}
+
 async function decide(applicationId, policy, eventId, subject, facts, quantity, evaluatedAt) {
   return evaluateApplication({
     registry: energyClaimRegistry,
