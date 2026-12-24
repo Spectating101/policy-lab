@@ -18,7 +18,7 @@ and the use need an outside record. Stored energy does not count until it is use
 - **The chance test** in `scripts/surplus_measure.mjs`: 3 of 300 full-year tests on idle homes wrongly came out clear.
   For one home over one to three months it was up to 9 in 100, and about half of planted 31% rises were missed.
 
-The response in these tests was planted. No test here uses people who were really offered spare power.
+The response in these tests was planted. A later test used 914 London homes that really were offered cheap hours in 2013. The rule told them apart from homes that were not, but it counted 7.2% extra where a comparison with flat-price homes and the year before gives 2.9%. It can pay for more than was added, because "usual" is the same meter's own recent days. [Method and results](https://github.com/Spectating101/solarpunk/tree/main/studies/london).
 
 ## First public run, 24 December 2026 (UTC)
 
