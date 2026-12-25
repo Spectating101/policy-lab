@@ -16,7 +16,7 @@
 import { APPLICATION_EVIDENCE_SCHEMA, APPLICATION_POLICY_SCHEMA, createApplicationRegistry, verifyApplicationAssessment,
   wholeQuantity } from '../../packages/policy-foundation/src/index.js';
 import { attributeHolders, findConflicts } from './layers.mjs';
-import { measureExtra } from './surplus.mjs';
+import { measureAgainstGroup, measureExtra, MIN_HOMES, needsComparison } from './surplus.mjs';
 
 // The measurement itself lives in surplus.mjs, which the web page also runs.
 export { USUAL_DAYS, USUAL_LOOKBACK_DAYS, usualUse } from './surplus.mjs';
@@ -552,8 +552,11 @@ const holdbackReconciliation = {
  * up and down by chance, so counting only the hours above usual would pay a meter whose owner did nothing
  * (22% of ordinary use on 299 real homes, against 4 to 5% netted). A claim must therefore be whole calendar
  * months with every hour present, so the low hours cannot be left out either.
- * Limits: it sees one meter, so load moved onto it from another device looks extra. Using less than normal
- * when no power is spare lowers "usual" and is not detected.
+ * People's ordinary use can fall once they join a scheme, which makes their spare hours look better: 914 London
+ * homes came out at 7.2% extra where a comparison with other homes gave 2.9%. So where usual is more than 1% of
+ * use, the claim must bring a comparison group that got no offer, with at least 28 days from before the first
+ * offer, and each month counts the smaller of the two answers. A machine that is normally off needs none.
+ * Limits: load moved onto the meter from another device looks extra. How the comparison group was picked is not checked.
  * Both sides need an outside record (evidence level 2 or 3); the issued amount uses the lower of the two mint factors. A use record can be drawn
  * on more than once, but never beyond the energy it recorded, and an hour's spare energy never beyond
  * what is left of it (already_wh).
@@ -561,7 +564,7 @@ const holdbackReconciliation = {
 export const SPENDING_KINDS = Object.freeze(['heat', 'compute', 'mining', 'fuel', 'other']);
 const surplusSpend = {
   id: 'surplus-spend',
-  version: '3.0.0',
+  version: '4.0.0',
   assess({ policy, evidence }) {
     const facts = evidence.facts;
     const rows = Array.isArray(facts.hours) ? facts.hours : [];
@@ -579,8 +582,18 @@ const surplusSpend = {
       && rows.length === (Date.parse(facts.end_day) - Date.parse(facts.start_day)) / 3_600_000;
     const startKnown = isUtcHour(`${facts.record_start_day}T00`);
     const record = new Map(pastValid ? [...past, ...rows].map((row) => [row.period, row]) : []);
-    const measured = pastValid && startKnown && wholeMonths ? measureExtra(rows, record, facts.record_start_day) : null;
-    const missing = measured?.missing ?? null;
+    const alone = pastValid && startKnown && wholeMonths ? measureExtra(rows, record, facts.record_start_day) : null;
+    const missing = alone?.missing ?? null;
+    const compare = alone !== null && missing === null && needsComparison(alone.months);
+    const group = facts.comparison ?? {};
+    const groupHours = Array.isArray(group.hours) ? group.hours : [];
+    const groupProblem = !compare ? null
+      : !groupHours.length ? 'This use has a usual level, so the claim needs a comparison group that got no offer.'
+        : !(Number.isSafeInteger(group.homes) && group.homes >= MIN_HOMES.comparison) || typeof group.record_id !== 'string' || !group.record_id ? `The comparison group must name its record and have at least ${MIN_HOMES.comparison} homes.`
+          : !groupHours.every((row) => isUtcHour(row?.period) && whole(row.used_wh)) || new Set(groupHours.map((row) => row.period)).size !== groupHours.length ? 'The comparison record must be distinct real UTC hours with whole Wh.' : null;
+    const against = compare && groupProblem === null ? measureAgainstGroup(rows, record, facts.record_start_day, new Map(groupHours.map((row) => [row.period, row.used_wh]))) : null;
+    const comparisonProblem = groupProblem ?? against?.problem ?? null;
+    const measured = compare ? (comparisonProblem === null ? against : null) : alone;
     const usualWh = measured?.usualWh ?? 0;
     const unknownHours = measured?.unknownHours ?? 0;
     const recordComplete = pastValid && startKnown && missing === null;
@@ -589,7 +602,8 @@ const surplusSpend = {
     const factorOf = (level) => (Number.isInteger(level) ? Number(factors[level] ?? 0) : 0);
     const spareFactor = factorOf(facts.spare_evidence_level);
     const useFactor = factorOf(facts.use_evidence_level);
-    const factor = Math.min(spareFactor, useFactor);
+    const groupFactor = compare ? factorOf(group.evidence_level) : 1_000_000;
+    const factor = Math.min(spareFactor, useFactor, groupFactor);
     if (!Number.isInteger(factor) || factor < 0 || factor > 1_000_000) throw new Error('mint factors must be whole ppm from 0 to 1,000,000');
     const entitlement = wholeQuantity(Number((BigInt(matchedWh) * BigInt(factor)) / 1_000_000_000n), 'spent surplus SPK', { zero: true });
     const spent = SPENDING_KINDS.includes(facts.spending?.kind);
@@ -610,6 +624,9 @@ const surplusSpend = {
         { id: 'usual-use-known', pass: recordComplete,
           explanation: !pastValid ? 'The earlier record must be distinct real UTC hours with whole Wh.' : !startKnown ? 'The day the meter record starts is needed.'
             : missing ? `The meter record has no reading for ${missing}.` : `Usual use taken off: ${usualWh} Wh. ${unknownHours} hour(s) had too little record to judge and count for nothing.` },
+        { id: 'compared-with-others', pass: comparisonProblem === null,
+          explanation: comparisonProblem ?? (compare ? `Held to ${group.homes} homes that got no offer.` : 'No comparison group is needed: this meter is normally off.') },
+        { id: 'comparison-evidenced', pass: groupFactor > 0, explanation: !compare ? 'No comparison group is needed.' : groupFactor > 0 ? 'An outside record supports the comparison group.' : 'The comparison group rests only on the claimant\'s own file.' },
         { id: 'spent-not-stored', pass: spent,
           explanation: spent ? `The energy was used for ${facts.spending.kind}.`
             : facts.spending?.kind === 'storage' ? 'Stored energy is deferred, not spent. It can count when it is used.' : `The use must be one of ${SPENDING_KINDS.join(', ')}.` },

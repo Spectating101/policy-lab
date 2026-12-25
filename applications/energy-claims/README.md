@@ -21,8 +21,9 @@ on the same kWh apart. The reasoning is in
   never cover more than their hours' generation, and a consumption record is never covered beyond
   the energy it recorded. `hourPools` builds the pools from a passed readiness file.
 - **`surplus-spend`:** energy that had no buyer and was used in the same hour, on top of what that meter
-  usually uses. Extra and shortfall are added up over whole calendar months. Both the spare energy and the use need
-  an outside record. Stored energy does not count until it is used. The measurement is in `surplus.mjs`, which has no
+  usually uses. Extra and shortfall are added up over whole calendar months. People's use must also be held to a
+  comparison group that got no offer, and each month counts the smaller answer. A machine that is normally off needs
+  none. The spare energy, the use and the comparison group all need an outside record. Stored energy does not count until it is used. The measurement is in `surplus.mjs`, which has no
   imports, so the web page runs the same file. Try it: [`examples/surplus/`](../../examples/surplus/README.md).
 
 SolarPunk's manifest (`products/solarpunk/product.json`) names these modules. The

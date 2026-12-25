@@ -2,6 +2,19 @@
 
 A record of changes since the previous tag, `v0.2.0-field-ready-alpha` (2026-07-20). It is a change record, not a certification or an endorsement. The deterministic SDK keeps its own version in `packages/constraint-core/package.json` (`0.1.0-alpha.1`).
 
+## 0.7.0 — 2026-12-25
+
+Test units only: SPK has no monetary value and is not for sale.
+
+### Changed
+
+- **`surplus-spend` 4.0.0 no longer overpays people whose ordinary use fell.** On London homes that really were offered cheap hours, version 3 said 6.9% extra where flat-price homes suggested 3.8%. People's use must now also be held to a comparison group that got no offer, from at least 28 days before the first offer, and each month counts the smaller answer: 2.8%. Claims for people's use without a comparison group are refused. A machine that is normally off needs none, so the first public run is unchanged.
+- **The chance test** redraws the homes on both sides 200 times. Groups of 50 that were offered nothing were never wrongly clear in 100 tries. It is cautious: a 5% rise was clear in only 23 of 100.
+
+### Added
+
+- `scripts/surplus_measure.mjs --compare` takes the comparison homes. `examples/surplus/` has a made-up pair of files where the right answer is known.
+
 ## 0.6.0 — 2026-12-25
 
 Test units only: SPK has no monetary value and is not for sale.

@@ -88,9 +88,12 @@ test('property: never above the spare energy, the spent energy, or their hourly 
   }
 });
 
+// A comparison group whose use is `use(period)` Wh in every hour of the record.
+const others = (facts, use = () => 1000, change = {}) => ({ ...facts, comparison: { homes: 200, record_id: 'retailer export', evidence_level: 2,
+  hours: [...(facts.history ?? base.history), ...facts.hours].map((row) => ({ period: row.period, used_wh: use(row.period) })), ...change } });
 test('only extra use counts: what the meter usually records is taken off', async () => {
   const one = month('2026-05', [{ period: '2026-05-01T11', spare_wh: 9_000_000, used_wh: 1_310_000 }]);
-  const usual = (wh) => ({ hours: one, history: past('2026-05-01', 12, () => wh) });
+  const usual = (wh) => others({ hours: one, history: past('2026-05-01', 30, () => wh) });
   assert.equal((await run(usual(1_000_000), 295)).entitlement, 295); // floor(310 kWh x 0.952380): a home that uses 31% more
   await blocked(usual(1_310_000), 'spare-and-spent-together'); // same as always
   await blocked(usual(5_000_000), 'spare-and-spent-together'); // less than usual never goes negative
@@ -103,7 +106,7 @@ test('usual is the ten most recent days without spare energy, rounded up', () =>
 });
 test('a high-use day cannot be left out of the record', async () => {
   const history = past('2026-05-01', 30, (back) => (back === 4 ? 8_000_000 : 0));
-  const full = await run({ hours: month('2026-05', [HOURS[0]]), history }, 190);
+  const full = await run(others({ hours: month('2026-05', [HOURS[0]]), history }), 190);
   assert.equal(full.entitlement, 190); // usual 800 kWh taken off 1,000
   await blocked({ hours: month('2026-05', [HOURS[0]]), history: history.filter((row) => row.period !== '2026-04-27T11') }, 'usual-use-known');
 });
@@ -126,8 +129,8 @@ test('property: more usual use never raises the amount', async () => {
 });
 
 test('hours below usual are taken off the hours above it, within the month', async () => {
-  const steady = { history: past('2026-05-01', 12, () => 1_000_000) };
-  const day = (rows) => ({ ...steady, hours: month('2026-05', rows) });
+  const steady = { history: past('2026-05-01', 30, () => 1_000_000) };
+  const day = (rows) => others({ ...steady, hours: month('2026-05', rows) });
   const at = (d, used_wh) => ({ period: `2026-05-${d}T11`, spare_wh: 5_000_000, used_wh });
   assert.equal((await run(day([at('01', 1_500_000)]), 476)).entitlement, 476);
   assert.equal((await run(day([at('01', 1_500_000), at('02', 800_000)]), 285)).entitlement, 285); // 500 - 200
@@ -136,7 +139,7 @@ test('hours below usual are taken off the hours above it, within the month', asy
 });
 test('a bad month does not reach into the next one', async () => {
   const hours = [...month('2026-05', [{ period: '2026-05-01T11', spare_wh: 5_000_000, used_wh: 0 }]), ...month('2026-06', [{ period: '2026-06-20T11', spare_wh: 5_000_000, used_wh: 1_000_000 }])];
-  assert.equal((await run({ hours, end_day: '2026-07-01', history: past('2026-05-01', 12, () => 1_000_000) }, 952)).entitlement, 952);
+  assert.equal((await run(others({ hours, end_day: '2026-07-01', history: past('2026-05-01', 30, () => 1_000_000) }, (period) => (period < '2026-06' ? 1000 : 0)), 952)).entitlement, 952);
 });
 test('part of a month, or a month with an hour left out, is refused', async () => {
   const all = month('2026-05', HOURS);
@@ -163,4 +166,48 @@ test('an admitted decision gives a permit that never mints more; an edited or re
   const edited = JSON.parse(JSON.stringify(r)); edited.entitlement = 9999;
   await assert.rejects(surplusPermit(edited));
   await blocked({ existing_claims: [recorded_claim] }, 'no-other-value-issuance'); // the same energy twice
+});
+
+// Homes that used 1,000 Wh every hour, then were offered the 11:00 hour on six days in May.
+const joined = (ordinary, spare) => ({ history: past('2026-05-01', 30, () => 1_000_000), hours: month('2026-05').map((row) => (/-(01|08|12|18|22|28)T11$/.test(row.period) ? { ...row, spare_wh: 9e9, used_wh: spare } : { ...row, used_wh: ordinary })) });
+test('using less on ordinary days no longer makes spare hours look extra', async () => {
+  const fell = joined(900_000, 1_000_000);
+  await blocked(others(fell), 'spare-and-spent-together');
+  const { measureExtra } = await import('../surplus.mjs');
+  const alone = measureExtra(fell.hours, new Map([...fell.history, ...fell.hours].map((row) => [row.period, row])), '2026-04-01');
+  assert.ok(alone.matchedWh > 200_000, 'the old measure paid for this');
+  assert.equal((await run(others(joined(900_000, 1_200_000)), 1142)).entitlement, 1142); // floor(6 x 200 kWh x 0.952380)
+});
+test('a warm spell that lowers everyone is not a shortfall, and one that raises everyone is not extra', async () => {
+  const warm = (period) => (period < '2026-05' ? 1000 : 500);
+  assert.equal((await run(others(joined(500_000, 1_000_000), warm), 1)).decision.decision, 'ADMIT_WITH_LIMIT');
+  await blocked(others(joined(1_000_000, 1_200_000), (period) => (period < '2026-05' ? 1000 : 1200)), 'spare-and-spent-together');
+});
+test('use with a usual level needs a proper comparison group', async () => {
+  const facts = joined(1_000_000, 1_500_000);
+  assert.equal((await run(others(facts), 2857)).entitlement, 2857);
+  await blocked(facts, 'compared-with-others');
+  for (const change of [{ homes: 19 }, { homes: '200' }, { record_id: '' }, { hours: [] }, { hours: null }]) await blocked(others(facts, undefined, change), 'compared-with-others');
+  const { comparison } = others(facts);
+  for (const hours of [comparison.hours.slice(1), comparison.hours.filter((row) => row.period !== '2026-05-08T11'), [...comparison.hours, comparison.hours[0]], comparison.hours.map((row) => ({ ...row, used_wh: -1 })), comparison.hours.map((row) => ({ ...row, used_wh: row.period < '2026-05' ? 0 : 1000 }))]) await blocked({ ...facts, comparison: { ...comparison, hours } }, 'compared-with-others');
+  for (const evidence_level of [0, 1, undefined, '2']) await blocked(others(facts, undefined, { evidence_level }), 'comparison-evidenced');
+});
+test('the comparison needs 28 days from before the first offer', async () => {
+  const facts = joined(1_000_000, 1_500_000);
+  const offeredEarly = { ...facts, history: facts.history.map((row) => (row.period === '2026-04-20T11' ? { ...row, spare_wh: 1 } : row)) };
+  await blocked(others(offeredEarly), 'compared-with-others');
+});
+test('a machine that is normally off needs no comparison group, and a stray one changes nothing', async () => {
+  assert.equal((await run({})).entitlement, 1333);
+  assert.equal((await run(others({ hours: base.hours }))).entitlement, 1333);
+});
+test('property: a comparison group never raises the amount', async () => {
+  const { measureAgainstGroup, measureExtra } = await import('../surplus.mjs');
+  let seed = 7; const rnd = () => { seed = (seed * 48271) % 2147483647; return seed / 2147483647; };
+  for (let i = 0; i < 25; i += 1) {
+    const facts = joined(0, 0); for (const row of [...facts.history, ...facts.hours]) row.used_wh = Math.floor(rnd() * 2e6);
+    const record = new Map([...facts.history, ...facts.hours].map((row) => [row.period, row]));
+    const alone = measureExtra(facts.hours, record, '2026-04-01'), held = measureAgainstGroup(facts.hours, record, '2026-04-01', new Map([...record.keys()].map((k) => [k, 1 + Math.floor(rnd() * 5e6)])));
+    assert.ok(Number.isSafeInteger(held.matchedWh) && held.matchedWh <= alone.matchedWh);
+  }
 });

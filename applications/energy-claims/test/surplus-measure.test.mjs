@@ -6,6 +6,8 @@ import { PERMIT_BASIS } from '../pipeline.mjs';
 import { decideFile, report } from '../../../scripts/surplus_measure.mjs';
 
 const AT = '2026-12-25T00:00:00Z';
+const offered = readFileSync(new URL('../../../examples/surplus/offered.csv', import.meta.url), 'utf8');
+const others = readFileSync(new URL('../../../examples/surplus/comparison.csv', import.meta.url), 'utf8');
 const example = readFileSync(new URL('../../../examples/surplus/homes.csv', import.meta.url), 'utf8');
 /** Rows every `minutes` from `from` to `to` (exclusive); line(ms) gives the cells after the timestamp. */
 const file = (from, to, line, { header = 'timestamp,spare_kwh,a', minutes = 60, stamp = (ms) => `${new Date(ms).toISOString().slice(0, 16)}Z` } = {}) => {
@@ -23,19 +25,23 @@ test('the example: six homes, four of them respond', async () => {
   assert.deepEqual([m.claim.start_day, m.claim.end_day, m.claim.record_start_day], ['2026-03-01', '2026-05-01', '2026-02-15']);
   assert.equal(m.verdict, 'clear');
   assert.ok(m.extra_share > 0.2 && m.extra_share < 0.33, String(m.extra_share));
-  assert.equal(m.coins, 132);
+  assert.equal(m.own_coins, 132);
+  assert.equal(m.coins, 0); // people's use, and no comparison group
 });
 
 test('your own file issues nothing; independent records issue exactly the measured amount', async () => {
-  const own = await decideFile(example, { evaluatedAt: AT });
+  const own = await decideFile(offered, { others, evaluatedAt: AT });
   assert.equal(own.assessment.decision.decision, 'BLOCKED');
   assert.equal(own.permit, null);
-  assert.match(report(own), /Coins allowed: \*\*0\*\*\. Both records rest on your own word\. With independent records it would be 132/);
-  for (const [spareLevel, useLevel] of [[1, 2], [2, 1], [0, 3]]) assert.equal((await decideFile(example, { spareLevel, useLevel, evaluatedAt: AT })).permit, null);
-  const outside = await decideFile(example, { spareLevel: 2, useLevel: 3, evaluatedAt: AT });
+  assert.match(report(own), /Coins allowed: \*\*0\*\*\. The records rest on your own word\. With independent records it would be [1-9]/);
+  for (const [spareLevel, useLevel, compareLevel] of [[1, 2, 2], [2, 1, 2], [0, 3, 3], [2, 2, 1]]) assert.equal((await decideFile(offered, { others, spareLevel, useLevel, compareLevel, evaluatedAt: AT })).permit, null);
+  const alone = await decideFile(offered, { spareLevel: 2, useLevel: 2, evaluatedAt: AT });
+  assert.equal(alone.permit, null);
+  assert.match(report(alone), /Coins allowed: \*\*0\*\*\. People can use less on ordinary days/);
+  const outside = await decideFile(offered, { others, spareLevel: 2, useLevel: 3, compareLevel: 2, evaluatedAt: AT });
   assert.equal(outside.assessment.entitlement, outside.measured.coins);
   assert.equal(outside.permit.permit.basis, PERMIT_BASIS.generation);
-  assert.match(report(outside), /\*\*132\*\* test SPK/);
+  assert.ok(outside.measured.coins > 0);
 });
 
 test('homes that change nothing are not called clear', () => {
@@ -62,7 +68,7 @@ test('blank runs match the engine measurement run on the same moved pattern', ()
 test('half-hours, offsets, quotes, a byte-order mark and shuffled rows give the same answer', () => {
   const hourly = measureFile(file('2026-03-15T00:00Z', '2026-05-01T00:00Z', (t) => `${spareAt(t) ? 9 : 0},${spareAt(t) ? 3 : 1}`));
   assert.equal(hourly.total.net_wh, 10 * 2000);
-  assert.equal(hourly.coins, 19);
+  assert.equal(hourly.own_coins, 19);
   const half = file('2026-03-15T00:00Z', '2026-05-01T00:00Z', (t) => `${spareAt(t) ? 4.5 : 0},${spareAt(t) ? 1.5 : 0.5}`, { minutes: 30 });
   assert.deepEqual(measureFile(half).total, hourly.total);
   const local = file('2026-03-15T00:00Z', '2026-05-01T00:00Z', (t) => `"${spareAt(t) ? 9 : 0}",${spareAt(t) ? 3 : 1}`, { stamp: (t) => `${new Date(t + 5.5 * 36e5).toISOString().slice(0, 19)}+05:30` });
@@ -121,4 +127,34 @@ test('too little earlier record counts for nothing', () => {
   const m = measureFile(file('2026-04-01T00:00Z', '2026-05-01T00:00Z', (t) => `${spareAt(t) ? 9 : 0},${spareAt(t) ? 3 : 1}`));
   assert.ok(m.extra.unknownHours > 0);
   assert.equal(m.extra.unknownHours + m.total.hours, 10);
+});
+
+test('two files: the comparison group takes off what the old measure overpaid', () => {
+  const m = measureFile(offered, { others });
+  const right = 356.4; // kWh really added; see make_offered_example.mjs
+  assert.equal(m.verdict, 'clear');
+  assert.ok(m.comparison.own_net_wh > m.comparison.group_net_wh);
+  assert.ok(m.own_coins > 1.15 * right * 0.95238, `own ${m.own_coins}`);
+  assert.ok(Math.abs(m.total.net_wh / 1000 - right) < 0.02 * right, `net ${m.total.net_wh}`);
+  assert.equal(measureFile(offered, { others }).comparison.redraw.shares.join(), m.comparison.redraw.shares.join());
+});
+test('homes that got no offer are not clear against each other', () => {
+  const rows = others.trim().split('\n').map((line) => line.split(','));
+  const spare = offered.trim().split('\n').map((line) => line.split(',')[1]);
+  const a = rows.map((c, i) => [c[0], spare[i], ...c.slice(1, 17)].join(',')).join('\n'), b = rows.map((c) => [c[0], ...c.slice(17)].join(',')).join('\n');
+  const m = measureFile(a, { others: b });
+  assert.notEqual(m.verdict, 'clear');
+  assert.ok(m.coins < 0.03 * m.total.used_wh / 1000, `${m.coins}`);
+  assert.equal(measureFile(rows.map((c, i) => [c[0], spare[i], ...c.slice(1, 6)].join(',')).join('\n'), { others: b }).verdict === 'clear', false);
+});
+test('comparison files that cannot be used say why', () => {
+  const lines = others.trim().split('\n');
+  const bad = (text, words) => assert.throws(() => measureFile(offered, { others: text }), words);
+  bad(offered, /must not have a spare column/);
+  bad(others.replace('other 1,', 'home 1,'), /"home 1" is in both files/);
+  bad(lines.slice(0, 2000).join('\n'), /It must cover the same hours/);
+  const cut = (text) => { const l = text.trim().split('\n'); return [l[0], ...l.slice(1 + 24 * 40)].join('\n'); };
+  assert.throws(() => measureFile(cut(offered), { others: cut(others) }), /at least 28 whole days before the first spare hour/);
+  const few = lines.map((line) => line.split(',').slice(0, 11).join(',')).join('\n');
+  assert.equal(measureFile(offered, { others: few }).verdict, 'too_few_homes');
 });
